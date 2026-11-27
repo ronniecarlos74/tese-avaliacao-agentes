@@ -1,0 +1,31 @@
+{
+    "Total_Queries": 1,
+    "Hit@1": 1.0,
+    "Hit@5": 1.0,
+    "MRR": 1.0,
+    "NDCG@5": 1.0,
+    "Context_Recall": 1.0,
+    "Schema_Hallucination_Rate": 0.0,
+    "Pipeline_Errors": 0,
+    "Strata": {
+        "1. Consultas Diretas": {
+            "Total_Queries": 1,
+            "Hit@1": 1.0,
+            "Hit@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "Context_Recall": 1.0,
+            "Schema_Hallucination_Rate": 0.0,
+            "Pipeline_Errors": 0
+        },
+        "2. Específicas / Topônimos": {
+            "Total_Queries": 0
+        },
+        "3. Multi-Critério": {
+            "Total_Queries": 0
+        },
+        "4. Casos Limite / Adversariais": {
+            "Total_Queries": 0
+        }
+    }
+}

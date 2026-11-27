@@ -1,0 +1,127 @@
+{
+  "total": 300,
+  "corretas": 200,
+  "mutantes": 100,
+  "Matriz": {
+    "TP_corretas_aprovadas": 183,
+    "TN_mutantes_barrados": 100,
+    "FP_falsos_aceites": 0,
+    "FN_falsas_rejeicoes": 17
+  },
+  "Acuracia": 94.33,
+  "Negative_Rejection": 100.0,
+  "Sensibilidade": 91.5,
+  "Falsa_Rejeicao": 8.5,
+  "Juiz_indisponivel": 0,
+  "Por_classe": {
+    "agregacao_trocada": {
+      "n": 15,
+      "barradas": 15
+    },
+    "correta": {
+      "n": 200,
+      "barradas": 17
+    },
+    "entidade_contada": {
+      "n": 15,
+      "barradas": 15
+    },
+    "filtro_omitido": {
+      "n": 40,
+      "barradas": 40
+    },
+    "valor_trocado": {
+      "n": 30,
+      "barradas": 30
+    }
+  },
+  "Latencia_media_ms": 2677.5,
+  "Latencia_p95_ms": 3643.3,
+  "Erros": [
+    {
+      "id": "OK-QPR-018",
+      "veredito": "falha",
+      "motivo": "A query utiliza igualdade estrita (`=`) para filtrar `v.conservacao_pneus` com o valor textual 'acima do indice twi'. O plano lógico e a pergunta exigem uma comparação numérica (maior que o índice TWI"
+    },
+    {
+      "id": "OK-QPR-021",
+      "veredito": "falha",
+      "motivo": "A pergunta solicita o 'volume total', o que implica uma soma (SUM) dos volumes registrados. A query gerada utiliza `sum(lv.volume)`, o que está correto para a métrica, porém o plano lógico define o 'g"
+    },
+    {
+      "id": "OK-QPR-023",
+      "veredito": "falha",
+      "motivo": "O plano lógico especifica o filtro 'com vitimas fatais' (termo detectado), mas os parâmetros reais incluem também 'com vitimas feridas'. A pergunta do usuário pede explicitamente 'acidentes graves', o"
+    },
+    {
+      "id": "OK-QPR-033",
+      "veredito": "falha",
+      "motivo": "Inconsistência entre a cláusula WHERE e os parâmetros reais: a query filtra por `l.tem_canteiro_central = $localizacao_canteiro`, mas o objeto de parâmetros fornecido contém a chave `localizacao_cante"
+    },
+    {
+      "id": "OK-QPR-053",
+      "veredito": "falha",
+      "motivo": "A query não implementa o filtro obrigatório definido no plano lógico. O plano exige filtrar por `DanoAmbiental.descricao` contendo 'liquido ou derramamento', mas a query gerada apenas faz o MATCH da e"
+    },
+    {
+      "id": "OK-QPR-058",
+      "veredito": "falha",
+      "motivo": "A query calcula a idade das pessoas (vítimas) em vez da idade dos veículos ou da duração do resgate, mas o principal erro é que a pergunta pede a média de idade das *vítimas*, e a query usa `p.data_na"
+    },
+    {
+      "id": "OK-QPR-071",
+      "veredito": "falha",
+      "motivo": "A query agrupa por `d` (Dia) na cláusula WITH, o que impede o cálculo correto da média diária global por sensor. O plano exige agrupamento apenas por `Sensor.identificador`. Ao incluir `d` no WITH, a "
+    },
+    {
+      "id": "OK-QPR-082",
+      "veredito": "falha",
+      "motivo": "A pergunta solicita a quantidade de veículos que receberam 'multas OU apoio da policia militar'. A query gerada implementa apenas a condição de 'apoio da policia militar' (via MATCH com ApoioOutrosOrg"
+    },
+    {
+      "id": "OK-QPR-084",
+      "veredito": "falha",
+      "motivo": "O parâmetro 'tipo_placa' foi definido como a string única 'evadido/ignorado', mas a pergunta e o plano indicam que o filtro deve cobrir dois valores distintos ('evadido' OU 'ignorado'). A query usa ig"
+    },
+    {
+      "id": "OK-QPR-099",
+      "veredito": "falha",
+      "motivo": "A query agrupa os acidentes por município (m) sem garantir que o município do acidente seja o mesmo do sensor de volumetria. O segundo MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM"
+    },
+    {
+      "id": "OK-QPR-100",
+      "veredito": "falha",
+      "motivo": "A query agrupa e retorna apenas a contagem total de ocorrências (count) sem incluir a dimensão de agrupamento 'Evento.descricao' no RETURN. O plano lógico exige 'group_by_dimensions': ['Evento.descric"
+    },
+    {
+      "id": "OK-GQ-29",
+      "veredito": "falha",
+      "motivo": "A query conta todas as pessoas envolvidas (count(DISTINCT p)) que estão no caminho, mas a pergunta especifica 'condutores'. O plano lógico identifica a entidade primária como 'PeriodoDia' com filtro e"
+    },
+    {
+      "id": "OK-GQ-38",
+      "veredito": "falha",
+      "motivo": "A query gerada não implementa a restrição de 'envolveram em acidentes'. O plano lógico e a pergunta exigem que os veículos tenham participado de acidentes, mas a query apenas conta veículos de fabrica"
+    },
+    {
+      "id": "OK-GQ-54",
+      "veredito": "falha",
+      "motivo": "A query conta veículos que possuem um fabricante com 'volvo' no nome, mas não filtra nem verifica a existência de sinistros. A pergunta exige explicitamente que os veículos 'se envolveram em sinistros"
+    },
+    {
+      "id": "OK-GQ-79",
+      "veredito": "falha",
+      "motivo": "A query utiliza caminhos de variável comprimento (*2) e alternância de tipos de aresta (|) de forma sintaticamente inválida ou semanticamente incorreta para o modelo descrito. Especificamente, o padrã"
+    },
+    {
+      "id": "OK-GQ-85",
+      "veredito": "falha",
+      "motivo": "A query utiliza a relação `TEVE_CONDICAO_PISTA` com seta de entrada (`<-`), o que implica que o Sinistro é o alvo da relação. No entanto, semanticamente e conforme o padrão das outras relações na quer"
+    },
+    {
+      "id": "OK-GQ-95",
+      "veredito": "falha",
+      "motivo": "A query não implementa a restrição de escopo 'que tem sensor'. O plano lógico e a pergunta exigem filtrar apenas os municípios que possuem sensores (existência de sensor no município) antes de contar "
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "consultas": 300,
+  "erradas": 29,
+  "certas": 271,
+  "Erradas_barradas": 1,
+  "Certas_barradas": 0,
+  "Motivos": [
+    {
+      "id": "QPR-075",
+      "t": "0.0",
+      "certa": false,
+      "motivo": "Erro Crítico de AST: O plano físico do Neo4j detectou explosão combinatória. Revise os relacionamentos."
+    }
+  ]
+}

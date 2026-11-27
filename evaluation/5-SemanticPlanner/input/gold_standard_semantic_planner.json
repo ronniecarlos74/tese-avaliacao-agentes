@@ -1,0 +1,2696 @@
+[
+  {
+    "id": "QPR-001",
+    "question": "Quantos acidentes com vítimas fatais envolveram caminhões em Santa Catarina no ano de 2023?",
+    "goal": "COUNT",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Sinistro",
+        "property": "classificacao_acidente",
+        "value": "com vitimas fatais"
+      },
+      {
+        "entity": "TipoVeiculo",
+        "property": "tipo",
+        "value": "caminhao"
+      },
+      {
+        "entity": "UF",
+        "property": "sigla",
+        "value": "sc"
+      },
+      {
+        "entity": "Dia",
+        "property": "data.year",
+        "value": 2023
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "Dia",
+      "Localizacao",
+      "Municipio",
+      "Sinistro",
+      "TipoVeiculo",
+      "UF",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo) WHERE toLower(tv.tipo) = $tipoveiculo_tipo AND toLower(s.classificacao_acidente) = $sinistro_classificacao MATCH (s)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio)-[:PERTENCE_A]->(u:UF) WHERE toLower(u.sigla) = $uf_sigla MATCH (s)-[:OCORREU_NO_DIA]->(d:Dia) WHERE d.data.year = $dia_ano RETURN count(DISTINCT s) AS total_sinistros"
+  },
+  {
+    "id": "QPR-002",
+    "question": "Liste os 5 municípios com o maior número de acidentes noturnos.",
+    "goal": "RANKING",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "PeriodoDia",
+        "property": "periodo",
+        "value": "noite"
+      }
+    ],
+    "group_by": [
+      "Municipio.nome"
+    ],
+    "schema_labels": [
+      "Localizacao",
+      "Municipio",
+      "PeriodoDia",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia) WHERE toLower(pd.periodo) = $periododia_periodo MATCH (s)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio) WITH m.nome AS municipio, count(DISTINCT s) AS total_sinistros RETURN municipio, total_sinistros ORDER BY total_sinistros DESC LIMIT 5"
+  },
+  {
+    "id": "QPR-003",
+    "question": "Qual é a média de pessoas envolvidas por acidente nos finais de semana?",
+    "goal": "AVERAGE",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Dia",
+        "property": "data.dayOfWeek",
+        "value": [
+          6,
+          7
+        ]
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "Dia",
+      "Pessoa",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia) WHERE d.data.dayOfWeek IN $dia_semana_lista MATCH (s)-[:ENVOLVE]->(p:Pessoa) WITH s, count(p) AS qtd_pessoas RETURN avg(qtd_pessoas) AS media_pessoas_por_sinistro"
+  },
+  {
+    "id": "QPR-004",
+    "question": "Traga a distribuição de acidentes por tipo de clima em colisões frontais na BR-101.",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Sinistro",
+        "property": "tipo_sinistro",
+        "value": "colisao frontal"
+      },
+      {
+        "entity": "Rodovia",
+        "property": "numero",
+        "value": "101"
+      }
+    ],
+    "group_by": [
+      "CondicaoClimatica.tipo"
+    ],
+    "schema_labels": [
+      "CondicaoClimatica",
+      "Localizacao",
+      "Rodovia",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia) WHERE r.numero = $rodovia_numero AND toLower(s.tipo_sinistro) = $sinistro_tipo_sinistro MATCH (s)-[:TEVE_CONDICAO]->(cm:CondicaoClimatica) RETURN cm.tipo AS clima, count(DISTINCT s) AS total_sinistros ORDER BY total_sinistros DESC"
+  },
+  {
+    "id": "QPR-005",
+    "question": "Quais as 5 principais marcas (fabricantes) de veículos que tombaram na via?",
+    "goal": "RANKING",
+    "primary_entity": "Veiculo",
+    "filters": [
+      {
+        "entity": "Sinistro",
+        "property": "tipo_sinistro",
+        "value": "tombamento"
+      }
+    ],
+    "group_by": [
+      "Fabricante.nome"
+    ],
+    "schema_labels": [
+      "Fabricante",
+      "Modelo",
+      "Sinistro",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(m:Modelo)-[:FABRICADO_POR]->(f:Fabricante) WHERE toLower(s.tipo_sinistro) = $sinistro_tipo_sinistro RETURN f.nome AS fabricante, count(DISTINCT v) AS total_veiculos ORDER BY total_veiculos DESC LIMIT 5"
+  },
+  {
+    "id": "QPR-006",
+    "question": "Mostre a distribuição, por categoria de habilitação, dos condutores que são motoristas profissionais.",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "Pessoa",
+    "filters": [
+      {
+        "entity": "Pessoa",
+        "property": "motorista_profissional",
+        "value": true
+      },
+      {
+        "entity": "Pessoa",
+        "property": "tipo_envolvido",
+        "value": "condutor"
+      }
+    ],
+    "group_by": [
+      "Pessoa.categoria_habilitacao"
+    ],
+    "schema_labels": [
+      "Pessoa"
+    ],
+    "gold_query": "MATCH (p:Pessoa) WHERE p.motorista_profissional = $pessoa_motorista_profissional AND toLower(p.tipo_envolvido) = $pessoa_tipo_envolvido AND p.categoria_habilitacao IS NOT NULL RETURN p.categoria_habilitacao AS categoria, count(DISTINCT p) AS total_condutores ORDER BY total_condutores DESC"
+  },
+  {
+    "id": "QPR-007",
+    "question": "Mostre a quantidade de acidentes e o total de mortos ocorridos em pista simples sem iluminação artificial.",
+    "goal": "COUNT",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "TipoPista",
+        "property": "tipo",
+        "value": "simples"
+      },
+      {
+        "entity": "IluminacaoArtificial",
+        "property": "presente",
+        "value": false
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "IluminacaoArtificial",
+      "Localizacao",
+      "Pessoa",
+      "Sinistro",
+      "TipoPista"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao) MATCH (l)-[:TEM_TIPO_PISTA]->(tp:TipoPista) WHERE toLower(tp.tipo) = $tipopista_tipo MATCH (l)-[:TEM_ILUMINACAO]->(ia:IluminacaoArtificial) WHERE ia.presente = $iluminacaoartificial_presente OPTIONAL MATCH (s)-[:ENVOLVE]->(p:Pessoa) WHERE toLower(p.estado_fisico) = $pessoa_estado_fisico RETURN count(DISTINCT s) AS total_sinistros, count(DISTINCT p) AS total_mortos"
+  },
+  {
+    "id": "QPR-008",
+    "question": "Compare o número de acidentes causados por 'falta de atencao' vs 'dormindo' em 2019.",
+    "goal": "COMPARE",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Dia",
+        "property": "data.year",
+        "value": 2019
+      }
+    ],
+    "group_by": [
+      "CausaPrincipal.descricao"
+    ],
+    "schema_labels": [
+      "CausaPrincipal",
+      "Dia",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia) WHERE d.data.year = $dia_ano MATCH (s)-[:TEM_CAUSA_PRINCIPAL]->(c:CausaPrincipal) WHERE toLower(c.descricao) IN $causaprincipal_lista RETURN c.descricao AS causa, count(DISTINCT s) AS total_sinistros ORDER BY total_sinistros DESC"
+  },
+  {
+    "id": "QPR-009",
+    "question": "Quantos acidentes precisaram de apoio do SAMU e do Corpo de Bombeiros no mesmo evento?",
+    "goal": "COUNT",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "ApoioOutrosOrgaos",
+        "property": "tipo_orgao",
+        "value": "samu"
+      },
+      {
+        "entity": "ApoioOutrosOrgaos",
+        "property": "tipo_orgao",
+        "value": "corpo de bombeiros"
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "ApoioOutrosOrgaos",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:RECEBEU_APOIO]->(a1:ApoioOutrosOrgaos) WHERE toLower(a1.tipo_orgao) = $apoio_samu MATCH (s)-[:RECEBEU_APOIO]->(a2:ApoioOutrosOrgaos) WHERE toLower(a2.tipo_orgao) = $apoio_bombeiro RETURN count(DISTINCT s) AS total_sinistros"
+  },
+  {
+    "id": "QPR-010",
+    "question": "Quais veículos transportavam produto perigoso e acabaram derramando carga (Dano Ambiental)?",
+    "goal": "LIST",
+    "primary_entity": "Veiculo",
+    "filters": [
+      {
+        "entity": "Veiculo",
+        "property": "produto_perigoso",
+        "value": true
+      },
+      {
+        "entity": "DanoAmbiental",
+        "property": "*",
+        "value": "existe",
+        "exists": true
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "DanoAmbiental",
+      "Sinistro",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:CAUSOU_DANO]->(:DanoAmbiental) MATCH (s)-[:ENVOLVE]->(v:Veiculo) WHERE v.produto_perigoso = $veiculo_produto_perigoso RETURN DISTINCT v.placa AS placa"
+  },
+  {
+    "id": "QPR-011",
+    "question": "Liste os 5 modelos de veículos com maior índice de envolvimento em saídas de pista.",
+    "goal": "RANKING",
+    "primary_entity": "Veiculo",
+    "filters": [
+      {
+        "entity": "Sinistro",
+        "property": "tipo_sinistro",
+        "value": "saida de leito carrocavel"
+      }
+    ],
+    "group_by": [
+      "Modelo.nome"
+    ],
+    "schema_labels": [
+      "Modelo",
+      "Sinistro",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(m:Modelo) WHERE toLower(s.tipo_sinistro) = $sinistro_tipo_sinistro RETURN m.nome AS modelo, count(DISTINCT v) AS total_envolvimentos ORDER BY total_envolvimentos DESC, modelo ASC LIMIT 5"
+  },
+  {
+    "id": "QPR-012",
+    "question": "Qual é o volume médio diário (VMD) capturado pelos sensores no município de Palhoça?",
+    "goal": "AVERAGE",
+    "primary_entity": "LeituraVolumetria",
+    "filters": [
+      {
+        "entity": "Municipio",
+        "property": "nome",
+        "value": "palhoça"
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "Dia",
+      "LeituraVolumetria",
+      "LocalSensor",
+      "Municipio",
+      "Sensor"
+    ],
+    "gold_query": "MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(:Sensor)-[:ESTA_LOCALIZADO_EM]->(:LocalSensor)-[:PERTENCE_A]->(m:Municipio) WHERE toLower(m.nome) = $municipio_nome MATCH (lv)-[:OCORREU_NO_DIA]->(d:Dia) WITH d, sum(lv.volume) AS volume_dia RETURN avg(volume_dia) AS vmd"
+  },
+  {
+    "id": "QPR-013",
+    "question": "Verifique a distribuição de estado físico (lesões) de crianças sem cadeirinha (dispositivo de retenção).",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "Pessoa",
+    "filters": [
+      {
+        "entity": "Pessoa",
+        "property": "dispositivo_retenção_crianca",
+        "value": false
+      },
+      {
+        "entity": "Pessoa",
+        "property": "data_nascimento",
+        "op": "<=",
+        "value": 12,
+        "property_aliases": [
+          "idade"
+        ]
+      }
+    ],
+    "group_by": [
+      "Pessoa.estado_fisico"
+    ],
+    "schema_labels": [
+      "Pessoa"
+    ],
+    "gold_query": "MATCH (p:Pessoa) WHERE p.dispositivo_retenção_crianca = $pessoa_dispositivo AND duration.between(p.data_nascimento, date()).years <= 12 RETURN p.estado_fisico AS estado, count(DISTINCT p) AS total_criancas ORDER BY total_criancas DESC"
+  },
+  {
+    "id": "QPR-014",
+    "question": "Mapeie os 3 municípios com maior número de atropelamentos de pedestres.",
+    "goal": "RANKING",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Sinistro",
+        "property": "tipo_sinistro",
+        "value": "atropelamento de pedestre"
+      }
+    ],
+    "group_by": [
+      "Municipio.nome"
+    ],
+    "schema_labels": [
+      "Localizacao",
+      "Municipio",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio) WHERE toLower(s.tipo_sinistro) = $sinistro_tipo_sinistro RETURN m.nome AS municipio, count(DISTINCT s) AS atropelamentos ORDER BY atropelamentos DESC LIMIT 3"
+  },
+  {
+    "id": "QPR-015",
+    "question": "Quantos acidentes ocorreram envolvendo condutores com habilitação internacional?",
+    "goal": "COUNT",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Pessoa",
+        "property": "habilitacao_internacional",
+        "value": true
+      },
+      {
+        "entity": "Pessoa",
+        "property": "tipo_envolvido",
+        "value": "condutor"
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "Pessoa",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:ENVOLVE]->(p:Pessoa) WHERE p.habilitacao_internacional = $pessoa_habilitacao_internacional AND toLower(p.tipo_envolvido) = $pessoa_tipo_envolvido RETURN count(DISTINCT s) AS acidentes_habilitacao_internacional"
+  },
+  {
+    "id": "QPR-016",
+    "question": "Mostre a tendência mensal de tombamentos no ano de 2021.",
+    "goal": "TREND",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Sinistro",
+        "property": "tipo_sinistro",
+        "value": "tombamento"
+      },
+      {
+        "entity": "Dia",
+        "property": "data.year",
+        "value": 2021
+      }
+    ],
+    "group_by": [
+      "Dia.data.month"
+    ],
+    "schema_labels": [
+      "Dia",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia) WHERE d.data.year = $dia_ano AND toLower(s.tipo_sinistro) = $sinistro_tipo_sinistro RETURN d.data.month AS mes, count(DISTINCT s) AS total_tombamentos ORDER BY mes ASC"
+  },
+  {
+    "id": "QPR-017",
+    "question": "Exiba os 5 piores meses em quantidade de acidentes severos (com vítimas feridas ou fatais) em zona urbana.",
+    "goal": "RANKING",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Sinistro",
+        "property": "classificacao_acidente",
+        "value": [
+          "com vitimas feridas",
+          "com vitimas fatais"
+        ]
+      },
+      {
+        "entity": "Zona",
+        "property": "tipo",
+        "value": "urbana"
+      }
+    ],
+    "group_by": [
+      "Dia.data.month",
+      "Dia.data.year"
+    ],
+    "schema_labels": [
+      "Dia",
+      "Localizacao",
+      "Sinistro",
+      "Zona"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia) MATCH (s)-[:OCORREU_EM]->(l:Localizacao)-[:TIPO_DE_ZONA]->(z:Zona) WHERE toLower(z.tipo) = $zona_tipo AND toLower(s.classificacao_acidente) IN $classificacao_lista WITH d.data.year AS ano, d.data.month AS mes, count(DISTINCT s) AS total RETURN ano, mes, total ORDER BY total DESC LIMIT 5"
+  },
+  {
+    "id": "QPR-018",
+    "question": "Qual é o total de veículos com pneus acima do índice TWI (conservacao_pneus) envolvidos em acidentes com chuva?",
+    "goal": "COUNT",
+    "primary_entity": "Veiculo",
+    "filters": [
+      {
+        "entity": "Veiculo",
+        "property": "conservacao_pneus",
+        "value": "acima do indice twi"
+      },
+      {
+        "entity": "CondicaoClimatica",
+        "property": "tipo",
+        "value": "chuva"
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "CondicaoClimatica",
+      "Sinistro",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:TEVE_CONDICAO]->(cm:CondicaoClimatica) WHERE toLower(cm.tipo) = $condicao_tipo MATCH (s)-[:ENVOLVE]->(v:Veiculo) WHERE toLower(v.conservacao_pneus) = $veiculo_pneus RETURN count(DISTINCT v) AS total_veiculos"
+  },
+  {
+    "id": "QPR-019",
+    "question": "Liste os tipos de via (principal, marginal) e a quantidade de acidentes neles ocorridos na BR-101.",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Rodovia",
+        "property": "numero",
+        "value": "101"
+      }
+    ],
+    "group_by": [
+      "TipoVia.tipo"
+    ],
+    "schema_labels": [
+      "Localizacao",
+      "Rodovia",
+      "Sinistro",
+      "TipoVia"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia) WHERE r.numero = $rodovia_numero MATCH (l)-[:TEM_TIPO_VIA]->(tv:TipoVia) RETURN tv.tipo AS tipo_via, count(DISTINCT s) AS total_sinistros ORDER BY total_sinistros DESC"
+  },
+  {
+    "id": "QPR-020",
+    "question": "Exiba a distribuição, por tipo de envolvido, das pessoas com sinais de uso de substâncias psicoativas em acidentes com vítimas feridas.",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "Pessoa",
+    "filters": [
+      {
+        "entity": "Pessoa",
+        "property": "sinais_uso_psicoativos",
+        "value": true
+      },
+      {
+        "entity": "Sinistro",
+        "property": "classificacao_acidente",
+        "value": "com vitimas feridas"
+      }
+    ],
+    "group_by": [
+      "Pessoa.tipo_envolvido"
+    ],
+    "schema_labels": [
+      "Pessoa",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro) WHERE p.sinais_uso_psicoativos = $pessoa_psicoativo AND toLower(s.classificacao_acidente) = $classificacao_acidente RETURN p.tipo_envolvido AS tipo_envolvido, count(DISTINCT p) AS total_pessoas ORDER BY total_pessoas DESC"
+  },
+  {
+    "id": "QPR-021",
+    "question": "Qual foi o volume total de veículos pesados registrados pelos sensores operados pela 'autopista litoral sul'?",
+    "goal": "SUM",
+    "primary_entity": "LeituraVolumetria",
+    "filters": [
+      {
+        "entity": "TipoVeiculoContado",
+        "property": "tipo",
+        "value": "pesado"
+      },
+      {
+        "entity": "Concessionaria",
+        "property": "nome",
+        "value": "autopista litoral sul"
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "Concessionaria",
+      "LeituraVolumetria",
+      "Sensor",
+      "TipoVeiculoContado"
+    ],
+    "gold_query": "MATCH (lv:LeituraVolumetria)-[:CONTOU_VEICULO]->(tvc:TipoVeiculoContado) WHERE toLower(tvc.tipo) = $tipoveiculocontado_tipo MATCH (lv)-[:REGISTRADA_POR]->(se:Sensor)-[:OPERADO_POR]->(c:Concessionaria) WHERE toLower(c.nome) = $concessionaria_nome RETURN sum(lv.volume) AS volume_total"
+  },
+  {
+    "id": "QPR-022",
+    "question": "Liste os 6 municípios com a maior quantidade de veículos transportando produto perigoso envolvidos em acidentes.",
+    "goal": "RANKING",
+    "primary_entity": "Veiculo",
+    "filters": [
+      {
+        "entity": "Veiculo",
+        "property": "produto_perigoso",
+        "value": true
+      }
+    ],
+    "group_by": [
+      "Municipio.nome"
+    ],
+    "schema_labels": [
+      "Localizacao",
+      "Municipio",
+      "Sinistro",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) WHERE v.produto_perigoso = $veiculo_produto_perigoso MATCH (s)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio) RETURN m.nome AS municipio, count(DISTINCT v) AS total_veiculos ORDER BY total_veiculos DESC, municipio ASC LIMIT 6"
+  },
+  {
+    "id": "QPR-023",
+    "question": "Faça a distribuição de acidentes graves por tipo de pavimento nas rodovias.",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Sinistro",
+        "property": "classificacao_acidente",
+        "value": "com vitimas fatais"
+      }
+    ],
+    "group_by": [
+      "TipoPavimento.tipo"
+    ],
+    "schema_labels": [
+      "Localizacao",
+      "Sinistro",
+      "TipoPavimento"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:TEM_PAVIMENTO]->(tp:TipoPavimento) WHERE toLower(s.classificacao_acidente) IN $classificacao_lista RETURN tp.tipo AS tipo_pavimento, count(DISTINCT s) AS total_sinistros ORDER BY total_sinistros DESC"
+  },
+  {
+    "id": "QPR-024",
+    "question": "Quantas pessoas do sexo feminino morreram em acidentes durante a madrugada?",
+    "goal": "COUNT",
+    "primary_entity": "Pessoa",
+    "filters": [
+      {
+        "entity": "Pessoa",
+        "property": "sexo",
+        "value": "f"
+      },
+      {
+        "entity": "Pessoa",
+        "property": "estado_fisico",
+        "value": "morto"
+      },
+      {
+        "entity": "PeriodoDia",
+        "property": "periodo",
+        "value": "madrugada"
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "PeriodoDia",
+      "Pessoa",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia) WHERE toLower(p.sexo) = $pessoa_sexo AND toLower(p.estado_fisico) = $pessoa_estado_fisico AND toLower(pd.periodo) = $periododia_periodo RETURN count(DISTINCT p) AS total_vitimas_fatais"
+  },
+  {
+    "id": "QPR-025",
+    "question": "Compare a quantidade de acidentes ocorridos em retas (estrutura da via não em curva) vs curvas no ano de 2023.",
+    "goal": "COMPARE",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Dia",
+        "property": "data.year",
+        "value": 2023
+      }
+    ],
+    "group_by": [
+      "EstruturaVia.tipo"
+    ],
+    "schema_labels": [
+      "Dia",
+      "EstruturaVia",
+      "Localizacao",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia) WHERE d.data.year = $dia_ano MATCH (s)-[:OCORREU_EM]->(l:Localizacao)-[:POSSUI_ESTRUTURA]->(ev:EstruturaVia) WHERE toLower(ev.tipo) IN $estruturavia_lista RETURN ev.tipo AS estrutura_via, count(DISTINCT s) AS total_sinistros ORDER BY total_sinistros DESC"
+  },
+  {
+    "id": "QPR-026",
+    "question": "Liste as 5 causas concorrentes mais frequentes em tombamentos de caminhões.",
+    "goal": "RANKING",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Sinistro",
+        "property": "tipo_sinistro",
+        "value": "tombamento"
+      },
+      {
+        "entity": "TipoVeiculo",
+        "property": "tipo",
+        "value": "caminhao"
+      }
+    ],
+    "group_by": [
+      "CausaConcorrente.descricao"
+    ],
+    "schema_labels": [
+      "CausaConcorrente",
+      "Sinistro",
+      "TipoVeiculo",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo) WHERE toLower(s.tipo_sinistro) = $sinistro_tipo_sinistro AND toLower(tv.tipo) = $tipoveiculo_tipo MATCH (s)-[:TEM_CAUSA_CONCORRENTE]->(cc:CausaConcorrente) RETURN cc.descricao AS causa_concorrente, count(DISTINCT s) AS total_sinistros ORDER BY total_sinistros DESC LIMIT 5"
+  },
+  {
+    "id": "QPR-027",
+    "question": "Qual é o total de veículos que tiveram danos patrimoniais e não possuíam carta verde?",
+    "goal": "COUNT",
+    "primary_entity": "Veiculo",
+    "filters": [
+      {
+        "entity": "Veiculo",
+        "property": "carta_verde",
+        "value": false
+      },
+      {
+        "entity": "DanoPatrimonial",
+        "property": "*",
+        "value": "existe",
+        "exists": true
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "DanoPatrimonial",
+      "Sinistro",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:CAUSOU_DANO]->(dp:DanoPatrimonial) MATCH (s)-[:ENVOLVE]->(v:Veiculo) WHERE v.carta_verde = $veiculo_carta_verde RETURN count(DISTINCT v) AS veiculos_sem_carta_verde"
+  },
+  {
+    "id": "QPR-028",
+    "question": "Mostre a distribuição de acidentes por fase do dia onde o motorista estava sem cinto de segurança.",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Pessoa",
+        "property": "uso_cinto",
+        "value": false
+      },
+      {
+        "entity": "Pessoa",
+        "property": "tipo_envolvido",
+        "value": "condutor"
+      }
+    ],
+    "group_by": [
+      "FaseDia.fase"
+    ],
+    "schema_labels": [
+      "FaseDia",
+      "Pessoa",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro)-[:OCORREU_NA_FASE]->(fd:FaseDia) WHERE p.uso_cinto = $pessoa_uso_cinto AND toLower(p.tipo_envolvido) = $pessoa_tipo_envolvido RETURN fd.fase AS fase_do_dia, count(DISTINCT s) AS total_sinistros ORDER BY total_sinistros DESC"
+  },
+  {
+    "id": "QPR-029",
+    "question": "Quais são os 3 modelos de veículos com maior frequência de acidentes na chuva envolvendo condutores sem habilitação?",
+    "goal": "RANKING",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "CondicaoClimatica",
+        "property": "tipo",
+        "value": "chuva"
+      },
+      {
+        "entity": "Pessoa",
+        "property": "indicador_habilitacao",
+        "value": false
+      },
+      {
+        "entity": "Pessoa",
+        "property": "tipo_envolvido",
+        "value": "condutor"
+      }
+    ],
+    "group_by": [
+      "Modelo.nome"
+    ],
+    "schema_labels": [
+      "CondicaoClimatica",
+      "Modelo",
+      "Pessoa",
+      "Sinistro",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (p:Pessoa)-[:CONDUZ]->(v:Veiculo)-[:É_UM]->(m:Modelo) WHERE p.indicador_habilitacao = $pessoa_indicador_habilitacao AND toLower(p.tipo_envolvido) = $pessoa_tipo_envolvido MATCH (p)-[:ENVOLVIDA_EM]->(s:Sinistro)-[:TEVE_CONDICAO]->(cm:CondicaoClimatica) WHERE toLower(cm.tipo) = $condicao_tipo RETURN m.nome AS modelo, count(DISTINCT s) AS acidentes ORDER BY acidentes DESC, modelo ASC LIMIT 3"
+  },
+  {
+    "id": "QPR-030",
+    "question": "Calcule a proporção (em %) de motocicletas entre os veículos envolvidos em atropelamentos de pedestres.",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "Veiculo",
+    "filters": [
+      {
+        "entity": "Sinistro",
+        "property": "tipo_sinistro",
+        "value": "atropelamento de pedestre"
+      },
+      {
+        "entity": "TipoVeiculo",
+        "property": "tipo",
+        "value": "motocicleta"
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "Sinistro",
+      "TipoVeiculo",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo) WHERE toLower(s.tipo_sinistro) = $sinistro_tipo_sinistro WITH DISTINCT v, tv RETURN 100.0 * count(CASE WHEN toLower(tv.tipo) = $tipo_veiculo THEN 1 END) / count(v) AS percentual"
+  },
+  {
+    "id": "QPR-031",
+    "question": "Quantos acidentes envolveram veículos oficiais em atividade operacional de acompanhamento tático?",
+    "goal": "COUNT",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "CategoriaVeiculo",
+        "property": "tipo",
+        "value": "oficial"
+      },
+      {
+        "entity": "Veiculo",
+        "property": "atv_desenvolvida",
+        "value": "acompanhamento tatico"
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "CategoriaVeiculo",
+      "Sinistro",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:TEM_CATEGORIA]->(cv:CategoriaVeiculo) WHERE toLower(cv.tipo) = $categoria_tipo AND toLower(v.atv_desenvolvida) = $veiculo_atv RETURN count(DISTINCT s) AS acidentes_oficiais"
+  },
+  {
+    "id": "QPR-032",
+    "question": "Apresente a tendência de volume diário médio (VMD) registrado ao longo dos meses de 2023.",
+    "goal": "TREND",
+    "primary_entity": "LeituraVolumetria",
+    "filters": [
+      {
+        "entity": "Dia",
+        "property": "data.year",
+        "value": 2023
+      }
+    ],
+    "group_by": [
+      "Dia.data.month"
+    ],
+    "schema_labels": [
+      "Dia",
+      "LeituraVolumetria"
+    ],
+    "gold_query": "MATCH (lv:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia) WHERE d.data.year = $dia_ano WITH d.data.month AS mes, d, sum(lv.volume) AS volume_dia RETURN mes, avg(volume_dia) AS vmd ORDER BY mes ASC"
+  },
+  {
+    "id": "QPR-033",
+    "question": "Quais rodovias possuem a maior contagem de atropelamentos de animais em pistas com canteiro central?",
+    "goal": "RANKING",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Sinistro",
+        "property": "tipo_sinistro",
+        "value": "atropelamento de animal"
+      },
+      {
+        "entity": "Localizacao",
+        "property": "tem_canteiro_central",
+        "value": true
+      }
+    ],
+    "group_by": [
+      "Rodovia.numero"
+    ],
+    "schema_labels": [
+      "Localizacao",
+      "Rodovia",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia) WHERE toLower(s.tipo_sinistro) = $sinistro_tipo_sinistro AND l.tem_canteiro_central = $localizacao_canteiro RETURN r.numero AS rodovia, count(DISTINCT s) AS total_atropelamentos ORDER BY total_atropelamentos DESC LIMIT 10"
+  },
+  {
+    "id": "QPR-034",
+    "question": "Liste os 5 tipos de manobra que mais resultaram em colisões transversais.",
+    "goal": "RANKING",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Sinistro",
+        "property": "tipo_sinistro",
+        "value": "colisao transversal"
+      }
+    ],
+    "group_by": [
+      "Manobra.tipo"
+    ],
+    "schema_labels": [
+      "Manobra",
+      "Sinistro",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:REALIZAVA]->(man:Manobra) WHERE toLower(s.tipo_sinistro) = $sinistro_tipo_sinistro RETURN man.tipo AS manobra, count(DISTINCT s) AS total_colisoes ORDER BY total_colisoes DESC LIMIT 5"
+  },
+  {
+    "id": "QPR-035",
+    "question": "Quantos acidentes ocorreram envolvendo motoristas profissionais (motorista_profissional = true) com veículos articulados?",
+    "goal": "COUNT",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Pessoa",
+        "property": "motorista_profissional",
+        "value": true
+      },
+      {
+        "entity": "Veiculo",
+        "property": "articulacoes",
+        "value": "Articulado"
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "Pessoa",
+      "Sinistro",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (p:Pessoa)-[:CONDUZ]->(v:Veiculo) MATCH (p)-[:ENVOLVIDA_EM]->(s:Sinistro) WHERE p.motorista_profissional = $pessoa_motorista_profissional AND toLower(v.articulacoes) = toLower($veiculo_articulacoes) RETURN count(DISTINCT s) AS acidentes_motoristas_articulados"
+  },
+  {
+    "id": "QPR-036",
+    "question": "Qual a distribuição do grau de instrução de condutores envolvidos em acidentes em Santa Catarina?",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "Pessoa",
+    "filters": [
+      {
+        "entity": "Pessoa",
+        "property": "tipo_envolvido",
+        "value": "condutor"
+      },
+      {
+        "entity": "UF",
+        "property": "sigla",
+        "value": "SC"
+      }
+    ],
+    "group_by": [
+      "Pessoa.grau_instrucao"
+    ],
+    "schema_labels": [
+      "Localizacao",
+      "Municipio",
+      "Pessoa",
+      "Sinistro",
+      "UF"
+    ],
+    "gold_query": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio)-[:PERTENCE_A]->(u:UF) WHERE toLower(p.tipo_envolvido) = $pessoa_tipo_envolvido AND toLower(u.sigla) = $uf_sigla AND p.grau_instrucao IS NOT NULL RETURN p.grau_instrucao AS grau_instrucao, count(DISTINCT p) AS total_condutores ORDER BY total_condutores DESC"
+  },
+  {
+    "id": "QPR-037",
+    "question": "Compare o número de ocorrências por tipo de pista (simples vs dupla) em acidentes que causaram dano ambiental.",
+    "goal": "COMPARE",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "DanoAmbiental",
+        "property": "*",
+        "value": "existe",
+        "exists": true
+      }
+    ],
+    "group_by": [
+      "TipoPista.tipo"
+    ],
+    "schema_labels": [
+      "DanoAmbiental",
+      "Localizacao",
+      "Sinistro",
+      "TipoPista"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:CAUSOU_DANO]->(da:DanoAmbiental) MATCH (s)-[:OCORREU_EM]->(l:Localizacao)-[:TEM_TIPO_PISTA]->(tp:TipoPista) WHERE toLower(tp.tipo) IN $tipopista_lista RETURN tp.tipo AS tipo_pista, count(DISTINCT s) AS acidentes_dano_ambiental ORDER BY acidentes_dano_ambiental DESC"
+  },
+  {
+    "id": "QPR-038",
+    "question": "Quantos acidentes de colisão traseira envolveram veículos com superdimensionamento de carga (superdimensionado = true)?",
+    "goal": "COUNT",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Sinistro",
+        "property": "tipo_sinistro",
+        "value": "colisao traseira"
+      },
+      {
+        "entity": "Veiculo",
+        "property": "superdimensionado",
+        "value": true
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "Sinistro",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) WHERE toLower(s.tipo_sinistro) = $sinistro_tipo_sinistro AND v.superdimensionado = $veiculo_superdimensionado RETURN count(DISTINCT s) AS total_acidentes"
+  },
+  {
+    "id": "QPR-039",
+    "question": "Mapeie os 5 sensores (identificador) que registraram o maior volume de veículos leves na faixa de velocidade 101-120.",
+    "goal": "RANKING",
+    "primary_entity": "LeituraVolumetria",
+    "filters": [
+      {
+        "entity": "TipoVeiculoContado",
+        "property": "tipo",
+        "value": "leve"
+      },
+      {
+        "entity": "LeituraVolumetria",
+        "property": "faixa_de_velocidade",
+        "value": "101-120"
+      }
+    ],
+    "group_by": [
+      "Sensor.identificador"
+    ],
+    "schema_labels": [
+      "LeituraVolumetria",
+      "Sensor",
+      "TipoVeiculoContado"
+    ],
+    "gold_query": "MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(se:Sensor) MATCH (lv)-[:CONTOU_VEICULO]->(tvc:TipoVeiculoContado) WHERE toLower(tvc.tipo) = $tipoveiculocontado_tipo AND lv.faixa_de_velocidade = $volumetria_velocidade RETURN se.identificador AS sensor, sum(lv.volume) AS volume_total ORDER BY volume_total DESC LIMIT 5"
+  },
+  {
+    "id": "QPR-040",
+    "question": "Apresente a distribuição de sinistros por estado civil das vítimas envolvidas em acidentes com chuva ou neblina.",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "CondicaoClimatica",
+        "property": "tipo",
+        "value": [
+          "chuva",
+          "nevoeiro/neblina"
+        ]
+      }
+    ],
+    "group_by": [
+      "Pessoa.estado_civil"
+    ],
+    "schema_labels": [
+      "CondicaoClimatica",
+      "Pessoa",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro)-[:TEVE_CONDICAO]->(cm:CondicaoClimatica) WHERE toLower(cm.tipo) IN $condicao_lista AND p.estado_civil IS NOT NULL RETURN p.estado_civil AS estado_civil, count(DISTINCT s) AS total_sinistros ORDER BY total_sinistros DESC"
+  },
+  {
+    "id": "QPR-041",
+    "question": "Qual foi o volume médio diário de veículos da faixa de velocidade '101-120' contabilizados pelo sensor 'SAT 02'?",
+    "goal": "AVERAGE",
+    "primary_entity": "LeituraVolumetria",
+    "filters": [
+      {
+        "entity": "Sensor",
+        "property": "identificador",
+        "value": "SAT 02"
+      },
+      {
+        "entity": "LeituraVolumetria",
+        "property": "faixa_de_velocidade",
+        "value": "101-120"
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "Dia",
+      "LeituraVolumetria",
+      "Sensor"
+    ],
+    "gold_query": "MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(se:Sensor) WHERE toLower(se.identificador) = toLower($sensor_id) AND lv.faixa_de_velocidade = $velocidade MATCH (lv)-[:OCORREU_NO_DIA]->(d:Dia) WITH d, sum(lv.volume) AS volume_dia RETURN avg(volume_dia) AS volume_medio_diario"
+  },
+  {
+    "id": "QPR-042",
+    "question": "Liste os 3 fabricantes com a maior quantidade de veículos envolvidos em acidentes com vítimas fatais.",
+    "goal": "RANKING",
+    "primary_entity": "Veiculo",
+    "filters": [
+      {
+        "entity": "Sinistro",
+        "property": "classificacao_acidente",
+        "value": "com vitimas fatais"
+      }
+    ],
+    "group_by": [
+      "Fabricante.nome"
+    ],
+    "schema_labels": [
+      "Fabricante",
+      "Modelo",
+      "Sinistro",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(m:Modelo)-[:FABRICADO_POR]->(f:Fabricante) WHERE toLower(s.classificacao_acidente) = $sinistro_classificacao RETURN f.nome AS fabricante, count(DISTINCT v) AS total_veiculos ORDER BY total_veiculos DESC LIMIT 3"
+  },
+  {
+    "id": "QPR-043",
+    "question": "Quantos sinistros causaram simultaneamente dano ambiental e dano patrimonial?",
+    "goal": "COUNT",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "DanoAmbiental",
+        "property": "*",
+        "value": "existe",
+        "exists": true
+      },
+      {
+        "entity": "DanoPatrimonial",
+        "property": "*",
+        "value": "existe",
+        "exists": true
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "DanoAmbiental",
+      "DanoPatrimonial",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:CAUSOU_DANO]->(da:DanoAmbiental) MATCH (s)-[:CAUSOU_DANO]->(dp:DanoPatrimonial) RETURN count(DISTINCT s) AS sinistros_com_ambos_danos"
+  },
+  {
+    "id": "QPR-044",
+    "question": "Qual é a distribuição das causas principais dos acidentes em que a pista estava com lama?",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "CondicaoPista",
+        "property": "tipo",
+        "value": "com lama"
+      }
+    ],
+    "group_by": [
+      "CausaPrincipal.descricao"
+    ],
+    "schema_labels": [
+      "CausaPrincipal",
+      "CondicaoPista",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:TEVE_CONDICAO_PISTA]->(cpista:CondicaoPista) WHERE toLower(cpista.tipo) = $condicaopista_tipo MATCH (s)-[:TEM_CAUSA_PRINCIPAL]->(cp:CausaPrincipal) RETURN cp.descricao AS causa_principal, count(DISTINCT s) AS total_sinistros ORDER BY total_sinistros DESC"
+  },
+  {
+    "id": "QPR-045",
+    "question": "Faça o ranking das cores de veículos que mais atropelaram pedestres durante o período da noite.",
+    "goal": "RANKING",
+    "primary_entity": "Veiculo",
+    "filters": [
+      {
+        "entity": "Sinistro",
+        "property": "tipo_sinistro",
+        "value": "atropelamento de pedestre"
+      },
+      {
+        "entity": "PeriodoDia",
+        "property": "periodo",
+        "value": "noite"
+      }
+    ],
+    "group_by": [
+      "Veiculo.cor"
+    ],
+    "schema_labels": [
+      "PeriodoDia",
+      "Sinistro",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia) WHERE toLower(pd.periodo) = $periodo_dia AND toLower(s.tipo_sinistro) = $sinistro_tipo MATCH (s)-[:ENVOLVE]->(v:Veiculo) RETURN v.cor AS cor_veiculo, count(DISTINCT v) AS total_veiculos ORDER BY total_veiculos DESC"
+  },
+  {
+    "id": "QPR-046",
+    "question": "Apresente o total de pessoas do sexo masculino que sofreram lesões graves e estavam como passageiros.",
+    "goal": "COUNT",
+    "primary_entity": "Pessoa",
+    "filters": [
+      {
+        "entity": "Pessoa",
+        "property": "sexo",
+        "value": "m"
+      },
+      {
+        "entity": "Pessoa",
+        "property": "estado_fisico",
+        "value": "lesoes graves"
+      },
+      {
+        "entity": "Pessoa",
+        "property": "tipo_envolvido",
+        "value": "passageiro"
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "Pessoa"
+    ],
+    "gold_query": "MATCH (p:Pessoa) WHERE toLower(p.sexo) = $pessoa_sexo AND toLower(p.estado_fisico) = $pessoa_estado AND toLower(p.tipo_envolvido) = $pessoa_tipo RETURN count(DISTINCT p) AS passageiros_lesoes_graves"
+  },
+  {
+    "id": "QPR-047",
+    "question": "Quantos acidentes envolveram a colisão transversal de caminhões em trechos de serra (declive ou aclive)?",
+    "goal": "COUNT",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Sinistro",
+        "property": "tipo_sinistro",
+        "value": "colisao transversal"
+      },
+      {
+        "entity": "TipoVeiculo",
+        "property": "tipo",
+        "value": "caminhao"
+      },
+      {
+        "entity": "EstruturaVia",
+        "property": "tipo",
+        "value": [
+          "aclive",
+          "declive"
+        ]
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "EstruturaVia",
+      "Localizacao",
+      "Sinistro",
+      "TipoVeiculo",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo) WHERE toLower(s.tipo_sinistro) = $sinistro_tipo AND toLower(tv.tipo) = $veiculo_tipo MATCH (s)-[:OCORREU_EM]->(l:Localizacao)-[:POSSUI_ESTRUTURA]->(ev:EstruturaVia) WHERE toLower(ev.tipo) IN $estrutura_lista RETURN count(DISTINCT s) AS total_acidentes"
+  },
+  {
+    "id": "QPR-048",
+    "question": "Exiba a proporção (em %) de condutores que são motoristas profissionais em cada UF de habilitação.",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "Pessoa",
+    "filters": [
+      {
+        "entity": "Pessoa",
+        "property": "motorista_profissional",
+        "value": true
+      },
+      {
+        "entity": "Pessoa",
+        "property": "tipo_envolvido",
+        "value": "condutor"
+      }
+    ],
+    "group_by": [
+      "Pessoa.uf_habilitacao"
+    ],
+    "schema_labels": [
+      "Pessoa"
+    ],
+    "gold_query": "MATCH (p:Pessoa) WHERE toLower(p.tipo_envolvido) = $tipo_envolvido AND p.uf_habilitacao IS NOT NULL WITH p.uf_habilitacao AS uf, count(p) AS condutores, count(CASE WHEN p.motorista_profissional = $profissional THEN 1 END) AS profissionais RETURN uf, 100.0 * profissionais / condutores AS percentual"
+  },
+  {
+    "id": "QPR-049",
+    "question": "Quais são as 5 manobras mais executadas por motoristas profissionais em sinistros na BR-101?",
+    "goal": "RANKING",
+    "primary_entity": "Veiculo",
+    "filters": [
+      {
+        "entity": "Pessoa",
+        "property": "motorista_profissional",
+        "value": true
+      },
+      {
+        "entity": "Rodovia",
+        "property": "numero",
+        "value": "101"
+      }
+    ],
+    "group_by": [
+      "Manobra.tipo"
+    ],
+    "schema_labels": [
+      "Localizacao",
+      "Manobra",
+      "Pessoa",
+      "Rodovia",
+      "Sinistro",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (p:Pessoa)-[:CONDUZ]->(v:Veiculo)-[:REALIZAVA]->(m:Manobra) WHERE p.motorista_profissional = $profissional MATCH (p)-[:ENVOLVIDA_EM]->(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia) WHERE r.numero = $rodovia RETURN m.tipo AS manobra, count(DISTINCT v) AS total_manobras ORDER BY total_manobras DESC LIMIT 5"
+  },
+  {
+    "id": "QPR-050",
+    "question": "Trace o fluxo de conectividade: conte os acidentes com animais em municípios que possuem sensores da 'autopista litoral sul'.",
+    "goal": "COUNT",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Sinistro",
+        "property": "tipo_sinistro",
+        "value": "atropelamento de animal"
+      },
+      {
+        "entity": "Concessionaria",
+        "property": "nome",
+        "value": "autopista litoral sul"
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "Concessionaria",
+      "LocalSensor",
+      "Localizacao",
+      "Municipio",
+      "Sensor",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (se:Sensor)-[:OPERADO_POR]->(c:Concessionaria) WHERE toLower(c.nome) = $concessionaria MATCH (se)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)-[:PERTENCE_A]->(m:Municipio) MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m) WHERE toLower(s.tipo_sinistro) = $tipo_sinistro RETURN count(DISTINCT s) AS acidentes_em_malha_pedagiada"
+  },
+  {
+    "id": "QPR-051",
+    "question": "Plote a tendência mensal de acidentes em 2022 que envolveram motonetas.",
+    "goal": "TREND",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Dia",
+        "property": "data.year",
+        "value": 2022
+      },
+      {
+        "entity": "TipoVeiculo",
+        "property": "tipo",
+        "value": "motoneta"
+      }
+    ],
+    "group_by": [
+      "Dia.data.month"
+    ],
+    "schema_labels": [
+      "Dia",
+      "Sinistro",
+      "TipoVeiculo",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia) WHERE d.data.year = $ano MATCH (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo) WHERE toLower(tv.tipo) = $veiculo RETURN d.data.month AS mes, count(DISTINCT s) AS total_acidentes ORDER BY mes ASC"
+  },
+  {
+    "id": "QPR-052",
+    "question": "Compare o volume total registrado entre veículos leves e pesados nas leituras de volumetria.",
+    "goal": "COMPARE",
+    "primary_entity": "LeituraVolumetria",
+    "filters": [
+      {
+        "entity": "TipoVeiculoContado",
+        "property": "tipo",
+        "value": [
+          "leve",
+          "pesado"
+        ]
+      }
+    ],
+    "group_by": [
+      "TipoVeiculoContado.tipo"
+    ],
+    "schema_labels": [
+      "LeituraVolumetria",
+      "TipoVeiculoContado"
+    ],
+    "gold_query": "MATCH (lv:LeituraVolumetria)-[:CONTOU_VEICULO]->(t:TipoVeiculoContado) WHERE toLower(t.tipo) IN $tipos RETURN t.tipo AS tipo_veiculo, sum(lv.volume) AS volume_total ORDER BY volume_total DESC"
+  },
+  {
+    "id": "QPR-053",
+    "question": "Quais os tipos de pavimento mais comuns em acidentes com dano ambiental?",
+    "goal": "RANKING",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "DanoAmbiental",
+        "property": "*",
+        "value": "existe",
+        "exists": true
+      }
+    ],
+    "group_by": [
+      "TipoPavimento.tipo"
+    ],
+    "schema_labels": [
+      "DanoAmbiental",
+      "Localizacao",
+      "Sinistro",
+      "TipoPavimento"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:CAUSOU_DANO]->(da:DanoAmbiental) MATCH (s)-[:OCORREU_EM]->(l:Localizacao)-[:TEM_PAVIMENTO]->(tp:TipoPavimento) RETURN tp.tipo AS pavimento, count(DISTINCT s) AS ocorrencias ORDER BY ocorrencias DESC"
+  },
+  {
+    "id": "QPR-054",
+    "question": "Qual a distribuição dos tipos de tração dos veículos cujos condutores apresentavam sinais de uso de psicoativos?",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "Veiculo",
+    "filters": [
+      {
+        "entity": "Pessoa",
+        "property": "sinais_uso_psicoativos",
+        "value": true
+      },
+      {
+        "entity": "Pessoa",
+        "property": "tipo_envolvido",
+        "value": "condutor"
+      }
+    ],
+    "group_by": [
+      "TipoTracao.tipo"
+    ],
+    "schema_labels": [
+      "Pessoa",
+      "TipoTracao",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (p:Pessoa)-[:CONDUZ]->(v:Veiculo)-[:TEM_TRACAO]->(tt:TipoTracao) WHERE p.sinais_uso_psicoativos = $psicoativos AND toLower(p.tipo_envolvido) = $tipo_envolvido RETURN tt.tipo AS tracao, count(DISTINCT v) AS total ORDER BY total DESC"
+  },
+  {
+    "id": "QPR-055",
+    "question": "Quantos acidentes envolveram pessoas com habilitação de categoria 'D' em pista de cascalho?",
+    "goal": "COUNT",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Pessoa",
+        "property": "categoria_habilitacao",
+        "value": "d"
+      },
+      {
+        "entity": "TipoPavimento",
+        "property": "tipo",
+        "value": "cascalho"
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "Localizacao",
+      "Pessoa",
+      "Sinistro",
+      "TipoPavimento"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:ENVOLVE]->(p:Pessoa) WHERE toLower(p.categoria_habilitacao) = $categoria_cnh MATCH (s)-[:OCORREU_EM]->(l:Localizacao)-[:TEM_PAVIMENTO]->(tp:TipoPavimento) WHERE toLower(tp.tipo) = $tipo_pavimento RETURN count(DISTINCT s) AS acidentes_cnh_d_cascalho"
+  },
+  {
+    "id": "QPR-056",
+    "question": "Mapeie os 5 eventos mais frequentes associados a acidentes causados pela condição meteorológica 'garoa/chuvisco'.",
+    "goal": "RANKING",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "CondicaoClimatica",
+        "property": "tipo",
+        "value": "garoa/chuvisco"
+      }
+    ],
+    "group_by": [
+      "Evento.descricao"
+    ],
+    "schema_labels": [
+      "CondicaoClimatica",
+      "Evento",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:TEVE_CONDICAO]->(cm:CondicaoClimatica) WHERE toLower(cm.tipo) = $condicao MATCH (s)-[:POSSUI_EVENTO]->(e:Evento) RETURN e.descricao AS evento, count(DISTINCT s) AS total ORDER BY total DESC LIMIT 5"
+  },
+  {
+    "id": "QPR-057",
+    "question": "Verifique a distribuição de acidentes na zona rural pelos diferentes dias da semana.",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Zona",
+        "property": "tipo",
+        "value": "rural"
+      }
+    ],
+    "group_by": [
+      "Dia.data.dayOfWeek"
+    ],
+    "schema_labels": [
+      "Dia",
+      "Localizacao",
+      "Sinistro",
+      "Zona"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:TIPO_DE_ZONA]->(z:Zona) WHERE toLower(z.tipo) = $zona MATCH (s)-[:OCORREU_NO_DIA]->(d:Dia) RETURN d.data.dayOfWeek AS dia_semana, count(DISTINCT s) AS total ORDER BY total DESC"
+  },
+  {
+    "id": "QPR-058",
+    "question": "Qual a média de idade de vítimas encaminhadas pelo 'corpo de bombeiros' aos hospitais?",
+    "goal": "AVERAGE",
+    "primary_entity": "Pessoa",
+    "filters": [
+      {
+        "entity": "Pessoa",
+        "property": "receptor_envolvido",
+        "value": "corpo de bombeiros"
+      },
+      {
+        "entity": "Pessoa",
+        "property": "encaminhamento",
+        "value": true
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "Pessoa"
+    ],
+    "gold_query": "MATCH (p:Pessoa) WHERE toLower(p.receptor_envolvido) = $receptor AND p.encaminhamento = $encaminhado RETURN avg(duration.between(p.data_nascimento, date()).years) AS media_idade_resgatados"
+  },
+  {
+    "id": "QPR-059",
+    "question": "Liste os tipos de placa (internacional vs nacional) envolvidos em acidentes com óbito posterior à remoção.",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "Veiculo",
+    "filters": [
+      {
+        "entity": "Pessoa",
+        "property": "morte_pos_remocao",
+        "value": true
+      }
+    ],
+    "group_by": [
+      "TipoPlaca.tipo"
+    ],
+    "schema_labels": [
+      "Pessoa",
+      "Sinistro",
+      "TipoPlaca",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (p:Pessoa)<-[:ENVOLVE]-(s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:TEM_PLACA]->(tpl:TipoPlaca) WHERE p.morte_pos_remocao = $morte_remocao RETURN tpl.tipo AS tipo_placa, count(DISTINCT v) AS total ORDER BY total DESC"
+  },
+  {
+    "id": "QPR-060",
+    "question": "Quantos veículos do tipo motocicleta se envolveram em sinistros com animais à luz do dia (pleno dia)?",
+    "goal": "COUNT",
+    "primary_entity": "Veiculo",
+    "filters": [
+      {
+        "entity": "TipoVeiculo",
+        "property": "tipo",
+        "value": "motocicleta"
+      },
+      {
+        "entity": "Sinistro",
+        "property": "tipo_sinistro",
+        "value": "atropelamento de animal"
+      },
+      {
+        "entity": "FaseDia",
+        "property": "fase",
+        "value": "pleno dia"
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "FaseDia",
+      "Sinistro",
+      "TipoVeiculo",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:OCORREU_NA_FASE]->(fd:FaseDia) WHERE toLower(fd.fase) = $fase_dia AND toLower(s.tipo_sinistro) = $tipo_sinistro MATCH (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo) WHERE toLower(tv.tipo) = $tipo_veiculo RETURN count(DISTINCT v) AS total_motos_animais"
+  },
+  {
+    "id": "QPR-061",
+    "question": "Qual é a média de idade dos condutores de caminhões envolvidos em saídas de pista?",
+    "goal": "AVERAGE",
+    "primary_entity": "Pessoa",
+    "filters": [
+      {
+        "entity": "Pessoa",
+        "property": "tipo_envolvido",
+        "value": "condutor"
+      },
+      {
+        "entity": "TipoVeiculo",
+        "property": "tipo",
+        "value": "caminhao"
+      },
+      {
+        "entity": "Sinistro",
+        "property": "tipo_sinistro",
+        "value": "saida de leito carrocavel"
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "Pessoa",
+      "Sinistro",
+      "TipoVeiculo",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (p:Pessoa)-[:CONDUZ]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo) WHERE toLower(p.tipo_envolvido) = $tipo_envolvido AND toLower(tv.tipo) = $tipo_veiculo MATCH (p)-[:ENVOLVIDA_EM]->(s:Sinistro) WHERE toLower(s.tipo_sinistro) = $tipo_sinistro WITH DISTINCT p RETURN avg(duration.between(p.data_nascimento, date()).years) AS media_idade"
+  },
+  {
+    "id": "QPR-062",
+    "question": "Mapeie os 10 municípios com o maior número de acidentes envolvendo veículos com disco de cronotacógrafo não recolhido (disco_recolhido = false).",
+    "goal": "RANKING",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Veiculo",
+        "property": "disco_recolhido",
+        "value": false
+      }
+    ],
+    "group_by": [
+      "Municipio.nome"
+    ],
+    "schema_labels": [
+      "Localizacao",
+      "Municipio",
+      "Sinistro",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) WHERE v.disco_recolhido = $disco_recolhido MATCH (s)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio) RETURN m.nome AS municipio, count(DISTINCT s) AS total_acidentes ORDER BY total_acidentes DESC LIMIT 10"
+  },
+  {
+    "id": "QPR-063",
+    "question": "Conte o número de mortos (estado_fisico) do sexo feminino em colisões frontais.",
+    "goal": "COUNT",
+    "primary_entity": "Pessoa",
+    "filters": [
+      {
+        "entity": "Pessoa",
+        "property": "estado_fisico",
+        "value": "morto"
+      },
+      {
+        "entity": "Pessoa",
+        "property": "sexo",
+        "value": "f"
+      },
+      {
+        "entity": "Sinistro",
+        "property": "tipo_sinistro",
+        "value": "colisao frontal"
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "Pessoa",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro) WHERE toLower(p.estado_fisico) = $estado_fisico AND toLower(p.sexo) = $sexo AND toLower(s.tipo_sinistro) = $tipo_sinistro RETURN count(DISTINCT p) AS mulheres_mortas_colisao_frontal"
+  },
+  {
+    "id": "QPR-064",
+    "question": "Qual a distribuição da quantidade de leituras de volumetria pelas faixas de velocidade nos sensores de SC?",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "LeituraVolumetria",
+    "filters": [
+      {
+        "entity": "LocalSensor",
+        "property": "uf",
+        "value": "sc"
+      }
+    ],
+    "group_by": [
+      "LeituraVolumetria.faixa_de_velocidade"
+    ],
+    "schema_labels": [
+      "LeituraVolumetria",
+      "LocalSensor",
+      "Sensor"
+    ],
+    "gold_query": "MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(se:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor) WHERE toLower(ls.uf) = $uf_sensor RETURN lv.faixa_de_velocidade AS faixa_velocidade, count(lv) AS total_leituras ORDER BY total_leituras DESC"
+  },
+  {
+    "id": "QPR-065",
+    "question": "Faça o cruzamento entre as fases do dia e os tipos de pavimento em acidentes com danos patrimoniais.",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "DanoPatrimonial",
+        "property": "*",
+        "value": "existe",
+        "exists": true
+      }
+    ],
+    "group_by": [
+      "FaseDia.fase",
+      "TipoPavimento.tipo"
+    ],
+    "schema_labels": [
+      "DanoPatrimonial",
+      "FaseDia",
+      "Localizacao",
+      "Sinistro",
+      "TipoPavimento"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:CAUSOU_DANO]->(dp:DanoPatrimonial) MATCH (s)-[:OCORREU_NA_FASE]->(fd:FaseDia) MATCH (s)-[:OCORREU_EM]->(l:Localizacao)-[:TEM_PAVIMENTO]->(tp:TipoPavimento) RETURN fd.fase AS fase_dia, tp.tipo AS tipo_pavimento, count(DISTINCT s) AS total_acidentes ORDER BY total_acidentes DESC"
+  },
+  {
+    "id": "QPR-066",
+    "question": "Quais modelos de veículos transportando produtos perigosos se envolveram em acidentes com causas concorrentes?",
+    "goal": "RANKING",
+    "primary_entity": "Modelo",
+    "filters": [
+      {
+        "entity": "Veiculo",
+        "property": "produto_perigoso",
+        "value": true
+      },
+      {
+        "entity": "CausaConcorrente",
+        "property": "*",
+        "value": "existe",
+        "exists": true
+      }
+    ],
+    "group_by": [
+      "Modelo.nome"
+    ],
+    "schema_labels": [
+      "CausaConcorrente",
+      "Modelo",
+      "Sinistro",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:TEM_CAUSA_CONCORRENTE]->(:CausaConcorrente) MATCH (s)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(m:Modelo) WHERE v.produto_perigoso = $produto_perigoso RETURN DISTINCT m.nome AS modelo"
+  },
+  {
+    "id": "QPR-067",
+    "question": "Retorne a quantidade total de veículos do tipo 'bicicleta' que realizavam a manobra 'cruzando a pista'.",
+    "goal": "COUNT",
+    "primary_entity": "Veiculo",
+    "filters": [
+      {
+        "entity": "TipoVeiculo",
+        "property": "tipo",
+        "value": "bicicleta"
+      },
+      {
+        "entity": "Manobra",
+        "property": "tipo",
+        "value": "cruzando a pista"
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "Manobra",
+      "TipoVeiculo",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo) WHERE toLower(tv.tipo) = $tipo_veiculo MATCH (v)-[:REALIZAVA]->(m:Manobra) WHERE toLower(m.tipo) = $manobra RETURN count(DISTINCT v) AS total_bicicletas"
+  },
+  {
+    "id": "QPR-068",
+    "question": "Mostre a tendência anual de acidentes com lesões leves causados por 'condutor dormindo'.",
+    "goal": "TREND",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Pessoa",
+        "property": "estado_fisico",
+        "value": "lesoes leves"
+      },
+      {
+        "entity": "CausaPrincipal",
+        "property": "descricao",
+        "value": "condutor dormindo"
+      }
+    ],
+    "group_by": [
+      "Dia.data.year"
+    ],
+    "schema_labels": [
+      "CausaPrincipal",
+      "Dia",
+      "Pessoa",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro)-[:TEM_CAUSA_PRINCIPAL]->(cp:CausaPrincipal) WHERE toLower(p.estado_fisico) = $estado_fisico AND toLower(cp.descricao) = $causa_principal MATCH (s)-[:OCORREU_NO_DIA]->(d:Dia) RETURN d.data.year AS ano, count(DISTINCT s) AS total_acidentes ORDER BY ano ASC"
+  },
+  {
+    "id": "QPR-069",
+    "question": "Liste os municípios que registraram tanto sinistros com danos ambientais quanto volumetria superior a 10.000 em uma leitura.",
+    "goal": "RANKING",
+    "primary_entity": "Municipio",
+    "filters": [
+      {
+        "entity": "DanoAmbiental",
+        "property": "*",
+        "value": "existe",
+        "exists": true
+      },
+      {
+        "entity": "LeituraVolumetria",
+        "property": "volume",
+        "op": ">",
+        "value": 10000,
+        "property_aliases": []
+      }
+    ],
+    "group_by": [
+      "Municipio.nome"
+    ],
+    "schema_labels": [
+      "DanoAmbiental",
+      "LeituraVolumetria",
+      "LocalSensor",
+      "Localizacao",
+      "Municipio",
+      "Sensor",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:CAUSOU_DANO]->(:DanoAmbiental) MATCH (s)-[:OCORREU_EM]->(:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio) WHERE EXISTS { MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(:Sensor)-[:ESTA_LOCALIZADO_EM]->(:LocalSensor)-[:PERTENCE_A]->(m) WHERE lv.volume > $volume_min } RETURN DISTINCT m.nome AS municipio"
+  },
+  {
+    "id": "QPR-070",
+    "question": "Como se dividem, em percentual, os passageiros feridos gravemente entre a zona urbana e a rural da via?",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "Pessoa",
+    "filters": [
+      {
+        "entity": "Pessoa",
+        "property": "tipo_envolvido",
+        "value": "passageiro"
+      },
+      {
+        "entity": "Pessoa",
+        "property": "estado_fisico",
+        "value": "lesoes graves"
+      }
+    ],
+    "group_by": [
+      "Zona.tipo"
+    ],
+    "schema_labels": [
+      "Localizacao",
+      "Pessoa",
+      "Sinistro",
+      "Zona"
+    ],
+    "gold_query": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:TIPO_DE_ZONA]->(z:Zona) WHERE toLower(p.tipo_envolvido) = $tipo_envolvido AND toLower(p.estado_fisico) = $estado_fisico WITH z.tipo AS zona, count(DISTINCT p) AS passageiros WITH collect({zona: zona, n: passageiros}) AS linhas, sum(passageiros) AS total UNWIND linhas AS linha RETURN linha.zona AS zona, 100.0 * linha.n / total AS percentual"
+  },
+  {
+    "id": "QPR-071",
+    "question": "Exiba os 3 sensores com o menor volume médio diário de motos (TipoVeiculoContado = moto).",
+    "goal": "RANKING",
+    "primary_entity": "LeituraVolumetria",
+    "filters": [
+      {
+        "entity": "TipoVeiculoContado",
+        "property": "tipo",
+        "value": "moto"
+      }
+    ],
+    "group_by": [
+      "Sensor.identificador"
+    ],
+    "schema_labels": [
+      "Dia",
+      "LeituraVolumetria",
+      "Sensor",
+      "TipoVeiculoContado"
+    ],
+    "gold_query": "MATCH (lv:LeituraVolumetria)-[:CONTOU_VEICULO]->(tvc:TipoVeiculoContado) WHERE toLower(tvc.tipo) = $tipo_veiculo_contado MATCH (lv)-[:REGISTRADA_POR]->(se:Sensor) MATCH (lv)-[:OCORREU_NO_DIA]->(d:Dia) WITH se.identificador AS sensor, d, sum(lv.volume) AS volume_dia RETURN sensor, avg(volume_dia) AS vmd ORDER BY vmd ASC, sensor ASC LIMIT 3"
+  },
+  {
+    "id": "QPR-072",
+    "question": "Qual o total de acidentes noturnos em rodovias estaduais (tipo via = principal) onde não houve iluminação artificial?",
+    "goal": "COUNT",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "PeriodoDia",
+        "property": "periodo",
+        "value": "noite"
+      },
+      {
+        "entity": "TipoVia",
+        "property": "tipo",
+        "value": "principal"
+      },
+      {
+        "entity": "IluminacaoArtificial",
+        "property": "presente",
+        "value": false
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "IluminacaoArtificial",
+      "Localizacao",
+      "PeriodoDia",
+      "Sinistro",
+      "TipoVia"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia) WHERE toLower(pd.periodo) = $periodo MATCH (s)-[:OCORREU_EM]->(l:Localizacao) MATCH (l)-[:TEM_TIPO_VIA]->(tv:TipoVia) WHERE toLower(tv.tipo) = $tipo_via MATCH (l)-[:TEM_ILUMINACAO]->(ia:IluminacaoArtificial) WHERE ia.presente = $iluminacao RETURN count(DISTINCT s) AS acidentes_noite_sem_luz"
+  },
+  {
+    "id": "QPR-073",
+    "question": "Analise a proporção (em %) de veículos recolhidos (encaminhamento_veiculo = true) em acidentes com chuva, por marca (Fabricante).",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "Veiculo",
+    "filters": [
+      {
+        "entity": "Veiculo",
+        "property": "encaminhamento_veiculo",
+        "value": true
+      },
+      {
+        "entity": "CondicaoClimatica",
+        "property": "tipo",
+        "value": "chuva"
+      }
+    ],
+    "group_by": [
+      "Fabricante.nome"
+    ],
+    "schema_labels": [
+      "CondicaoClimatica",
+      "Fabricante",
+      "Modelo",
+      "Sinistro",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:TEVE_CONDICAO]->(cm:CondicaoClimatica) WHERE toLower(cm.tipo) = $condicao MATCH (s)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(:Modelo)-[:FABRICADO_POR]->(fb:Fabricante) WITH DISTINCT fb, v WITH fb.nome AS fabricante, count(v) AS veiculos, count(CASE WHEN v.encaminhamento_veiculo = $recolhido THEN 1 END) AS recolhidos RETURN fabricante, 100.0 * recolhidos / veiculos AS percentual"
+  },
+  {
+    "id": "QPR-074",
+    "question": "Quantas colisões com objetos estáticos ocorreram em SC envolvendo condutores com habilitação internacional?",
+    "goal": "COUNT",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Sinistro",
+        "property": "tipo_sinistro",
+        "value": "colisao com objeto estatico"
+      },
+      {
+        "entity": "UF",
+        "property": "sigla",
+        "value": "sc"
+      },
+      {
+        "entity": "Pessoa",
+        "property": "habilitacao_internacional",
+        "value": true
+      },
+      {
+        "entity": "Pessoa",
+        "property": "tipo_envolvido",
+        "value": "condutor"
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "Localizacao",
+      "Municipio",
+      "Pessoa",
+      "Sinistro",
+      "UF"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio)-[:PERTENCE_A]->(u:UF) WHERE toLower(u.sigla) = $uf AND toLower(s.tipo_sinistro) = $tipo_sinistro MATCH (s)-[:ENVOLVE]->(p:Pessoa) WHERE p.habilitacao_internacional = $cnh_int AND toLower(p.tipo_envolvido) = $tipo_envolvido RETURN count(DISTINCT s) AS total_colisoes"
+  },
+  {
+    "id": "QPR-075",
+    "question": "Verifique quais concessionárias operam sensores nas localizações de rodovias onde ocorreram tombamentos.",
+    "goal": "RANKING",
+    "primary_entity": "Concessionaria",
+    "filters": [
+      {
+        "entity": "Sinistro",
+        "property": "tipo_sinistro",
+        "value": "tombamento"
+      }
+    ],
+    "group_by": [
+      "Concessionaria.nome"
+    ],
+    "schema_labels": [
+      "Concessionaria",
+      "LocalSensor",
+      "Localizacao",
+      "Municipio",
+      "Sensor",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio) WHERE toLower(s.tipo_sinistro) = $tipo_sinistro MATCH (se:Sensor)-[:ESTA_LOCALIZADO_EM]->(:LocalSensor)-[:PERTENCE_A]->(m) MATCH (se)-[:OPERADO_POR]->(c:Concessionaria) RETURN DISTINCT c.nome AS concessionaria"
+  },
+  {
+    "id": "QPR-076",
+    "question": "Plote a quantidade de sinistros mensais envolvendo veículos oficiais da PRF (veiculo_operacional = s).",
+    "goal": "TREND",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Veiculo",
+        "property": "veiculo_operacional",
+        "value": "s"
+      }
+    ],
+    "group_by": [
+      "Dia.data.month"
+    ],
+    "schema_labels": [
+      "Dia",
+      "Sinistro",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia) MATCH (s)-[:ENVOLVE]->(v:Veiculo) WHERE toLower(v.veiculo_operacional) = $v_operacional RETURN d.data.month AS mes, count(DISTINCT s) AS acidentes_viaturas ORDER BY mes ASC"
+  },
+  {
+    "id": "QPR-077",
+    "question": "Qual o percentual de acidentes em pontes ou viadutos (EstruturaVia) que envolveram ultrapassagens (Manobra)?",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "EstruturaVia",
+        "property": "tipo",
+        "value": [
+          "ponte",
+          "viaduto"
+        ]
+      },
+      {
+        "entity": "Manobra",
+        "property": "tipo",
+        "value": "ultrapassando"
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "EstruturaVia",
+      "Localizacao",
+      "Manobra",
+      "Sinistro",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:POSSUI_ESTRUTURA]->(ev:EstruturaVia) WHERE toLower(ev.tipo) IN $estrutura_lista WITH DISTINCT s RETURN 100.0 * count(CASE WHEN EXISTS { MATCH (s)-[:ENVOLVE]->(:Veiculo)-[:REALIZAVA]->(m:Manobra) WHERE toLower(m.tipo) CONTAINS $manobra } THEN 1 END) / count(s) AS percentual"
+  },
+  {
+    "id": "QPR-078",
+    "question": "Contar o número de feridos graves em rodovias com pista simples e traçado em curva.",
+    "goal": "COUNT",
+    "primary_entity": "Pessoa",
+    "filters": [
+      {
+        "entity": "Pessoa",
+        "property": "estado_fisico",
+        "value": "lesoes graves"
+      },
+      {
+        "entity": "TipoPista",
+        "property": "tipo",
+        "value": "simples"
+      },
+      {
+        "entity": "EstruturaVia",
+        "property": "tipo",
+        "value": "curva"
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "EstruturaVia",
+      "Localizacao",
+      "Pessoa",
+      "Sinistro",
+      "TipoPista"
+    ],
+    "gold_query": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao) WHERE toLower(p.estado_fisico) = $estado_fisico MATCH (l)-[:TEM_TIPO_PISTA]->(tp:TipoPista) WHERE toLower(tp.tipo) = $tipo_pista MATCH (l)-[:POSSUI_ESTRUTURA]->(ev:EstruturaVia) WHERE toLower(ev.tipo) = $estrutura RETURN count(DISTINCT p) AS feridos_graves"
+  },
+  {
+    "id": "QPR-079",
+    "question": "Identifique as 5 cidades do estado de SC com mais ocorrências de acidentes na chuva.",
+    "goal": "RANKING",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "UF",
+        "property": "sigla",
+        "value": "sc"
+      },
+      {
+        "entity": "CondicaoClimatica",
+        "property": "tipo",
+        "value": "chuva"
+      }
+    ],
+    "group_by": [
+      "Municipio.nome"
+    ],
+    "schema_labels": [
+      "CondicaoClimatica",
+      "Localizacao",
+      "Municipio",
+      "Sinistro",
+      "UF"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:TEVE_CONDICAO]->(cm:CondicaoClimatica) WHERE toLower(cm.tipo) = $condicao MATCH (s)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio)-[:PERTENCE_A]->(u:UF) WHERE toLower(u.sigla) = $uf RETURN m.nome AS municipio, count(DISTINCT s) AS total_chuva ORDER BY total_chuva DESC LIMIT 5"
+  },
+  {
+    "id": "QPR-080",
+    "question": "Apresente o percentual de uso de cinto de segurança entre as vítimas fatais com uso de cinto registrado, por categoria do veículo.",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "Pessoa",
+    "filters": [
+      {
+        "entity": "Pessoa",
+        "property": "uso_cinto",
+        "value": true
+      },
+      {
+        "entity": "Pessoa",
+        "property": "estado_fisico",
+        "value": "morto"
+      }
+    ],
+    "group_by": [
+      "CategoriaVeiculo.tipo"
+    ],
+    "schema_labels": [
+      "CategoriaVeiculo",
+      "Pessoa",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (p:Pessoa)-[:PASSAGEIRO_EM|CONDUZ]->(v:Veiculo)-[:TEM_CATEGORIA]->(cv:CategoriaVeiculo) WHERE toLower(p.estado_fisico) = $estado_fisico AND p.uso_cinto IS NOT NULL WITH DISTINCT cv, p WITH cv.tipo AS categoria, count(p) AS vitimas, count(CASE WHEN p.uso_cinto = $uso_cinto THEN 1 END) AS com_cinto RETURN categoria, 100.0 * com_cinto / vitimas AS percentual"
+  },
+  {
+    "id": "QPR-081",
+    "question": "Em cada fase do dia, qual a proporção (em %) de sinistros classificados como 'com vitimas feridas' em relação ao total de sinistros daquela fase?",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Sinistro",
+        "property": "classificacao_acidente",
+        "value": "com vitimas feridas"
+      }
+    ],
+    "group_by": [
+      "FaseDia.fase"
+    ],
+    "schema_labels": [
+      "FaseDia",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:OCORREU_NA_FASE]->(fd:FaseDia) WITH fd.fase AS fase, count(DISTINCT s) AS sinistros, count(DISTINCT CASE WHEN toLower(s.classificacao_acidente) = $classificacao THEN s END) AS feridos RETURN fase, 100.0 * feridos / sinistros AS percentual"
+  },
+  {
+    "id": "QPR-082",
+    "question": "Traga a quantidade total de veículos do tipo 'automovel' que receberam multas ou apoio da policia militar.",
+    "goal": "COUNT",
+    "primary_entity": "Veiculo",
+    "filters": [
+      {
+        "entity": "TipoVeiculo",
+        "property": "tipo",
+        "value": "automovel"
+      },
+      {
+        "entity": "ApoioOutrosOrgaos",
+        "property": "tipo_orgao",
+        "value": "policia militar"
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "ApoioOutrosOrgaos",
+      "Sinistro",
+      "TipoVeiculo",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:RECEBEU_APOIO]->(aoo:ApoioOutrosOrgaos) WHERE toLower(aoo.tipo_orgao) = $orgao MATCH (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo) WHERE toLower(tv.tipo) = $tipo_veiculo RETURN count(DISTINCT v) AS total_automoveis_apoiados"
+  },
+  {
+    "id": "QPR-083",
+    "question": "Mostre o volume médio por leitura de volumetria em cada sensor.",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "LeituraVolumetria",
+    "filters": [],
+    "group_by": [
+      "Sensor.identificador"
+    ],
+    "schema_labels": [
+      "LeituraVolumetria",
+      "Sensor"
+    ],
+    "gold_query": "MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(se:Sensor) RETURN se.identificador AS sensor, avg(lv.volume) AS volume_medio_por_leitura ORDER BY volume_medio_por_leitura DESC"
+  },
+  {
+    "id": "QPR-084",
+    "question": "Quais são as 5 rodovias com maior índice de veículos que evadiram (tipo_placa = evadido/ignorado)?",
+    "goal": "RANKING",
+    "primary_entity": "Veiculo",
+    "filters": [
+      {
+        "entity": "TipoPlaca",
+        "property": "tipo",
+        "value": "evadido/ignorado"
+      }
+    ],
+    "group_by": [
+      "Rodovia.numero"
+    ],
+    "schema_labels": [
+      "Localizacao",
+      "Rodovia",
+      "Sinistro",
+      "TipoPlaca",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:TEM_PLACA]->(tp:TipoPlaca) WHERE toLower(tp.tipo) = $tipo_placa MATCH (s)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia) RETURN r.numero AS rodovia, count(DISTINCT v) AS total_evadidos ORDER BY total_evadidos DESC LIMIT 5"
+  },
+  {
+    "id": "QPR-085",
+    "question": "A quantidade de ocorrências aumentou no final do ano? Mostre a curva de sinistros nos meses 10, 11 e 12.",
+    "goal": "TREND",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Dia",
+        "property": "data.month",
+        "value": [
+          10,
+          11,
+          12
+        ]
+      }
+    ],
+    "group_by": [
+      "Dia.data.month"
+    ],
+    "schema_labels": [
+      "Dia",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia) WHERE d.data.month IN $meses RETURN d.data.month AS mes, count(DISTINCT s) AS acidentes ORDER BY mes ASC"
+  },
+  {
+    "id": "QPR-086",
+    "question": "Compare o número de danos ambientais ocorridos em pista seca (ceu claro) vs pista molhada (chuva).",
+    "goal": "COMPARE",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "DanoAmbiental",
+        "property": "*",
+        "value": "existe",
+        "exists": true
+      }
+    ],
+    "group_by": [
+      "CondicaoClimatica.tipo"
+    ],
+    "schema_labels": [
+      "CondicaoClimatica",
+      "DanoAmbiental",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:CAUSOU_DANO]->(da:DanoAmbiental) MATCH (s)-[:TEVE_CONDICAO]->(cm:CondicaoClimatica) WHERE toLower(cm.tipo) IN $clima RETURN cm.tipo AS clima, count(DISTINCT s) AS sinistros ORDER BY sinistros DESC"
+  },
+  {
+    "id": "QPR-087",
+    "question": "Qual a proporção (em %) de motocicletas entre os veículos envolvidos em acidentes com buraco na pista (CondicaoPista)?",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "Veiculo",
+    "filters": [
+      {
+        "entity": "CondicaoPista",
+        "property": "tipo",
+        "value": "com buraco"
+      },
+      {
+        "entity": "TipoVeiculo",
+        "property": "tipo",
+        "value": "motocicleta"
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "CondicaoPista",
+      "Sinistro",
+      "TipoVeiculo",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista) WHERE toLower(cp.tipo) = $condicao_pista MATCH (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo) WITH DISTINCT v, tv RETURN 100.0 * count(CASE WHEN toLower(tv.tipo) = $tipo_veiculo THEN 1 END) / count(v) AS percentual"
+  },
+  {
+    "id": "QPR-088",
+    "question": "Qual o modelo de veículo cujos passageiros mais morreram no local do acidente (morte_pos_remocao = false)?",
+    "goal": "RANKING",
+    "primary_entity": "Pessoa",
+    "filters": [
+      {
+        "entity": "Pessoa",
+        "property": "tipo_envolvido",
+        "value": "passageiro"
+      },
+      {
+        "entity": "Pessoa",
+        "property": "morte_pos_remocao",
+        "value": false
+      },
+      {
+        "entity": "Pessoa",
+        "property": "estado_fisico",
+        "value": "morto"
+      }
+    ],
+    "group_by": [
+      "Modelo.nome"
+    ],
+    "schema_labels": [
+      "Modelo",
+      "Pessoa",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (p:Pessoa)-[:PASSAGEIRO_EM]->(v:Veiculo)-[:É_UM]->(m:Modelo) WHERE toLower(p.tipo_envolvido) = $tipo_envolvido AND p.morte_pos_remocao = $morte_pos AND toLower(p.estado_fisico) = $estado_fisico RETURN m.nome AS modelo, count(DISTINCT p) AS mortos_local ORDER BY mortos_local DESC, modelo ASC LIMIT 1"
+  },
+  {
+    "id": "QPR-089",
+    "question": "Verifique a distribuição de causas principais para sinistros ocorridos no trecho administrado pela Autopista Litoral Sul que resultaram em colisões traseiras.",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Sinistro",
+        "property": "tipo_sinistro",
+        "value": "colisao traseira"
+      },
+      {
+        "entity": "Rodovia",
+        "property": "numero",
+        "value": "101"
+      }
+    ],
+    "group_by": [
+      "CausaPrincipal.descricao"
+    ],
+    "schema_labels": [
+      "CausaPrincipal",
+      "Localizacao",
+      "Rodovia",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia) WHERE r.numero = $rodovia AND toLower(s.tipo_sinistro) = $tipo_sinistro MATCH (s)-[:TEM_CAUSA_PRINCIPAL]->(cp:CausaPrincipal) RETURN cp.descricao AS causa, count(DISTINCT s) AS total ORDER BY total DESC"
+  },
+  {
+    "id": "QPR-090",
+    "question": "Identifique a correlação entre iluminação artificial e mortes de pedestres durante a madrugada.",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "Pessoa",
+    "filters": [
+      {
+        "entity": "Pessoa",
+        "property": "tipo_envolvido",
+        "value": "pedestre"
+      },
+      {
+        "entity": "Pessoa",
+        "property": "estado_fisico",
+        "value": "morto"
+      },
+      {
+        "entity": "PeriodoDia",
+        "property": "periodo",
+        "value": "madrugada"
+      }
+    ],
+    "group_by": [
+      "IluminacaoArtificial.presente"
+    ],
+    "schema_labels": [
+      "IluminacaoArtificial",
+      "Localizacao",
+      "PeriodoDia",
+      "Pessoa",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia) WHERE toLower(p.tipo_envolvido) = $tipo_envolvido AND toLower(p.estado_fisico) = $estado_fisico AND toLower(pd.periodo) = $periodo MATCH (s)-[:OCORREU_EM]->(l:Localizacao)-[:TEM_ILUMINACAO]->(ia:IluminacaoArtificial) RETURN ia.presente AS tem_luz, count(DISTINCT p) AS mortes ORDER BY mortes DESC"
+  },
+  {
+    "id": "QPR-091",
+    "question": "Qual a proporção (em %) de sinistros atendidos pelo 'SAMU' em que os condutores usavam cinto de segurança (uso_cinto = true)?",
+    "goal": "COUNT",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "ApoioOutrosOrgaos",
+        "property": "tipo_orgao",
+        "value": "samu"
+      },
+      {
+        "entity": "Pessoa",
+        "property": "uso_cinto",
+        "value": true
+      },
+      {
+        "entity": "Pessoa",
+        "property": "tipo_envolvido",
+        "value": "condutor"
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "ApoioOutrosOrgaos",
+      "Pessoa",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:RECEBEU_APOIO]->(aoo:ApoioOutrosOrgaos) WHERE toLower(aoo.tipo_orgao) = $orgao WITH DISTINCT s RETURN 100.0 * count(CASE WHEN EXISTS { MATCH (s)-[:ENVOLVE]->(p:Pessoa) WHERE p.uso_cinto = $cinto AND toLower(p.tipo_envolvido) = $tipo_envolvido } THEN 1 END) / count(s) AS percentual"
+  },
+  {
+    "id": "QPR-092",
+    "question": "Plote o volume de acidentes na BR-101 segmentado pelo estado civil das vítimas feridas gravemente.",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Rodovia",
+        "property": "numero",
+        "value": "101"
+      },
+      {
+        "entity": "Pessoa",
+        "property": "estado_fisico",
+        "value": "lesoes graves"
+      }
+    ],
+    "group_by": [
+      "Pessoa.estado_civil"
+    ],
+    "schema_labels": [
+      "Localizacao",
+      "Pessoa",
+      "Rodovia",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia) WHERE r.numero = $rodovia AND toLower(p.estado_fisico) = $estado_fisico AND p.estado_civil IS NOT NULL RETURN p.estado_civil AS estado_civil, count(DISTINCT s) AS acidentes ORDER BY acidentes DESC"
+  },
+  {
+    "id": "QPR-093",
+    "question": "Mostre a distribuição de tipos de veículos de carga apreendidos por não possuírem cronotacógrafo (existe_cronotacografo=false).",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "Veiculo",
+    "filters": [
+      {
+        "entity": "EspecieVeiculo",
+        "property": "tipo",
+        "value": "carga"
+      },
+      {
+        "entity": "Veiculo",
+        "property": "existe_cronotacografo",
+        "value": false
+      }
+    ],
+    "group_by": [
+      "TipoVeiculo.tipo"
+    ],
+    "schema_labels": [
+      "EspecieVeiculo",
+      "TipoVeiculo",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (v:Veiculo)-[:TEM_ESPECIE]->(ev:EspecieVeiculo) WHERE toLower(ev.tipo) = $especie AND v.existe_cronotacografo = $crono MATCH (v)-[:É_DO_TIPO]->(tv:TipoVeiculo) RETURN tv.tipo AS tipo_veiculo, count(DISTINCT v) AS quantidade ORDER BY quantidade DESC"
+  },
+  {
+    "id": "QPR-094",
+    "question": "Calcule a idade média de condutores de motocicleta acidentados em dias úteis (dayOfWeek de 1 a 5).",
+    "goal": "AVERAGE",
+    "primary_entity": "Pessoa",
+    "filters": [
+      {
+        "entity": "TipoVeiculo",
+        "property": "tipo",
+        "value": "motocicleta"
+      },
+      {
+        "entity": "Pessoa",
+        "property": "tipo_envolvido",
+        "value": "condutor"
+      },
+      {
+        "entity": "Dia",
+        "property": "data.dayOfWeek",
+        "value": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "Dia",
+      "Pessoa",
+      "Sinistro",
+      "TipoVeiculo",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (p:Pessoa)-[:CONDUZ]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo) WHERE toLower(tv.tipo) = $tipo_veiculo AND toLower(p.tipo_envolvido) = $tipo_envolvido MATCH (p)-[:ENVOLVIDA_EM]->(s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia) WHERE d.data.dayOfWeek IN $dias WITH DISTINCT p RETURN avg(duration.between(p.data_nascimento, date()).years) AS media_idade"
+  },
+  {
+    "id": "QPR-095",
+    "question": "Quais tipos de pavimento acumulam o maior número de capotamentos com vítimas feridas levemente?",
+    "goal": "RANKING",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Sinistro",
+        "property": "tipo_sinistro",
+        "value": "capotamento"
+      },
+      {
+        "entity": "Pessoa",
+        "property": "estado_fisico",
+        "value": "lesoes leves"
+      }
+    ],
+    "group_by": [
+      "TipoPavimento.tipo"
+    ],
+    "schema_labels": [
+      "Localizacao",
+      "Pessoa",
+      "Sinistro",
+      "TipoPavimento"
+    ],
+    "gold_query": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:TEM_PAVIMENTO]->(tp:TipoPavimento) WHERE toLower(s.tipo_sinistro) = $tipo_sinistro AND toLower(p.estado_fisico) = $estado_fisico RETURN tp.tipo AS pavimento, count(DISTINCT s) AS ocorrencias ORDER BY ocorrencias DESC LIMIT 5"
+  },
+  {
+    "id": "QPR-096",
+    "question": "Verifique a distribuição de fabricantes dos veículos que colidiram na traseira e tiveram perda total (monta = grande).",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "Veiculo",
+    "filters": [
+      {
+        "entity": "Sinistro",
+        "property": "tipo_sinistro",
+        "value": "colisao traseira"
+      },
+      {
+        "entity": "TipoMonta",
+        "property": "tipo",
+        "value": "grande"
+      }
+    ],
+    "group_by": [
+      "Fabricante.nome"
+    ],
+    "schema_labels": [
+      "Fabricante",
+      "Modelo",
+      "Sinistro",
+      "TipoMonta",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:TEM_MONTA]->(tm:TipoMonta) WHERE toLower(s.tipo_sinistro) = $tipo_sinistro AND toLower(tm.tipo) = $monta MATCH (v)-[:É_UM]->(m:Modelo)-[:FABRICADO_POR]->(f:Fabricante) RETURN f.nome AS fabricante, count(DISTINCT v) AS quantidade ORDER BY quantidade DESC"
+  },
+  {
+    "id": "QPR-097",
+    "question": "Conte quantos condutores sem CNH (indicador_habilitacao = false) colidiram em curvas sob forte nevoeiro.",
+    "goal": "COUNT",
+    "primary_entity": "Pessoa",
+    "filters": [
+      {
+        "entity": "Pessoa",
+        "property": "indicador_habilitacao",
+        "value": false
+      },
+      {
+        "entity": "Pessoa",
+        "property": "tipo_envolvido",
+        "value": "condutor"
+      },
+      {
+        "entity": "EstruturaVia",
+        "property": "tipo",
+        "value": "curva"
+      },
+      {
+        "entity": "CondicaoClimatica",
+        "property": "tipo",
+        "value": "nevoeiro/neblina"
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "CondicaoClimatica",
+      "EstruturaVia",
+      "Localizacao",
+      "Pessoa",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro)-[:TEVE_CONDICAO]->(cm:CondicaoClimatica) WHERE p.indicador_habilitacao = $cnh AND toLower(p.tipo_envolvido) = $tipo_envolvido AND toLower(cm.tipo) = $clima MATCH (s)-[:OCORREU_EM]->(l:Localizacao)-[:POSSUI_ESTRUTURA]->(ev:EstruturaVia) WHERE toLower(ev.tipo) = $estrutura RETURN count(DISTINCT p) AS condutores_sem_cnh"
+  },
+  {
+    "id": "QPR-098",
+    "question": "Em 2023, qual a proporção (em %) de sinistros causados por 'condutor dormindo' (CausaPrincipal) em relação ao total de sinistros de cada zona (Urbana/Rural)?",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "CausaPrincipal",
+        "property": "descricao",
+        "value": "condutor dormindo"
+      },
+      {
+        "entity": "Dia",
+        "property": "data.year",
+        "value": 2023
+      }
+    ],
+    "group_by": [
+      "Zona.tipo"
+    ],
+    "schema_labels": [
+      "CausaPrincipal",
+      "Dia",
+      "Localizacao",
+      "Sinistro",
+      "Zona"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia) WHERE d.data.year = $ano MATCH (s)-[:OCORREU_EM]->(:Localizacao)-[:TIPO_DE_ZONA]->(z:Zona) WITH z.tipo AS zona, count(DISTINCT s) AS sinistros, count(DISTINCT CASE WHEN EXISTS { MATCH (s)-[:TEM_CAUSA_PRINCIPAL]->(cp:CausaPrincipal) WHERE toLower(cp.descricao) = $causa } THEN s END) AS dormindo RETURN zona, 100.0 * dormindo / sinistros AS percentual"
+  },
+  {
+    "id": "QPR-099",
+    "question": "Em 2022, quais municípios com sensores tiveram mais leituras de volumetria de veículos pesados (TipoVeiculoContado = pesado)? Mostre também quantos acidentes com caminhões cada um teve nesse ano.",
+    "goal": "RANKING",
+    "primary_entity": "LeituraVolumetria",
+    "filters": [
+      {
+        "entity": "TipoVeiculoContado",
+        "property": "tipo",
+        "value": "pesado"
+      },
+      {
+        "entity": "TipoVeiculo",
+        "property": "tipo",
+        "value": "caminhao"
+      },
+      {
+        "entity": "Dia",
+        "property": "data.year",
+        "value": 2022
+      }
+    ],
+    "group_by": [
+      "Municipio.nome"
+    ],
+    "schema_labels": [
+      "Dia",
+      "LeituraVolumetria",
+      "LocalSensor",
+      "Localizacao",
+      "Municipio",
+      "Sensor",
+      "Sinistro",
+      "TipoVeiculo",
+      "TipoVeiculoContado",
+      "Veiculo"
+    ],
+    "gold_query": "MATCH (lv:LeituraVolumetria)-[:CONTOU_VEICULO]->(tvc:TipoVeiculoContado) WHERE toLower(tvc.tipo) = $tipo_contado MATCH (lv)-[:OCORREU_NO_DIA]->(d:Dia) WHERE d.data.year = $ano MATCH (lv)-[:REGISTRADA_POR]->(se:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)-[:PERTENCE_A]->(m:Municipio) WITH m, count(lv) AS leituras_pesados MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m) MATCH (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo) WHERE toLower(tv.tipo) = $tipo_veiculo MATCH (s)-[:OCORREU_NO_DIA]->(d2:Dia) WHERE d2.data.year = $ano WITH m, leituras_pesados, count(DISTINCT s) AS acidentes_caminhao RETURN m.nome AS municipio, leituras_pesados, acidentes_caminhao ORDER BY leituras_pesados DESC, municipio ASC LIMIT 5"
+  },
+  {
+    "id": "QPR-100",
+    "question": "Plote o total de eventos descritos nos acidentes em que a estrutura da via estava 'em obras'.",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "EstruturaVia",
+        "property": "tipo",
+        "value": "em obras"
+      }
+    ],
+    "group_by": [
+      "Evento.descricao"
+    ],
+    "schema_labels": [
+      "EstruturaVia",
+      "Evento",
+      "Localizacao",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:POSSUI_ESTRUTURA]->(ev:EstruturaVia) WHERE toLower(ev.tipo) = $estrutura MATCH (s)-[:POSSUI_EVENTO]->(e:Evento) RETURN e.descricao AS descricao_evento, count(DISTINCT s) AS total_ocorrencias ORDER BY total_ocorrencias DESC"
+  },
+  {
+    "id": "REG-Q22",
+    "question": "Entre os sinistros em que o veículo 1 colidiu na traseira do veículo 2, qual a proporção que ocorreu sob chuva?",
+    "goal": "DISTRIBUTION",
+    "primary_entity": "Sinistro",
+    "filters": [
+      {
+        "entity": "Evento",
+        "property": "descricao",
+        "value": "veículo 1 colidiu na traseira do veículo 2"
+      },
+      {
+        "entity": "CondicaoClimatica",
+        "property": "tipo",
+        "value": "chuva"
+      }
+    ],
+    "group_by": [],
+    "schema_labels": [
+      "CondicaoClimatica",
+      "Evento",
+      "Sinistro"
+    ],
+    "gold_query": "MATCH (s:Sinistro)-[:POSSUI_EVENTO]->(e:Evento) WHERE toLower(e.descricao) = toLower($evento_descricao) OPTIONAL MATCH (s)-[:TEVE_CONDICAO]->(cm:CondicaoClimatica) WITH count(DISTINCT s) AS total, count(DISTINCT CASE WHEN toLower(cm.tipo) = toLower($condicaometeorologica_tipo) THEN s END) AS sob_chuva RETURN total, sob_chuva, round(100.0 * sob_chuva / total, 2) AS percentual",
+    "regressao_2026_11_14": "E2E 14/11: o plano trocou 'veículo 1 colidiu na traseira do veículo 2' por 'colidiu na traseira', e o EntityRefiner expandiu para ~90 descrições; o plano deve manter o termo completo da pergunta, e o EntityRefiner o converte no valor do banco ('v1 colidiu na traseira de v2')"
+  }
+]

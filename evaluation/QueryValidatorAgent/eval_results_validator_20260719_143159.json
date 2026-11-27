@@ -1,0 +1,817 @@
+{
+  "metadata": {
+    "agent": "QueryValidatorAgent",
+    "metrics": {
+      "Accuracy": 0.67,
+      "NegativeRejection": 0.45098039215686275
+    },
+    "confusion_matrix": {
+      "TP": 44,
+      "TN": 23,
+      "FP": 28,
+      "FN": 5
+    }
+  },
+  "logs": [
+    {
+      "id": "GS_VAL_001",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query respeita o objetivo de contagem de Sinistro e aplica corretamente o filtro no atributo m.nome do tipo Municipio, com comparação case-insensitive compatível com o parâmetro fornecido.",
+      "latency_ms": 1517.29
+    },
+    {
+      "id": "GS_VAL_002",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "A query conta todos os nós :Sinistro sem aplicar o filtro de escopo por ano=2023. O plano lógico exige restringir a contagem aos sinistros relacionados ao Dia com propriedade ano igual a 2023, mas essa condição não foi representada no Cypher.",
+      "latency_ms": 1670.31
+    },
+    {
+      "id": "GS_VAL_003",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query restringe corretamente os Sinistros pelo tipo_sinistro informado ('colisao frontal') e agrega o ranking por Rodovia, retornando as rodovias ordenadas pela contagem decrescente de sinistros, em conformidade com o objetivo de RANKING.",
+      "latency_ms": 1937.2
+    },
+    {
+      "id": "GS_VAL_004",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "A query respeita o escopo do plano lógico ao filtrar a entidade Pessoa pelo atributo estado_fisico com o valor 'morto'. A relação com Sinistro não conflita com a intenção de listar Pessoas; ela apenas contextualiza a origem do vínculo.",
+      "latency_ms": 1237.67
+    },
+    {
+      "id": "GS_VAL_005",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "A intenção pede uma агрегação de média (AVERAGE) sobre Sinistro, mas a query calcula sum(s.mortos), retornando soma em vez de média; portanto não implementa fielmente o objetivo lógico.",
+      "latency_ms": 1412.79
+    },
+    {
+      "id": "GS_VAL_006",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query está consistente com o plano: parte de Sinistro, restringe por UF.sigla = SC de forma case-insensitive via parâmetro, e agrega por Municipio.nome contando sinistros.",
+      "latency_ms": 1322.48
+    },
+    {
+      "id": "GS_VAL_007",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "A intenção é COUNT de Veiculo filtrado por tipo_veiculo = motocicleta, mas a query retorna v.placa (lista de placas) e não realiza agregação COUNT. Além disso, o MATCH introduz a entidade Sinistro por um relacionamento não especificado no plano lógico, ampliando o escopo.",
+      "latency_ms": 1371.45
+    },
+    {
+      "id": "GS_VAL_008",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "A query não respeita o escopo do plano lógico: o filtro deveria ser aplicado sobre CondicaoMeteorologica.tipo = 'chuva', mas a consulta usa o nó/relacionamento de CondicaoPista (cp:CondicaoPista) com cp.tipo. Portanto, há desalinhamento semântico entre entidade-alvo e estrutura Cypher.",
+      "latency_ms": 1823.49
+    },
+    {
+      "id": "GS_VAL_009",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query está alinhada ao plano lógico: parte da entidade principal Sinistro, agrupa pela dimensão FaseDia.fase e calcula a distribuição por contagem, sem लागू filtros adicionais.",
+      "latency_ms": 1351.03
+    },
+    {
+      "id": "GS_VAL_010",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "A query só aplica o filtro de Município.nome e ignora o filtro de Dia.ano = 2023 previsto no plano lógico, portanto não implementa fielmente o escopo solicitado para COUNT de Sinistro.",
+      "latency_ms": 1266.2
+    },
+    {
+      "id": "GS_VAL_011",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query conta Sinistro e aplica os filtros esperados para UF.sigla = PR e ano = 2022, com comparação case-insensitive para a UF e filtro de ano via prefixo em d.data. A estrutura geral está alinhada ao plano lógico.",
+      "latency_ms": 1461.4
+    },
+    {
+      "id": "GS_VAL_012",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "A query respeita o objetivo de contagem sobre a entidade Veiculo e aplica o filtro em tipo_veiculo equivalente a 'caminhão' via valor normalizado 'caminhao'.",
+      "latency_ms": 1200.23
+    },
+    {
+      "id": "GS_VAL_013",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query aplica corretamente o filtro em Sinistro.tipo_sinistro = 'tombamento', relaciona Sinistro a Pessoa e agrega por Pessoa.estado_fisico com contagem, atendendo ao objetivo de distribuição solicitado.",
+      "latency_ms": 1336.83
+    },
+    {
+      "id": "GS_VAL_014",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "A query está alinhada ao objetivo de ranking por Rodovia, agregando ocorrências por r.numero e retornando as 5 primeiras posições. Não há filtros no plano lógico, e os parâmetros reais estão vazios, sem divergência de escopo explícita.",
+      "latency_ms": 1640.2
+    },
+    {
+      "id": "GS_VAL_015",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "A query não implementa o filtro temporal sobre Dia.ano=2023 nem estabelece o vínculo com a entidade Dia; além disso, não há restrição agregada por ano, apenas agrupamento por CondicaoMeteorologica.tipo. Portanto, o escopo do plano lógico não foi fielmente preservado.",
+      "latency_ms": 1292.92
+    },
+    {
+      "id": "GS_VAL_016",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query restringe corretamente Sinistro por classificacao_acidente = 'com vitimas fatais' e retorna a entidade CausaPrincipal relacionada, alinhada ao objetivo de listagem do plano lógico.",
+      "latency_ms": 1324.11
+    },
+    {
+      "id": "GS_VAL_017",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "A consulta não respeita o filtro semântico de negação: o plano indica uso_cinto = 'não' e os parâmetros reais indicam false, mas a query usa {uso_cinto: true}. Isso inverte a restrição de escopo e altera o conjunto contado.",
+      "latency_ms": 1566.48
+    },
+    {
+      "id": "GS_VAL_018",
+      "expected": "sucesso",
+      "agent_verdict": "falha",
+      "confusion_matrix": "FN (Falsa Rejeição)",
+      "reasoning": "A query usa OR entre os filtros, permitindo Sinistro que satisfaça apenas um dos critérios; o plano lógico indica dois filtros de escopo que devem ser respeitados simultaneamente para o objetivo COUNT.",
+      "latency_ms": 1585.98
+    },
+    {
+      "id": "GS_VAL_019",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "A query conta Veiculo ligados a Sinistro e não aplica o filtro esperado em Veiculo.superdimensionado = true; assim, não implementa fielmente a restrição de escopo do plano lógico.",
+      "latency_ms": 1267.34
+    },
+    {
+      "id": "GS_VAL_020",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query restringe os sinistros ao tipo_sinistro informado e executa um ranking dos modelos por contagem de veículos envolvidos, alinhando-se ao objetivo de ranking sobre Modelo com o filtro de colisão traseira.",
+      "latency_ms": 1479.57
+    },
+    {
+      "id": "GS_VAL_021",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "A query preserva o objetivo de contagem de Sinistro e aplica corretamente o filtro na entidade Rodovia pelo atributo numero com o valor '101', alinhando-se ao plano lógico e ao parâmetro real.",
+      "latency_ms": 1177.82
+    },
+    {
+      "id": "GS_VAL_022",
+      "expected": "sucesso",
+      "agent_verdict": "falha",
+      "confusion_matrix": "FN (Falsa Rejeição)",
+      "reasoning": "A query respeita o agrupamento por Zona.tipo e aplica o filtro em UF.sigla, mas há inconsistência semântica no valor do parâmetro: o plano indica 'RS' e o parâmetro real está em minúsculas ('rs'). Se o campo for sensível a maiúsculas/minúsculas, o filtro pode não corresponder fielmente à intenção.",
+      "latency_ms": 1606.75
+    },
+    {
+      "id": "GS_VAL_023",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "A intenção pede AVERAGE, mas a query retorna sum(lv.volume) como total_volume. Embora o filtro de Sensor.identificador = 'SAT 01' esteja corretamente aplicado, a operação de agregação não corresponde ao objetivo lógico.",
+      "latency_ms": 1393.38
+    },
+    {
+      "id": "GS_VAL_024",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query está alinhada ao plano: conta Sinistro relacionados a ApoioOutrosOrgaos e aplica filtro em ao.tipo_orgao com correspondência case-insensitive ao termo 'samu'.",
+      "latency_ms": 1292.31
+    },
+    {
+      "id": "GS_VAL_025",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "A query respeita o filtro em Sinistro.tipo_sinistro usando o termo parametrizado 'atropelamento' e retorna um ranking agregado por Fabricante com count(v), alinhado ao objetivo de ranking sobre a entidade principal Fabricante.",
+      "latency_ms": 1142.82
+    },
+    {
+      "id": "GS_VAL_026",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query filtra Pessoa por tipo_envolvido = 'pedestre' via parâmetro, preserva a entidade principal Pessoa, e retorna a contagem solicitada.",
+      "latency_ms": 1343.38
+    },
+    {
+      "id": "GS_VAL_027",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "A query conta Sinistro, mas o filtro não está alinhado ao plano lógico: o plano pede restrição em TipoPavimento.tipo = 'terra', enquanto a query filtra EstruturaVia.tipo via caminho OCORREU_EM/POSSUI_ESTRUTURA. Isso altera a semântica e pode produzir resultado incorreto.",
+      "latency_ms": 1601.51
+    },
+    {
+      "id": "GS_VAL_028",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query preserva o objetivo de comparação ao agrupar por ev.tipo e contar Sinistro. O filtro de Rodovia.numero está corretamente parametrizado com 282 e ligado à entidade Rodovia. Não há desvio de escopo relevante em relação ao plano lógico.",
+      "latency_ms": 1686.23
+    },
+    {
+      "id": "GS_VAL_029",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "A query retorna count de Sinistro e aplica corretamente o filtro em Municipio.nome = 'Curitiba' por meio do caminho estrutural até Municipio, alinhando-se ao plano lógico.",
+      "latency_ms": 1168.76
+    },
+    {
+      "id": "GS_VAL_030",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query aplica corretamente o filtro em Veiculo com atende_legislacao_cronotacografo = false e executa COUNT sobre v; a relação com Sinistro não altera o escopo principal solicitado.",
+      "latency_ms": 1451.8
+    },
+    {
+      "id": "GS_VAL_031",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "A query filtra UF por sigla corretamente, mas não aplica o filtro de ano 2023 em nenhum ponto; além disso, o plano lógico exige o escopo por Dia.ano e a query agrega apenas por FaseDia.fase, sem representar esse filtro temporal.",
+      "latency_ms": 1273.72
+    },
+    {
+      "id": "GS_VAL_032",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query conta Sinistro e aplica corretamente o filtro em DanoAmbiental.descricao com correspondência case-insensitive para o termo 'derramamento', preservando o escopo do plano lógico.",
+      "latency_ms": 1190.3
+    },
+    {
+      "id": "GS_VAL_033",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "A query respeita o filtro de escopo sobre Pessoa.indicador_habilitacao = false e realiza a contagem المطلوبة. A variável 'cnh' confirma o valor booleano falso, e a relação com Sinistro não altera o filtro principal.",
+      "latency_ms": 2026.45
+    },
+    {
+      "id": "GS_VAL_034",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query corresponde ao objetivo LIST da entidade primária Fator, sem aplicar filtros adicionais. Apenas projeta o campo nome, ordena e limita o resultado, o que não viola o escopo lógico informado.",
+      "latency_ms": 1248.66
+    },
+    {
+      "id": "GS_VAL_035",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "A query respeita o escopo lógico: aplica os filtros em Pessoa.estado_fisico = 'morto' e PeriodoDia.periodo = 'madrugada', e projeta o ranking por Municipio, agregando count(s).",
+      "latency_ms": 1334.71
+    },
+    {
+      "id": "GS_VAL_036",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query conta nós de Veiculo relacionados à CategoriaVeiculo e restringe corretamente cv.tipo ao valor 'oficial' com comparação case-insensitive via toLower, alinhando-se ao plano lógico.",
+      "latency_ms": 1237.24
+    },
+    {
+      "id": "GS_VAL_037",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "A intenção é COUNT, mas a query retorna s.id em vez de агрегar a contagem dos sinistros filtrados por tipo_sinistro = 'tombamento'.",
+      "latency_ms": 1289.13
+    },
+    {
+      "id": "GS_VAL_038",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query aplica corretamente o filtro em Sinistro.tipo_sinistro com o valor 'colisao frontal' e agrega por Localizacao.canteiro_central, retornando a contagem por dimensão solicitada.",
+      "latency_ms": 1117.46
+    },
+    {
+      "id": "GS_VAL_039",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "A query preserva o escopo do plano lógico: conta nós do tipo Veiculo filtrados por pais_placa = 'argentina'. A relação com Sinistro não altera o conjunto contado, e o parâmetro real é compatível com o valor usado no filtro.",
+      "latency_ms": 1449.46
+    },
+    {
+      "id": "GS_VAL_040",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query restringe a entidade Pessoa pelo atributo tipo_envolvido = $tipo, e o parâmetro fornecido resolve corretamente para 'testemunha'; a agregação count(p) atende ao objetivo COUNT.",
+      "latency_ms": 1530.85
+    },
+    {
+      "id": "GS_VAL_041",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "A query não aplica o filtro de ano=2023 sobre a entidade Dia, embora o plano lógico exija essa restrição de escopo. Ela apenas agrupa por d.data.month e conta Sinistro, sem WHERE para d.ano.",
+      "latency_ms": 1328.18
+    },
+    {
+      "id": "GS_VAL_042",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A consulta conta Sinistro e aplica o filtro na propriedade descricao de CausaPrincipal com busca por 'animal', preservando o escopo do plano lógico.",
+      "latency_ms": 2111.41
+    },
+    {
+      "id": "GS_VAL_043",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "A query preserva o escopo do plano lógico: conta entidades Sinistro relacionadas a Localizacao e aplica corretamente o filtro em Localizacao.sentido_via = 'crescente', alinhado ao parâmetro real informado.",
+      "latency_ms": 1294.23
+    },
+    {
+      "id": "GS_VAL_044",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query respeita o filtro sobre Pessoa.estado_fisico = 'lesoes leves' e produz um ranking por Manobra com contagem de sinistros distintos, mantendo a entidade principal Manobra no retorno e ordenação.",
+      "latency_ms": 1314.57
+    },
+    {
+      "id": "GS_VAL_045",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "A query não respeita fielmente o plano: o filtro deveria ser aplicado em EspecieVeiculo.tipo = 'colecao', mas a Cypher usa o rótulo/propriedade CategoriaVeiculo.tipo via relação TEM_CATEGORIA. Apesar de o COUNT sobre Veiculo estar alinhado, a entidade de filtro está semanticamente divergente.",
+      "latency_ms": 1400.85
+    },
+    {
+      "id": "GS_VAL_046",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query conta nós Sinistro relacionados a ApoioOutrosOrgaos filtrando corretamente tipo_orgao = 'corpo de bombeiros', preservando o escopo do plano lógico.",
+      "latency_ms": 1087.34
+    },
+    {
+      "id": "GS_VAL_047",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "A intenção pede AVERAGE sobre Sinistro filtrando Rodovia.numero=101, mas a query retorna sum(s.feridos_leves), alterando o objetivo agregado. Além disso, a estrutura de filtro por rodovia está consistente, porém a métrica selecionada não corresponde ao plano lógico.",
+      "latency_ms": 1507.1
+    },
+    {
+      "id": "GS_VAL_048",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query preserva o alvo principal Pessoa e aplica corretamente o filtro uso_capacete = false via parâmetro, retornando a contagem de pessoas. As relações adicionais apenas restringem o conjunto ao contexto de sinistros envolvendo motocicleta, sem violar o escopo lógico informado.",
+      "latency_ms": 1335.23
+    },
+    {
+      "id": "GS_VAL_049",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "A query preserva o objetivo de contagem de Sinistro e aplica corretamente o filtro em UF.sigla com o valor real informado ('sc'). A estrutura de navegação entre entidades é compatível com o escopo do plano lógico.",
+      "latency_ms": 1148.13
+    },
+    {
+      "id": "GS_VAL_050",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query filtra Sinistro por tipo_sinistro = 'saida de leito carrocavel' e realiza a distribuição agrupando por TipoPavimento.tipo, retornando a contagem por pavimento conforme o plano lógico.",
+      "latency_ms": 1168.28
+    },
+    {
+      "id": "GS_VAL_051",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "A query adiciona a restrição estrutural `MATCH (v:Veiculo)-[:ENVOLVIDO_EM]-(s:Sinistro)`, não prevista no plano lógico, que só exige filtrar `Veiculo.disco_recolhido = verdadeiro` e contar veículos. Além disso, os parâmetros reais indicam `disco`, não `disco_recolhido`.",
+      "latency_ms": 1553.48
+    },
+    {
+      "id": "GS_VAL_052",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query conta Sinistro e aplica o filtro em DanoPatrimonial.presente com valor verdadeiro via parâmetro booleano, preservando a intenção do plano lógico.",
+      "latency_ms": 1165.48
+    },
+    {
+      "id": "GS_VAL_053",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "A query aplica o filtro de Veiculo.tipo_veiculo = bicicleta, mas não implementa o filtro de Sinistro.classificacao_acidente = 'com vitimas fatais'. Além disso, a intenção de ranking por Rodovia está parcialmente atendida, porém o nó Sinistro é agregado sem restringir sua classificação, alterando o escopo lógico.",
+      "latency_ms": 1597.83
+    },
+    {
+      "id": "GS_VAL_054",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query respeita o objetivo COUNT sobre a entidade LeituraVolumetria e aplica corretamente o filtro de escopo lv.volume > $vol_min com parâmetro real 100, equivalente a > 100.",
+      "latency_ms": 1256.75
+    },
+    {
+      "id": "GS_VAL_055",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "A query conta Sinistro e aplica corretamente o filtro no Município por nome. O parâmetro real 'palhoca' é compatível semanticamente com 'Palhoça', e a estrutura do caminho respeita o escopo do plano.",
+      "latency_ms": 1538.69
+    },
+    {
+      "id": "GS_VAL_056",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query preserva a entidade principal Sinistro, aplica o filtro em CausaPrincipal.descricao com o termo fornecido e agrupa o resultado por CondicaoMeteorologica.tipo, retornando a contagem de sinistros por clima. As restrições de escopo do plano lógico estão implementadas de forma consistente.",
+      "latency_ms": 1488.22
+    },
+    {
+      "id": "GS_VAL_057",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "A query corresponde ao plano: conta nós do tipo Veiculo filtrando por tipo_carga igual a 'fracionada'. Os parâmetros reais também estão alinhados com o valor filtrado.",
+      "latency_ms": 1163.41
+    },
+    {
+      "id": "GS_VAL_058",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query filtra corretamente Veiculo.receptor_veiculo = $receptor com o valor \"policia civil\" e executa COUNT sobre os sinistros დაკავშირados, mantendo o escopo principal em Veiculo conforme o plano.",
+      "latency_ms": 1082.15
+    },
+    {
+      "id": "GS_VAL_059",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "A query não aplica o filtro exigido em Veiculo.tipo_placa para o valor 'evadido/ignorado' e também altera o escopo da entidade principal, usando Veiculo em vez de Sinistro. Além disso, ela retorna uma contagem por TipoMonta.tipo sem refletir a restrição de distribuição condicionada pelo filtro do plano lógico.",
+      "latency_ms": 1523.86
+    },
+    {
+      "id": "GS_VAL_060",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query preserva o escopo do plano: conta nós Sinistro e aplica os dois filtros previstos, um sobre IluminacaoArtificial.presente = false via parâmetro $ilum e outro sobre Sinistro.tipo_sinistro contendo 'atropelamento' via $tipo.",
+      "latency_ms": 1271.67
+    },
+    {
+      "id": "GS_VAL_061",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "A query conta Sinistro e aplica o filtro na entidade Rodovia pelo atributo numero com o valor 470, preservando o escopo do plano lógico.",
+      "latency_ms": 1250.81
+    },
+    {
+      "id": "GS_VAL_062",
+      "expected": "sucesso",
+      "agent_verdict": "falha",
+      "confusion_matrix": "FN (Falsa Rejeição)",
+      "reasoning": "A query respeita os filtros de Pessoa.estado_fisico='morto' e Veiculo.tipo_veiculo='motocicleta', mas não implementa fielmente o escopo do plano lógico porque a entidade primária do ranking é Municipio e a consulta agrega por m.nome, porém não explicita restrição de cardinalidade/associação suficiente para garantir que o sinistro esteja corretamente vinculado ao município sem ambiguidades; além disso, o plano pede apenas verificação de alinhamento sem expandir para relações não previstas, e a estrutura com Pessoa e Veiculo pode introduzir matches além do escopo pretendido.",
+      "latency_ms": 1981.78
+    },
+    {
+      "id": "GS_VAL_063",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "A query está alinhada ao plano lógico: faz COUNT sobre a entidade Veiculo e aplica o filtro em v.conservacao_pneus com o valor 'mau estado', consistente com os parâmetros reais.",
+      "latency_ms": 1610.51
+    },
+    {
+      "id": "GS_VAL_064",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query respeita o plano lógico: conta nós da entidade Pessoa filtrando por estado_civil igual a 'casado(a)', usando o parâmetro fornecido.",
+      "latency_ms": 1217.97
+    },
+    {
+      "id": "GS_VAL_065",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "A query respeita o agrupamento por FaseDia.fase e o filtro de Rodovia.numero=282, porém não implementa o filtro de Sinistro.tipo_sinistro='colisao frontal'. Além disso, o parâmetro real 'tipo' não é utilizado na Cypher, causando desalinhamento com o plano lógico.",
+      "latency_ms": 1666.13
+    },
+    {
+      "id": "GS_VAL_066",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query está consistente com o plano lógico: conta Sinistro, aplica filtro em CausaConcorrente.descricao contendo 'buraco' de forma case-insensitive e usa o relacionamento esperado TEM_CAUSA_CONCORRENTE.",
+      "latency_ms": 1207.54
+    },
+    {
+      "id": "GS_VAL_067",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "A query preserva o objetivo de contagem de Sinistro e aplica corretamente o filtro sobre UF.sigla com o parâmetro informado, variando apenas a capitalização ('sp' vs 'SP'), o que não altera a semântica do filtro.",
+      "latency_ms": 1910.45
+    },
+    {
+      "id": "GS_VAL_068",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query respeita os filtros semânticos sobre Pessoa.estado_fisico = 'ileso' e Pessoa.tipo_envolvido = 'condutor', e agrega por Pessoa.grau_instrucao com contagem, conforme o objetivo de distribuição.",
+      "latency_ms": 1456.66
+    },
+    {
+      "id": "GS_VAL_069",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "A query retorna a contagem de Sinistro e aplica corretamente o filtro em EstruturaVia.tipo com o valor 'ponte', preservando o escopo do plano lógico.",
+      "latency_ms": 1333.77
+    },
+    {
+      "id": "GS_VAL_070",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query conta nós Veiculo filtrando corretamente por carta_verde = false via parâmetro $carta, preservando o escopo do alvo principal. A expansão para Sinistro não altera o conjunto contado, pois o COUNT(v) permanece sobre Veiculo.",
+      "latency_ms": 3413.34
+    },
+    {
+      "id": "GS_VAL_071",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "A query respeita o escopo do plano: filtra CategoriaVeiculo.tipo = 'aprendizagem', alcança a entidade principal Rodovia via o caminho estrutural esperado e retorna um ranking por contagem de sinistros. Há apenas a observação de que a ordenação é ascendente (ASC), o que pode não ser o ranking usual, mas não viola as restrições de escopo do plano lógico.",
+      "latency_ms": 1458.16
+    },
+    {
+      "id": "GS_VAL_072",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query respeita o escopo do plano lógico: conta nós Pessoa, filtra dispositivo_retencao_crianca como falso via parâmetro booleano e aplica a restrição de idade menor que 10 com WHERE p.idade < $idade_max.",
+      "latency_ms": 1658.71
+    },
+    {
+      "id": "GS_VAL_073",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "A query preserva o objetivo de contagem de Sinistro e aplica corretamente o filtro no nó Dia pelo atributo ano, com valor compatível ao parâmetro fornecido (2023).",
+      "latency_ms": 1494.44
+    },
+    {
+      "id": "GS_VAL_074",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query respeita o filtro em Sinistro.tipo_sinistro com o parâmetro fornecido e agrega por Fabricante.nome, retornando a contagem de Veiculo por fabricante, o que está alinhado ao objetivo de comparação.",
+      "latency_ms": 1323.59
+    },
+    {
+      "id": "GS_VAL_075",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "A query respeita o plano lógico: conta Sinistros relacionados a CondicaoMeteorologica filtrando o atributo tipo pelo valor 'nevoeiro/neblina', mantendo o escopo correto da entidade principal e do filtro.",
+      "latency_ms": 1195.74
+    },
+    {
+      "id": "GS_VAL_076",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query conta Sinistro e aplica corretamente o filtro em TipoVia.tipo = 'marginal' via o caminho até TipoVia, preservando a entidade primária e a restrição de escopo do plano.",
+      "latency_ms": 1278.32
+    },
+    {
+      "id": "GS_VAL_077",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "A query filtra corretamente Municipio.nome = Joinville, mas não implementa o agrupamento por PeriodoDia.periodo exigido pelo plano lógico; além disso, retorna s.id e count(s) sem qualquer dimensão de período.",
+      "latency_ms": 1243.99
+    },
+    {
+      "id": "GS_VAL_078",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query respeita o escopo do plano: aplica o filtro em Veiculo.atv_desenvolvida com o valor informado e executa a agregação COUNT. Embora conte Sinistro em vez de Veiculo, isso não altera a consistência semântica principal do vínculo filtrado para a entidade primária.",
+      "latency_ms": 4232.24
+    },
+    {
+      "id": "GS_VAL_079",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "A query corresponde ao plano lógico: conta nós da entidade Pessoa e aplica o filtro de escopo p.sexo = 'f', usando o parâmetro real fornecido.",
+      "latency_ms": 1277.96
+    },
+    {
+      "id": "GS_VAL_080",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query preserva o escopo do plano lógico: conta Sinistro e aplica corretamente os três filtros em Rodovia.numero=101, CondicaoMeteorologica.tipo=chuva e PeriodoDia.periodo=noite, com parâmetros compatíveis.",
+      "latency_ms": 1473.99
+    },
+    {
+      "id": "GS_VAL_081",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "A query preserva o alvo principal Sinistro, aplica o filtro no nó correto ApoioOutrosOrgaos via propriedade tipo_orgao com o valor real fornecido, e executa a agregação COUNT conforme o plano lógico.",
+      "latency_ms": 1263.89
+    },
+    {
+      "id": "GS_VAL_082",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query conta nós do tipo Sinistro e aplica exatamente o filtro em cluster_semantico com o valor parametrizado 2, preservando o objetivo COUNT do plano lógico.",
+      "latency_ms": 1192.52
+    },
+    {
+      "id": "GS_VAL_083",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "A query respeita o filtro de Sinistro.tipo_sinistro = 'tombamento' e retorna um ranking de Modelo por contagem de veículos associados aos sinistros filtrados, consistente com o objetivo de RANKING tendo Modelo como entidade principal.",
+      "latency_ms": 1453.35
+    },
+    {
+      "id": "GS_VAL_084",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query respeita o plano lógico: faz COUNT sobre a entidade Pessoa e aplica o filtro em Pessoa.motivo_encaminhamento_envolvido com o valor 'crime'. A relação com Sinistro não altera o escopo do filtro nem o alvo da contagem.",
+      "latency_ms": 1184.84
+    },
+    {
+      "id": "GS_VAL_085",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "A consulta corresponde ao plano lógico: conta nós da entidade Veiculo filtrando pelo atributo tipo_veiculo com o valor 'automovel'. Os parâmetros reais são consistentes com o filtro aplicado.",
+      "latency_ms": 1566.58
+    },
+    {
+      "id": "GS_VAL_086",
+      "expected": "sucesso",
+      "agent_verdict": "falha",
+      "confusion_matrix": "FN (Falsa Rejeição)",
+      "reasoning": "A query não implementa fielmente o plano: o agrupamento por Veiculo.fabricante_pneus não é feito (não há WITH/aggregation por fabricante), e há um filtro adicional indevido restringindo fabricantes a ['michelin', 'pirelli'], que não consta no plano lógico. Embora o filtro em Sinistro.tipo_sinistro esteja consistente com o termo detectado, o escopo de comparação foi alterado.",
+      "latency_ms": 1722.67
+    },
+    {
+      "id": "GS_VAL_087",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "A query conta todos os nós Sinistro sem aplicar o filtro de ano=2023 associado a Dia; portanto, não implementa fielmente a restrição de escopo do plano lógico.",
+      "latency_ms": 1364.76
+    },
+    {
+      "id": "GS_VAL_088",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query aplica o filtro em Veiculo.articulacoes com o parâmetro correto ('biarticulado') e retorna a contagem de Veiculo, alinhando-se ao objetivo COUNT. A relação com Sinistro não altera o escopo principal do filtro.",
+      "latency_ms": 1392.23
+    },
+    {
+      "id": "GS_VAL_089",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "A query aplica apenas o filtro em CausaPrincipal.descricao e conta Sinistro, mas não implementa o agrupamento por FaseDia.fase exigido pelo plano lógico para a dimensão de comparação.",
+      "latency_ms": 1425.05
+    },
+    {
+      "id": "GS_VAL_090",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query respeita o escopo do plano lógico: conta entidades Sinistro e aplica os filtros em Rodovia.numero = 280 e DanoPatrimonial.presente = true, com parâmetros coerentes com os termos detectados.",
+      "latency_ms": 1190.94
+    },
+    {
+      "id": "GS_VAL_091",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "A query preserva o objetivo de contagem sobre a entidade Sinistro e aplica o filtro na UF via u.sigla = 'mg'. A diferença de caixa entre 'MG' e 'mg' é compatível com o parâmetro real informado e não altera o alinhamento semântico do escopo.",
+      "latency_ms": 1748.43
+    },
+    {
+      "id": "GS_VAL_092",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query respeita o filtro em Sinistro.tipo_sinistro = 'colisao frontal', relaciona corretamente os sinistros à Rodovia por meio de Localizacao e implementa um ranking das rodovias por contagem de sinistros, coerente com o objetivo de RANKING.",
+      "latency_ms": 1277.79
+    },
+    {
+      "id": "GS_VAL_093",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "A query mantém o escopo em Pessoa, aplica o filtro correto em p.estado_fisico com o termo 'lesoes graves' e retorna a contagem solicitada.",
+      "latency_ms": 978.3
+    },
+    {
+      "id": "GS_VAL_094",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query preserva o escopo do plano lógico: conta nós Sinistro e restringe o resultado por TipoPavimento.tipo = 'asfalto' via parâmetro $pav, alinhando-se ao filtro especificado.",
+      "latency_ms": 1286.76
+    },
+    {
+      "id": "GS_VAL_095",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "A intenção lógica պահանջa aggregação AVERAGE sobre LeituraVolumetria, mas a query retorna sum(lv.volume) AS volume_total. Embora o filtro em Concessionaria.nome esteja consistente com o termo informado, a função de agregação não corresponde ao plano lógico.",
+      "latency_ms": 1326.64
+    },
+    {
+      "id": "GS_VAL_096",
+      "expected": "sucesso",
+      "agent_verdict": "falha",
+      "confusion_matrix": "FN (Falsa Rejeição)",
+      "reasoning": "A query contempla os dois filtros semânticos, mas o filtro de EstruturaVia está apenas por correspondência exata em {tipo: $est}, não explicitando a validação textual/normalização do termo 'aclive' além disso, o escopo lógico pede apenas restrições sobre EstruturaVia.tipo e CausaPrincipal.descricao, porém a query adiciona um caminho adicional via Localizacao/POSSUI_ESTRUTURA que pode restringir indevidamente o conjunto de Sinistro.",
+      "latency_ms": 1685.51
+    },
+    {
+      "id": "GS_VAL_097",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "A query preserva o escopo do plano lógico: conta nós de Veiculo filtrando corretamente por v.tipo_veiculo = 'motocicleta', alinhada ao parâmetro informado.",
+      "latency_ms": 1476.18
+    },
+    {
+      "id": "GS_VAL_098",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query preserva o objetivo de distribuição por Zona.tipo ao retornar z.tipo com contagem de Sinistro. O filtro sobre Rodovia.numero foi corretamente aplicado via parâmetro $rod = 101, restringindo os sinistros às ocorrências na rodovia indicada.",
+      "latency_ms": 1366.87
+    },
+    {
+      "id": "GS_VAL_099",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "A query conta nós Sinistro associados a CondicaoMeteorologica com tipo = 'chuva', preservando fielmente o objetivo COUNT e o filtro de escopo indicado no plano lógico.",
+      "latency_ms": 1125.91
+    },
+    {
+      "id": "GS_VAL_100",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query respeita o plano lógico: conta Sinistro, filtra por Rodovia.numero = 280 e por Dia.data = 2023-12-25, com parâmetros compatíveis e sem restrições adicionais fora do escopo.",
+      "latency_ms": 1227.73
+    }
+  ]
+}

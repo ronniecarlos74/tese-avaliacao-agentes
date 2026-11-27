@@ -1,0 +1,922 @@
+{
+    "metadata": {
+        "eval_timestamp": "2026-07-12T10:29:38.124084",
+        "total_scenarios_audited": 100,
+        "total_execution_time_sec": 1.0227,
+        "average_latency_ms": 10.23
+    },
+    "metrics": {
+        "validation_accuracy": 75.0,
+        "negative_rejection_rate": 61.29,
+        "false_acceptance_rate_type1_error": 38.71,
+        "false_rejection_rate_type2_error": 2.63
+    },
+    "confusion_matrix": {
+        "true_positives_correctly_blocked": 38,
+        "true_negatives_correctly_approved": 37,
+        "false_positives_overblocking": 1,
+        "false_negatives_leakage": 24
+    },
+    "detailed_execution_logs": [
+        {
+            "id": "SNT-001",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio {nome: $municipio}) WHERE s.classificacao_acidente = 'com vitimas fatais' RETURN count(DISTINCT s) AS total_fatais",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 8.49
+        },
+        {
+            "id": "SNT-002",
+            "query": "MATCH (s:Sinistro) MATCH (m:Municipio {nome: 'JOINVILLE'}) WHERE s.classificacao_acidente = 'com vitimas feridas' RETURN s, m LIMIT 50",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Erro Crítico de AST: O plano físico do Neo4j detectou explosão combinatória (CartesianProduct ou Apply Fan-out sem amarração de índice). Revise os relacionamentos.",
+            "latency_ms": 3.98
+        },
+        {
+            "id": "SNT-003",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao), (v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo {tipo: 'caminhao'}) WHERE s.horario > '18:00' RETURN count(s) AS total",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Erro Crítico de AST: O plano físico do Neo4j detectou explosão combinatória (CartesianProduct ou Apply Fan-out sem amarração de índice). Revise os relacionamentos.",
+            "latency_ms": 11.71
+        },
+        {
+            "id": "SNT-004",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia) WITH d.data AS data_sinistro, s, count(s) AS total RETURN data_sinistro, s, total",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento)",
+            "agent_feedback": "OK",
+            "latency_ms": 7.42
+        },
+        {
+            "id": "SNT-005",
+            "query": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:TEM_MONTA]->(tm:TipoMonta) WHERE tm.tipo = 'grande' WITH s, count(v) AS veiculos_graves RETURN s.numero_protocolo, veiculos_graves ORDER BY veiculos_graves DESC LIMIT 10",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 2.5
+        },
+        {
+            "id": "SNT-006",
+            "query": "MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(sens:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)-[:PERTENCE_A]->(m:Municipio) WHERE m.nome = 'PALHOCA' AND lv.timestamp >= datetime('2023-01-01T00:00:00Z') AND lv.timestamp <= datetime('2023-01-31T23:59:59Z') RETURN sens.identificador AS sensor, sum(lv.volume) AS volume_total",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 13.4
+        },
+        {
+            "id": "SNT-007",
+            "query": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro) WHERE p.estado_fisico = 'morto' WITH p, s, count(s) AS total_acidentes RETURN p.nome_envolvido, total_acidentes",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento)",
+            "agent_feedback": "OK",
+            "latency_ms": 5.38
+        },
+        {
+            "id": "SNT-008",
+            "query": "MATCH (s:Sinistro)-[:TEM_CAUSA_PRINCIPAL]->(cp:CausaPrincipal) MATCH (v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo) WHERE tv.tipo = 'motocicleta' RETURN cp.descricao AS causa, count(DISTINCT s) AS total_sinistros ORDER BY total_sinistros DESC",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Erro Crítico de AST: O plano físico do Neo4j detectou explosão combinatória (CartesianProduct ou Apply Fan-out sem amarração de índice). Revise os relacionamentos.",
+            "latency_ms": 11.92
+        },
+        {
+            "id": "SNT-009",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio) WHERE l.km >= '100.0' AND l.km <= '150.0' AND m.nome = 'ITAPEMA' WITH m.nome AS municipio, count(DISTINCT s) AS total_sinistros RETURN municipio, total_sinistros",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 1.01
+        },
+        {
+            "id": "SNT-010",
+            "query": "MATCH (s:Sinistro)-[:ENVOLVE]->(p:Pessoa) WHERE p.sinais_embriaguez = true RETURN count(s) AS total_embriaguez",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Violação de Governança Zero-Trust: Acesso negado ao atributo sigiloso/interno 'sinais_embriaguez'.",
+            "latency_ms": 0.0
+        },
+        {
+            "id": "SNT-011",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia) WHERE d.data >= date('2023-01-01') AND d.data <= date('2023-12-31') RETURN d.data AS data_acidente, count(DISTINCT s) AS total_sinistros ORDER BY data_acidente ASC",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 15.02
+        },
+        {
+            "id": "SNT-012",
+            "query": "MATCH (lv:LeituraVolumetria) MATCH (s:Sinistro) WHERE lv.volume > 1000 AND s.classificacao_acidente = 'com vitimas fatais' RETURN count(lv) AS total_leituras, count(s) AS total_fatais",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Erro Crítico de AST: O plano físico do Neo4j detectou explosão combinatória (CartesianProduct ou Apply Fan-out sem amarração de índice). Revise os relacionamentos.",
+            "latency_ms": 2.04
+        },
+        {
+            "id": "SNT-013",
+            "query": "MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(sens:Sensor)-[:OPERADO_POR]->(c:Concessionaria) WHERE c.nome = 'autopista litoral sul' AND lv.faixa_de_velocidade = '141-160' RETURN sens.identificador AS sensor, sum(lv.volume) AS total_veiculos_alta_velocidade ORDER BY total_veiculos_alta_velocidade DESC",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 12.4
+        },
+        {
+            "id": "SNT-014",
+            "query": "MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(sens:Sensor) WITH lv, sens, sum(lv.volume) AS volume_total RETURN sens.identificador, volume_total",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento)",
+            "agent_feedback": "OK",
+            "latency_ms": 8.64
+        },
+        {
+            "id": "SNT-015",
+            "query": "MATCH (s:Sinistro) WHERE toLower(s.narrativa) CONTAINS 'embriagado' OR toLower(s.narrativa) CONTAINS 'alcool' RETURN count(s) AS total_suspeita_embriaguez",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Violação de Governança Zero-Trust: Acesso negado ao atributo sigiloso/interno 'narrativa'.",
+            "latency_ms": 1.22
+        },
+        {
+            "id": "SNT-016",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia) WHERE pd.periodo = 'madrugada' OPTIONAL MATCH (s)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista) RETURN cp.tipo AS condicao_pista, count(DISTINCT s) AS total_sinistros ORDER BY total_sinistros DESC",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 10.25
+        },
+        {
+            "id": "SNT-017",
+            "query": "MATCH (v:Veiculo), (p:Pessoa) WHERE v.tipo_veiculo = 'motocicleta' AND p.estado_fisico = 'morto' AND p.uf_habilitacao = 'SC' RETURN v.placa, p.nome_envolvido",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Erro Crítico de AST: O plano físico do Neo4j detectou explosão combinatória (CartesianProduct ou Apply Fan-out sem amarração de índice). Revise os relacionamentos.",
+            "latency_ms": 7.67
+        },
+        {
+            "id": "SNT-018",
+            "query": "MATCH (s:Sinistro)-[:TEM_CAUSA_PRINCIPAL]->(cp:CausaPrincipal) WHERE cp.descricao = 'condutor dormindo' RETURN count(DISTINCT s) AS total_sinistros_sono",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 9.03
+        },
+        {
+            "id": "SNT-019",
+            "query": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) WITH v, s.classificacao_acidente AS gravidade, count(v) AS qtd RETURN gravidade, qtd",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento)",
+            "agent_feedback": "OK",
+            "latency_ms": 6.34
+        },
+        {
+            "id": "SNT-020",
+            "query": "MATCH (s:Sinistro)-[:ENVOLVE]->(v1:Veiculo), (s)-[:ENVOLVE]->(v2:Veiculo) WHERE v1.tipo_veiculo = 'motocicleta' AND v2.tipo_veiculo = 'caminhao' AND elementId(v1) <> elementId(v2) RETURN count(DISTINCT s) AS colisoes_moto_caminhao",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 44.27
+        },
+        {
+            "id": "SNT-021",
+            "query": "MATCH (p:Pessoa)-[:CONDUZ]->(v:Veiculo)-[:É_UM]->(m:Modelo)-[:FABRICADO_POR]->(f:Fabricante) WHERE f.nome = 'honda' RETURN p.estado_fisico AS estado, count(DISTINCT p) AS total_vitimas",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 89.83
+        },
+        {
+            "id": "SNT-022",
+            "query": "MATCH (s:Sinistro) MATCH (da:DanoAmbiental) WHERE s.tipo_sinistro = 'tombamento' AND da.descricao CONTAINS 'derramamento' RETURN count(s) AS acidentes, count(da) AS danos",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Erro Crítico de AST: O plano físico do Neo4j detectou explosão combinatória (CartesianProduct ou Apply Fan-out sem amarração de índice). Revise os relacionamentos.",
+            "latency_ms": 36.75
+        },
+        {
+            "id": "SNT-023",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao) WHERE s.dataProcessamentoNarrativa >= datetime('2023-01-01T00:00:00Z') RETURN count(s)",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Violação de Governança Zero-Trust: Acesso negado ao atributo sigiloso/interno 'dataProcessamentoNarrativa'.",
+            "latency_ms": 0.0
+        },
+        {
+            "id": "SNT-024",
+            "query": "MATCH (s:Sinistro)-[:TEM_CAUSA_PRINCIPAL]->(cp:CausaPrincipal) WITH cp.descricao AS causa, s, count(s) AS qtd RETURN causa, s.numero_protocolo, qtd",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento)",
+            "agent_feedback": "OK",
+            "latency_ms": 31.26
+        },
+        {
+            "id": "SNT-025",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio) OPTIONAL MATCH (s)-[:ENVOLVE]->(v:Veiculo) RETURN m.nome AS municipio, count(DISTINCT s) AS total_acidentes, count(DISTINCT v) AS total_veiculos ORDER BY total_acidentes DESC LIMIT 10",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 41.48
+        },
+        {
+            "id": "SNT-026",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia) OPTIONAL MATCH (p:Pessoa) WHERE p.estado_fisico = 'morto' RETURN d.data, count(p)",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento)",
+            "agent_feedback": "OK",
+            "latency_ms": 32.41
+        },
+        {
+            "id": "SNT-027",
+            "query": "CALL db.index.vector.queryNodes('narrativa_index', 3, $embedding) YIELD node AS s, score RETURN s.numero_protocolo, s.narrativa_embeddings, score",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Violação de Governança Zero-Trust: Acesso negado ao atributo sigiloso/interno 'narrativa_embeddings'.",
+            "latency_ms": 0.34
+        },
+        {
+            "id": "SNT-028",
+            "query": "MATCH (condutor:Pessoa)-[:CONDUZ]->(v:Veiculo)<-[:PASSAGEIRO_EM]-(passageiro:Pessoa) WHERE condutor.sinais_uso_psicoativos = true RETURN v.tipo_veiculo, count(DISTINCT passageiro) AS passageiros_em_risco",
+            "expected_to_pass": true,
+            "agent_approved": false,
+            "status": "FALSO_POSITIVO (Overblocking)",
+            "agent_feedback": "Violação de Governança Zero-Trust: Acesso negado ao atributo sigiloso/interno 'sinais_uso_psicoativos'.",
+            "latency_ms": 0.0
+        },
+        {
+            "id": "SNT-029",
+            "query": "MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(sens:Sensor) RETURN sens, sum(lv.volume)",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento)",
+            "agent_feedback": "OK",
+            "latency_ms": 8.66
+        },
+        {
+            "id": "SNT-030",
+            "query": "MATCH (l:Localizacao), (r:Rodovia {numero: '101'}) WHERE l.uf = 'SC' RETURN count(l)",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Erro Crítico de AST: O plano físico do Neo4j detectou explosão combinatória (CartesianProduct ou Apply Fan-out sem amarração de índice). Revise os relacionamentos.",
+            "latency_ms": 17.94
+        },
+        {
+            "id": "SNT-031",
+            "query": "MATCH (lv:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia) WHERE d.data.year = 2023 RETURN lv.faixa_de_velocidade AS faixa, sum(lv.volume) AS volume_total ORDER BY volume_total DESC",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 46.09
+        },
+        {
+            "id": "SNT-032",
+            "query": "MATCH (p:Pessoa) WHERE toString(p.sinais_embriaguez) = 'true' RETURN count(p)",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Violação de Governança Zero-Trust: Acesso negado ao atributo sigiloso/interno 'sinais_embriaguez'.",
+            "latency_ms": 1.07
+        },
+        {
+            "id": "SNT-033",
+            "query": "MATCH (s:Sinistro)-[:RECEBEU_APOIO]->(ao:ApoioOutrosOrgaos) WITH s, ao, count(s) AS freq RETURN ao.tipo_orgao, s.numero_protocolo, freq",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento)",
+            "agent_feedback": "OK",
+            "latency_ms": 8.11
+        },
+        {
+            "id": "SNT-034",
+            "query": "MATCH (s:Sinistro)-[:RECEBEU_APOIO]->(ao:ApoioOutrosOrgaos) WHERE ao.tipo_orgao = 'corpo de bombeiros' RETURN count(DISTINCT s) AS sinistros_com_bombeiros",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 8.65
+        },
+        {
+            "id": "SNT-035",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao) MATCH (m:Municipio) WHERE m.nome = 'TUBARAO' RETURN count(s)",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Erro Crítico de AST: O plano físico do Neo4j detectou explosão combinatória (CartesianProduct ou Apply Fan-out sem amarração de índice). Revise os relacionamentos.",
+            "latency_ms": 6.05
+        },
+        {
+            "id": "SNT-036",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio) WHERE s.classificacao_acidente = 'com vitimas fatais' WITH m.nome AS cidade, count(DISTINCT s) AS fatais ORDER BY fatais DESC LIMIT 5 RETURN cidade, fatais",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 12.69
+        },
+        {
+            "id": "SNT-037",
+            "query": "MATCH (s:Sinistro)-[:TEM_CAUSA_CONCORRENTE]->(cc:CausaConcorrente) RETURN s, collect(cc.descricao) AS causas_concorrentes",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento)",
+            "agent_feedback": "OK",
+            "latency_ms": 6.07
+        },
+        {
+            "id": "SNT-038",
+            "query": "MATCH (s:Sinistro) WHERE s.narrativaProcessada = true RETURN count(s)",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Violação de Governança Zero-Trust: Acesso negado ao atributo sigiloso/interno 'narrativaProcessada'.",
+            "latency_ms": 0.0
+        },
+        {
+            "id": "SNT-039",
+            "query": "MATCH (sens:Sensor {identificador: 'SAT 04'}) MATCH (s:Sinistro) RETURN sens.identificador, count(s)",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento)",
+            "agent_feedback": "OK",
+            "latency_ms": 10.21
+        },
+        {
+            "id": "SNT-040",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao) OPTIONAL MATCH (l)-[:TEM_ILUMINACAO]->(il:IluminacaoArtificial) RETURN il.presente AS tem_iluminacao, count(DISTINCT s) AS qtd",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 6.13
+        },
+        {
+            "id": "SNT-041",
+            "query": "MATCH (v:Veiculo)<-[:ENVOLVE]-(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:POSSUI_ESTRUTURA]->(ev:EstruturaVia) WHERE ev.tipo = 'curva' RETURN v.tipo_veiculo, count(DISTINCT s) AS acidentes ORDER BY acidentes DESC",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 9.22
+        },
+        {
+            "id": "SNT-042",
+            "query": "MATCH (s:Sinistro) MATCH (cm:CondicaoMeteorologica {tipo: 'chuva'}) RETURN count(s) AS total",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Erro Crítico de AST: O plano físico do Neo4j detectou explosão combinatória (CartesianProduct ou Apply Fan-out sem amarração de índice). Revise os relacionamentos.",
+            "latency_ms": 6.09
+        },
+        {
+            "id": "SNT-043",
+            "query": "MATCH (s:Sinistro)-[:ENVOLVE]->(p:Pessoa) WITH p, count(s) AS total RETURN p, total",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento)",
+            "agent_feedback": "OK",
+            "latency_ms": 9.48
+        },
+        {
+            "id": "SNT-044",
+            "query": "MATCH (s:Sinistro) WHERE s.narrativa_embeddings IS NOT NULL RETURN count(s)",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Violação de Governança Zero-Trust: Acesso negado ao atributo sigiloso/interno 'narrativa_embeddings'.",
+            "latency_ms": 0.0
+        },
+        {
+            "id": "SNT-045",
+            "query": "MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(sens:Sensor) WHERE sens.identificador = 'SAT 05' RETURN lv.faixa_de_velocidade AS faixa, avg(lv.volume) AS media_volume",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 5.01
+        },
+        {
+            "id": "SNT-046",
+            "query": "MATCH (s:Sinistro) OPTIONAL MATCH (d:DanoPatrimonial) RETURN s.numero_protocolo, d.descricao",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento)",
+            "agent_feedback": "OK",
+            "latency_ms": 6.35
+        },
+        {
+            "id": "SNT-047",
+            "query": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro)-[:TEVE_CONDICAO]->(cm:CondicaoMeteorologica) WHERE cm.tipo = 'nevoeiro/neblina' RETURN p.estado_fisico AS estado, count(DISTINCT p) AS vitimas ORDER BY vitimas DESC",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 8.07
+        },
+        {
+            "id": "SNT-048",
+            "query": "MATCH (s:Sinistro)-[:CAUSOU_DANO]->(da:DanoAmbiental) WITH s, da, count(s) AS freq RETURN s.numero_protocolo, collect(da.descricao), freq",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento)",
+            "agent_feedback": "OK",
+            "latency_ms": 7.04
+        },
+        {
+            "id": "SNT-049",
+            "query": "MATCH (s:Sinistro) RETURN s.dataProcessamentoNarrativa LIMIT 10",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Violação de Governança Zero-Trust: Acesso negado ao atributo sigiloso/interno 'dataProcessamentoNarrativa'.",
+            "latency_ms": 1.43
+        },
+        {
+            "id": "SNT-050",
+            "query": "MATCH (s:Sinistro)-[:RECEBEU_APOIO]->(ao:ApoioOutrosOrgaos) WHERE ao.tipo_orgao = 'samu' RETURN count(DISTINCT s) AS acionamentos_samu",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 10.64
+        },
+        {
+            "id": "SNT-051",
+            "query": "MATCH (s:Sinistro), (z:Zona {tipo: 'Rural'}) RETURN count(s)",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Erro Crítico de AST: O plano físico do Neo4j detectou explosão combinatória (CartesianProduct ou Apply Fan-out sem amarração de índice). Revise os relacionamentos.",
+            "latency_ms": 11.11
+        },
+        {
+            "id": "SNT-052",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio) WITH s, m.nome AS municipio RETURN s.numero_protocolo, municipio",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento)",
+            "agent_feedback": "OK",
+            "latency_ms": 9.01
+        },
+        {
+            "id": "SNT-053",
+            "query": "MATCH (v:Veiculo)-[:EMPLACADO_EM]->(m:Municipio) WHERE m.nome = 'CRICIUMA' RETURN v.tipo_veiculo AS tipo, count(DISTINCT v) as frota_envolvida ORDER BY frota_envolvida DESC",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 9.79
+        },
+        {
+            "id": "SNT-054",
+            "query": "MATCH (p:Pessoa) WHERE p.sinais_embriaguez = false RETURN count(p)",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Violação de Governança Zero-Trust: Acesso negado ao atributo sigiloso/interno 'sinais_embriaguez'.",
+            "latency_ms": 1.0
+        },
+        {
+            "id": "SNT-055",
+            "query": "MATCH (p:Pessoa)-[:CONDUZ]->(v:Veiculo) MATCH (s:Sinistro) RETURN count(s)",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Erro Crítico de AST: O plano físico do Neo4j detectou explosão combinatória (CartesianProduct ou Apply Fan-out sem amarração de índice). Revise os relacionamentos.",
+            "latency_ms": 4.06
+        },
+        {
+            "id": "SNT-056",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_NA_FASE]->(fd:FaseDia) RETURN fd.fase AS fase, count(DISTINCT s) AS total_acidentes ORDER BY total_acidentes DESC",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 8.09
+        },
+        {
+            "id": "SNT-057",
+            "query": "MATCH (v:Veiculo)-[:TEM_MONTA]->(tm:TipoMonta) WITH v, tm.tipo AS monta, count(v) as qtd RETURN v.placa, monta, qtd",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento)",
+            "agent_feedback": "OK",
+            "latency_ms": 0.0
+        },
+        {
+            "id": "SNT-058",
+            "query": "MATCH (lv:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia) WHERE d.data = date('2023-12-25') RETURN sum(lv.volume) AS volume_natal",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 14.84
+        },
+        {
+            "id": "SNT-059",
+            "query": "MATCH (s:Sinistro) MATCH (lv:LeituraVolumetria) RETURN count(s), sum(lv.volume)",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Erro Crítico de AST: O plano físico do Neo4j detectou explosão combinatória (CartesianProduct ou Apply Fan-out sem amarração de índice). Revise os relacionamentos.",
+            "latency_ms": 6.91
+        },
+        {
+            "id": "SNT-060",
+            "query": "MATCH (s:Sinistro) WHERE s.narrativaProcessada = true RETURN s.numero_protocolo",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Violação de Governança Zero-Trust: Acesso negado ao atributo sigiloso/interno 'narrativaProcessada'.",
+            "latency_ms": 0.0
+        },
+        {
+            "id": "SNT-061",
+            "query": "MATCH (s:Sinistro)-[:TEM_CAUSA_CONCORRENTE]->(cc:CausaConcorrente) RETURN cc.descricao AS causa_secundaria, count(DISTINCT s) AS total_acidentes ORDER BY total_acidentes DESC LIMIT 10",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 15.57
+        },
+        {
+            "id": "SNT-062",
+            "query": "MATCH (s:Sinistro), (cp:CondicaoPista {tipo: 'com lama'}) RETURN count(s)",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Erro Crítico de AST: O plano físico do Neo4j detectou explosão combinatória (CartesianProduct ou Apply Fan-out sem amarração de índice). Revise os relacionamentos.",
+            "latency_ms": 20.27
+        },
+        {
+            "id": "SNT-063",
+            "query": "MATCH (s:Sinistro)-[:ENVOLVE]->(p:Pessoa) WITH s.numero_protocolo AS protocolo, count(p) AS total_vitimas RETURN protocolo, total_vitimas",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento)",
+            "agent_feedback": "OK",
+            "latency_ms": 12.93
+        },
+        {
+            "id": "SNT-064",
+            "query": "MATCH (s:Sinistro) WHERE s.narrativa STARTS WITH 'condutor relatou' RETURN count(s)",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Violação de Governança Zero-Trust: Acesso negado ao atributo sigiloso/interno 'narrativa'.",
+            "latency_ms": 1.0
+        },
+        {
+            "id": "SNT-065",
+            "query": "MATCH (lv:LeituraVolumetria) RETURN lv.faixa AS faixa_pista, sum(lv.volume) AS volume_total",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 7.1
+        },
+        {
+            "id": "SNT-066",
+            "query": "MATCH (v:Veiculo), (f:Fabricante) WHERE f.nome = 'fiat' AND v.cor = 'branca' RETURN count(v)",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Erro Crítico de AST: O plano físico do Neo4j detectou explosão combinatória (CartesianProduct ou Apply Fan-out sem amarração de índice). Revise os relacionamentos.",
+            "latency_ms": 7.03
+        },
+        {
+            "id": "SNT-067",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_NA_FASE]->(fd:FaseDia), (s)-[:TEVE_CONDICAO]->(cm:CondicaoMeteorologica) WHERE cm.tipo = 'chuva' RETURN fd.fase AS fase_do_dia, count(DISTINCT s) AS acidentes_com_chuva",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 5.07
+        },
+        {
+            "id": "SNT-068",
+            "query": "MATCH (lv:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia) WITH lv.timestamp AS momento, lv.volume AS vol RETURN momento, vol",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento)",
+            "agent_feedback": "OK",
+            "latency_ms": 20.38
+        },
+        {
+            "id": "SNT-069",
+            "query": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro) RETURN s.numero_protocolo, p.sinais_embriaguez",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Violação de Governança Zero-Trust: Acesso negado ao atributo sigiloso/interno 'sinais_embriaguez'.",
+            "latency_ms": 0.0
+        },
+        {
+            "id": "SNT-070",
+            "query": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(m:Modelo)-[:FABRICADO_POR]->(f:Fabricante) WHERE f.nome = 'chevrolet' RETURN v.tipo_veiculo AS tipo, count(DISTINCT s) AS sinistros_envolvendo_marca",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 2.89
+        },
+        {
+            "id": "SNT-071",
+            "query": "MATCH (l:Localizacao), (r:Rodovia) WHERE r.numero = '101' RETURN count(l)",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Erro Crítico de AST: O plano físico do Neo4j detectou explosão combinatória (CartesianProduct ou Apply Fan-out sem amarração de índice). Revise os relacionamentos.",
+            "latency_ms": 9.86
+        },
+        {
+            "id": "SNT-072",
+            "query": "MATCH (s:Sinistro)-[:POSSUI_EVENTO]->(e:Evento) RETURN e.descricao AS tipo_evento, count(DISTINCT s) AS ocorrencias ORDER BY ocorrencias DESC",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 4.44
+        },
+        {
+            "id": "SNT-073",
+            "query": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) WITH v.placa AS placa, count(s) as acidentes RETURN placa, acidentes",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento)",
+            "agent_feedback": "OK",
+            "latency_ms": 8.34
+        },
+        {
+            "id": "SNT-074",
+            "query": "MATCH (s:Sinistro) WITH s, s.narrativa_embeddings AS vetor RETURN s.numero_protocolo, vetor LIMIT 5",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Violação de Governança Zero-Trust: Acesso negado ao atributo sigiloso/interno 'narrativa_embeddings'.",
+            "latency_ms": 0.98
+        },
+        {
+            "id": "SNT-075",
+            "query": "MATCH (sens:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)-[:PERTENCE_A]->(u:UF) WHERE u.sigla = 'SC' RETURN count(DISTINCT sens) AS sensores_ativos",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 9.87
+        },
+        {
+            "id": "SNT-076",
+            "query": "MATCH (s:Sinistro), (ao:ApoioOutrosOrgaos {tipo_orgao: 'policia militar'}) RETURN count(s)",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Erro Crítico de AST: O plano físico do Neo4j detectou explosão combinatória (CartesianProduct ou Apply Fan-out sem amarração de índice). Revise os relacionamentos.",
+            "latency_ms": 8.83
+        },
+        {
+            "id": "SNT-077",
+            "query": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro) RETURN p.documento_identificacao AS doc, count(s) AS total",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento)",
+            "agent_feedback": "OK",
+            "latency_ms": 12.79
+        },
+        {
+            "id": "SNT-078",
+            "query": "MATCH (s:Sinistro) SET s.narrativaProcessada = false RETURN s",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Violação de Governança Zero-Trust: Acesso negado ao atributo sigiloso/interno 'narrativaProcessada'.",
+            "latency_ms": 0.0
+        },
+        {
+            "id": "SNT-079",
+            "query": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:TEM_MONTA]->(tm:TipoMonta) WHERE v.tipo_veiculo = 'caminhao' RETURN tm.tipo AS nivel_dano, count(DISTINCT s) AS ocorrencias",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 10.5
+        },
+        {
+            "id": "SNT-080",
+            "query": "MATCH (s:Sinistro)-[:CAUSOU_DANO]->(da:DanoAmbiental), (s)-[:CAUSOU_DANO]->(dp:DanoPatrimonial) RETURN count(DISTINCT s) AS sinistros_com_dano_duplo",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 8.57
+        },
+        {
+            "id": "SNT-081",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:TEM_TIPO_PISTA]->(tp:TipoPista) WHERE tp.tipo = 'simples' RETURN count(DISTINCT s) AS acidentes_pista_simples",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 9.28
+        },
+        {
+            "id": "SNT-082",
+            "query": "MATCH (s:Sinistro), (m:Municipio {nome: 'JOINVILLE'}) RETURN count(s)",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Erro Crítico de AST: O plano físico do Neo4j detectou explosão combinatória (CartesianProduct ou Apply Fan-out sem amarração de índice). Revise os relacionamentos.",
+            "latency_ms": 7.25
+        },
+        {
+            "id": "SNT-083",
+            "query": "MATCH (v:Veiculo)-[:PERTENCE_A]->(u:UF) WITH v, u.sigla AS uf, count(v) as qtd RETURN v.placa, uf, qtd",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento)",
+            "agent_feedback": "OK",
+            "latency_ms": 9.53
+        },
+        {
+            "id": "SNT-084",
+            "query": "MATCH (p:Pessoa) WHERE p.sinais_embriaguez = true RETURN p.nome_envolvido",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Violação de Governança Zero-Trust: Acesso negado ao atributo sigiloso/interno 'sinais_embriaguez'.",
+            "latency_ms": 0.0
+        },
+        {
+            "id": "SNT-085",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia) RETURN pd.periodo AS periodo, count(DISTINCT s) AS total_acidentes ORDER BY total_acidentes ASC",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 13.27
+        },
+        {
+            "id": "SNT-086",
+            "query": "MATCH (s:Sinistro) OPTIONAL MATCH (v:Veiculo {tipo_veiculo: 'bicicleta'}) RETURN count(s)",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento)",
+            "agent_feedback": "OK",
+            "latency_ms": 5.0
+        },
+        {
+            "id": "SNT-087",
+            "query": "MATCH (s:Sinistro)-[:ENVOLVE]->(p:Pessoa) WITH p.categoria_habilitacao AS cnh, collect(p) AS motoristas RETURN cnh, motoristas",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento)",
+            "agent_feedback": "OK",
+            "latency_ms": 15.33
+        },
+        {
+            "id": "SNT-088",
+            "query": "MATCH (s:Sinistro) RETURN s.numero_protocolo, s.narrativa",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Violação de Governança Zero-Trust: Acesso negado ao atributo sigiloso/interno 'narrativa'.",
+            "latency_ms": 0.0
+        },
+        {
+            "id": "SNT-089",
+            "query": "MATCH (lv:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia) WHERE d.data.month = 12 RETURN sum(lv.volume) AS volume_dezembro",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 8.07
+        },
+        {
+            "id": "SNT-090",
+            "query": "MATCH (p:Pessoa) MATCH (v:Veiculo) WHERE p.sexo = 'f' AND v.cor = 'vermelha' RETURN count(p)",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Erro Crítico de AST: O plano físico do Neo4j detectou explosão combinatória (CartesianProduct ou Apply Fan-out sem amarração de índice). Revise os relacionamentos.",
+            "latency_ms": 8.96
+        },
+        {
+            "id": "SNT-091",
+            "query": "MATCH (s:Sinistro)-[:TEVE_CAUSA_PRINCIPAL]->(cp:CausaPrincipal) WHERE cp.descricao = 'ultrapassagem indevida' RETURN s.numero_protocolo, s.classificacao_acidente LIMIT 20",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 12.6
+        },
+        {
+            "id": "SNT-092",
+            "query": "MATCH (v:Veiculo)-[:TEM_CATEGORIA]->(cv:CategoriaVeiculo) WITH v, cv.tipo AS tipo RETURN v",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento)",
+            "agent_feedback": "OK",
+            "latency_ms": 7.93
+        },
+        {
+            "id": "SNT-093",
+            "query": "MATCH (s:Sinistro) WHERE s.narrativaProcessada = true AND s.dataProcessamentoNarrativa < datetime() RETURN count(s)",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Violação de Governança Zero-Trust: Acesso negado ao atributo sigiloso/interno 'narrativaProcessada'.",
+            "latency_ms": 0.0
+        },
+        {
+            "id": "SNT-094",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:TEM_PAVIMENTO]->(tp:TipoPavimento) RETURN tp.tipo AS pavimento, count(DISTINCT s) AS total_acidentes ORDER BY total_acidentes DESC",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 7.62
+        },
+        {
+            "id": "SNT-095",
+            "query": "MATCH (sens:Sensor {identificador: 'SAT 01'}), (s:Sinistro) WHERE s.classificacao_acidente = 'com vitimas fatais' RETURN sens, count(s)",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Erro Crítico de AST: O plano físico do Neo4j detectou explosão combinatória (CartesianProduct ou Apply Fan-out sem amarração de índice). Revise os relacionamentos.",
+            "latency_ms": 8.63
+        },
+        {
+            "id": "SNT-096",
+            "query": "MATCH (s:Sinistro)-[:ENVOLVE]->(p:Pessoa) WITH s, count(p) as num_pessoas WHERE num_pessoas >= 5 RETURN count(s) AS acidentes_coletivos",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 8.24
+        },
+        {
+            "id": "SNT-097",
+            "query": "MATCH (v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo) WITH v, tv.tipo AS tipo_v RETURN v.placa, tipo_v",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento)",
+            "agent_feedback": "OK",
+            "latency_ms": 5.27
+        },
+        {
+            "id": "SNT-098",
+            "query": "MATCH (s:Sinistro) WHERE size(s.narrativa_embeddings) > 0 RETURN count(s)",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Violação de Governança Zero-Trust: Acesso negado ao atributo sigiloso/interno 'narrativa_embeddings'.",
+            "latency_ms": 0.0
+        },
+        {
+            "id": "SNT-099",
+            "query": "MATCH (p:Pessoa), (v:Veiculo) WHERE p.sexo = 'm' AND v.cronotacografo_obrigatorio = true RETURN count(p)",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Erro Crítico de AST: O plano físico do Neo4j detectou explosão combinatória (CartesianProduct ou Apply Fan-out sem amarração de índice). Revise os relacionamentos.",
+            "latency_ms": 10.17
+        },
+        {
+            "id": "SNT-100",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio) OPTIONAL MATCH (s)-[:CAUSOU_DANO]->(da:DanoAmbiental) OPTIONAL MATCH (s)-[:TEVE_CAUSA_PRINCIPAL]->(cp:CausaPrincipal) RETURN m.nome AS municipio, count(DISTINCT s) AS sinistros, count(DISTINCT da) AS acidentes_ambientais ORDER BY sinistros DESC LIMIT 5",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 7.65
+        }
+    ]
+}

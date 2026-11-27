@@ -1,0 +1,42 @@
+{
+  "Geral": {
+    "n": 3,
+    "Correcao_validada": 1.0,
+    "EM_estrutura": 0.3333,
+    "RQ_media": 3.67,
+    "RQ_base": 3,
+    "Planning_Length": 2.0,
+    "Planning_Length_gabarito": 2.0,
+    "Falhas": 0
+  },
+  "BAD_RELATIONSHIP_TYPE": {
+    "n": 1,
+    "Correcao_validada": 1.0,
+    "EM_estrutura": 1.0,
+    "RQ_media": 5.0,
+    "RQ_base": 1,
+    "Planning_Length": 3.0,
+    "Planning_Length_gabarito": 3.0,
+    "Falhas": 0
+  },
+  "HALLUCINATED_NODE_LABEL": {
+    "n": 1,
+    "Correcao_validada": 1.0,
+    "EM_estrutura": 0.0,
+    "RQ_media": 5.0,
+    "RQ_base": 1,
+    "Planning_Length": 1.0,
+    "Planning_Length_gabarito": 2.0,
+    "Falhas": 0
+  },
+  "INVALID_PROPERTY_NAME": {
+    "n": 1,
+    "Correcao_validada": 1.0,
+    "EM_estrutura": 0.0,
+    "RQ_media": 1.0,
+    "RQ_base": 1,
+    "Planning_Length": 2.0,
+    "Planning_Length_gabarito": 1.0,
+    "Falhas": 0
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "Geral": {
+    "n": 3,
+    "Task_Completion": 0.0,
+    "Tipo_correto": 0.0,
+    "Tipo_e_modificadores": 0.0,
+    "Colunas_completas": 0.0,
+    "Passos_medios": null,
+    "Na_primeira_tentativa": 0,
+    "Latencia_media_s": 5.05,
+    "Latencia_p95_s": 2.22
+  },
+  "Falhas": [
+    {
+      "id": "TC_01",
+      "esperado": "Gráfico de Barras (bar chart)",
+      "tracos": "",
+      "colunas_ausentes": "municipio, total_acidentes",
+      "erro": "(unicode error) 'unicodeescape' codec can't decode bytes in position 2-3: truncated \\UXXXXXXXX escape (<string>, line 4)"
+    },
+    {
+      "id": "TC_02",
+      "esperado": "Gráfico de Pizza ou Rosca (pie chart)",
+      "tracos": "",
+      "colunas_ausentes": "fase, quantidade",
+      "erro": "(unicode error) 'unicodeescape' codec can't decode bytes in position 2-3: truncated \\UXXXXXXXX escape (<string>, line 4)"
+    },
+    {
+      "id": "TC_03",
+      "esperado": "Gráfico de Linhas (line chart)",
+      "tracos": "",
+      "colunas_ausentes": "mes, vitimas_graves",
+      "erro": "(unicode error) 'unicodeescape' codec can't decode bytes in position 2-3: truncated \\UXXXXXXXX escape (<string>, line 4)"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+﻿id,pergunta,objetivo,CVR,SAR,DA,PSJS,linhas_geradas,linhas_gabarito,fora_do_esquema,consulta,erro
+REG-Q22,"Entre os sinistros em que o veículo 1 colidiu na traseira do veículo 2, qual a proporção que ocorreu sob chuva?",DISTRIBUTION,True,True,False,0.0,1,1,[],"MATCH (s:Sinistro)-[:POSSUI_EVENTO]->(e:Evento), (s)-[:TEVE_CONDICAO]->(cm:CondicaoMeteorologica)
+WHERE toLower(toString(e.descricao)) = toLower(toString($evento_descricao))
+WITH DISTINCT s, cm
+WITH count(DISTINCT s) AS total_sinistros_evento,
+     count(DISTINCT CASE WHEN toLower(toString(cm.tipo)) = toLower(toString($condicaometeorologica_tipo)) THEN s END) AS sinistros_sob_chuva
+RETURN toFloat(sinistros_sob_chuva) / toFloat(total_sinistros_evento) AS proporcao",
+REG-Q31,Qual a proporção de sinistros com causa concorrente de ingestão de álcool pelo condutor que ocorreram na madrugada?,DISTRIBUTION,True,True,False,0.0,1,1,[],"MATCH (s:Sinistro)-[:TEM_CAUSA_CONCORRENTE]->(cc:CausaConcorrente), (s)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia)
+WITH count(DISTINCT s) AS total_sinistros,
+     count(DISTINCT CASE
+       WHEN toLower(toString(cc.descricao)) = toLower(toString($causaconcorrente_descricao))
+        AND toLower(toString(pd.periodo)) = toLower(toString($periododia_periodo))
+       THEN s
+     END) AS sinistros_filtrados
+RETURN toFloat(sinistros_filtrados) / total_sinistros AS proporcao",
+REG-Q67,Quantos sinistros com a presença do IML ou DML foram registrados?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:RECEBEU_APOIO]->(a:ApoioOutrosOrgaos)
+WHERE toLower(toString(a.tipo_orgao)) = toLower(toString($apoiooutrosorgaos_tipo_orgao))
+RETURN count(DISTINCT s) AS total_sinistros",
+REG-Q92-volume,Qual é o volume total de veículos por dia em Palhoça durante janeiro de 2023?,TREND,True,True,True,1.0,29,29,[],"MATCH (lv:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia), (lv)-[:REGISTRADA_POR]->(s:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)-[:PERTENCE_A]->(m:Municipio)
+WHERE toLower(toString(m.nome)) = toLower(toString($municipio_nome))
+  AND d.data.year = toInteger($ano)
+  AND d.data.month = toInteger($mes)
+WITH d.data AS data, sum(lv.volume) AS volume_total
+RETURN data, volume_total
+ORDER BY data",

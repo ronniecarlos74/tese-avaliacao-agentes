@@ -1,0 +1,12 @@
+{
+    "Total_Queries": 100,
+    "Total_Filters": 0,
+    "Context_Recall": 0.0,
+    "MRR": 0.0,
+    "NDCG@5": 0.0,
+    "Hit@1": 0,
+    "Hit@3": 0,
+    "Hit@5": 0,
+    "Context_Relevance": 0.0,
+    "Avg_Latency_Sec": 0.0
+}

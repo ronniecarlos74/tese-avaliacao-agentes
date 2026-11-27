@@ -1,0 +1,52 @@
+{
+    "Total_Queries": 100,
+    "Hit@1": 0.86,
+    "Hit@5": 0.86,
+    "MRR": 0.888,
+    "NDCG@5": 0.888,
+    "Context_Recall": 0.888,
+    "Schema_Hallucination_Rate": 0.15,
+    "Pipeline_Errors": 0,
+    "Strata": {
+        "1. Consultas Diretas": {
+            "Total_Queries": 30,
+            "Hit@1": 0.9333333333333333,
+            "Hit@5": 0.9333333333333333,
+            "MRR": 0.9333333333333333,
+            "NDCG@5": 0.9333333333333333,
+            "Context_Recall": 0.9333333333333333,
+            "Schema_Hallucination_Rate": 0.0,
+            "Pipeline_Errors": 0
+        },
+        "2. Específicas / Topônimos": {
+            "Total_Queries": 30,
+            "Hit@1": 0.8333333333333334,
+            "Hit@5": 0.8333333333333334,
+            "MRR": 0.9000000000000001,
+            "NDCG@5": 0.9000000000000001,
+            "Context_Recall": 0.9000000000000001,
+            "Schema_Hallucination_Rate": 0.0,
+            "Pipeline_Errors": 0
+        },
+        "3. Multi-Critério": {
+            "Total_Queries": 20,
+            "Hit@1": 0.95,
+            "Hit@5": 0.95,
+            "MRR": 0.99,
+            "NDCG@5": 0.99,
+            "Context_Recall": 0.99,
+            "Schema_Hallucination_Rate": 0.05,
+            "Pipeline_Errors": 0
+        },
+        "4. Casos Limite / Adversariais": {
+            "Total_Queries": 20,
+            "Hit@1": 0.7,
+            "Hit@5": 0.7,
+            "MRR": 0.7,
+            "NDCG@5": 0.7,
+            "Context_Recall": 0.7,
+            "Schema_Hallucination_Rate": 0.7,
+            "Pipeline_Errors": 0
+        }
+    }
+}

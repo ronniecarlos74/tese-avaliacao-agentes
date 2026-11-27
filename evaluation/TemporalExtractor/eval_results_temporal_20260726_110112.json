@@ -1,0 +1,148 @@
+{
+  "metadata": {
+    "agent": "TemporalConstraintExtractor",
+    "metrics": {
+      "ExactMatch": 90.0,
+      "SlotAccuracy": 95.0
+    }
+  },
+  "logs": [
+    {
+      "id": "GS_TEM_001",
+      "query": "Quantos sinistros com vítimas fatais ocorreram na BR-101 em 2023?",
+      "expected": {
+        "ano": 2023
+      },
+      "extracted": {
+        "ano": 2023
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 1.87
+    },
+    {
+      "id": "GS_TEM_002",
+      "query": "Houve atropelamentos de pedestres em Joinville no mês de julho de 2022?",
+      "expected": {
+        "ano": 2022,
+        "mes": 7
+      },
+      "extracted": {
+        "ano": 2022,
+        "mes": 7
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.15
+    },
+    {
+      "id": "GS_TEM_003",
+      "query": "Compare a severidade dos acidentes registrados entre 01/01/2023 e 31/01/2023.",
+      "expected": {
+        "data_inicio": "2023-01-01",
+        "data_fim": "2023-01-31"
+      },
+      "extracted": {
+        "data_inicio": "2023-01-01",
+        "data_fim": "2023-01-31"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.2
+    },
+    {
+      "id": "GS_TEM_004",
+      "query": "Quais são as rodovias federais mais perigosas de Santa Catarina?",
+      "expected": {},
+      "extracted": {},
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.07
+    },
+    {
+      "id": "GS_TEM_005",
+      "query": "Qual é o balanço geral de acidentes com caminhões no primeiro semestre de 2023?",
+      "expected": {
+        "ano": 2023,
+        "semestre": 1
+      },
+      "extracted": {
+        "ano": 2023,
+        "semestre": 1
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.18
+    },
+    {
+      "id": "GS_TEM_006",
+      "query": "Análise de sinistros envolvendo motocicletas durante o outono de 2022 na BR-280.",
+      "expected": {
+        "ano": 2022,
+        "estacao": "outono"
+      },
+      "extracted": {
+        "ano": 2022,
+        "estacao": "outono"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.19
+    },
+    {
+      "id": "GS_TEM_007",
+      "query": "Liste os acidentes com derramamento de carga perigosa no último trimestre de 2023.",
+      "expected": {
+        "ano": 2023,
+        "trimestre": 4
+      },
+      "extracted": {
+        "ano": 2023,
+        "trimestre": 4
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.15
+    },
+    {
+      "id": "GS_TEM_008",
+      "query": "Quais ocorrências foram atendidas pela PRF no dia 25 de dezembro de 2023?",
+      "expected": {
+        "ano": 2023,
+        "mes": 12,
+        "dia": 25,
+        "data_exacta": "2023-12-25"
+      },
+      "extracted": {
+        "ano": 2023,
+        "mes": 12,
+        "dia": 25,
+        "data_exacta": "2023-12-25"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.16
+    },
+    {
+      "id": "GS_TEM_009",
+      "query": "Como se distribui a acidentalidade nos fins de semana de janeiro de 2023 na BR-470?",
+      "expected": {
+        "ano": 2023,
+        "mes": 1,
+        "periodo_especial": "fim_de_semana"
+      },
+      "extracted": {
+        "ano": 2023,
+        "mes": 1
+      },
+      "status": "MISMATCH",
+      "latency_ms": 0.19
+    },
+    {
+      "id": "GS_TEM_010",
+      "query": "Ocorreram colisões frontais no trecho de Indaial entre 15 de maio e 20 de junho de 2022?",
+      "expected": {
+        "data_inicio": "2022-05-15",
+        "data_fim": "2022-06-20"
+      },
+      "extracted": {
+        "data_inicio": "2022-05-15",
+        "data_fim": "2022-06-20"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.48
+    }
+  ]
+}

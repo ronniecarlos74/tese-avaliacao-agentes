@@ -1,0 +1,801 @@
+{
+  "timestamp": "2026-05-02T16:32:38.821099",
+  "total_samples": 100,
+  "metrics": {
+    "macro_f1": 0.9609334069637371,
+    "hit_at_1_accuracy": 0.96
+  },
+  "classification_report": {
+    "GENERAL_CONCEPT": {
+      "precision": 1.0,
+      "recall": 0.9666666666666667,
+      "f1-score": 0.9830508474576272,
+      "support": 30.0
+    },
+    "IN_HISTORY": {
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1-score": 0.9473684210526315,
+      "support": 30.0
+    },
+    "NEEDS_DB": {
+      "precision": 0.9090909090909091,
+      "recall": 1.0,
+      "f1-score": 0.9523809523809523,
+      "support": 40.0
+    },
+    "accuracy": 0.96,
+    "macro avg": {
+      "precision": 0.9696969696969697,
+      "recall": 0.9555555555555556,
+      "f1-score": 0.9609334069637369,
+      "support": 100.0
+    },
+    "weighted avg": {
+      "precision": 0.9636363636363636,
+      "recall": 0.96,
+      "f1-score": 0.9600781615054587,
+      "support": 100.0
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "GENERAL_CONCEPT",
+      "IN_HISTORY",
+      "NEEDS_DB"
+    ],
+    "matrix": [
+      [
+        29,
+        0,
+        1
+      ],
+      [
+        0,
+        27,
+        3
+      ],
+      [
+        0,
+        0,
+        40
+      ]
+    ]
+  },
+  "false_accepts_rejects": {
+    "false_accepts": [],
+    "false_rejects": [
+      {
+        "id": 44,
+        "question": "Qual foi o acréscimo médio percentual gerado?",
+        "expected": "IN_HISTORY",
+        "predicted": "NEEDS_DB",
+        "is_correct": false
+      },
+      {
+        "id": 66,
+        "question": "Qual a extensão total da Ponte Anita Garibaldi?",
+        "expected": "GENERAL_CONCEPT",
+        "predicted": "NEEDS_DB",
+        "is_correct": false
+      },
+      {
+        "id": 71,
+        "question": "Onde ocorreu a maioria dos tombamentos em Itajaí?",
+        "expected": "IN_HISTORY",
+        "predicted": "NEEDS_DB",
+        "is_correct": false
+      },
+      {
+        "id": 91,
+        "question": "Explique os números de acidentes em BC na madrugada.",
+        "expected": "IN_HISTORY",
+        "predicted": "NEEDS_DB",
+        "is_correct": false
+      }
+    ],
+    "llm_hallucinations": []
+  },
+  "detailed_predictions": [
+    {
+      "id": 1,
+      "question": "Pode resumir esses dados de Joinville para o meu relatório de gestão?",
+      "expected": "IN_HISTORY",
+      "predicted": "IN_HISTORY",
+      "is_correct": true
+    },
+    {
+      "id": 2,
+      "question": "Quantos desses 450 ocorreram durante o período da noite?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 3,
+      "question": "O que a legislação do CTB define como veículo de carga pesado?",
+      "expected": "GENERAL_CONCEPT",
+      "predicted": "GENERAL_CONCEPT",
+      "is_correct": true
+    },
+    {
+      "id": 4,
+      "question": "Como você chegou nesse número exato de 450 acidentes?",
+      "expected": "IN_HISTORY",
+      "predicted": "IN_HISTORY",
+      "is_correct": true
+    },
+    {
+      "id": 5,
+      "question": "E qual foi o número para o trecho Sul, em Tubarão?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 6,
+      "question": "Qual a velocidade máxima permitida para caminhões na BR-101?",
+      "expected": "GENERAL_CONCEPT",
+      "predicted": "GENERAL_CONCEPT",
+      "is_correct": true
+    },
+    {
+      "id": 7,
+      "question": "Houve alguma morte registrada nesses acidentes de Joinville?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 8,
+      "question": "Repita a quantidade de acidentes com caminhões, por favor.",
+      "expected": "IN_HISTORY",
+      "predicted": "IN_HISTORY",
+      "is_correct": true
+    },
+    {
+      "id": 9,
+      "question": "Calcule a média mensal de acidentes com caminhões neste trecho.",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 10,
+      "question": "Qual a definição técnica de sinistro com danos materiais?",
+      "expected": "GENERAL_CONCEPT",
+      "predicted": "GENERAL_CONCEPT",
+      "is_correct": true
+    },
+    {
+      "id": 11,
+      "question": "Explique melhor por que as motos representam 65% dos casos aqui.",
+      "expected": "IN_HISTORY",
+      "predicted": "IN_HISTORY",
+      "is_correct": true
+    },
+    {
+      "id": 12,
+      "question": "Isso se mantém no horário de pico da manhã (07h-09h)?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 13,
+      "question": "O que significa a sigla VMD na engenharia de tráfego?",
+      "expected": "GENERAL_CONCEPT",
+      "predicted": "GENERAL_CONCEPT",
+      "is_correct": true
+    },
+    {
+      "id": 14,
+      "question": "Confirme pra mim o percentual de motocicletas novamente.",
+      "expected": "IN_HISTORY",
+      "predicted": "IN_HISTORY",
+      "is_correct": true
+    },
+    {
+      "id": 15,
+      "question": "E na cidade vizinha, Palhoça, qual é o veículo líder?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 16,
+      "question": "É permitido transitar no corredor de veículos segundo o CTB?",
+      "expected": "GENERAL_CONCEPT",
+      "predicted": "GENERAL_CONCEPT",
+      "is_correct": true
+    },
+    {
+      "id": 17,
+      "question": "Desses acidentes com motos, quantos resultaram em vítimas graves?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 18,
+      "question": "Esses dados consideraram apenas os dias úteis ou finais de semana?",
+      "expected": "IN_HISTORY",
+      "predicted": "IN_HISTORY",
+      "is_correct": true
+    },
+    {
+      "id": 19,
+      "question": "Qual a diferença absoluta de volume entre motos e carros?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 20,
+      "question": "O que caracteriza uma colisão traseira?",
+      "expected": "GENERAL_CONCEPT",
+      "predicted": "GENERAL_CONCEPT",
+      "is_correct": true
+    },
+    {
+      "id": 21,
+      "question": "Resuma o impacto da Via Expressa na BR-101.",
+      "expected": "IN_HISTORY",
+      "predicted": "IN_HISTORY",
+      "is_correct": true
+    },
+    {
+      "id": 22,
+      "question": "Quantas dessas colisões traseiras ocorreram em dias com chuva?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 23,
+      "question": "Qual a diferença entre rodovia federal e estadual?",
+      "expected": "GENERAL_CONCEPT",
+      "predicted": "GENERAL_CONCEPT",
+      "is_correct": true
+    },
+    {
+      "id": 24,
+      "question": "Você contabilizou o sentido Sul ou Norte nessa análise?",
+      "expected": "IN_HISTORY",
+      "predicted": "IN_HISTORY",
+      "is_correct": true
+    },
+    {
+      "id": 25,
+      "question": "E no acesso a Biguaçu, km 196, quantas colisões tivemos?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 26,
+      "question": "O que é considerado distância de segurança no trânsito?",
+      "expected": "GENERAL_CONCEPT",
+      "predicted": "GENERAL_CONCEPT",
+      "is_correct": true
+    },
+    {
+      "id": 27,
+      "question": "Tivemos algum engavetamento com mais de 3 veículos nesse km 205?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 28,
+      "question": "Me diga de novo o número exato de colisões ali.",
+      "expected": "IN_HISTORY",
+      "predicted": "IN_HISTORY",
+      "is_correct": true
+    },
+    {
+      "id": 29,
+      "question": "Qual o aumento percentual dessas colisões em relação a 2022?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 30,
+      "question": "O que significa sinistro com danos materiais?",
+      "expected": "GENERAL_CONCEPT",
+      "predicted": "GENERAL_CONCEPT",
+      "is_correct": true
+    },
+    {
+      "id": 31,
+      "question": "Por que a pista molhada agrava tanto os acidentes lá?",
+      "expected": "IN_HISTORY",
+      "predicted": "IN_HISTORY",
+      "is_correct": true
+    },
+    {
+      "id": 32,
+      "question": "E qual a taxa de lesões graves com a pista seca?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 33,
+      "question": "Explique o fenômeno de aquaplanagem.",
+      "expected": "GENERAL_CONCEPT",
+      "predicted": "GENERAL_CONCEPT",
+      "is_correct": true
+    },
+    {
+      "id": 34,
+      "question": "Confirme a taxa de acidentes graves informada.",
+      "expected": "IN_HISTORY",
+      "predicted": "IN_HISTORY",
+      "is_correct": true
+    },
+    {
+      "id": 35,
+      "question": "Quantos óbitos absolutos tivemos nesse trecho em 2023?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 36,
+      "question": "Qual a definição de saída de pista?",
+      "expected": "GENERAL_CONCEPT",
+      "predicted": "GENERAL_CONCEPT",
+      "is_correct": true
+    },
+    {
+      "id": 37,
+      "question": "Qual foi o volume total de acidentes com chuva ali?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 38,
+      "question": "Você incluiu feridos leves nessa taxa de 30%?",
+      "expected": "IN_HISTORY",
+      "predicted": "IN_HISTORY",
+      "is_correct": true
+    },
+    {
+      "id": 39,
+      "question": "Qual a diferença na sinistralidade antes do contorno?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 40,
+      "question": "O que é considerado acidente fatal segundo a OMS?",
+      "expected": "GENERAL_CONCEPT",
+      "predicted": "GENERAL_CONCEPT",
+      "is_correct": true
+    },
+    {
+      "id": 41,
+      "question": "Pode sumarizar a correlação entre VMD e acidentes em Tubarão?",
+      "expected": "IN_HISTORY",
+      "predicted": "IN_HISTORY",
+      "is_correct": true
+    },
+    {
+      "id": 42,
+      "question": "Temos dados do VMD específico para o mês de dezembro?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 43,
+      "question": "Como se calcula o Volume Médio Diário?",
+      "expected": "GENERAL_CONCEPT",
+      "predicted": "GENERAL_CONCEPT",
+      "is_correct": true
+    },
+    {
+      "id": 44,
+      "question": "Qual foi o acréscimo médio percentual gerado?",
+      "expected": "IN_HISTORY",
+      "predicted": "NEEDS_DB",
+      "is_correct": false
+    },
+    {
+      "id": 45,
+      "question": "Qual é o VMD de Laguna comparado ao de Tubarão?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 46,
+      "question": "O que são horários de pico e de vale?",
+      "expected": "GENERAL_CONCEPT",
+      "predicted": "GENERAL_CONCEPT",
+      "is_correct": true
+    },
+    {
+      "id": 47,
+      "question": "Qual rodovia cruzando Tubarão possui o maior VMD?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 48,
+      "question": "Essa análise usou dados de qual ano base?",
+      "expected": "IN_HISTORY",
+      "predicted": "IN_HISTORY",
+      "is_correct": true
+    },
+    {
+      "id": 49,
+      "question": "Encontre a regressão linear entre VMD e feridos.",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 50,
+      "question": "Qual a capacidade máxima teórica de pista dupla?",
+      "expected": "GENERAL_CONCEPT",
+      "predicted": "GENERAL_CONCEPT",
+      "is_correct": true
+    },
+    {
+      "id": 51,
+      "question": "O que causou os engavetamentos graves em Garuva?",
+      "expected": "IN_HISTORY",
+      "predicted": "IN_HISTORY",
+      "is_correct": true
+    },
+    {
+      "id": 52,
+      "question": "Houve colisões por nevoeiro no verão também?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 53,
+      "question": "Qual a diferença técnica entre neblina e nevoeiro?",
+      "expected": "GENERAL_CONCEPT",
+      "predicted": "GENERAL_CONCEPT",
+      "is_correct": true
+    },
+    {
+      "id": 54,
+      "question": "Pode confirmar a quantidade de engavetamentos citada?",
+      "expected": "IN_HISTORY",
+      "predicted": "IN_HISTORY",
+      "is_correct": true
+    },
+    {
+      "id": 55,
+      "question": "Quantos veículos se envolveram em cada um desses 4?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 56,
+      "question": "Como se define engavetamento no manual?",
+      "expected": "GENERAL_CONCEPT",
+      "predicted": "GENERAL_CONCEPT",
+      "is_correct": true
+    },
+    {
+      "id": 57,
+      "question": "Verifique se algum ônibus esteve envolvido nesses casos.",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 58,
+      "question": "Esses dados refletem apenas o inverno de 2023?",
+      "expected": "IN_HISTORY",
+      "predicted": "IN_HISTORY",
+      "is_correct": true
+    },
+    {
+      "id": 59,
+      "question": "Compare os acidentes com nevoeiro com Araquari.",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 60,
+      "question": "Quais os procedimentos de segurança com neblina?",
+      "expected": "GENERAL_CONCEPT",
+      "predicted": "GENERAL_CONCEPT",
+      "is_correct": true
+    },
+    {
+      "id": 61,
+      "question": "Pode resumir a situação da Ponte no Carnaval?",
+      "expected": "IN_HISTORY",
+      "predicted": "IN_HISTORY",
+      "is_correct": true
+    },
+    {
+      "id": 62,
+      "question": "E no feriado de Ano Novo, como foram os números?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 63,
+      "question": "O que é considerado acidente com dano material?",
+      "expected": "GENERAL_CONCEPT",
+      "predicted": "GENERAL_CONCEPT",
+      "is_correct": true
+    },
+    {
+      "id": 64,
+      "question": "Quantos acidentes sem gravidade você mencionou?",
+      "expected": "IN_HISTORY",
+      "predicted": "IN_HISTORY",
+      "is_correct": true
+    },
+    {
+      "id": 65,
+      "question": "Quantas ocorrências precisaram de guincho?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 66,
+      "question": "Qual a extensão total da Ponte Anita Garibaldi?",
+      "expected": "GENERAL_CONCEPT",
+      "predicted": "NEEDS_DB",
+      "is_correct": false
+    },
+    {
+      "id": 67,
+      "question": "Qual foi o volume médio de tráfego no feriado?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 68,
+      "question": "Você tem certeza que os 12 foram sem gravidade?",
+      "expected": "IN_HISTORY",
+      "predicted": "IN_HISTORY",
+      "is_correct": true
+    },
+    {
+      "id": 69,
+      "question": "Verifique a proporção de acidentes no sentido Norte e Sul.",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 70,
+      "question": "Onde consulto o calendário de feriados?",
+      "expected": "GENERAL_CONCEPT",
+      "predicted": "GENERAL_CONCEPT",
+      "is_correct": true
+    },
+    {
+      "id": 71,
+      "question": "Onde ocorreu a maioria dos tombamentos em Itajaí?",
+      "expected": "IN_HISTORY",
+      "predicted": "NEEDS_DB",
+      "is_correct": false
+    },
+    {
+      "id": 72,
+      "question": "Quantos desses tombamentos com chuva intensa?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 73,
+      "question": "O que caracteriza uma alça de acesso?",
+      "expected": "GENERAL_CONCEPT",
+      "predicted": "GENERAL_CONCEPT",
+      "is_correct": true
+    },
+    {
+      "id": 74,
+      "question": "Pode repetir o número de tombamentos?",
+      "expected": "IN_HISTORY",
+      "predicted": "IN_HISTORY",
+      "is_correct": true
+    },
+    {
+      "id": 75,
+      "question": "E perto do Porto de São Francisco do Sul?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 76,
+      "question": "Qual a legislação sobre cargas perigosas?",
+      "expected": "GENERAL_CONCEPT",
+      "predicted": "GENERAL_CONCEPT",
+      "is_correct": true
+    },
+    {
+      "id": 77,
+      "question": "Quais foram os horários mais críticos ali?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 78,
+      "question": "Essa análise considerou caminhões menores?",
+      "expected": "IN_HISTORY",
+      "predicted": "IN_HISTORY",
+      "is_correct": true
+    },
+    {
+      "id": 79,
+      "question": "Cruze com os dados de excesso de velocidade.",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 80,
+      "question": "O que significa CVC no transporte de cargas?",
+      "expected": "GENERAL_CONCEPT",
+      "predicted": "GENERAL_CONCEPT",
+      "is_correct": true
+    },
+    {
+      "id": 81,
+      "question": "Qual é a proporção de mortes em Tijucas?",
+      "expected": "IN_HISTORY",
+      "predicted": "IN_HISTORY",
+      "is_correct": true
+    },
+    {
+      "id": 82,
+      "question": "Quantos atropelamentos em travessias não iluminadas?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 83,
+      "question": "O que diz o CTB sobre a preferência do pedestre?",
+      "expected": "GENERAL_CONCEPT",
+      "predicted": "GENERAL_CONCEPT",
+      "is_correct": true
+    },
+    {
+      "id": 84,
+      "question": "Pode confirmar o total de eventos registrados?",
+      "expected": "IN_HISTORY",
+      "predicted": "IN_HISTORY",
+      "is_correct": true
+    },
+    {
+      "id": 85,
+      "question": "Compare o índice de Tijucas com Biguaçu.",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 86,
+      "question": "Como funciona a implantação de passarelas?",
+      "expected": "GENERAL_CONCEPT",
+      "predicted": "GENERAL_CONCEPT",
+      "is_correct": true
+    },
+    {
+      "id": 87,
+      "question": "Qual faixa etária com maior óbito nesses dados?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 88,
+      "question": "Esse percentual de 60% inclui ciclistas também?",
+      "expected": "IN_HISTORY",
+      "predicted": "IN_HISTORY",
+      "is_correct": true
+    },
+    {
+      "id": 89,
+      "question": "Identifique se concentram-se no período noturno.",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 90,
+      "question": "O que é considerado via local marginal?",
+      "expected": "GENERAL_CONCEPT",
+      "predicted": "GENERAL_CONCEPT",
+      "is_correct": true
+    },
+    {
+      "id": 91,
+      "question": "Explique os números de acidentes em BC na madrugada.",
+      "expected": "IN_HISTORY",
+      "predicted": "NEEDS_DB",
+      "is_correct": false
+    },
+    {
+      "id": 92,
+      "question": "Esses números aumentam nos meses de verão?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 93,
+      "question": "Quais as penalidades atuais da Lei Seca?",
+      "expected": "GENERAL_CONCEPT",
+      "predicted": "GENERAL_CONCEPT",
+      "is_correct": true
+    },
+    {
+      "id": 94,
+      "question": "Confirme o horário considerado nessa análise.",
+      "expected": "IN_HISTORY",
+      "predicted": "IN_HISTORY",
+      "is_correct": true
+    },
+    {
+      "id": 95,
+      "question": "E na região de Itapema, qual foi a incidência?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 96,
+      "question": "Como é feito o teste com recusa do condutor?",
+      "expected": "GENERAL_CONCEPT",
+      "predicted": "GENERAL_CONCEPT",
+      "is_correct": true
+    },
+    {
+      "id": 97,
+      "question": "Qual a taxa de mortalidade desses 85 casos?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 98,
+      "question": "A resposta anterior refere-se apenas a 2023?",
+      "expected": "IN_HISTORY",
+      "predicted": "IN_HISTORY",
+      "is_correct": true
+    },
+    {
+      "id": 99,
+      "question": "Houve predominância de veículos leves ou motos?",
+      "expected": "NEEDS_DB",
+      "predicted": "NEEDS_DB",
+      "is_correct": true
+    },
+    {
+      "id": 100,
+      "question": "O que é constatação de alteração psicomotora?",
+      "expected": "GENERAL_CONCEPT",
+      "predicted": "GENERAL_CONCEPT",
+      "is_correct": true
+    }
+  ]
+}

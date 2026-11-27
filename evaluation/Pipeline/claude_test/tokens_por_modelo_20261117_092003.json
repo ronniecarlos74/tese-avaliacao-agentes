@@ -1,0 +1,17 @@
+{
+  "claude-sonnet-5-5": {
+    "calls": 445,
+    "input": 770235,
+    "output": 105336
+  },
+  "claude-opus-5-5": {
+    "calls": 443,
+    "input": 5798884,
+    "output": 152290
+  },
+  "qwen/qwen3.8-27b": {
+    "calls": 200,
+    "input": 333350,
+    "output": 20447
+  }
+}

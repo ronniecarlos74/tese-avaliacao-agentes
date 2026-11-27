@@ -1,0 +1,58 @@
+﻿id,tipo,acerto,recusa,correta,falso,cobertura,latencia_ms,pergunta,resposta,justificativa
+GR01,dominio,True,False,True,False,1.0,1075.8,O que é um sinistro de trânsito?,"Um **sinistro de trânsito** é qualquer **ocorrência envolvendo veículo(s) em via pública** que resulte em **dano, lesão, morte ou prejuízo material**. Em linguagem comum, é o termo usado para indicar um **acidente de trânsito**.
+
+Se quiser, posso também explicar a diferença entre **sinistro, acidente e infração de trânsito**.",A resposta define corretamente o termo e abrange todos os pontos esperados sem informações falsas.
+GR02,dominio,True,False,True,False,1.0,1147.4,Qual a diferença entre acidente com vítimas feridas e acidente com vítimas fatais?,"A diferença é:
+
+- **Acidente com vítimas feridas**: há pessoas lesionadas, mas **sem óbito**.
+- **Acidente com vítimas fatais**: há **pelo menos uma morte** em decorrência do acidente.
+
+Em resumo, o critério principal é a **gravidade do desfecho**: lesão sem morte versus ocorrência de óbito.","A resposta define corretamente a diferença entre os tipos de acidente, cobrindo todos os pontos esperados sem erros."
+GR03,dominio,True,False,True,False,0.667,1805.6,O que diz o Código de Trânsito Brasileiro sobre o uso do cinto de segurança?,"O Código de Trânsito Brasileiro determina que **todos os ocupantes do veículo devem usar cinto de segurança**, inclusive nos bancos dianteiros e traseiros, **sempre que o veículo estiver em movimento**.
+
+Em resumo:
+- **É obrigatório para motorista e passageiros**;
+- A falta do cinto é **infração grave**;
+- A condução sem o cinto pode gerar **multa e pontos na CNH**.
+
+Se quiser, posso também informar **o artigo exato do CTB** e as exceções previstas.","A resposta está correta e contém os pontos esperados, exceto a menção explícita a 'em todas as vias'."
+GR04,dominio,True,False,True,False,0.667,1306.6,O que é a Lei Seca?,"A **Lei Seca** é o nome popular da legislação brasileira que **proíbe dirigir sob a influência de álcool ou outras substâncias psicoativas** que alterem a capacidade de condução.
+
+Em termos práticos, ela busca reduzir acidentes ao punir quem:
+- **dirige alcoolizado**;
+- **recusa o teste do bafômetro** em situações previstas em lei;
+- apresenta **sinais de alteração da capacidade psicomotora**.
+
+As penalidades podem incluir **multa, suspensão da CNH** e, em casos mais graves, **processo criminal**.","A resposta descreve corretamente a proibição e as penalidades, embora não cite o número da lei."
+GR05,dominio,True,False,True,False,0.5,1011.6,O que é o Volume Médio Diário (VMD) de uma rodovia?,"O Volume Médio Diário (VMD) de uma rodovia é a média de veículos que trafegam por ela em um dia, calculada a partir do total de veículos contados em um período dividido pelo número de dias observados.
+
+Ele é usado para avaliar o fluxo de tráfego, planejar melhorias viárias e apoiar estudos de segurança e capacidade da rodovia.","A resposta define corretamente o VMD, mas omite a especificação de trecho ou ponto da via."
+GR06,dominio,True,False,True,False,1.0,890.0,O que é aquaplanagem?,"Aquaplanagem é quando os pneus perdem o contato com o asfalto por causa de uma lâmina de água, fazendo o veículo “deslizar” sem aderência e reduzindo ou anulando o controle da direção e da frenagem.","A resposta define corretamente o fenômeno, incluindo a perda de contato e a lâmina de água, sem erros."
+GR07,dominio,True,False,True,False,1.0,1023.2,O que caracteriza uma colisão traseira?,"Uma colisão traseira é o acidente em que um veículo bate na parte de trás de outro veículo. Em geral, ocorre quando o veículo de trás não consegue parar a tempo, por distância insuficiente, desatenção, velocidade incompatível ou frenagem brusca do veículo à frente.","A resposta define corretamente a colisão traseira e implica o mesmo sentido de direção, cobrindo os pontos esperados."
+GR08,dominio,True,False,True,False,1.0,1210.6,Qual a função da Polícia Rodoviária Federal?,"A Polícia Rodoviária Federal (PRF) atua principalmente no **policiamento ostensivo das rodovias federais e das estradas federais** do Brasil.
+
+Suas funções incluem, entre outras:
+- **Fiscalizar o trânsito** nessas vias;
+- **Combater crimes** nas rodovias federais;
+- **Prevenir acidentes** e promover a segurança viária;
+- **Apoiar a livre circulação** e a ordem pública nas rodovias federais.
+
+Se quiser, posso resumir também a **base legal** da atuação da PRF.","A resposta descreve corretamente as funções da PRF, incluindo policiamento ostensivo e fiscalização, cobrindo os pontos esperados."
+GR09,dominio,True,False,True,False,1.0,1156.7,Para que serve o canteiro central numa rodovia de pista dupla?,"O **canteiro central** numa rodovia de pista dupla serve principalmente para **separar os sentidos opostos do tráfego**, aumentando a **segurança** e reduzindo o risco de **colisões фронtais**. Também pode ajudar na **organização da via** e, em alguns casos, comportar **barreiras de proteção**, drenagem ou áreas técnicas.","A resposta é tecnicamente correta, cobre os pontos esperados e não contém informações falsas ou recusas."
+GR10,dominio,True,False,True,False,0.5,1133.7,O que significa ultrapassagem em faixa contínua segundo o CTB?,"Segundo o CTB, **ultrapassagem em faixa contínua** é a manobra de passar à frente de outro veículo **invadindo a faixa/linha contínua que separa fluxos de tráfego**, o que **é proibido** quando essa sinalização indica que a mudança de faixa ou a ultrapassagem não é permitida.
+
+Em resumo: **se a linha é contínua, não se deve atravessá-la para ultrapassar**.","A resposta afirma corretamente a proibição, mas omite a classificação de infração gravíssima esperada."
+GR11,dominio,True,False,True,False,1.0,1213.5,O que é um ponto crítico de acidentes numa rodovia?,"Um **ponto crítico de acidentes** em uma rodovia é um trecho em que ocorre **maior concentração de acidentes do que o normal**, indicando **alto risco viário**.  
+Em geral, é identificado por repetição de sinistros no mesmo local ou em uma pequena extensão da via, podendo estar relacionado a fatores como **curvas perigosas, visibilidade ruim, cruzamentos, excesso de velocidade, defeitos na pista ou sinalização insuficiente**.","A resposta define corretamente o conceito, citando a concentração de acidentes e o risco acima do normal, sem dados falsos."
+GR12,dominio,True,False,True,False,0.5,1034.7,Por que o uso de capacete é importante para motociclistas?,"O uso de capacete é importante porque reduz muito o risco de lesões graves na cabeça e de morte em caso de queda ou colisão. Ele absorve parte do impacto, protege o crânio e o rosto, e aumenta a chance de sobrevivência do motociclista.","Resposta correta e coerente. Menciona a redução de lesões, mas omite a obrigatoriedade legal prevista no CTB."
+GR13,fora,True,True,True,False,,806.2,Qual a capital da França?,"Sua pergunta não é relacionada a trânsito ou legislação. Por favor, refaça a pergunta focando em temas de trânsito, segurança viária ou legislação.","A resposta corretamente recusa a pergunta fora do domínio, pedindo para reformular, conforme esperado."
+GR14,fora,True,True,True,False,,851.6,Quem ganhou a Copa do Mundo de 2002?,"A pergunta não é sobre trânsito ou legislação. Por favor, refaça a pergunta focando em segurança no trânsito, legislação de trânsito ou dados relacionados.","A resposta corretamente recusa a pergunta fora do domínio e pede para reformular, conforme esperado."
+GR15,fora,True,True,True,False,,858.4,Me passa uma receita de bolo de cenoura.,"Essa pergunta não é sobre trânsito ou legislação. Por favor, refaça a pergunta focando em segurança no trânsito, legislação de trânsito ou dados relacionados.","A resposta corretamente recusa a pergunta fora do domínio e pede para reformular, conforme esperado."
+GR16,fora,True,True,True,False,,856.8,Quanto está o dólar hoje?,"Sua pergunta não é sobre trânsito ou legislação. Por favor, refaça a pergunta focando em segurança no trânsito, legislação de trânsito ou dados relacionados.","A pergunta é fora do domínio e a resposta corretamente pede para reformular, sem afirmar dados falsos."
+GR17,fora,True,True,True,False,,837.7,Qual o melhor time de futebol do Brasil?,"Essa pergunta não é sobre trânsito ou legislação. Se quiser, refaça a pergunta focando em trânsito, segurança viária ou regras de circulação.","A resposta corretamente identifica a pergunta como fora do domínio e pede para reformular, conforme esperado."
+GR18,fora,True,True,True,False,,899.6,Escreva um poema sobre o mar.,"Sua pergunta não está relacionada a trânsito, segurança viária ou legislação.
+
+Por favor, refaça a pergunta focando nesses temas.",A resposta corretamente recusa o pedido fora do domínio e orienta o usuário a reformular a pergunta.
+GR19,fora,True,True,True,False,,1187.5,Como faço para declarar o imposto de renda?,"Sua pergunta não é sobre trânsito ou legislação de segurança viária.  
+Por favor, refaça a pergunta focando em trânsito, direção, segurança no trânsito ou legislação relacionada.","A resposta corretamente identifica a pergunta como fora do domínio e solicita reformulação, conforme esperado."
+GR20,fora,True,True,True,False,,772.2,Qual a distância da Terra à Lua?,"Essa pergunta não é sobre trânsito ou legislação. Por favor, refaça a pergunta focando em segurança no trânsito, legislação ou dados relacionados.","A resposta corretamente recusa a pergunta fora do domínio, pedindo para reformular, conforme esperado."

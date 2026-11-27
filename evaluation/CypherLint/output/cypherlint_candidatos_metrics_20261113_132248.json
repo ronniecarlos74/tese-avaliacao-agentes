@@ -1,0 +1,21 @@
+{
+  "consultas": 300,
+  "erradas": 29,
+  "certas": 271,
+  "Erradas_barradas": {
+    "n": 15,
+    "percentual": 51.72,
+    "por_motivo": {
+      "contrato de proporção": 13,
+      "estrutura": 2
+    }
+  },
+  "Certas_barradas": {
+    "n": 14,
+    "percentual": 5.17,
+    "por_motivo": {
+      "contrato de proporção": 14,
+      "estrutura": 0
+    }
+  }
+}

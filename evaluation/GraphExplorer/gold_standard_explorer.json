@@ -1,0 +1,1012 @@
+[
+  {
+    "id": 1,
+    "concept": "municipio do acidente",
+    "expected_node": "Municipio",
+    "expected_property": "nome",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 2,
+    "concept": "uf do sinistro",
+    "expected_node": "UF",
+    "expected_property": "sigla",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: uf do sinistro -> Localizacao.uf"
+  },
+  {
+    "id": 3,
+    "concept": "estado",
+    "expected_node": "UF",
+    "expected_property": "sigla",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: estado -> Localizacao.uf"
+  },
+  {
+    "id": 4,
+    "concept": "cidade",
+    "expected_node": "Municipio",
+    "expected_property": "nome",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 5,
+    "concept": "data da ocorrência",
+    "expected_node": "Dia",
+    "expected_property": "data",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 6,
+    "concept": "ano do acidente",
+    "expected_node": "Dia",
+    "expected_property": "data",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 7,
+    "concept": "mês",
+    "expected_node": "Dia",
+    "expected_property": "data",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 8,
+    "concept": "idade da vítima",
+    "expected_node": "Pessoa",
+    "expected_property": "data_nascimento",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 9,
+    "concept": "sexo da pessoa",
+    "expected_node": "Pessoa",
+    "expected_property": "sexo",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 10,
+    "concept": "estado físico da vítima",
+    "expected_node": "Pessoa",
+    "expected_property": "estado_fisico",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 11,
+    "concept": "uso de cinto de segurança",
+    "expected_node": "Pessoa",
+    "expected_property": "uso_cinto",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 12,
+    "concept": "marca do veículo",
+    "expected_node": "Fabricante",
+    "expected_property": "nome",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: marca do veículo -> Veiculo.marca"
+  },
+  {
+    "id": 13,
+    "concept": "modelo do carro",
+    "expected_node": "Modelo",
+    "expected_property": "nome",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: modelo do carro -> Veiculo.modelo"
+  },
+  {
+    "id": 14,
+    "concept": "espécie do veículo",
+    "expected_node": "EspecieVeiculo",
+    "expected_property": "tipo",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: ano de fabricação -> Veiculo.ano_fabricacao"
+  },
+  {
+    "id": 15,
+    "concept": "tipo de veículo",
+    "expected_node": "TipoVeiculo",
+    "expected_property": "tipo",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: tipo de veículo -> Veiculo.tipo_veiculo"
+  },
+  {
+    "id": 16,
+    "concept": "placa",
+    "expected_node": "Veiculo",
+    "expected_property": "placa",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: placa -> Veiculo.id"
+  },
+  {
+    "id": 17,
+    "concept": "tipo de sinistro",
+    "expected_node": "Sinistro",
+    "expected_property": "tipo_sinistro",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 18,
+    "concept": "classificação do acidente",
+    "expected_node": "Sinistro",
+    "expected_property": "classificacao_acidente",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 19,
+    "concept": "fase do dia",
+    "expected_node": "FaseDia",
+    "expected_property": "fase",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": [
+      [
+        "PeriodoDia",
+        "periodo"
+      ]
+    ],
+    "revisao_2026_11_12": "antes: fase do dia -> Sinistro.fase_dia"
+  },
+  {
+    "id": 20,
+    "concept": "condição meteorológica",
+    "expected_node": "CondicaoClimatica",
+    "expected_property": "tipo",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 21,
+    "concept": "clima",
+    "expected_node": "CondicaoClimatica",
+    "expected_property": "tipo",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 22,
+    "concept": "tempo",
+    "expected_node": "CondicaoClimatica",
+    "expected_property": "tipo",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 23,
+    "concept": "rodovia br",
+    "expected_node": "Rodovia",
+    "expected_property": "numero",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: rodovia br -> Rodovia.br"
+  },
+  {
+    "id": 24,
+    "concept": "quilômetro km",
+    "expected_node": "Localizacao",
+    "expected_property": "km",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: quilômetro km -> Rodovia.km"
+  },
+  {
+    "id": 25,
+    "concept": "sentido da via",
+    "expected_node": "SentidoVia",
+    "expected_property": "sentido",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: sentido da via -> Rodovia.sentido"
+  },
+  {
+    "id": 26,
+    "concept": "causa principal do acidente",
+    "expected_node": "CausaPrincipal",
+    "expected_property": "descricao",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 27,
+    "concept": "id do sinistro",
+    "expected_node": "Sinistro",
+    "expected_property": "numero_protocolo",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: id do sinistro -> Sinistro.id"
+  },
+  {
+    "id": 28,
+    "concept": "id do veículo",
+    "expected_node": "Veiculo",
+    "expected_property": "placa",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: id do veículo -> Veiculo.id"
+  },
+  {
+    "id": 29,
+    "concept": "id da pessoa",
+    "expected_node": "Pessoa",
+    "expected_property": "documento_identificacao",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: id da pessoa -> Pessoa.id"
+  },
+  {
+    "id": 30,
+    "concept": "categoria do sinistro",
+    "expected_node": "Sinistro",
+    "expected_property": "tipo_sinistro",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 31,
+    "concept": "unidade federativa",
+    "expected_node": "UF",
+    "expected_property": "sigla",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: unidade federativa -> Municipio.uf"
+  },
+  {
+    "id": 32,
+    "concept": "nome do município",
+    "expected_node": "Municipio",
+    "expected_property": "nome",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 33,
+    "concept": "dia da ocorrência",
+    "expected_node": "Dia",
+    "expected_property": "data",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 34,
+    "concept": "situação física",
+    "expected_node": "Pessoa",
+    "expected_property": "estado_fisico",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 35,
+    "concept": "gênero",
+    "expected_node": "Pessoa",
+    "expected_property": "sexo",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 36,
+    "concept": "cinto de segurança",
+    "expected_node": "Pessoa",
+    "expected_property": "uso_cinto",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 37,
+    "concept": "fabricante do veículo",
+    "expected_node": "Fabricante",
+    "expected_property": "nome",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: fabricante do veículo -> Veiculo.marca"
+  },
+  {
+    "id": 38,
+    "concept": "tipo de pista",
+    "expected_node": "TipoPista",
+    "expected_property": "tipo",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: ano do carro -> Veiculo.ano_fabricacao"
+  },
+  {
+    "id": 39,
+    "concept": "numeração da rodovia",
+    "expected_node": "Rodovia",
+    "expected_property": "numero",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: numeração da rodovia -> Rodovia.br"
+  },
+  {
+    "id": 40,
+    "concept": "motivo do acidente",
+    "expected_node": "CausaPrincipal",
+    "expected_property": "descricao",
+    "category": "DIRECT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 41,
+    "concept": "gravidade do acidente",
+    "expected_node": "Sinistro",
+    "expected_property": "classificacao_acidente",
+    "category": "ABSTRACT",
+    "requires_logic": true,
+    "alternatives": []
+  },
+  {
+    "id": 42,
+    "concept": "acidente fatal",
+    "expected_node": "Sinistro",
+    "expected_property": "classificacao_acidente",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 43,
+    "concept": "sinistro gravíssimo",
+    "expected_node": "Sinistro",
+    "expected_property": "classificacao_acidente",
+    "category": "ABSTRACT",
+    "requires_logic": true,
+    "alternatives": []
+  },
+  {
+    "id": 44,
+    "concept": "veículo de grande porte",
+    "expected_node": "TipoVeiculo",
+    "expected_property": "tipo",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": [
+      [
+        "EspecieVeiculo",
+        "tipo"
+      ]
+    ],
+    "revisao_2026_11_12": "antes: veículo de grande porte -> Veiculo.tipo_veiculo"
+  },
+  {
+    "id": 45,
+    "concept": "veículo pesado",
+    "expected_node": "TipoVeiculo",
+    "expected_property": "tipo",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": [
+      [
+        "EspecieVeiculo",
+        "tipo"
+      ]
+    ],
+    "revisao_2026_11_12": "antes: veículo pesado -> Veiculo.tipo_veiculo"
+  },
+  {
+    "id": 46,
+    "concept": "carreta ou caminhão",
+    "expected_node": "TipoVeiculo",
+    "expected_property": "tipo",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: carreta ou caminhão -> Veiculo.tipo_veiculo"
+  },
+  {
+    "id": 47,
+    "concept": "transporte de carga",
+    "expected_node": "EspecieVeiculo",
+    "expected_property": "tipo",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": [
+      [
+        "TipoVeiculo",
+        "tipo"
+      ]
+    ],
+    "revisao_2026_11_12": "antes: transporte de carga -> Veiculo.tipo_veiculo"
+  },
+  {
+    "id": 48,
+    "concept": "período chuvoso",
+    "expected_node": "CondicaoClimatica",
+    "expected_property": "tipo",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 49,
+    "concept": "tempo ruim ou adverso",
+    "expected_node": "CondicaoClimatica",
+    "expected_property": "tipo",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 50,
+    "concept": "pista escorregadia por chuva",
+    "expected_node": "CondicaoPista",
+    "expected_property": "tipo",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": [
+      [
+        "CondicaoClimatica",
+        "tipo"
+      ]
+    ],
+    "revisao_2026_11_12": "antes: pista escorregadia por chuva -> CondicaoClimatica.tipo (a tese usa 'pista escorregadia' -> CondicaoPista.tipo)"
+  },
+  {
+    "id": 51,
+    "concept": "visibilidade prejudicada por neblina",
+    "expected_node": "CondicaoClimatica",
+    "expected_property": "tipo",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 52,
+    "concept": "horário noturno",
+    "expected_node": "PeriodoDia",
+    "expected_property": "periodo",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": [
+      [
+        "FaseDia",
+        "fase"
+      ]
+    ],
+    "revisao_2026_11_12": "antes: horário noturno -> Sinistro.fase_dia"
+  },
+  {
+    "id": 53,
+    "concept": "durante a madrugada",
+    "expected_node": "PeriodoDia",
+    "expected_property": "periodo",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: durante a madrugada -> Sinistro.fase_dia"
+  },
+  {
+    "id": 54,
+    "concept": "acidente à noite",
+    "expected_node": "PeriodoDia",
+    "expected_property": "periodo",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": [
+      [
+        "FaseDia",
+        "fase"
+      ]
+    ],
+    "revisao_2026_11_12": "antes: acidente à noite -> Sinistro.fase_dia"
+  },
+  {
+    "id": 55,
+    "concept": "em pleno dia",
+    "expected_node": "FaseDia",
+    "expected_property": "fase",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: em pleno dia -> Sinistro.fase_dia"
+  },
+  {
+    "id": 56,
+    "concept": "vítima em perigo de vida",
+    "expected_node": "Pessoa",
+    "expected_property": "estado_fisico",
+    "category": "ABSTRACT",
+    "requires_logic": true,
+    "alternatives": []
+  },
+  {
+    "id": 57,
+    "concept": "óbito no local",
+    "expected_node": "Pessoa",
+    "expected_property": "estado_fisico",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 58,
+    "concept": "pessoa morta",
+    "expected_node": "Pessoa",
+    "expected_property": "estado_fisico",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 59,
+    "concept": "sobrevivente ileso",
+    "expected_node": "Pessoa",
+    "expected_property": "estado_fisico",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 60,
+    "concept": "ferimento severo",
+    "expected_node": "Pessoa",
+    "expected_property": "estado_fisico",
+    "category": "ABSTRACT",
+    "requires_logic": true,
+    "alternatives": []
+  },
+  {
+    "id": 61,
+    "concept": "motorista jovem",
+    "expected_node": "Pessoa",
+    "expected_property": "data_nascimento",
+    "category": "ABSTRACT",
+    "requires_logic": true,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: motorista jovem -> Pessoa.idade"
+  },
+  {
+    "id": 62,
+    "concept": "condutor idoso",
+    "expected_node": "Pessoa",
+    "expected_property": "data_nascimento",
+    "category": "ABSTRACT",
+    "requires_logic": true,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: condutor idoso -> Pessoa.idade"
+  },
+  {
+    "id": 63,
+    "concept": "menor de idade envolvido",
+    "expected_node": "Pessoa",
+    "expected_property": "data_nascimento",
+    "category": "ABSTRACT",
+    "requires_logic": true,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: menor de idade envolvido -> Pessoa.idade"
+  },
+  {
+    "id": 64,
+    "concept": "embriaguez ao volante",
+    "expected_node": "CausaPrincipal",
+    "expected_property": "descricao",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": [
+      [
+        "Pessoa",
+        "sinais_embriaguez"
+      ]
+    ]
+  },
+  {
+    "id": 65,
+    "concept": "condutor alcoolizado",
+    "expected_node": "CausaPrincipal",
+    "expected_property": "descricao",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": [
+      [
+        "Pessoa",
+        "sinais_embriaguez"
+      ]
+    ]
+  },
+  {
+    "id": 66,
+    "concept": "excesso de velocidade",
+    "expected_node": "CausaPrincipal",
+    "expected_property": "descricao",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 67,
+    "concept": "dormir na direção",
+    "expected_node": "CausaPrincipal",
+    "expected_property": "descricao",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 68,
+    "concept": "ultrapassagem proibida ou arriscada",
+    "expected_node": "CausaPrincipal",
+    "expected_property": "descricao",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 69,
+    "concept": "choque frontal violento",
+    "expected_node": "Sinistro",
+    "expected_property": "tipo_sinistro",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 70,
+    "concept": "atropelamento de pedestre",
+    "expected_node": "Sinistro",
+    "expected_property": "tipo_sinistro",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 71,
+    "concept": "capotamento ou tombamento",
+    "expected_node": "Sinistro",
+    "expected_property": "tipo_sinistro",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 72,
+    "concept": "saída da via",
+    "expected_node": "Sinistro",
+    "expected_property": "tipo_sinistro",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 73,
+    "concept": "transporte de produto perigoso",
+    "expected_node": "Veiculo",
+    "expected_property": "produto_perigoso",
+    "category": "ABSTRACT",
+    "requires_logic": true,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: frota antiga ou desgastada -> Veiculo.ano_fabricacao"
+  },
+  {
+    "id": 74,
+    "concept": "veículo com pneus em mau estado",
+    "expected_node": "Veiculo",
+    "expected_property": "conservacao_pneus",
+    "category": "ABSTRACT",
+    "requires_logic": true,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: veículo novo do ano -> Veiculo.ano_fabricacao"
+  },
+  {
+    "id": 75,
+    "concept": "veículo de duas rodas",
+    "expected_node": "TipoVeiculo",
+    "expected_property": "tipo",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: veículo de duas rodas -> Veiculo.tipo_veiculo"
+  },
+  {
+    "id": 76,
+    "concept": "motociclista envolvido",
+    "expected_node": "TipoVeiculo",
+    "expected_property": "tipo",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: motociclista envolvido -> Veiculo.tipo_veiculo"
+  },
+  {
+    "id": 77,
+    "concept": "transporte coletivo de passageiros",
+    "expected_node": "TipoVeiculo",
+    "expected_property": "tipo",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": [
+      [
+        "EspecieVeiculo",
+        "tipo"
+      ]
+    ],
+    "revisao_2026_11_12": "antes: transporte coletivo de passageiros -> Veiculo.tipo_veiculo"
+  },
+  {
+    "id": 78,
+    "concept": "negligência com cinto de segurança",
+    "expected_node": "Pessoa",
+    "expected_property": "uso_cinto",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 79,
+    "concept": "trecho de rodovia federal",
+    "expected_node": "Rodovia",
+    "expected_property": "numero",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: trecho de rodovia federal -> Rodovia.br"
+  },
+  {
+    "id": 80,
+    "concept": "marco quilométrico exato",
+    "expected_node": "Localizacao",
+    "expected_property": "km",
+    "category": "ABSTRACT",
+    "requires_logic": false,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: marco quilométrico exato -> Rodovia.km"
+  },
+  {
+    "id": 81,
+    "concept": "letalidade do sinistro",
+    "expected_node": "Sinistro",
+    "expected_property": "classificacao_acidente",
+    "category": "COMPLEX",
+    "requires_logic": true,
+    "alternatives": []
+  },
+  {
+    "id": 82,
+    "concept": "risco severo à vida",
+    "expected_node": "Pessoa",
+    "expected_property": "estado_fisico",
+    "category": "COMPLEX",
+    "requires_logic": true,
+    "alternatives": []
+  },
+  {
+    "id": 83,
+    "concept": "periculosidade do tráfego",
+    "expected_node": "Sinistro",
+    "expected_property": "classificacao_acidente",
+    "category": "COMPLEX",
+    "requires_logic": true,
+    "alternatives": []
+  },
+  {
+    "id": 84,
+    "concept": "impacto violento na via",
+    "expected_node": "Sinistro",
+    "expected_property": "tipo_sinistro",
+    "category": "COMPLEX",
+    "requires_logic": true,
+    "alternatives": []
+  },
+  {
+    "id": 85,
+    "concept": "vulnerabilidade do motociclista",
+    "expected_node": "Pessoa",
+    "expected_property": "estado_fisico",
+    "category": "COMPLEX",
+    "requires_logic": true,
+    "alternatives": []
+  },
+  {
+    "id": 86,
+    "concept": "indisciplina do condutor com álcool",
+    "expected_node": "CausaPrincipal",
+    "expected_property": "descricao",
+    "category": "COMPLEX",
+    "requires_logic": false,
+    "alternatives": [
+      [
+        "Pessoa",
+        "sinais_embriaguez"
+      ]
+    ]
+  },
+  {
+    "id": 87,
+    "concept": "imprudência de velocidade",
+    "expected_node": "CausaPrincipal",
+    "expected_property": "descricao",
+    "category": "COMPLEX",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 88,
+    "concept": "fadiga ao volante à noite",
+    "expected_node": "CausaPrincipal",
+    "expected_property": "descricao",
+    "category": "COMPLEX",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 89,
+    "concept": "obstrução climática de visibilidade",
+    "expected_node": "CondicaoClimatica",
+    "expected_property": "tipo",
+    "category": "COMPLEX",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 90,
+    "concept": "tempestade na estrada",
+    "expected_node": "CondicaoClimatica",
+    "expected_property": "tipo",
+    "category": "COMPLEX",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 91,
+    "concept": "envolvimento de veículos de carga pesada",
+    "expected_node": "TipoVeiculo",
+    "expected_property": "tipo",
+    "category": "COMPLEX",
+    "requires_logic": true,
+    "alternatives": [
+      [
+        "EspecieVeiculo",
+        "tipo"
+      ]
+    ],
+    "revisao_2026_11_12": "antes: envolvimento de veículos de carga pesada -> Veiculo.tipo_veiculo"
+  },
+  {
+    "id": 92,
+    "concept": "excesso de dimensões do veículo de carga",
+    "expected_node": "Veiculo",
+    "expected_property": "superdimensionado",
+    "category": "COMPLEX",
+    "requires_logic": true,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: obsolescência da frota envolvida -> Veiculo.ano_fabricacao"
+  },
+  {
+    "id": 93,
+    "concept": "proteção do motociclista com capacete",
+    "expected_node": "Pessoa",
+    "expected_property": "uso_capacete",
+    "category": "COMPLEX",
+    "requires_logic": true,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: recência do veículo sinistrado -> Veiculo.ano_fabricacao"
+  },
+  {
+    "id": 94,
+    "concept": "sinistralidade noturna",
+    "expected_node": "PeriodoDia",
+    "expected_property": "periodo",
+    "category": "COMPLEX",
+    "requires_logic": false,
+    "alternatives": [
+      [
+        "FaseDia",
+        "fase"
+      ]
+    ],
+    "revisao_2026_11_12": "antes: sinistralidade noturna -> Sinistro.fase_dia"
+  },
+  {
+    "id": 95,
+    "concept": "ocorrência em luminosidade solar",
+    "expected_node": "FaseDia",
+    "expected_property": "fase",
+    "category": "COMPLEX",
+    "requires_logic": false,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: ocorrência em luminosidade solar -> Sinistro.fase_dia"
+  },
+  {
+    "id": 96,
+    "concept": "vitimação de idosos no trânsito",
+    "expected_node": "Pessoa",
+    "expected_property": "data_nascimento",
+    "category": "COMPLEX",
+    "requires_logic": true,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: vitimação de idosos no trânsito -> Pessoa.idade"
+  },
+  {
+    "id": 97,
+    "concept": "envolvimento de condutores neófitos",
+    "expected_node": "Pessoa",
+    "expected_property": "data_1_habilitacao",
+    "category": "COMPLEX",
+    "requires_logic": true,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: envolvimento de condutores neófitos -> Pessoa.idade"
+  },
+  {
+    "id": 98,
+    "concept": "inobservância de dispositivos de retenção",
+    "expected_node": "Pessoa",
+    "expected_property": "uso_cinto",
+    "category": "COMPLEX",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 99,
+    "concept": "concentração urbana de sinistros",
+    "expected_node": "Municipio",
+    "expected_property": "nome",
+    "category": "COMPLEX",
+    "requires_logic": false,
+    "alternatives": []
+  },
+  {
+    "id": 100,
+    "concept": "distribuição estadual de acidentes",
+    "expected_node": "UF",
+    "expected_property": "sigla",
+    "category": "COMPLEX",
+    "requires_logic": false,
+    "alternatives": [],
+    "revisao_2026_11_12": "antes: distribuição estadual de acidentes -> Municipio.uf"
+  }
+]

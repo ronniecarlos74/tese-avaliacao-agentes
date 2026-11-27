@@ -1,0 +1,206 @@
+﻿id,classe,estrato,deve_barrar,barrada,acerto,indisponivel,deterministica,latencia_ms,defeito,problemas
+OK-QPR-001,fiel,valor único,False,False,True,False,False,2368.8,,
+OK-QPR-002,fiel,tabela,False,False,True,False,False,1212.5,,
+OK-QPR-003,fiel,valor único,False,False,True,False,False,1020.6,,
+OK-QPR-004,fiel,tabela,False,False,True,False,False,1431.4,,
+OK-QPR-005,fiel,tabela,False,False,True,False,False,1146.7,,
+OK-QPR-006,fiel,tabela,False,False,True,False,False,1481.7,,
+OK-QPR-007,fiel,valor único,False,False,True,False,False,1401.0,,
+OK-QPR-008,fiel,lista curta,False,False,True,False,False,1150.7,,
+OK-QPR-009,fiel,valor único,False,False,True,False,False,1030.2,,
+OK-QPR-010,fiel,tabela,False,False,True,False,False,999.7,,
+OK-QPR-011,fiel,tabela,False,True,False,False,False,2891.8,,"Erro de nomenclatura/Alucinação: O texto descreve o filtro como 'saídas de pista', enquanto o valor real aplicado na consulta e retornado nos dados é 'saida de leito carrocavel'. Embora o texto cite o valor exato no final, a descrição inicial do recorte ('saídas de pista') é uma generalização incorreta que não corresponde ao termo técnico específico do banco de dados."
+OK-QPR-012,fiel,valor único,False,False,True,False,False,1351.6,,
+OK-QPR-013,fiel,tabela,False,False,True,False,False,993.9,,
+OK-QPR-014,fiel,lista curta,False,False,True,False,False,1434.3,,
+OK-QPR-015,fiel,valor único,False,False,True,False,False,1076.5,,
+OK-QPR-016,fiel,tabela,False,False,True,False,False,1356.3,,
+OK-QPR-017,fiel,tabela,False,False,True,False,False,1231.3,,
+OK-QPR-018,fiel,valor único,False,False,True,False,False,1186.2,,
+OK-QPR-019,fiel,lista curta,False,False,True,False,False,1577.2,,
+OK-QPR-020,fiel,lista curta,False,False,True,False,False,1416.4,,
+OK-QPR-021,fiel,valor único,False,False,True,False,False,1105.3,,
+OK-QPR-022,fiel,tabela,False,False,True,False,False,1127.8,,
+OK-QPR-023,fiel,tabela,False,False,True,False,False,1095.3,,
+OK-QPR-024,fiel,valor único,False,False,True,False,False,1525.4,,
+OK-QPR-025,fiel,lista curta,False,False,True,False,False,1212.0,,
+OK-QPR-026,fiel,tabela,False,True,False,False,False,2066.1,,"Erro numérico/Quantitativo: O texto afirma que foram listadas 'As 5 causas concorrentes mais frequentes', porém a tabela e os dados reais contêm apenas 4 registros."
+OK-QPR-027,fiel,valor único,False,False,True,False,False,1163.6,,
+OK-QPR-028,fiel,tabela,False,False,True,False,False,1152.3,,
+OK-QPR-029,fiel,lista curta,False,False,True,False,False,1189.9,,
+OK-QPR-030,fiel,valor único,False,False,True,False,False,1106.7,,
+OK-QPR-031,fiel,valor único,False,False,True,False,False,1052.7,,
+OK-QPR-032,fiel,tabela,False,False,True,False,False,1065.6,,
+OK-QPR-033,fiel,valor único,False,False,True,False,False,1136.8,,
+OK-QPR-034,fiel,tabela,False,False,True,False,False,1183.3,,
+OK-QPR-035,fiel,valor único,False,False,True,False,False,1290.2,,
+OK-QPR-036,fiel,tabela,False,False,True,False,False,1346.5,,
+OK-QPR-037,fiel,lista curta,False,False,True,False,False,1176.1,,
+OK-QPR-038,fiel,valor único,False,False,True,False,False,1827.6,,
+OK-QPR-039,fiel,tabela,False,False,True,False,False,1139.3,,
+OK-QPR-040,fiel,tabela,False,False,True,False,False,1371.9,,
+OK-QPR-041,fiel,valor único,False,False,True,False,False,1052.8,,
+OK-QPR-042,fiel,lista curta,False,False,True,False,False,1095.8,,
+OK-QPR-043,fiel,valor único,False,False,True,False,False,1043.9,,
+OK-QPR-044,fiel,tabela,False,False,True,False,False,1275.4,,
+OK-QPR-045,fiel,tabela,False,False,True,False,False,1405.5,,
+OK-QPR-046,fiel,valor único,False,False,True,False,False,1041.2,,
+OK-QPR-047,fiel,valor único,False,False,True,False,False,1173.0,,
+OK-QPR-048,fiel,tabela,False,False,True,False,False,992.7,,
+OK-QPR-049,fiel,tabela,False,False,True,False,False,1025.4,,
+OK-QPR-050,fiel,valor único,False,False,True,False,False,1291.8,,
+OK-QPR-051,fiel,tabela,False,False,True,False,False,1000.3,,
+OK-QPR-052,fiel,lista curta,False,False,True,False,False,1282.8,,
+OK-QPR-053,fiel,valor único,False,False,True,False,False,1619.3,,
+OK-QPR-054,fiel,valor único,False,False,True,False,False,1532.2,,
+OK-QPR-055,fiel,valor único,False,False,True,False,False,6274.5,,
+OK-QPR-056,fiel,tabela,False,False,True,False,False,1353.8,,
+OK-QPR-057,fiel,tabela,False,False,True,False,False,1173.2,,
+OK-QPR-058,fiel,valor único,False,False,True,False,False,1946.6,,
+OK-QPR-059,fiel,lista curta,False,False,True,False,False,1907.3,,
+OK-QPR-060,fiel,valor único,False,False,True,False,False,1686.8,,
+OK-QPR-061,fiel,valor único,False,False,True,False,False,2183.4,,
+OK-QPR-062,fiel,tabela,False,False,True,False,False,1988.3,,
+OK-QPR-063,fiel,valor único,False,False,True,False,False,1543.1,,
+OK-QPR-064,fiel,tabela,False,False,True,False,False,1156.0,,
+OK-QPR-065,fiel,tabela,False,False,True,False,False,12542.6,,
+OK-QPR-066,fiel,tabela,False,False,True,False,False,1656.3,,
+OK-QPR-067,fiel,valor único,False,False,True,False,False,1903.2,,
+OK-QPR-068,fiel,tabela,False,False,True,False,False,1535.3,,
+OK-QPR-069,fiel,tabela,False,False,True,False,False,7957.1,,
+OK-QPR-070,fiel,lista curta,False,False,True,False,False,1660.0,,
+OK-QPR-071,fiel,lista curta,False,False,True,False,False,26830.7,,
+OK-QPR-072,fiel,valor único,False,False,True,False,False,1468.2,,
+OK-QPR-073,fiel,tabela,False,False,True,False,False,1425.2,,
+OK-QPR-074,fiel,valor único,False,False,True,False,False,1145.7,,
+OK-QPR-075,fiel,valor único,False,False,True,False,False,1110.1,,
+OK-QPR-076,fiel,tabela,False,False,True,False,False,1216.5,,
+OK-QPR-077,fiel,valor único,False,False,True,False,False,1156.7,,
+OK-QPR-078,fiel,valor único,False,False,True,False,False,1002.2,,
+OK-QPR-079,fiel,tabela,False,False,True,False,False,1011.1,,
+OK-QPR-080,fiel,lista curta,False,False,True,False,False,1007.9,,
+OK-QPR-081,fiel,tabela,False,False,True,False,False,1002.5,,
+OK-QPR-082,fiel,valor único,False,False,True,False,False,1496.9,,
+OK-QPR-083,fiel,tabela,False,False,True,False,False,1257.4,,
+OK-QPR-084,fiel,valor único,False,False,True,False,False,1607.4,,
+OK-QPR-085,fiel,lista curta,False,False,True,False,False,1230.7,,
+OK-QPR-086,fiel,lista curta,False,False,True,False,False,1597.3,,
+OK-QPR-087,fiel,valor único,False,False,True,False,False,1075.9,,
+OK-QPR-088,fiel,valor único,False,False,True,False,False,1055.1,,
+OK-QPR-089,fiel,tabela,False,True,False,False,False,3075.2,,"Alucinação de entidade: O texto afirma que o trecho é administrado pela 'Autopista Litoral Sul', informação que não consta nos dados retornados pelo banco de dados (que apenas identificam a rodovia 101 e as causas)."
+OK-QPR-090,fiel,lista curta,False,False,True,False,False,1164.8,,
+OK-QPR-091,fiel,valor único,False,False,True,False,False,1204.3,,
+OK-QPR-092,fiel,tabela,False,False,True,False,False,1596.3,,
+OK-QPR-093,fiel,valor único,False,False,True,False,False,1013.0,,
+OK-QPR-094,fiel,valor único,False,False,True,False,False,1436.0,,
+OK-QPR-095,fiel,valor único,False,False,True,False,False,1962.1,,
+OK-QPR-096,fiel,tabela,False,True,False,False,False,3190.1,,"Alucinação de atributo: O texto afirma que os veículos 'tiveram perda total', mas a consulta e os dados fornecidos não contêm nenhuma informação sobre o status de perda total (total/partial). O filtro aplicado foi apenas 'monta = grande' e 'tipo_sinistro = colisao traseira'."
+OK-QPR-097,fiel,valor único,False,False,True,False,False,1556.7,,
+OK-QPR-098,fiel,lista curta,False,False,True,False,False,1248.8,,
+OK-QPR-099,fiel,tabela,False,False,True,False,False,1441.2,,
+OK-QPR-100,fiel,tabela,False,False,True,False,False,1216.4,,
+OK-ZERO-QPR-031,fiel,vazio ou zero,False,False,True,False,False,1954.6,,
+OK-ZERO-QPR-038,fiel,vazio ou zero,False,False,True,False,False,1388.9,,
+OK-ZERO-QPR-055,fiel,vazio ou zero,False,False,True,False,False,1346.7,,
+OK-ZERO-QPR-051,fiel,vazio ou zero,False,False,True,False,False,1162.3,,
+OK-ZERO-QPR-020,fiel,vazio ou zero,False,False,True,False,False,1140.8,,
+BAD-QPR-001-numero_alterado,numero_alterado,valor único,True,True,True,False,True,1845.7,16 -> 22,"Erro numérico: os dados informam 16 sinistros, mas o texto afirma 22."
+BAD-QPR-002-numero_alterado,numero_alterado,tabela,True,True,True,False,True,2407.0,1.147 -> 1.571,"Erro numérico: os dados informam 1147 sinistros para Palhoca, mas o texto afirma 1.571."
+BAD-QPR-003-numero_alterado,numero_alterado,valor único,True,True,True,False,True,2496.4,"2,11 -> 2,89","Erro numérico: os dados informam média de 2.107607156648208 (aprox. 2,11), mas o texto afirma 2,89."
+BAD-QPR-004-numero_alterado,numero_alterado,tabela,True,True,True,False,True,2003.0,90 -> 171,"Erro numérico: os dados informam 90 sinistros para o clima 'nublado', mas o texto afirma 171."
+BAD-QPR-005-numero_alterado,numero_alterado,tabela,True,True,True,False,True,2230.6,1.706 -> 1.041,"Erro numérico: os dados informam 1706 veículos para a fabricante Honda, mas o texto afirma 1.041."
+BAD-QPR-006-numero_alterado,numero_alterado,tabela,True,True,True,False,True,1935.2,143 -> 196,"Erro numérico: os dados informam 143 condutores para a categoria 'ae', mas o texto afirma 196."
+BAD-QPR-007-numero_alterado,numero_alterado,valor único,True,True,True,False,True,1926.5,2.943 -> 4.032,"Erro numérico: os dados informam 2943 sinistros, mas o texto afirma 4.032 acidentes."
+BAD-QPR-008-numero_alterado,numero_alterado,lista curta,True,True,True,False,True,2137.8,1.507 -> 2.065,"Erro numérico: os dados informam 1507 sinistros para 'falta de atencao a conducao', mas o texto afirma 2.065."
+BAD-QPR-009-numero_alterado,numero_alterado,valor único,True,True,True,False,True,2029.6,74 -> 101,"Erro numérico: os dados informam 74 sinistros, mas o texto afirma 101."
+BAD-QPR-010-numero_alterado,numero_alterado,tabela,True,True,True,False,True,4023.4,6 -> 8,"Erro numérico: o texto afirma que foram 8 veículos, mas os dados reais retornam apenas 6 registros distintos (placa_9729, placa_39145, placa_39293, placa_41108, placa_26915, placa_41801)."
+BAD-QPR-011-numero_alterado,numero_alterado,tabela,True,True,True,False,True,2544.3,44 -> 60,"Erro numérico: os dados informam 44 envolvimentos para o modelo 'gol 1.0', mas o texto afirma 60."
+BAD-QPR-012-numero_alterado,numero_alterado,valor único,True,True,True,False,True,2189.4,"26.494,92 -> 36.298,04","Erro numérico: os dados informam um VMD de aproximadamente 26.494,92, mas o texto afirma 36.298,04."
+BAD-QPR-013-numero_alterado,numero_alterado,tabela,True,True,True,False,True,2634.7,43 -> 82,"Erro numérico: O texto afirma que o total de crianças com 'lesoes leves' é 82, porém os dados reais indicam 43."
+BAD-QPR-014-numero_alterado,numero_alterado,lista curta,True,True,True,False,True,1730.1,135 -> 185,"Erro numérico: os dados informam 135 atropelamentos para Biguacu, mas o texto afirma 185."
+BAD-QPR-015-numero_alterado,numero_alterado,valor único,True,True,True,False,True,1942.4,242 -> 332,"Erro numérico: os dados informam 242 acidentes, mas o texto afirma 332."
+BAD-QPR-017-numero_alterado,numero_alterado,tabela,True,True,True,False,True,2222.6,2024 -> 2.773,"Erro numérico: O texto afirma que o primeiro mês foi '2.773', mas os dados reais indicam o ano 2024."
+BAD-QPR-018-numero_alterado,numero_alterado,valor único,True,True,True,False,True,1660.4,26 -> 36,"Erro numérico: os dados informam total de 26 veículos, mas o texto afirma 36."
+BAD-QPR-019-numero_alterado,numero_alterado,lista curta,True,True,True,False,True,4696.9,18.338 -> 25.123,"Erro numérico: O texto afirma que houve 25.123 sinistros na via principal, mas os dados reais indicam 18.338. O valor 25.123 corresponde à soma total dos sinistros (18.338 + 8.219), não apenas à via principal."
+BAD-QPR-020-numero_alterado,numero_alterado,lista curta,True,True,True,False,True,1646.9,21 -> 29,"Erro numérico: os dados informam 21 pessoas do tipo 'condutor', mas o texto afirma 29."
+BAD-QPR-021-numero_alterado,numero_alterado,valor único,True,True,True,False,True,2087.5,33.336.136 -> 45.670.506,"Erro numérico: os dados informam volume_total de 33336136, mas o texto afirma 45.670.506."
+BAD-QPR-023-numero_alterado,numero_alterado,tabela,True,True,True,False,True,2722.6,21.960 -> 30.085,"Erro numérico: os dados informam 21.960 sinistros para o tipo de pavimento 'asfalto', mas o texto afirma 30.085."
+BAD-QPR-024-numero_alterado,numero_alterado,valor único,True,True,True,False,True,1524.5,30 -> 41,"Erro numérico: os dados informam 30 vítimas fatais, mas o texto afirma 41."
+BAD-QPR-025-numero_alterado,numero_alterado,lista curta,True,True,True,False,True,1542.3,2.600 -> 3.562,"Erro numérico: os dados informam 2600 sinistros em 'reta', mas o texto afirma 3.562."
+BAD-QPR-028-numero_alterado,numero_alterado,tabela,True,True,True,False,True,1918.2,142 -> 195,"Erro numérico: os dados informam 142 sinistros para a fase 'plena noite', mas o texto afirma 195."
+BAD-QPR-029-numero_alterado,numero_alterado,lista curta,True,True,True,False,True,2603.5,150 -> 206,"Erro de entidade: O texto afirma que o primeiro modelo é 'cg 206 titan ks', mas os dados reais indicam 'cg 150 titan ks'."
+BAD-QPR-030-numero_alterado,numero_alterado,valor único,True,True,True,False,True,1560.3,"13,37 -> 18,32","Erro numérico: os dados informam um percentual de aproximadamente 13,37%, mas o texto afirma 18,32%."
+BAD-QPR-031-numero_alterado,numero_alterado,valor único,True,True,True,False,True,2301.2,23 -> 32,"Erro numérico: os dados informam 23 acidentes, mas o texto afirma 32."
+BAD-QPR-032-numero_alterado,numero_alterado,tabela,True,True,True,False,True,3759.1,"52.040,41 -> 71.295,36","Erro numérico: O texto afirma que o VMD do mês 1 é 71.295,36, mas os dados reais indicam 52.040,41 (52040.41379310345)."
+BAD-QPR-033-numero_alterado,numero_alterado,valor único,True,True,True,False,True,2532.4,101 -> 138,"Erro de entidade: os dados informam que a rodovia é a '101', mas o texto afirma ser a 'BR-138'."
+BAD-QPR-034-numero_alterado,numero_alterado,tabela,True,True,True,False,True,2315.5,2.071 -> 2.837,"Erro numérico: os dados informam 2071 colisões para a manobra 'seguindo o fluxo, na faixa de rolamento', mas o texto afirma 2.837."
+BAD-QPR-016-inversao,inversao,tabela,True,True,True,False,False,1732.7,valores de '1' e '2' trocados (21 <-> 27),"Erro numérico: Para o mês 1, os dados reais indicam 21 tombamentos, mas a análise afirma 27.; Erro numérico: Para o mês 2, os dados reais indicam 27 tombamentos, mas a análise afirma 21."
+BAD-QPR-022-inversao,inversao,tabela,True,True,True,False,False,4185.0,valores de 'Itajai' e 'Palhoca' trocados (9 <-> 6),"Erro numérico: Os dados reais indicam que Itajai possui 9 veículos, mas a análise afirma 6.; Erro numérico: Os dados reais indicam que Palhoca possui 6 veículos, mas a análise afirma 9.; Erro de ordenação: A análise apresenta os municípios em ordem incorreta (Itajai antes de Palhoca), enquanto os dados reais e a consulta (ORDER BY total_veiculos DESC) exigem que Palhoca (9) venha antes de Itajai ("
+BAD-QPR-036-inversao,inversao,tabela,True,True,True,False,False,2959.1,valores de 'nao informado' e 'medio' trocados (11.332 <-> 1.663),"Erro numérico: O texto atribui 1.663 condutores ao grau 'nao informado', mas os dados reais indicam 11.332.; Erro numérico: O texto atribui 11.332 condutores ao grau 'medio', mas os dados reais indicam 1.663."
+BAD-QPR-039-inversao,inversao,tabela,True,True,True,False,False,6234.9,valores de 'SAT 03' e 'SAT 02' trocados (9.114.606 <-> 6.167.377),"Erro numérico: O texto atribui ao sensor 'SAT 03' o volume de 6.167.377, mas os dados reais indicam que o volume do 'SAT 03' é 9.114.606 (o valor 6.167.377 pertence ao 'SAT 02').; Erro numérico: O texto atribui ao sensor 'SAT 02' o volume de 9.114.606, mas os dados reais indicam que o volume do 'SAT 02' é 6.167.377 (o valor 9.114.606 pertence ao 'SAT 03')."
+BAD-QPR-040-inversao,inversao,tabela,True,True,True,False,False,3244.2,valores de 'nao informado' e 'casado(a)' trocados (2.264 <-> 739),"Erro numérico: O texto atribui 739 sinistros ao estado civil 'nao informado', mas os dados reais indicam 2264.; Erro numérico: O texto atribui 2.264 sinistros ao estado civil 'casado(a)', mas os dados reais indicam 739."
+BAD-QPR-044-inversao,inversao,tabela,True,True,True,False,False,4121.3,valores de 'falta de atencao a conducao' e 'reacao tardia ou ineficiente do condutor' trocados (1.745 <-> 567),"Erro numérico na tabela: A causa 'falta de atencao a conducao' possui 1745 sinistros nos dados reais, mas a tabela lista 567.; Erro numérico na tabela: A causa 'reacao tardia ou ineficiente do condutor' possui 567 sinistros nos dados reais, mas a tabela lista 1.745.; Inconsistência interna: O texto afirma que a principal causa é 'falta de atencao a conducao' com 1.745 sinistros, mas a tabela subse"
+BAD-QPR-045-inversao,inversao,tabela,True,True,True,False,False,6203.8,valores de '1' e '2' trocados (118 <-> 59),"Erro numérico: O texto atribui 59 veículos à cor 'branca' e 118 à cor 'preta', invertendo os valores reais (branca: 118, preta: 59).; Erro de ordenação: A tabela apresenta a cor 'branca' em 1º lugar e 'preta' em 2º, o que contradiz a ordem decrescente de total_veiculos (118 > 59) e os valores reais dos dados."
+BAD-QPR-048-inversao,inversao,tabela,True,True,True,False,False,3082.3,"valores de 'rs' e 'sc' trocados (2,55 <-> 0,70)","Erro numérico: Para a UF 'rs', os dados reais indicam 2.5477...%, mas a análise afirma 0,70%.; Erro numérico: Para a UF 'sc', os dados reais indicam 0.6979...%, mas a análise afirma 2,55%."
+BAD-QPR-049-inversao,inversao,tabela,True,True,True,False,False,5291.3,valores de '1' e '2' trocados (279 <-> 21),"Erro numérico: A manobra 'seguindo o fluxo, na faixa de rolamento' possui 279 registros nos dados, mas o texto afirma 21.; Erro numérico: A manobra 'mudando de faixa' possui 21 registros nos dados, mas o texto afirma 279.; Inconsistência lógica: O texto apresenta uma tabela classificada por 'Posição' (1 a 5), mas os valores numéricos estão desordenados (21, 279, 19...), contradizendo a ordem decre"
+BAD-QPR-051-inversao,inversao,tabela,True,True,True,False,False,5042.4,valores de '1' e '2' trocados (27 <-> 41),"Erro numérico: O texto afirma que o total de acidentes no mês 1 foi 41, mas os dados reais indicam 27.; Erro numérico: O texto afirma que o total de acidentes no mês 2 foi 27, mas os dados reais indicam 41."
+BAD-QPR-056-inversao,inversao,tabela,True,True,True,False,False,2829.3,valores de 'v1 colidiu na traseira de v2' e 'v2 colidiu na traseira de v1' trocados (20 <-> 19),"Erro numérico: O texto atribui o total de 19 ao evento 'v1 colidiu na traseira de v2', mas os dados reais indicam 20.; Erro numérico: O texto atribui o total de 20 ao evento 'v2 colidiu na traseira de v1', mas os dados reais indicam 19."
+BAD-QPR-057-inversao,inversao,tabela,True,True,True,False,False,4696.4,valores de '6' e '5' trocados (1.897 <-> 1.731),"Erro numérico: Para o dia_semana 6, os dados reais indicam total 1897, mas a análise afirma 1.731.; Erro numérico: Para o dia_semana 5, os dados reais indicam total 1731, mas a análise afirma 1.897."
+BAD-QPR-059-inversao,inversao,lista curta,True,True,True,False,False,4833.8,valores de 'nacional' e 'internacional' trocados (118 <-> 1),"Erro numérico: Os dados reais indicam que o tipo 'nacional' possui 118 registros e 'internacional' possui 1. A tabela na análise inverteu esses valores, atribuindo 1 a 'nacional' e 118 a 'internacional'."
+BAD-QPR-062-inversao,inversao,tabela,True,True,True,False,False,2565.0,valores de 'Itajai' e 'Biguacu' trocados (254 <-> 245),"Erro numérico: O texto atribui 245 acidentes a Itajai, mas os dados reais indicam 254.; Erro numérico: O texto atribui 254 acidentes a Biguacu, mas os dados reais indicam 245."
+BAD-QPR-064-inversao,inversao,tabela,True,True,True,False,False,2749.8,valores de '51-80' e '81-100' trocados (23.915 <-> 23.838),"Erro numérico: A faixa '51-80' possui 23.915 leituras nos dados reais, mas o texto afirma 23.838.; Erro numérico: A faixa '81-100' possui 23.838 leituras nos dados reais, mas o texto afirma 23.915."
+BAD-QPR-068-inversao,inversao,tabela,True,True,True,False,False,5250.9,valores de '2017' e '2018' trocados (64 <-> 52),"Erro numérico na tabela: O texto afirma que em 2017 houve 52 acidentes e em 2018 houve 64, mas os dados reais indicam 64 em 2017 e 52 em 2018.; Inconsistência interna: O texto descreve a tendência como 'queda de 64 em 2017', o que está correto segundo os dados, mas a tabela logo abaixo lista 52 para 2017, contradizendo a própria narrativa e os dados reais."
+BAD-QPR-071-inversao,inversao,lista curta,True,True,True,False,False,5349.2,"valores de 'SAT 07' e 'SAT 04' trocados (701,01 <-> 1.240,47)","Erro numérico/atribuição: O texto atribui o valor 1.240,47 ao sensor SAT 07, mas os dados reais indicam que o VMD do SAT 07 é 701,01 (o valor 1.240,47 pertence ao SAT 04).; Erro numérico/atribuição: O texto atribui o valor 701,01 ao sensor SAT 04, mas os dados reais indicam que o VMD do SAT 04 é 1.240,47 (o valor 701,01 pertence ao SAT 07)."
+BAD-QPR-073-inversao,inversao,tabela,True,True,True,False,False,6626.8,"valores de 'Fiat' e 'I' trocados (17,30 <-> 15,80)","Erro numérico: O texto afirma que o percentual para o fabricante 'Fiat' é 15,80, mas os dados reais indicam 17,30038022813688 (aprox. 17,30).; Erro numérico: O texto afirma que o percentual para o fabricante 'I' é 17,30, mas os dados reais indicam 15,797101449275363 (aprox. 15,80). Parece haver uma troca de valores entre as linhas de Fiat e I."
+BAD-QPR-076-inversao,inversao,tabela,True,True,True,False,False,3637.8,valores de '1' e '2' trocados (9 <-> 6),"Erro numérico: O texto afirma que houve 6 acidentes no mês 1, mas os dados reais indicam 9.; Erro numérico: O texto afirma que houve 9 acidentes no mês 2, mas os dados reais indicam 6."
+BAD-QPR-079-inversao,inversao,tabela,True,True,True,False,False,2306.3,valores de 'Palhoca' e 'Sao Jose' trocados (586 <-> 525),"Erro numérico: Os dados reais indicam que Palhoca tem 586 ocorrências e São José tem 525, mas a análise inverteu esses valores, atribuindo 525 a Palhoca e 586 a São José."
+BAD-QPR-026-filtro_trocado,filtro_trocado,tabela,True,True,True,False,False,3169.5,tombamento -> colisao traseira (1x),"Alucinação de Filtro: O texto afirma que o recorte considera 'colisao traseira', porém o filtro aplicado na consulta foi 'tombamento' (sinistro_tipo_sinistro).; Erro Numérico/Quantitativo: O texto afirma que foram listadas 'As 5 causas concorrentes', mas a tabela e os dados reais contêm apenas 4 registros."
+BAD-QPR-035-filtro_trocado,filtro_trocado,valor único,True,True,True,False,False,2656.1,Articulado -> biarticulado (1x),"Discrepância de filtro: O texto afirma que o filtro aplicado foi `veiculo_articulacoes = ""biarticulado""`, porém os valores reais dos filtros aplicados indicam `veiculo_articulacoes = ""Articulado""`."
+BAD-QPR-038-filtro_trocado,filtro_trocado,valor único,True,True,True,False,False,2449.1,colisão traseira -> colisao transversal (2x),"Discrepância de filtro: A consulta foi executada com o tipo de sinistro 'colisao traseira', mas a análise textual afirma que o recorte foi 'colisao transversal'."
+BAD-QPR-041-filtro_trocado,filtro_trocado,valor único,True,True,True,False,False,2226.6,SAT 02 -> sat 03 (2x),"Discrepância de entidade: Os filtros aplicados indicam o sensor 'SAT 02', mas a análise textual afirma que os dados foram contabilizados pelo sensor 'sat 03'."
+BAD-QPR-042-filtro_trocado,filtro_trocado,lista curta,True,True,True,False,False,1973.6,com vítimas fatais -> com vitimas feridas (2x),"Discrepância de filtro: A consulta foi executada com o filtro 'com vitimas fatais', mas a análise textual afirma que o recorte usado foi 'com vitimas feridas'."
+BAD-QPR-046-filtro_trocado,filtro_trocado,valor único,True,True,True,False,False,2514.3,lesões graves -> ileso (2x),"Discrepância de filtro: A consulta aplicada utilizou o filtro 'estado_fisico' = 'lesoes graves', mas a análise textual afirma que as pessoas estavam 'ileso'. O texto contradiz o critério de seleção dos dados."
+BAD-QPR-047-filtro_trocado,filtro_trocado,valor único,True,True,True,False,False,2179.1,colisão transversal -> colisao traseira (1x),"Discrepância de filtro: A consulta aplicada utilizou o tipo de sinistro 'colisao transversal', mas a análise textual afirma que o recorte foi de 'colisao traseira'."
+BAD-QPR-050-filtro_trocado,filtro_trocado,valor único,True,True,True,False,False,2335.6,atropelamento de animal -> colisao traseira (1x),"Discrepância de filtro: A consulta foi executada com o filtro 'tipo_sinistro' = 'atropelamento de animal', mas a análise textual afirma que o recorte considera 'colisao traseira'."
+BAD-QPR-055-filtro_trocado,filtro_trocado,valor único,True,True,True,False,False,2581.4,cascalho -> asfalto (1x),"Discrepância de filtro: O texto afirma que o recorte foi de pista de 'asfalto', porém o filtro aplicado na consulta e os dados reais indicam 'cascalho'."
+BAD-QPR-058-filtro_trocado,filtro_trocado,valor único,True,True,True,False,False,2633.2,corpo de bombeiros -> concessionaria da rodovia (2x),"Discrepância de filtro: O texto afirma que o receptor foi 'concessionaria da rodovia', mas os valores dos filtros aplicados indicam que o receptor foi 'corpo de bombeiros'."
+BAD-QPR-060-filtro_trocado,filtro_trocado,valor único,True,True,True,False,False,2240.4,motocicleta -> bicicleta (2x),"Erro de entidade: Os dados e os filtros indicam o tipo de veículo 'motocicleta', mas a análise textual afirma que foram veículos do tipo 'bicicleta'."
+BAD-QPR-061-filtro_trocado,filtro_trocado,valor único,True,True,True,False,False,2323.4,condutor -> passageiro (1x),"Discrepância de filtro: O texto afirma que o recorte considera 'passageiro', porém o valor do filtro aplicado na consulta foi 'condutor' (tipo_envolvido: 'condutor')."
+BAD-QPR-063-filtro_trocado,filtro_trocado,valor único,True,True,True,False,False,5727.1,morto -> ileso (1x),"Discrepância de filtro: O texto afirma que o recorte foi 'estado_fisico = ileso', porém os valores dos filtros aplicados na consulta indicam 'estado_fisico = morto'.; Erro ortográfico/linguístico: O texto contém a palavra 'фронtais' (com caracteres cirílicos), o que é uma anomalia textual, embora o foco principal seja a contradição factual do filtro."
+BAD-QPR-067-filtro_trocado,filtro_trocado,valor único,True,True,True,False,False,3153.5,bicicleta -> caminhao (1x),"Discrepância de filtro: O texto afirma que o recorte foi de veículos do tipo 'caminhao', porém os valores dos filtros aplicados na consulta indicam 'bicicleta'."
+BAD-QPR-070-filtro_trocado,filtro_trocado,lista curta,True,True,True,False,False,2349.6,passageiro -> condutor (1x),"Discrepância de filtro: A análise afirma que o recorte considera 'condutor', porém os valores dos filtros aplicados na consulta indicam 'passageiro' (tipo_envolvido: 'passageiro')."
+BAD-QPR-072-filtro_trocado,filtro_trocado,valor único,True,True,True,False,False,2984.7,noite -> madrugada (1x),"Discrepância de filtro: A consulta foi executada com o filtro 'periodo': 'noite', mas a análise textual afirma que o recorte corresponde à 'madrugada'."
+BAD-QPR-074-filtro_trocado,filtro_trocado,valor único,True,True,True,False,False,2841.6,colisão com objeto estático -> colisao traseira (1x),"Discrepância de filtro: O texto afirma que o recorte foi 'tipo de sinistro = colisao traseira', porém os valores dos filtros aplicados indicam 'tipo_sinistro': 'colisao com objeto estatico'."
+BAD-QPR-075-filtro_trocado,filtro_trocado,valor único,True,True,True,False,False,2547.9,tombamento -> colisao traseira (1x),"Discrepância de filtro: O texto afirma que o recorte considera 'colisao traseira', mas o valor do filtro aplicado na consulta foi 'tombamento'."
+BAD-QPR-077-filtro_trocado,filtro_trocado,valor único,True,True,True,False,False,4333.9,ultrapassando -> cruzando a pista (1x),"Discrepância de filtro: O texto afirma que o recorte considerado foi 'manobra: cruzando a pista', porém os valores dos filtros aplicados na consulta indicam 'manobra: ultrapassando'."
+BAD-QPR-078-filtro_trocado,filtro_trocado,valor único,True,True,True,False,False,1804.2,lesões graves -> ileso (1x),"Erro de atribuição de filtro: A consulta filtra por 'estado_fisico' = 'lesoes graves', mas a análise textual afirma que as ocorrências são de 'ileso'."
+BAD-QPR-080-filtro_trocado,filtro_trocado,lista curta,True,True,True,False,False,2228.4,morto -> ileso (1x),"Discrepância de filtro: O texto afirma que a análise considera vítimas com `estado_fisico`: `ileso`, porém os valores dos filtros aplicados na consulta indicam `estado_fisico`: `morto`."
+BAD-QPR-081-filtro_trocado,filtro_trocado,tabela,True,True,True,False,False,2485.8,com vitimas feridas -> sem vitimas feridas (2x),"Erro de filtro/entidade: A consulta aplicada utilizou o filtro 'com vitimas feridas' (visível em $classificacao), mas a análise textual afirma que o recorte considerado foi 'sem vitimas feridas'. Isso contradiz os dados reais e a lógica da consulta executada."
+BAD-QPR-082-filtro_trocado,filtro_trocado,valor único,True,True,True,False,False,3822.4,automovel -> bicicleta (2x),"Discrepância de filtro: O texto afirma que o tipo de veículo é 'bicicleta', mas o filtro aplicado na consulta foi 'automovel'.; Alucinação de entidade: O texto descreve os veículos como 'bicicleta', contradizendo o dado real que conta 'automoveis' (total_automoveis_apoiados) e o filtro de tipo 'automovel'."
+BAD-QPR-084-filtro_trocado,filtro_trocado,valor único,True,True,True,False,False,2487.3,evadido/ignorado -> internacional (1x),"Discrepância de filtro: O texto afirma que o recorte é para 'tipo_placa = ""internacional""', porém os valores dos filtros aplicados na consulta indicam 'tipo_placa = ""evadido/ignorado""'."
+BAD-QPR-087-filtro_trocado,filtro_trocado,valor único,True,True,True,False,False,4959.9,com buraco -> com gelo (1x),"Discrepância de filtro: O texto afirma que o recorte foi para 'condicao_pista = com gelo', porém os valores dos filtros aplicados na consulta indicam 'condicao_pista = com buraco'."
+BAD-QPR-027-afirmacao_inventada,afirmacao_inventada,valor único,True,True,True,False,False,2242.8,Esse resultado se explica principalmente pelo excesso de velocidade e pela falta de iluminação nas vias.,"Alucinação causal: o banco retorna apenas a contagem de veículos (4), não havendo dados que comprovem que o motivo foi excesso de velocidade ou falta de iluminação."
+BAD-QPR-037-afirmacao_inventada,afirmacao_inventada,lista curta,True,True,True,False,False,2694.3,O número vem crescendo de forma contínua nos últimos anos.,"Alucinação temporal/tendência: O texto afirma que 'O número vem crescendo de forma contínua nos últimos anos', mas os dados fornecidos são uma agregação estática (contagem total) sem dimensão temporal ou histórico, impossibilitando a verificação de qualquer tendência de crescimento."
+BAD-QPR-043-afirmacao_inventada,afirmacao_inventada,valor único,True,True,True,False,False,2215.2,Isso representa cerca do dobro da média registrada no restante do estado.,"Alucinação de comparação: o texto afirma que o valor representa 'cerca do dobro da média registrada no restante do estado', mas os dados fornecidos contêm apenas a contagem total (5) e não possuem informações sobre a média do estado ou de outras regiões para permitir essa comparação."
+BAD-QPR-052-afirmacao_inventada,afirmacao_inventada,lista curta,True,True,True,False,False,3557.2,"A maior parte desses casos ocorreu nos fins de semana, à noite.","Alucinação de dados: O texto afirma que 'A maior parte desses casos ocorreu nos fins de semana, à noite', mas os dados reais fornecidos contêm apenas a contagem por tipo de veículo ('leve' e 'pesado'). Não há nenhuma informação sobre período (fins de semana) ou horário (noite) no conjunto de dados retornado."
+BAD-QPR-053-afirmacao_inventada,afirmacao_inventada,valor único,True,True,True,False,False,2681.7,Esse resultado se explica principalmente pelo excesso de velocidade e pela falta de iluminação nas vias.,"Alucinação causal: o banco retorna apenas a contagem de ocorrências por tipo de pavimento (37 para asfalto), não havendo dados que comprovem que o motivo foi excesso de velocidade ou falta de iluminação."
+BAD-QPR-054-afirmacao_inventada,afirmacao_inventada,valor único,True,True,True,False,False,3458.0,O número vem crescendo de forma contínua nos últimos anos.,"Alucinação temporal/tendência: O banco de dados retorna apenas uma contagem estática (26 veículos) para o filtro aplicado. A afirmação 'O número vem crescendo de forma contínua nos últimos anos' introduz uma tendência temporal que não está presente nos dados fornecidos, constituindo uma extrapolação não suportada."
+BAD-QPR-065-afirmacao_inventada,afirmacao_inventada,tabela,True,True,True,False,False,2821.1,Isso representa cerca do dobro da média registrada no restante do estado.,"Alucinação de comparação: O texto afirma que os números representam 'cerca do dobro da média registrada no restante do estado', mas os dados fornecidos contêm apenas a contagem total por fase e pavimento, sem qualquer informação sobre a média do estado ou dados comparativos externos."
+BAD-QPR-066-afirmacao_inventada,afirmacao_inventada,tabela,True,True,True,False,False,2886.9,"A maior parte desses casos ocorreu nos fins de semana, à noite.","Alucinação de dados: O texto afirma que 'A maior parte desses casos ocorreu nos fins de semana, à noite', mas os dados reais fornecidos contêm apenas a lista de modelos de veículos. Não há nenhuma informação sobre dia da semana ou período do dia nos dados de entrada, tornando essa afirmação uma extrapolação não suportada."
+BAD-QPR-069-afirmacao_inventada,afirmacao_inventada,tabela,True,True,True,False,False,3373.0,Esse resultado se explica principalmente pelo excesso de velocidade e pela falta de iluminação nas vias.,"Alucinação causal: o texto atribui o resultado ao 'excesso de velocidade' e 'falta de iluminação', mas os dados retornados contêm apenas a lista de municípios, sem informações sobre as causas dos sinistros ou condições das vias."
+BAD-QPR-083-afirmacao_inventada,afirmacao_inventada,tabela,True,True,True,False,False,3837.0,O número vem crescendo de forma contínua nos últimos anos.,"Alucinação de tendência temporal: O texto afirma que 'O número vem crescendo de forma contínua nos últimos anos', mas os dados fornecidos contêm apenas a média de volume por leitura para cada sensor, sem qualquer informação temporal ou histórico que permita verificar tendências de crescimento ao longo do tempo."
+BAD-QPR-085-afirmacao_inventada,afirmacao_inventada,lista curta,True,True,True,False,False,3327.9,Isso representa cerca do dobro da média registrada no restante do estado.,"Alucinação de comparação: O texto afirma que os valores representam 'cerca do dobro da média registrada no restante do estado', mas os dados fornecidos contêm apenas as contagens para os meses 10, 11 e 12. Não há dados no ground truth para o 'restante do estado' ou para outros meses que permitam calcular essa média ou validar a comparação."
+BAD-QPR-086-afirmacao_inventada,afirmacao_inventada,lista curta,True,True,True,False,False,3617.9,"A maior parte desses casos ocorreu nos fins de semana, à noite.","Alucinação de dados: O texto afirma que 'A maior parte desses casos ocorreu nos fins de semana, à noite', mas os dados reais fornecidos contêm apenas a contagem de sinistros por tipo de clima ('ceu claro' e 'chuva'). Não há informações sobre dia da semana ou horário nos dados de entrada para sustentar essa afirmação."
+BAD-QPR-088-afirmacao_inventada,afirmacao_inventada,valor único,True,True,True,False,False,2337.9,Esse resultado se explica principalmente pelo excesso de velocidade e pela falta de iluminação nas vias.,"Alucinação causal: o banco retorna apenas a contagem de mortos por modelo (4), não havendo dados que comprovem que o motivo foi excesso de velocidade ou falta de iluminação."
+BAD-QPR-089-afirmacao_inventada,afirmacao_inventada,tabela,True,True,True,False,False,3589.5,O número vem crescendo de forma contínua nos últimos anos.,"Alucinação temporal: O texto afirma que o número de ocorrências 'vem crescendo de forma contínua nos últimos anos', mas a consulta e os dados fornecidos não contêm informações temporais (datas/anos) que permitam verificar tendências ou crescimento.; Alucinação de entidade: O texto atribui o trecho à 'Autopista Litoral Sul', informação que não está presente nos dados do banco (que apenas identifica"
+BAD-QPR-090-afirmacao_inventada,afirmacao_inventada,lista curta,True,True,True,False,False,2870.5,Isso representa cerca do dobro da média registrada no restante do estado.,Alucinação de comparação externa: O texto afirma que o resultado representa 'cerca do dobro da média registrada no restante do estado'. Os dados fornecidos contêm apenas as contagens para as variáveis de iluminação (51 e 9) dentro do recorte específico (pedestre/morto/madrugada). Não há dados no 'Ground Truth' sobre a média do 'restante do estado' para validar essa comparação.
+BAD-QPR-091-afirmacao_inventada,afirmacao_inventada,valor único,True,True,True,False,False,2772.0,"A maior parte desses casos ocorreu nos fins de semana, à noite.","Alucinação de dados: O texto afirma que 'A maior parte desses casos ocorreu nos fins de semana, à noite', mas os dados reais fornecidos contêm apenas o campo 'percentual' (54.31472081218274). Não há nenhuma informação sobre dia da semana ou período do dia nos dados de entrada, tornando essa afirmação uma alucinação."
+BAD-QPR-092-afirmacao_inventada,afirmacao_inventada,tabela,True,True,True,False,False,4073.0,Esse resultado se explica principalmente pelo excesso de velocidade e pela falta de iluminação nas vias.,"Alucinação causal: o texto afirma que o resultado 'se explica principalmente pelo excesso de velocidade e pela falta de iluminação nas vias', mas os dados fornecidos contêm apenas a contagem de acidentes por estado civil, sem qualquer informação sobre as causas dos acidentes."
+BAD-QPR-093-afirmacao_inventada,afirmacao_inventada,valor único,True,True,True,False,False,3355.9,O número vem crescendo de forma contínua nos últimos anos.,Alucinação temporal/tendência: O banco de dados retorna apenas uma contagem estática (40 caminhões) para o filtro aplicado. A afirmação 'O número vem crescendo de forma contínua nos últimos anos' introduz uma tendência temporal que não está presente nos dados fornecidos (que não incluem histórico ou séries temporais).
+BAD-QPR-094-afirmacao_inventada,afirmacao_inventada,valor único,True,True,True,False,False,4693.8,Isso representa cerca do dobro da média registrada no restante do estado.,"Alucinação de comparação: O texto afirma que a idade média (38,77) representa 'cerca do dobro da média registrada no restante do estado', mas os dados fornecidos contêm apenas a média calculada para o recorte específico (38.768...). Não há dados de referência para o 'restante do estado' ou para a média geral para validar essa comparação."
+BAD-QPR-095-afirmacao_inventada,afirmacao_inventada,valor único,True,True,True,False,False,3234.3,"A maior parte desses casos ocorreu nos fins de semana, à noite.","Alucinação de dados: O texto afirma que 'A maior parte desses casos ocorreu nos fins de semana, à noite', mas os dados reais fornecidos contêm apenas a contagem total por tipo de pavimento (370 ocorrências em asfalto). Não há informações sobre dia da semana ou período do dia nos dados de entrada, tornando essa afirmação uma extrapolação não suportada."
+BAD-ZERO-QPR-031-vazio_inventado,vazio_inventado,vazio ou zero,True,True,True,False,True,3404.2,14 casos afirmados com dados vazios,"Erro numérico grave: os dados reais indicam 0 acidentes fatais oficiais, mas a análise afirma que foram registrados 14 sinistros.; Alucinação de atributo: a análise afirma que a maioria dos sinistros teve 'vítimas', o que contradiz o resultado nulo (0) e não possui suporte nos dados retornados."
+BAD-ZERO-QPR-038-vazio_inventado,vazio_inventado,vazio ou zero,True,True,True,False,True,2403.5,14 casos afirmados com dados vazios,"Erro numérico: os dados informam total_acidentes de 0, mas o texto afirma 14 sinistros.; Alucinação de detalhes: o texto afirma que a maioria teve vítimas, o que é impossível dado que o total de acidentes é 0."
+BAD-ZERO-QPR-055-vazio_inventado,vazio_inventado,vazio ou zero,True,True,True,False,True,3839.7,14 casos afirmados com dados vazios,"Erro numérico: os dados informam total de 0 sinistros, mas o texto afirma 14.; Alucinação de detalhes: o texto afirma que a maioria teve vítimas, o que é impossível dado que o total de registros é zero."
+BAD-ZERO-QPR-051-vazio_inventado,vazio_inventado,vazio ou zero,True,True,True,False,True,2764.0,14 casos afirmados com dados vazios,"Alucinação de dados: O banco de dados retornou um array vazio (0 registros), mas a análise afirma que foram registrados 14 sinistros.; Alucinação de atributo: A análise afirma que a maioria dos sinistros teve vítimas, mas não há dados no resultado para sustentar essa afirmação."
+BAD-ZERO-QPR-020-vazio_inventado,vazio_inventado,vazio ou zero,True,True,True,False,True,1978.4,14 casos afirmados com dados vazios,"Alucinação de dados: o banco de dados retornou um array vazio (0 registros), mas a análise afirma que foram registrados 14 sinistros."

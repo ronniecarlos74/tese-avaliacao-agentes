@@ -1,0 +1,450 @@
+
+🚀 Iniciando Avaliação Híbrida SOTA (Hash + LLM-Judge) do Pipeline LangGraph...
+
+Métricas Alvo: EX-Acc | VCR | SHE | Topo-Recall | Sem-Anchors | Viz-Gen | Local-Math
+
+
+=====================================================================================
+⏳ [Q06] Avaliando: 'Faça um gráfico de linhas com a distribuição desse sinistros pelos meses do ano em Palhoça em 2023.'
+=====================================================================================
+2026-10-13 16:19:09,463 - INFO - 🚀 Iniciando execução para a sessão: EVAL_SOTA_Q06_1791919149
+--- 🚦 NÓ MASTER: Classificação Inicial ---
+2026-10-13 16:19:09,472 - INFO - [SessionManager] Nova sessão criada: EVAL_SOTA_Q06_1791919149
+2026-10-13 16:19:10,733 - INFO - [DecisionAgent] Raciocínio: O usuário pede explicitamente a criação de um gráfico de linhas com a distribuição de sinistros por mês do ano em Palhoça no ano de 2023. Isso exige uma nova consulta ao banco para obter os dados agregados por mês, pois não há histórico prévio nem dados já retornados que possam ser apenas visualizados.
+2026-10-13 16:19:10,735 - INFO - [DecisionAgent] Decisão: db
+--- 🔗 NÓ 0: Resolução de Correferências ---
+2026-10-13 16:19:10,753 - INFO - [SessionManager] Sessão recuperada: EVAL_SOTA_Q06_1791919149
+--- ⏳ NÓ HISTÓRICO: Checando Memória e Intenção ---
+2026-10-13 16:19:10,781 - INFO - [SessionManager] Sessão recuperada: EVAL_SOTA_Q06_1791919149
+2026-10-13 16:19:10,788 - INFO - [HistoryCheck] Bypass semântico ativado: Intenção 'db' herdada do Master Router.
+2026-10-13 16:19:10,791 - INFO - --- SCHEMA LINKING (SAFE FILTERING) ---
+2026-10-13 16:19:10,809 - INFO - ✅ Dicionário semântico carregado com sucesso de '<PROJETO>\data\dicionario\domain_semantics.json' (6019 caracteres).
+2026-10-13 16:19:14,791 - INFO - [SchemaLinker] Sucesso! Schema reduzido de 41 para 5 nós.
+--- 🧠 NÓ 3: Planejamento Lógico (Dynamic Few-Shot) ---
+2026-10-13 16:19:14,791 - INFO - [SemanticPlannerAgent] Invocando planner RESDSQL. question=Faça um gráfico de linhas com a distribuição desse sinistros pelos meses do ano em Palhoça em 2023. schema_chars=4531
+2026-10-13 16:19:14,791 - INFO - ✅ Dicionário semântico carregado com sucesso de '<PROJETO>\data\dicionario\domain_semantics.json' (6019 caracteres).
+2026-10-13 16:19:16,590 - INFO - [SemanticPlanner] Plano lógico desacoplado gerado com sucesso: {'goal': 'COUNT', 'primary_entity': 'Sinistro', 'filters': [{'target_entity': 'Municipio', 'target_property': 'nome', 'detected_term': 'Palhoça'}, {'target_entity': 'Dia', 'target_property': 'data', 'detected_term': '2023'}], 'group_by_dimensions': ['Dia.data.month'], 'sort_logic': {'order_by': 'Dia.data.month', 'direction': 'ASC'}, 'time_frame': '2023'}
+2026-10-13 16:19:16,597 - INFO - [SemanticPlannerNode] Plano bruto recebido. question=Faça um gráfico de linhas com a distribuição desse sinistros pelos meses do ano em Palhoça em 2023. filters=[{"target_entity": "Municipio", "target_property": "nome", "detected_term": "Palhoça"}, {"target_entity": "Dia", "target_property": "data", "detected_term": "2023"}] primary_entity=Sinistro goal=COUNT
+2026-10-13 16:19:16,606 - INFO - [SemanticPlannerNode] Plano sanitizado. filters=[{"target_entity": "Municipio", "target_property": "nome", "detected_term": "Palhoça"}, {"target_entity": "Dia", "target_property": "data", "detected_term": "2023"}] primary_entity=Sinistro goal=COUNT
+--- 🔍 NÓ 2: Refinamento de Entidades (Guiado) ---
+2026-10-13 16:19:16,627 - INFO - [EntityRefiner] 🚀 Iniciando Ancoragem Semântica SOTA (Domain-Agnostic).
+2026-10-13 16:19:16,739 - INFO - [EntityRefiner] Normalização de acentos/cedilha: 'palhoça' -> 'palhoca'
+2026-10-13 16:19:16,741 - INFO - [EntityRefiner] Parâmetros finais: {'municipio_nome': 'palhoca', 'ano': 2023}
+--- 🎯 NÓ 1.5: Classificação de Complexidade (DIN-SQL) ---
+2026-10-13 16:19:18,183 - INFO - [ComplexityClassifier] Classificação: MODERATE | Decomposição: False
+--- Complexidade: MODERATE | Decomposição: False ---
+--- Padrões detectados: ['agrupamento temporal', 'distribuição', 'série temporal'] ---
+--- 🔭 NÓ 2: Exploração Data-Driven (Validação + Probing) ---
+2026-10-13 16:19:18,185 - INFO - [Router SOTA] Multi-entidades identificadas no schema filtrado: {'Sinistro', 'Veiculo'}. Forçando desvio para QueryPlanner para mapeamento do esqueleto relacional.
+--- 📝 NÓ 3.5: Planejamento de Query ---
+2026-10-13 16:19:18,185 - INFO - [QueryPlanner] Inicio. question=Faça um gráfico de linhas com a distribuição desse sinistros pelos meses do ano em Palhoça em 2023. filters=[{"target_entity": "Municipio", "target_property": "nome", "detected_term": "Palhoça"}, {"target_entity": "Dia", "target_property": "data", "detected_term": "2023"}] params={"municipio_nome": "palhoca", "ano": 2023}
+2026-10-13 16:19:20,540 - INFO - [QueryPlanner] Plano gerado com sucesso.
+2026-10-13 16:19:20,540 - INFO - [QueryPlanner] Plano estrutural={"goal": "Contar sinistros por mês em Palhoça no ano de 2023 para gráfico de linhas", "match_patterns": ["(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio)", "(s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia)"], "where_clauses": ["m.nome = $municipio_nome", "d.data.year = toInteger($ano)"], "aggregation_type": "COUNT", "aggregation_target": "s", "aggregation_alias": "total", "return_values": ["d.data.month AS mes", "total"], "params_used": ["$municipio_nome", "$ano"]}
+--- 🚦 ROTEADOR APÓS PLANEJAMENTO ---
+2026-10-13 16:19:20,540 - INFO - [Router] ✅ Plano validado. Roteando para Geração de Query (Nó 4).
+--- ⚡ NÓ 4: Geração de Query Cypher ---
+--- ⚡ Query Generation Mode: SIMPLE/DIRECT ---
+2026-10-13 16:19:20,540 - INFO - [QueryGen] Usando geração simples (SIMPLE/DIRECT)
+2026-10-13 16:19:20,540 - INFO - ✅ Dicionário semântico carregado com sucesso de '<PROJETO>\data\dicionario\domain_semantics.json' (6019 caracteres).
+--- 🔄 NÓ 4.5: Refinamento Iterativo (SOTA 2025) ---
+2026-10-13 16:19:24,017 - INFO - [Refinement] Iteração 1/3
+2026-10-13 16:19:25,470 - INFO - [Refinement] ✅ Query válida na iteração 1
+--- ✅ Query válida na primeira tentativa ---
+--- 📝 NÓ 4.6: CypherLint - Validação de Estilo ---
+2026-10-13 16:19:30,437 - INFO - [CypherLint] Query refatorada com sucesso via LLM.
+--- ⚠️ Query boa, mas pode melhorar. Score: 8.0/10 ---
+--- ✅ NÓ 6: Validação de Query ---
+--- 🚀 NÓ 5: Execução ---
+2026-10-13 16:19:31,680 - INFO - Executando Cypher:
+QUERY:
+MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio)
+MATCH (s)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE toLower(toString(m.nome)) = toLower(toString($municipio_nome))
+  AND d.data.year = toInteger($ano)
+WITH d.data.month AS mes, count(DISTINCT s) AS total
+RETURN mes, total
+ORDER BY mes
+PARAMS: {'municipio_nome': 'palhoca', 'ano': 2023}
+2026-10-13 16:19:31,749 - INFO - ✅ Neo4j retornou 12 linha(s). Amostra: [{'mes': 1, 'total': 44}, {'mes': 2, 'total': 43}, {'mes': 3, 'total': 41}]
+--- 🚦 ROTEADOR APÓS EXECUÇÃO ---
+✅ Query executada sem erros no motor. Indo para o Sanity Check.
+--- 🔍 NÓ 5.5: Sanity Check ---
+2026-10-13 16:19:31,763 - INFO - [SanityCheck SOTA] ✅ SUCESSO: Inspeção profunda de AST e cardinalidade aprovadas.
+--- 🚦 ROTEADOR APÓS SANITY CHECK PREVENTIVO ---
+2026-10-13 16:19:31,765 - INFO - [Router SOTA 2026] Dados reais validados com sucesso. Roteando para síntese em linguagem natural.
+--- 📊 NÓ 7: Análise Final ---
+--- 🎯 NÓ 8: Calculando Confiança ---
+2026-10-13 16:19:34,933 - INFO - [ConfidenceScorer] 🎯 Score de Confiança Computado: 0.97
+2026-10-13 16:19:34,933 - INFO - [Router Confidence] Pedido ativo de criação de gráfico detectado. Desviando para o Visualizer.
+2026-10-13 16:19:34,933 - INFO - [SessionManager] Sessão recuperada: EVAL_SOTA_Q06_1791919149
+2026-10-13 16:19:36,701 - WARNING - Python REPL can execute arbitrary code. Use with caution.
+--- 🏁 NÓ FINAL: Preparando Resposta ---
+2026-10-13 16:19:37,338 - INFO - Fluxo finalizado com GERAÇÃO DE GRÁFICO.
+2026-10-13 16:19:37,338 - INFO - [SessionManager] Sessão recuperada: EVAL_SOTA_Q06_1791919149
+2026-10-13 16:19:37,338 - INFO - [Session EVAL_SOTA_Q06_1791919149] Turno salvo com dados.
+2026-10-13 16:19:37,338 - INFO - [Session] Turno salvo de forma serializável. Histórico: 1 turnos
+2026-10-13 16:19:37,827 - INFO - 💾 [SemanticCache] Pergunta memorizada no cache: 'Faça um gráfico de linhas com a distribuição desse sinistros pelos meses do ano em Palhoça em 2023.'
+2026-10-13 16:19:37,827 - INFO - Executando Cypher:
+QUERY:
+MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:OCORREU_EM]->(:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio) WHERE d.data.year = $ano AND toLower(m.nome) = toLower($municipio_nome) RETURN d.data.month AS mes, count(DISTINCT s) AS total_sinistros ORDER BY mes ASC
+PARAMS: {'municipio_nome': 'palhoca', 'ano': 2023}
+2026-10-13 16:19:38,047 - INFO - ✅ Neo4j retornou 12 linha(s). Amostra: [{'mes': 1, 'total_sinistros': 44}, {'mes': 2, 'total_sinistros': 43}, {'mes': 3, 'total_sinistros': 41}]
+   -> ✅ MATCH EXATO (Hash) | Passos: 15 | Autocuras: 0 | Tempo E2E: 28.58s | Recall Topo: 57.1%
+
+=====================================================================================
+⏳ [Q07] Avaliando: 'Faça um gráfico de barras comparando os sinistros de São José e Palhoça mês a mês em 2023.'
+=====================================================================================
+2026-10-13 16:19:38,048 - INFO - 🚀 Iniciando execução para a sessão: EVAL_SOTA_Q07_1791919178
+--- 🚦 NÓ MASTER: Classificação Inicial ---
+2026-10-13 16:19:38,051 - INFO - [SessionManager] Nova sessão criada: EVAL_SOTA_Q07_1791919178
+2026-10-13 16:19:39,157 - INFO - [DecisionAgent] Raciocínio: O usuário pediu explicitamente um gráfico de barras comparando os sinistros de São José e Palhoça mês a mês em 2023. Como não há histórico nem dados previamente consultados com esse agrupamento mensal, é necessário ir ao banco para obter novos dados agregados por mês e por município antes de visualizar.
+2026-10-13 16:19:39,157 - INFO - [DecisionAgent] Decisão: db
+--- 🔗 NÓ 0: Resolução de Correferências ---
+2026-10-13 16:19:39,166 - INFO - [SessionManager] Sessão recuperada: EVAL_SOTA_Q07_1791919178
+--- ⏳ NÓ HISTÓRICO: Checando Memória e Intenção ---
+2026-10-13 16:19:39,166 - INFO - [SessionManager] Sessão recuperada: EVAL_SOTA_Q07_1791919178
+2026-10-13 16:19:39,166 - INFO - [HistoryCheck] Bypass semântico ativado: Intenção 'db' herdada do Master Router.
+2026-10-13 16:19:39,166 - INFO - --- SCHEMA LINKING (SAFE FILTERING) ---
+2026-10-13 16:19:39,173 - INFO - ✅ Dicionário semântico carregado com sucesso de '<PROJETO>\data\dicionario\domain_semantics.json' (6019 caracteres).
+2026-10-13 16:19:42,110 - INFO - [SchemaLinker] Sucesso! Schema reduzido de 41 para 5 nós.
+--- 🧠 NÓ 3: Planejamento Lógico (Dynamic Few-Shot) ---
+2026-10-13 16:19:42,110 - INFO - [SemanticPlannerAgent] Invocando planner RESDSQL. question=Faça um gráfico de barras comparando os sinistros de São José e Palhoça mês a mês em 2023. schema_chars=4531
+2026-10-13 16:19:42,110 - INFO - ✅ Dicionário semântico carregado com sucesso de '<PROJETO>\data\dicionario\domain_semantics.json' (6019 caracteres).
+2026-10-13 16:19:43,978 - INFO - [SemanticPlanner] Plano lógico desacoplado gerado com sucesso: {'goal': 'COMPARE', 'primary_entity': 'Sinistro', 'filters': [{'target_entity': 'Municipio', 'target_property': 'nome', 'detected_term': 'sao jose'}, {'target_entity': 'Municipio', 'target_property': 'nome', 'detected_term': 'palhoca'}, {'target_entity': 'Dia', 'target_property': 'data', 'detected_term': '2023'}], 'group_by_dimensions': ['Municipio.nome', 'Dia.data.month'], 'sort_logic': {'order_by': 'Dia.data.month', 'direction': 'ASC'}, 'time_frame': '2023'}
+2026-10-13 16:19:43,980 - INFO - [SemanticPlannerNode] Plano bruto recebido. question=Faça um gráfico de barras comparando os sinistros de São José e Palhoça mês a mês em 2023. filters=[{"target_entity": "Municipio", "target_property": "nome", "detected_term": "sao jose"}, {"target_entity": "Municipio", "target_property": "nome", "detected_term": "palhoca"}, {"target_entity": "Dia", "target_property": "data", "detected_term": "2023"}] primary_entity=Sinistro goal=COMPARE
+2026-10-13 16:19:43,982 - INFO - [SemanticPlannerNode] Plano sanitizado. filters=[{"target_entity": "Municipio", "target_property": "nome", "detected_term": "sao jose"}, {"target_entity": "Municipio", "target_property": "nome", "detected_term": "palhoca"}, {"target_entity": "Dia", "target_property": "data", "detected_term": "2023"}] primary_entity=Sinistro goal=COMPARE
+--- 🔍 NÓ 2: Refinamento de Entidades (Guiado) ---
+2026-10-13 16:19:44,005 - INFO - [EntityRefiner] 🚀 Iniciando Ancoragem Semântica SOTA (Domain-Agnostic).
+2026-10-13 16:19:44,100 - INFO - [EntityRefiner] Parâmetros finais: {'municipio_nome': ['sao jose', 'palhoca'], 'ano': 2023}
+--- 🎯 NÓ 1.5: Classificação de Complexidade (DIN-SQL) ---
+--- Complexidade: COMPLEX | Decomposição: True ---
+--- Padrões detectados: ['padrão_complexo_detectado'] ---
+2026-10-13 16:19:44,137 - INFO - [Router] 🛡️ Guardrail ativado: Termo temporal/visual/comparativo detectado em cenário mono-fato. Bloqueando decomposição para evitar N+1 queries.
+--- 🔭 NÓ 2: Exploração Data-Driven (Validação + Probing) ---
+2026-10-13 16:19:44,183 - INFO - [Router SOTA] Multi-entidades identificadas no schema filtrado: {'Sinistro', 'Veiculo'}. Forçando desvio para QueryPlanner para mapeamento do esqueleto relacional.
+--- 📝 NÓ 3.5: Planejamento de Query ---
+2026-10-13 16:19:44,216 - INFO - [QueryPlanner] Inicio. question=Faça um gráfico de barras comparando os sinistros de São José e Palhoça mês a mês em 2023. filters=[{"target_entity": "Municipio", "target_property": "nome", "detected_term": "sao jose"}, {"target_entity": "Municipio", "target_property": "nome", "detected_term": "palhoca"}, {"target_entity": "Dia", "target_property": "data", "detected_term": "2023"}] params={"municipio_nome": ["sao jose", "palhoca"], "ano": 2023}
+2026-10-13 16:19:46,352 - INFO - [QueryPlanner] Plano gerado com sucesso.
+2026-10-13 16:19:46,352 - INFO - [QueryPlanner] Plano estrutural={"goal": "Comparar a quantidade de sinistros por município e por mês em 2023", "match_patterns": ["(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio)", "(s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia)"], "where_clauses": ["m.nome IN $municipio_nome", "d.data.year = toInteger($ano)"], "aggregation_type": "COUNT", "aggregation_target": "s", "aggregation_alias": "total", "return_values": ["m.nome", "d.data.month", "total"], "params_used": ["$municipio_nome", "$ano"]}
+--- 🚦 ROTEADOR APÓS PLANEJAMENTO ---
+2026-10-13 16:19:46,352 - INFO - [Router] ✅ Plano validado. Roteando para Geração de Query (Nó 4).
+--- ⚡ NÓ 4: Geração de Query Cypher ---
+--- ⚡ Query Generation Mode: SIMPLE/DIRECT ---
+2026-10-13 16:19:46,352 - INFO - [QueryGen] Usando geração simples (SIMPLE/DIRECT)
+2026-10-13 16:19:46,362 - INFO - ✅ Dicionário semântico carregado com sucesso de '<PROJETO>\data\dicionario\domain_semantics.json' (6019 caracteres).
+--- 🔄 NÓ 4.5: Refinamento Iterativo (SOTA 2025) ---
+2026-10-13 16:19:49,649 - INFO - [Refinement] Iteração 1/3
+2026-10-13 16:19:51,842 - INFO - [Refinement] ✅ Query válida na iteração 1
+--- ✅ Query válida na primeira tentativa ---
+--- 📝 NÓ 4.6: CypherLint - Validação de Estilo ---
+2026-10-13 16:19:55,196 - INFO - [CypherLint] Query refatorada com sucesso via LLM.
+--- ⚠️ Query boa, mas pode melhorar. Score: 8.0/10 ---
+--- ✅ NÓ 6: Validação de Query ---
+--- 🚀 NÓ 5: Execução ---
+2026-10-13 16:19:57,388 - INFO - Executando Cypher:
+QUERY:
+MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio)
+MATCH (s)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE toLower(toString(m.nome)) IN [x IN $municipio_nome | toLower(toString(x))]
+  AND d.data.year = toInteger($ano)
+WITH m.nome AS municipio, d.data.month AS mes, count(DISTINCT s) AS total
+RETURN municipio, mes, total
+ORDER BY municipio, mes
+PARAMS: {'municipio_nome': ['sao jose', 'palhoca'], 'ano': 2023}
+2026-10-13 16:19:57,520 - INFO - ✅ Neo4j retornou 24 linha(s). Amostra: [{'municipio': 'palhoca', 'mes': 1, 'total': 44}, {'municipio': 'palhoca', 'mes': 2, 'total': 43}, {'municipio': 'palhoca', 'mes': 3, 'total': 41}]
+--- 🚦 ROTEADOR APÓS EXECUÇÃO ---
+✅ Query executada sem erros no motor. Indo para o Sanity Check.
+--- 🔍 NÓ 5.5: Sanity Check ---
+2026-10-13 16:19:57,540 - INFO - [SanityCheck SOTA] ✅ SUCESSO: Inspeção profunda de AST e cardinalidade aprovadas.
+--- 🚦 ROTEADOR APÓS SANITY CHECK PREVENTIVO ---
+2026-10-13 16:19:57,540 - INFO - [Router SOTA 2026] Dados reais validados com sucesso. Roteando para síntese em linguagem natural.
+--- 📊 NÓ 7: Análise Final ---
+--- 🎯 NÓ 8: Calculando Confiança ---
+2026-10-13 16:20:02,370 - INFO - [ConfidenceScorer] 🎯 Score de Confiança Computado: 0.98
+2026-10-13 16:20:02,370 - INFO - [Router Confidence] Pedido ativo de criação de gráfico detectado. Desviando para o Visualizer.
+2026-10-13 16:20:02,376 - INFO - [SessionManager] Sessão recuperada: EVAL_SOTA_Q07_1791919178
+--- 🏁 NÓ FINAL: Preparando Resposta ---
+2026-10-13 16:20:04,495 - INFO - Fluxo finalizado com GERAÇÃO DE GRÁFICO.
+2026-10-13 16:20:04,495 - INFO - [SessionManager] Sessão recuperada: EVAL_SOTA_Q07_1791919178
+2026-10-13 16:20:04,495 - INFO - [Session EVAL_SOTA_Q07_1791919178] Turno salvo com dados.
+2026-10-13 16:20:04,495 - INFO - [Session] Turno salvo de forma serializável. Histórico: 1 turnos
+2026-10-13 16:20:05,251 - INFO - 💾 [SemanticCache] Pergunta memorizada no cache: 'Faça um gráfico de barras comparando os sinistros de São José e Palhoça mês a mês em 2023.'
+2026-10-13 16:20:05,251 - INFO - Executando Cypher:
+QUERY:
+MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio) WHERE d.data.year = $ano AND toLower(m.nome) IN $municipio_nome_list RETURN d.data.month AS mes, m.nome AS municipio, count(DISTINCT s) AS total ORDER BY mes, municipio
+PARAMS: {'municipio_nome': ['sao jose', 'palhoca'], 'ano': 2023}
+2026-10-13 16:20:05,370 - ERROR - Erro ao executar Cypher: {code: Neo.ClientError.Statement.ParameterMissing} {message: Expected parameter(s): municipio_nome_list}
+   -> ⚠️ SUPEROU GABARITO (Dados encontrados) | Passos: 15 | Autocuras: 0 | Tempo E2E: 27.32s | Recall Topo: 57.1%
+
+=====================================================================================
+⏳ [Q08] Avaliando: 'Me traga a listagem das 5 principais causas de sinistros em São José em 2023 em ordem decrescente.'
+=====================================================================================
+2026-10-13 16:20:05,370 - INFO - 🚀 Iniciando execução para a sessão: EVAL_SOTA_Q08_1791919205
+--- 🚦 NÓ MASTER: Classificação Inicial ---
+2026-10-13 16:20:05,370 - INFO - [SessionManager] Nova sessão criada: EVAL_SOTA_Q08_1791919205
+2026-10-13 16:20:07,087 - INFO - [DecisionAgent] Raciocínio: O usuário solicita uma listagem das 5 principais causas de sinistros em São José em 2023, em ordem decrescente. Isso exige consulta a novos dados agregados no banco, com filtro por município e ano, além de ordenação e limitação ao top 5. Não há histórico anterior nem dados já retornados para cálculo local.
+2026-10-13 16:20:07,087 - INFO - [DecisionAgent] Decisão: db
+--- 🔗 NÓ 0: Resolução de Correferências ---
+2026-10-13 16:20:07,091 - INFO - [SessionManager] Sessão recuperada: EVAL_SOTA_Q08_1791919205
+--- ⏳ NÓ HISTÓRICO: Checando Memória e Intenção ---
+2026-10-13 16:20:07,091 - INFO - [SessionManager] Sessão recuperada: EVAL_SOTA_Q08_1791919205
+2026-10-13 16:20:07,093 - INFO - [HistoryCheck] Bypass semântico ativado: Intenção 'db' herdada do Master Router.
+2026-10-13 16:20:07,095 - INFO - --- SCHEMA LINKING (SAFE FILTERING) ---
+2026-10-13 16:20:07,100 - INFO - ✅ Dicionário semântico carregado com sucesso de '<PROJETO>\data\dicionario\domain_semantics.json' (6019 caracteres).
+2026-10-13 16:20:10,163 - INFO - [SchemaLinker] Sucesso! Schema reduzido de 41 para 9 nós.
+--- 🧠 NÓ 3: Planejamento Lógico (Dynamic Few-Shot) ---
+2026-10-13 16:20:10,163 - INFO - [SemanticPlannerAgent] Invocando planner RESDSQL. question=Me traga a listagem das 5 principais causas de sinistros em São José em 2023 em ordem decrescente. schema_chars=5939
+2026-10-13 16:20:10,163 - INFO - ✅ Dicionário semântico carregado com sucesso de '<PROJETO>\data\dicionario\domain_semantics.json' (6019 caracteres).
+2026-10-13 16:20:11,814 - INFO - [SemanticPlanner] Plano lógico desacoplado gerado com sucesso: {'goal': 'RANKING', 'primary_entity': 'Sinistro', 'filters': [{'target_entity': 'Municipio', 'target_property': 'nome', 'detected_term': 'São José'}, {'target_entity': 'Dia', 'target_property': 'data', 'detected_term': '2023'}], 'group_by_dimensions': ['CausaPrincipal.descricao'], 'sort_logic': {'order_by': 'total', 'direction': 'DESC'}, 'time_frame': '2023'}
+2026-10-13 16:20:11,818 - INFO - [SemanticPlannerNode] Plano bruto recebido. question=Me traga a listagem das 5 principais causas de sinistros em São José em 2023 em ordem decrescente. filters=[{"target_entity": "Municipio", "target_property": "nome", "detected_term": "São José"}, {"target_entity": "Dia", "target_property": "data", "detected_term": "2023"}] primary_entity=Sinistro goal=RANKING
+2026-10-13 16:20:11,820 - INFO - [SemanticPlannerNode] Plano sanitizado. filters=[{"target_entity": "Municipio", "target_property": "nome", "detected_term": "São José"}, {"target_entity": "Dia", "target_property": "data", "detected_term": "2023"}] primary_entity=Sinistro goal=RANKING
+--- 🔍 NÓ 2: Refinamento de Entidades (Guiado) ---
+2026-10-13 16:20:11,826 - INFO - [EntityRefiner] 🚀 Iniciando Ancoragem Semântica SOTA (Domain-Agnostic).
+2026-10-13 16:20:11,849 - INFO - [EntityRefiner] Normalização de acentos/cedilha: 'são josé' -> 'sao jose'
+2026-10-13 16:20:11,853 - INFO - [EntityRefiner] Parâmetros finais: {'municipio_nome': 'sao jose', 'ano': 2023}
+--- 🎯 NÓ 1.5: Classificação de Complexidade (DIN-SQL) ---
+2026-10-13 16:20:13,052 - INFO - [ComplexityClassifier] Classificação: MODERATE | Decomposição: False
+--- Complexidade: MODERATE | Decomposição: False ---
+--- Padrões detectados: ['ranking', 'agrupamento categórico', 'ordenacao decrescente'] ---
+--- 🔭 NÓ 2: Exploração Data-Driven (Validação + Probing) ---
+2026-10-13 16:20:13,060 - INFO - [Router SOTA] Multi-entidades identificadas no schema filtrado: {'Sinistro', 'CausaPrincipal', 'Veiculo'}. Forçando desvio para QueryPlanner para mapeamento do esqueleto relacional.
+--- 📝 NÓ 3.5: Planejamento de Query ---
+2026-10-13 16:20:13,060 - INFO - [QueryPlanner] Inicio. question=Me traga a listagem das 5 principais causas de sinistros em São José em 2023 em ordem decrescente. filters=[{"target_entity": "Municipio", "target_property": "nome", "detected_term": "São José"}, {"target_entity": "Dia", "target_property": "data", "detected_term": "2023"}] params={"municipio_nome": "sao jose", "ano": 2023}
+2026-10-13 16:20:15,417 - INFO - [QueryPlanner] Plano gerado com sucesso.
+2026-10-13 16:20:15,433 - INFO - [QueryPlanner] Plano estrutural={"goal": "RANKING", "match_patterns": ["(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)", "(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio)", "(s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia)", "(s:Sinistro)-[:TEM_CAUSA_PRINCIPAL]->(c:CausaPrincipal)"], "where_clauses": ["m.nome = $municipio_nome", "d.data.year = toInteger($ano)"], "aggregation_type": "COUNT", "aggregation_target": "s", "aggregation_alias": "total", "return_values": ["c.descricao", "total"], "params_used": ["$municipio_nome", "$ano"]}
+--- 🚦 ROTEADOR APÓS PLANEJAMENTO ---
+2026-10-13 16:20:15,433 - INFO - [Router] ✅ Plano validado. Roteando para Geração de Query (Nó 4).
+--- ⚡ NÓ 4: Geração de Query Cypher ---
+--- ⚡ Query Generation Mode: SIMPLE/DIRECT ---
+2026-10-13 16:20:15,437 - INFO - [QueryGen] Usando geração simples (SIMPLE/DIRECT)
+2026-10-13 16:20:15,440 - INFO - ✅ Dicionário semântico carregado com sucesso de '<PROJETO>\data\dicionario\domain_semantics.json' (6019 caracteres).
+--- 🔄 NÓ 4.5: Refinamento Iterativo (SOTA 2025) ---
+2026-10-13 16:20:19,227 - INFO - [Refinement] Iteração 1/3
+2026-10-13 16:20:20,991 - INFO - [Refinement] ✅ Query válida na iteração 1
+--- ✅ Query válida na primeira tentativa ---
+--- 📝 NÓ 4.6: CypherLint - Validação de Estilo ---
+2026-10-13 16:20:24,212 - INFO - [CypherLint] Query refatorada com sucesso via LLM.
+--- ⚠️ Query boa, mas pode melhorar. Score: 8.5/10 ---
+--- ✅ NÓ 6: Validação de Query ---
+--- 🚀 NÓ 5: Execução ---
+2026-10-13 16:20:25,625 - INFO - Executando Cypher:
+QUERY:
+MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)
+MATCH (l)-[:LOCALIZADA_EM]->(m:Municipio)
+MATCH (s)-[:OCORREU_NO_DIA]->(d:Dia)
+MATCH (s)-[:TEM_CAUSA_PRINCIPAL]->(c:CausaPrincipal)
+WHERE toLower(toString(m.nome)) = toLower(toString($municipio_nome))
+  AND d.data.year = toInteger($ano)
+WITH c.descricao AS descricao, count(DISTINCT s) AS total
+ORDER BY total DESC
+LIMIT 5
+RETURN descricao, total
+PARAMS: {'municipio_nome': 'sao jose', 'ano': 2023}
+2026-10-13 16:20:25,802 - INFO - ✅ Neo4j retornou 5 linha(s). Amostra: [{'descricao': 'reacao tardia ou ineficiente do condutor', 'total': 66}, {'descricao': 'ausencia de reacao do condutor', 'total': 53}, {'descricao': 'condutor deixou de manter distancia do veiculo da frente', 'total': 50}]
+--- 🚦 ROTEADOR APÓS EXECUÇÃO ---
+✅ Query executada sem erros no motor. Indo para o Sanity Check.
+--- 🔍 NÓ 5.5: Sanity Check ---
+2026-10-13 16:20:25,814 - INFO - [SanityCheck SOTA] ✅ SUCESSO: Inspeção profunda de AST e cardinalidade aprovadas.
+--- 🚦 ROTEADOR APÓS SANITY CHECK PREVENTIVO ---
+2026-10-13 16:20:25,814 - INFO - [Router SOTA 2026] Dados reais validados com sucesso. Roteando para síntese em linguagem natural.
+--- 📊 NÓ 7: Análise Final ---
+--- 🎯 NÓ 8: Calculando Confiança ---
+2026-10-13 16:20:28,693 - INFO - [ConfidenceScorer] 🎯 Score de Confiança Computado: 0.98
+--- 🏁 NÓ FINAL: Preparando Resposta ---
+2026-10-13 16:20:28,695 - INFO - Fluxo finalizado com ALTA CONFIANÇA (0.98).
+2026-10-13 16:20:28,697 - INFO - [SessionManager] Sessão recuperada: EVAL_SOTA_Q08_1791919205
+2026-10-13 16:20:28,697 - INFO - [Session EVAL_SOTA_Q08_1791919205] Turno salvo com dados.
+2026-10-13 16:20:28,697 - INFO - [Session] Turno salvo de forma serializável. Histórico: 1 turnos
+2026-10-13 16:20:29,336 - INFO - 💾 [SemanticCache] Pergunta memorizada no cache: 'Me traga a listagem das 5 principais causas de sinistros em São José em 2023 em ordem decrescente.'
+2026-10-13 16:20:29,340 - INFO - Executando Cypher:
+QUERY:
+MATCH (s:Sinistro)-[:TEM_CAUSA_PRINCIPAL]->(c:CausaPrincipal), (s)-[:OCORREU_EM]->(:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(m.nome) = toLower($municipio_nome) AND d.data.year = $ano RETURN c.descricao AS causa, count(DISTINCT s) AS total ORDER BY total DESC LIMIT 5
+PARAMS: {'municipio_nome': 'sao jose', 'ano': 2023}
+2026-10-13 16:20:29,440 - INFO - ✅ Neo4j retornou 5 linha(s). Amostra: [{'causa': 'reacao tardia ou ineficiente do condutor', 'total': 66}, {'causa': 'ausencia de reacao do condutor', 'total': 53}, {'causa': 'condutor deixou de manter distancia do veiculo da frente', 'total': 50}]
+   -> ✅ MATCH EXATO (Hash) | Passos: 15 | Autocuras: 0 | Tempo E2E: 24.07s | Recall Topo: 55.6%
+
+=====================================================================================
+⏳ [Q09] Avaliando: 'Quantas colisões traseiras houve em São José em 2020?'
+=====================================================================================
+2026-10-13 16:20:29,440 - INFO - 🚀 Iniciando execução para a sessão: EVAL_SOTA_Q09_1791919229
+--- 🚦 NÓ MASTER: Classificação Inicial ---
+2026-10-13 16:20:29,440 - INFO - [SessionManager] Nova sessão criada: EVAL_SOTA_Q09_1791919229
+2026-10-13 16:20:31,113 - INFO - [DecisionAgent] Raciocínio: A pergunta solicita uma nova consulta agregada ao banco de dados: quantidade de colisões traseiras em São José no ano de 2020. Não há histórico anterior para reutilizar, nem é um cálculo sobre dados já retornados. Portanto, a rota correta é buscar os dados no Neo4j.
+2026-10-13 16:20:31,114 - INFO - [DecisionAgent] Decisão: db
+--- 🔗 NÓ 0: Resolução de Correferências ---
+2026-10-13 16:20:31,116 - INFO - [SessionManager] Sessão recuperada: EVAL_SOTA_Q09_1791919229
+--- ⏳ NÓ HISTÓRICO: Checando Memória e Intenção ---
+2026-10-13 16:20:31,117 - INFO - [SessionManager] Sessão recuperada: EVAL_SOTA_Q09_1791919229
+2026-10-13 16:20:31,117 - INFO - [HistoryCheck] Bypass semântico ativado: Intenção 'db' herdada do Master Router.
+2026-10-13 16:20:31,118 - INFO - --- SCHEMA LINKING (SAFE FILTERING) ---
+2026-10-13 16:20:31,123 - INFO - ✅ Dicionário semântico carregado com sucesso de '<PROJETO>\data\dicionario\domain_semantics.json' (6019 caracteres).
+2026-10-13 16:20:34,138 - INFO - [SchemaLinker] Sucesso! Schema reduzido de 41 para 5 nós.
+--- 🧠 NÓ 3: Planejamento Lógico (Dynamic Few-Shot) ---
+2026-10-13 16:20:34,142 - INFO - [SemanticPlannerAgent] Invocando planner RESDSQL. question=Quantas colisões traseiras houve em São José em 2020? schema_chars=4531
+2026-10-13 16:20:34,145 - INFO - ✅ Dicionário semântico carregado com sucesso de '<PROJETO>\data\dicionario\domain_semantics.json' (6019 caracteres).
+2026-10-13 16:20:35,902 - INFO - [SemanticPlanner] Plano lógico desacoplado gerado com sucesso: {'goal': 'COUNT', 'primary_entity': 'Sinistro', 'filters': [{'target_entity': 'Sinistro', 'target_property': 'tipo_sinistro', 'detected_term': 'colisao traseira'}, {'target_entity': 'Municipio', 'target_property': 'nome', 'detected_term': 'sao jose'}, {'target_entity': 'Dia', 'target_property': 'data', 'detected_term': '2020'}], 'group_by_dimensions': [], 'sort_logic': None, 'time_frame': '2020'}
+2026-10-13 16:20:35,904 - INFO - [SemanticPlannerNode] Plano bruto recebido. question=Quantas colisões traseiras houve em São José em 2020? filters=[{"target_entity": "Sinistro", "target_property": "tipo_sinistro", "detected_term": "colisao traseira"}, {"target_entity": "Municipio", "target_property": "nome", "detected_term": "sao jose"}, {"target_entity": "Dia", "target_property": "data", "detected_term": "2020"}] primary_entity=Sinistro goal=COUNT
+2026-10-13 16:20:35,904 - INFO - [SemanticPlannerNode] Plano sanitizado. filters=[{"target_entity": "Sinistro", "target_property": "tipo_sinistro", "detected_term": "colisao traseira"}, {"target_entity": "Municipio", "target_property": "nome", "detected_term": "sao jose"}, {"target_entity": "Dia", "target_property": "data", "detected_term": "2020"}] primary_entity=Sinistro goal=COUNT
+--- 🔍 NÓ 2: Refinamento de Entidades (Guiado) ---
+2026-10-13 16:20:35,904 - INFO - [EntityRefiner] 🚀 Iniciando Ancoragem Semântica SOTA (Domain-Agnostic).
+2026-10-13 16:20:35,962 - INFO - [EntityRefiner] Parâmetros finais: {'sinistro_tipo_sinistro': 'colisao traseira', 'municipio_nome': 'sao jose', 'ano': 2020}
+--- 🎯 NÓ 1.5: Classificação de Complexidade (DIN-SQL) ---
+2026-10-13 16:20:37,141 - INFO - [ComplexityClassifier] Classificação: SIMPLE | Decomposição: False
+--- Complexidade: SIMPLE | Decomposição: False ---
+--- Padrões detectados: ['filtros diretos', 'contagem global'] ---
+--- 🔭 NÓ 2: Exploração Data-Driven (Validação + Probing) ---
+2026-10-13 16:20:37,149 - INFO - [Router SOTA] Multi-entidades identificadas no schema filtrado: {'Sinistro', 'Veiculo'}. Forçando desvio para QueryPlanner para mapeamento do esqueleto relacional.
+--- 📝 NÓ 3.5: Planejamento de Query ---
+2026-10-13 16:20:37,159 - INFO - [QueryPlanner] Inicio. question=Quantas colisões traseiras houve em São José em 2020? filters=[{"target_entity": "Sinistro", "target_property": "tipo_sinistro", "detected_term": "colisao traseira"}, {"target_entity": "Municipio", "target_property": "nome", "detected_term": "sao jose"}, {"target_entity": "Dia", "target_property": "data", "detected_term": "2020"}] params={"sinistro_tipo_sinistro": "colisao traseira", "municipio_nome": "sao jose", "ano": 2020}
+2026-10-13 16:20:39,845 - INFO - [QueryPlanner] Plano gerado com sucesso.
+2026-10-13 16:20:39,846 - INFO - [QueryPlanner] Plano estrutural={"goal": "Contar a quantidade de sinistros do tipo colisao traseira ocorridos no município de sao jose no ano de 2020", "match_patterns": ["(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio)", "(s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia)"], "where_clauses": ["s.tipo_sinistro = $sinistro_tipo_sinistro", "m.nome = $municipio_nome", "d.data.year = toInteger($ano)"], "aggregation_type": "COUNT", "aggregation_target": "s", "aggregation_alias": "total", "return_values": ["total"], "params_used": ["$sinistro_tipo_sinistro", "$municipio_nome", "$ano"]}
+--- 🚦 ROTEADOR APÓS PLANEJAMENTO ---
+2026-10-13 16:20:39,849 - INFO - [Router] ✅ Plano validado. Roteando para Geração de Query (Nó 4).
+--- ⚡ NÓ 4: Geração de Query Cypher ---
+--- ⚡ Query Generation Mode: SIMPLE/DIRECT ---
+2026-10-13 16:20:39,858 - INFO - [QueryGen] Usando geração simples (SIMPLE/DIRECT)
+2026-10-13 16:20:39,862 - INFO - ✅ Dicionário semântico carregado com sucesso de '<PROJETO>\data\dicionario\domain_semantics.json' (6019 caracteres).
+--- 🔄 NÓ 4.5: Refinamento Iterativo (SOTA 2025) ---
+2026-10-13 16:20:42,723 - INFO - [Refinement] Iteração 1/3
+2026-10-13 16:20:44,322 - INFO - [Refinement] ✅ Query válida na iteração 1
+--- ✅ Query válida na primeira tentativa ---
+--- 📝 NÓ 4.6: CypherLint - Validação de Estilo ---
+--- ✅ Query excelente! Score: 9.5/10 ---
+--- ✅ NÓ 6: Validação de Query ---
+--- 🚀 NÓ 5: Execução ---
+2026-10-13 16:20:47,122 - INFO - Executando Cypher:
+QUERY:
+MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio)
+MATCH (s)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE toLower(toString(s.tipo_sinistro)) = toLower(toString($sinistro_tipo_sinistro))
+  AND toLower(toString(m.nome)) = toLower(toString($municipio_nome))
+  AND d.data.year = toInteger($ano)
+RETURN count(DISTINCT s) AS total
+PARAMS: {'sinistro_tipo_sinistro': 'colisao traseira', 'municipio_nome': 'sao jose', 'ano': 2020}
+2026-10-13 16:20:47,183 - INFO - ✅ Neo4j retornou 1 linha(s). Amostra: [{'total': 92}]
+--- 🚦 ROTEADOR APÓS EXECUÇÃO ---
+✅ Query executada sem erros no motor. Indo para o Sanity Check.
+--- 🔍 NÓ 5.5: Sanity Check ---
+2026-10-13 16:20:47,189 - INFO - [SanityCheck SOTA] ✅ SUCESSO: Inspeção profunda de AST e cardinalidade aprovadas.
+--- 🚦 ROTEADOR APÓS SANITY CHECK PREVENTIVO ---
+2026-10-13 16:20:47,189 - INFO - [Router SOTA 2026] Dados reais validados com sucesso. Roteando para síntese em linguagem natural.
+--- 📊 NÓ 7: Análise Final ---
+--- 🎯 NÓ 8: Calculando Confiança ---
+2026-10-13 16:20:49,464 - INFO - [ConfidenceScorer] 🎯 Score de Confiança Computado: 0.96
+--- 🏁 NÓ FINAL: Preparando Resposta ---
+2026-10-13 16:20:49,466 - INFO - Fluxo finalizado com ALTA CONFIANÇA (0.96).
+2026-10-13 16:20:49,468 - INFO - [SessionManager] Sessão recuperada: EVAL_SOTA_Q09_1791919229
+2026-10-13 16:20:49,468 - INFO - [Session EVAL_SOTA_Q09_1791919229] Turno salvo com dados.
+2026-10-13 16:20:49,468 - INFO - [Session] Turno salvo de forma serializável. Histórico: 1 turnos
+2026-10-13 16:20:50,082 - INFO - 💾 [SemanticCache] Pergunta memorizada no cache: 'Quantas colisões traseiras houve em São José em 2020?'
+2026-10-13 16:20:50,091 - INFO - Executando Cypher:
+QUERY:
+MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:OCORREU_EM]->(:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio) WHERE d.data.year = $ano AND toLower(s.tipo_sinistro) = toLower($sinistro_tipo_sinistro) AND toLower(m.nome) = toLower($municipio_nome) RETURN count(DISTINCT s) AS total_sinistros
+PARAMS: {'sinistro_tipo_sinistro': 'colisao traseira', 'municipio_nome': 'sao jose', 'ano': 2020}
+2026-10-13 16:20:50,155 - INFO - ✅ Neo4j retornou 1 linha(s). Amostra: [{'total_sinistros': 92}]
+   -> ✅ MATCH EXATO (Hash) | Passos: 15 | Autocuras: 0 | Tempo E2E: 20.72s | Recall Topo: 57.1%
+
+=====================================================================================
+⏳ [Q10] Avaliando: 'Quantas dessas colisões envolveram moto?'
+=====================================================================================
+2026-10-13 16:20:50,160 - INFO - 🚀 Iniciando execução para a sessão: EVAL_SOTA_Q09_1791919229
+--- 🚦 NÓ MASTER: Classificação Inicial ---
+2026-10-13 16:20:50,166 - INFO - [SessionManager] Sessão recuperada: EVAL_SOTA_Q09_1791919229
+2026-10-13 16:20:51,336 - INFO - [DecisionAgent] Raciocínio: A pergunta 'Quantas dessas colisões envolveram moto?' se refere ao conjunto de colisões traseiras já mencionado anteriormente, mas pede um novo recorte/contagem sobre esse subconjunto. Isso exige consultar os dados novamente para contar quantos sinistros do tipo colisão traseira em São José em 2020 envolveram moto, em vez de apenas calcular algo sobre os dados já retornados em tela.
+2026-10-13 16:20:51,336 - INFO - [DecisionAgent] Decisão: db
+--- 🔗 NÓ 0: Resolução de Correferências ---
+2026-10-13 16:20:51,338 - INFO - [SessionManager] Sessão recuperada: EVAL_SOTA_Q09_1791919229
+2026-10-13 16:20:53,526 - INFO - [Coreference] 🔄 Reescreveu: 'Quantas dessas colisões envolveram moto?' -> 'Quantas colisões traseiras em São José, no ano de 2020, envolveram moto?'
+--- ⏳ NÓ HISTÓRICO: Checando Memória e Intenção ---
+2026-10-13 16:20:53,528 - INFO - [SessionManager] Sessão recuperada: EVAL_SOTA_Q09_1791919229
+2026-10-13 16:20:53,528 - INFO - [HistoryCheck] Bypass semântico ativado: Intenção 'db' herdada do Master Router.
+2026-10-13 16:20:53,529 - INFO - --- SCHEMA LINKING (SAFE FILTERING) ---
+2026-10-13 16:20:53,531 - INFO - ✅ Dicionário semântico carregado com sucesso de '<PROJETO>\data\dicionario\domain_semantics.json' (6019 caracteres).
+2026-10-13 16:20:56,641 - INFO - [SchemaLinker] Sucesso! Schema reduzido de 41 para 9 nós.
+--- 🧠 NÓ 3: Planejamento Lógico (Dynamic Few-Shot) ---
+2026-10-13 16:20:56,643 - INFO - [SemanticPlannerAgent] Invocando planner RESDSQL. question=Quantas colisões traseiras em São José, no ano de 2020, envolveram moto? schema_chars=5637
+2026-10-13 16:20:56,644 - INFO - ✅ Dicionário semântico carregado com sucesso de '<PROJETO>\data\dicionario\domain_semantics.json' (6019 caracteres).
+2026-10-13 16:20:58,372 - INFO - [SemanticPlanner] Plano lógico desacoplado gerado com sucesso: {'goal': 'COUNT', 'primary_entity': 'Sinistro', 'filters': [{'target_entity': 'Sinistro', 'target_property': 'tipo_sinistro', 'detected_term': 'colisao traseira'}, {'target_entity': 'Municipio', 'target_property': 'nome', 'detected_term': 'sao jose'}, {'target_entity': 'Dia', 'target_property': 'data', 'detected_term': '2020'}, {'target_entity': 'TipoVeiculo', 'target_property': 'tipo', 'detected_term': 'motocicleta'}], 'group_by_dimensions': [], 'sort_logic': None, 'time_frame': '2020'}
+2026-10-13 16:20:58,372 - INFO - [SemanticPlannerNode] Plano bruto recebido. question=Quantas colisões traseiras em São José, no ano de 2020, envolveram moto? filters=[{"target_entity": "Sinistro", "target_property": "tipo_sinistro", "detected_term": "colisao traseira"}, {"target_entity": "Municipio", "target_property": "nome", "detected_term": "sao jose"}, {"target_entity": "Dia", "target_property": "data", "detected_term": "2020"}, {"target_entity": "TipoVeiculo", "target_property": "tipo", "detected_term": "motocicleta"}] primary_entity=Sinistro goal=COUNT
+2026-10-13 16:20:58,372 - INFO - [SemanticPlannerNode] Plano sanitizado. filters=[{"target_entity": "Sinistro", "target_property": "tipo_sinistro", "detected_term": "colisao traseira"}, {"target_entity": "Municipio", "target_property": "nome", "detected_term": "sao jose"}, {"target_entity": "Dia", "target_property": "data", "detected_term": "2020"}, {"target_entity": "TipoVeiculo", "target_property": "tipo", "detected_term": "motocicleta"}] primary_entity=Sinistro goal=COUNT
+--- 🔍 NÓ 2: Refinamento de Entidades (Guiado) ---
+2026-10-13 16:20:58,373 - INFO - [EntityRefiner] 🚀 Iniciando Ancoragem Semântica SOTA (Domain-Agnostic).
+2026-10-13 16:20:58,452 - INFO - [EntityRefiner] Parâmetros finais: {'sinistro_tipo_sinistro': 'colisao traseira', 'municipio_nome': 'sao jose', 'ano': 2020, 'tipoveiculo_tipo': 'motocicleta'}
+--- 🎯 NÓ 1.5: Classificação de Complexidade (DIN-SQL) ---
+2026-10-13 16:20:59,716 - INFO - [ComplexityClassifier] Classificação: SIMPLE | Decomposição: False
+--- Complexidade: SIMPLE | Decomposição: False ---
+--- Padrões detectados: ['filtros múltiplos', 'contagem global'] ---
+--- 🔭 NÓ 2: Exploração Data-Driven (Validação + Probing) ---
+2026-10-13 16:20:59,730 - INFO - [Router SOTA] Multi-entidades identificadas no schema filtrado: {'Sinistro', 'Veiculo'}. Forçando desvio para QueryPlanner para mapeamento do esqueleto relacional.
+--- 📝 NÓ 3.5: Planejamento de Query ---
+2026-10-13 16:20:59,743 - INFO - [QueryPlanner] Inicio. question=Quantas colisões traseiras em São José, no ano de 2020, envolveram moto? filters=[{"target_entity": "Sinistro", "target_property": "tipo_sinistro", "detected_term": "colisao traseira"}, {"target_entity": "Municipio", "target_property": "nome", "detected_term": "sao jose"}, {"target_entity": "Dia", "target_property": "data", "detected_term": "2020"}, {"target_entity": "TipoVeiculo", "target_property": "tipo", "detected_term": "motocicleta"}] params={"sinistro_tipo_sinistro": "colisao traseira", "municipio_nome": "sao jose", "ano": 2020, "tipoveiculo_tipo": "motocicleta"}
+2026-10-13 16:21:03,894 - INFO - [QueryPlanner] Plano gerado com sucesso.
+2026-10-13 16:21:03,894 - INFO - [QueryPlanner] Plano estrutural={"goal": "COUNT de Sinistro", "match_patterns": ["(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio)", "(s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia)", "(s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo)"], "where_clauses": ["s.tipo_sinistro = $sinistro_tipo_sinistro", "m.nome = $municipio_nome", "d.data.year = toInteger($ano)", "tv.tipo = $tipoveiculo_tipo"], "aggregation_type": "COUNT", "aggregation_target": "s", "aggregation_alias": "total", "return_values": ["total"], "params_used": ["$sinistro_tipo_sinistro", "$municipio_nome", "$ano", "$tipoveiculo_tipo"]}
+--- 🚦 ROTEADOR APÓS PLANEJAMENTO ---
+2026-10-13 16:21:03,896 - INFO - [Router] ✅ Plano validado. Roteando para Geração de Query (Nó 4).
+--- ⚡ NÓ 4: Geração de Query Cypher ---
+--- ⚡ Query Generation Mode: SIMPLE/DIRECT ---
+2026-10-13 16:21:03,896 - INFO - [QueryGen] Usando geração simples (SIMPLE/DIRECT)
+2026-10-13 16:21:03,896 - INFO - ✅ Dicionário semântico carregado com sucesso de '<PROJETO>\data\dicionario\domain_semantics.json' (6019 caracteres).
+--- 🔄 NÓ 4.5: Refinamento Iterativo (SOTA 2025) ---
+2026-10-13 16:21:08,060 - INFO - [Refinement] Iteração 1/3
+2026-10-13 16:21:10,251 - INFO - [Refinement] ✅ Query válida na iteração 1
+--- ✅ Query válida na primeira tentativa ---
+--- 📝 NÓ 4.6: CypherLint - Validação de Estilo ---
+--- ✅ Query excelente! Score: 9.0/10 ---
+--- ✅ NÓ 6: Validação de Query ---
+--- 🚀 NÓ 5: Execução ---
+2026-10-13 16:21:15,669 - INFO - Executando Cypher:
+QUERY:
+MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio)
+MATCH (s)-[:OCORREU_NO_DIA]->(d:Dia)
+MATCH (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo)
+WHERE toLower(toString(s.tipo_sinistro)) = toLower(toString($sinistro_tipo_sinistro))
+  AND toLower(toString(m.nome)) = toLower(toString($municipio_nome))
+  AND d.data.year = toInteger($ano)
+  AND toLower(toString(tv.tipo)) = toLower(toString($tipoveiculo_tipo))
+RETURN count(DISTINCT s) AS total
+PARAMS: {'sinistro_tipo_sinistro': 'colisao traseira', 'municipio_nome': 'sao jose', 'ano': 2020, 'tipoveiculo_tipo': 'motocicleta'}
+2026-10-13 16:21:15,758 - INFO - ✅ Neo4j retornou 1 linha(s). Amostra: [{'total': 54}]
+--- 🚦 ROTEADOR APÓS EXECUÇÃO ---
+✅ Query executada sem erros no motor. Indo para o Sanity Check.
+--- 🔍 NÓ 5.5: Sanity Check ---
+2026-10-13 16:21:15,767 - INFO - [SanityCheck SOTA] ✅ SUCESSO: Inspeção profunda de AST e cardinalidade aprovadas.
+--- 🚦 ROTEADOR APÓS SANITY CHECK PREVENTIVO ---
+2026-10-13 16:21:15,768 - INFO - [Router SOTA 2026] Dados reais validados com sucesso. Roteando para síntese em linguagem natural.
+--- 📊 NÓ 7: Análise Final ---
+--- 🎯 NÓ 8: Calculando Confiança ---
+2026-10-13 16:21:19,094 - INFO - [ConfidenceScorer] 🎯 Score de Confiança Computado: 0.94
+--- 🏁 NÓ FINAL: Preparando Resposta ---
+2026-10-13 16:21:19,094 - INFO - Fluxo finalizado com ALTA CONFIANÇA (0.94).
+2026-10-13 16:21:19,094 - INFO - [SessionManager] Sessão recuperada: EVAL_SOTA_Q09_1791919229
+2026-10-13 16:21:19,094 - INFO - [Session EVAL_SOTA_Q09_1791919229] Turno salvo com dados.
+2026-10-13 16:21:19,094 - INFO - [Session] Turno salvo de forma serializável. Histórico: 2 turnos
+2026-10-13 16:21:20,121 - INFO - 💾 [SemanticCache] Pergunta memorizada no cache: 'Quantas dessas colisões envolveram moto?'
+2026-10-13 16:21:20,123 - INFO - Executando Cypher:
+QUERY:
+MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:OCORREU_EM]->(:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo) WHERE d.data.year = $ano AND toLower(s.tipo_sinistro) = toLower($sinistro_tipo_sinistro) AND toLower(m.nome) = toLower($municipio_nome) AND toLower(tv.tipo) = toLower($tipoveiculo_tipo) RETURN count(DISTINCT s) AS total_sinistros
+PARAMS: {'sinistro_tipo_sinistro': 'colisao traseira', 'municipio_nome': 'sao jose', 'ano': 2020, 'tipoveiculo_tipo': 'motocicleta'}
+2026-10-13 16:21:20,630 - INFO - ✅ Neo4j retornou 1 linha(s). Amostra: [{'total_sinistros': 54}]
+   -> ✅ MATCH EXATO (Hash) | Passos: 15 | Autocuras: 0 | Tempo E2E: 30.47s | Recall Topo: 60.0%
+
+=====================================================================================
+⏳ [Q11] Avaliando: 'Quantos sinistros envolveram bicicletas em 2022?'
+=====================================================================================
+2026-10-13 16:21:20,632 - INFO - 🚀 Iniciando execução para a sessão: EVAL_SOTA_Q11_1791919280
+--- 🚦 NÓ MASTER: Classificação Inicial ---
+2026-10-13 16:21:20,646 - INFO - [SessionManager] Nova sessão criada: EVAL_SOTA_Q11_1791919280
+2026-10-13 16:21:21,885 - INFO - [DecisionAgent] Raciocínio: A pergunta solicita uma nova consulta agregada ao banco: quantos sinistros envolveram bicicletas no ano de 2022. Não há histórico prévio para refinar ou calcular a partir de dados já retornados, então é necessário buscar os dados no Neo4j.
+2026-10-13 16:21:21,891 - INFO - [DecisionAgent] Decisão: db
+--- 🔗 NÓ 0: Resolução de Correferências ---
+2026-10-13 16:21:21,906 - INFO - [SessionManager] Sessão recuperada: EVAL_SOTA_Q11_1791919280
+--- ⏳ NÓ HISTÓRICO: Checando Memória e Intenção ---
+2026-10-13 16:21:21,927 - INFO - [SessionManager] Sessão recuperada: EVAL_SOTA_Q11_1791919280
+2026-10-13 16:21:21,929 - INFO - [HistoryCheck] Bypass semântico ativado: Intenção 'db' herdada do Master Router.
+2026-10-13 16:21:21,939 - INFO - --- SCHEMA LINKING (SAFE FILTERING) ---
+2026-10-13 16:21:21,945 - INFO - ✅ Dicionário semântico carregado com sucesso de '<PROJETO>\data\dicionario\domain_semantics.json' (6019 caracteres).
+2026-10-13 16:21:24,663 - INFO - [SchemaLinker] Sucesso! Schema reduzido de 41 para 8 nós.
+--- 🧠 NÓ 3: Planejamento Lógico (Dynamic Few-Shot) ---
+2026-10-13 16:21:24,677 - INFO - [SemanticPlannerAgent] Invocando planner RESDSQL. question=Quantos sinistros envolveram bicicletas em 2022? schema_chars=4848
+2026-10-13 16:21:24,685 - INFO - ✅ Dicionário semântico carregado com sucesso de '<PROJETO>\data\dicionario\domain_semantics.json' (6019 caracteres).
+   -> ❌ FALHA DESCONHECIDA | Passos: 0 | Autocuras: 0 | Tempo E2E: 0.00s | Recall Topo: 0.0%

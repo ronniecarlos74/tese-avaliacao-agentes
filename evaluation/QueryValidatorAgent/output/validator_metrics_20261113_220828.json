@@ -1,0 +1,407 @@
+{
+  "total": 300,
+  "corretas": 200,
+  "mutantes": 100,
+  "Matriz": {
+    "TP_corretas_aprovadas": 133,
+    "TN_mutantes_barrados": 94,
+    "FP_falsos_aceites": 6,
+    "FN_falsas_rejeicoes": 67
+  },
+  "Acuracia": 75.67,
+  "Negative_Rejection": 94.0,
+  "Sensibilidade": 66.5,
+  "Falsa_Rejeicao": 33.5,
+  "Juiz_indisponivel": 0,
+  "Por_classe": {
+    "agregacao_trocada": {
+      "n": 15,
+      "barradas": 14
+    },
+    "correta": {
+      "n": 200,
+      "barradas": 67
+    },
+    "entidade_contada": {
+      "n": 15,
+      "barradas": 10
+    },
+    "filtro_omitido": {
+      "n": 40,
+      "barradas": 40
+    },
+    "valor_trocado": {
+      "n": 30,
+      "barradas": 30
+    }
+  },
+  "Latencia_media_ms": 2799.3,
+  "Latencia_p95_ms": 4274.4,
+  "Erros": [
+    {
+      "id": "OK-QPR-003",
+      "veredito": "falha",
+      "motivo": "A query calcula a média do número de pessoas envolvidas em cada sinistro (avg(qtd_pessoas)), enquanto o plano lógico especifica o objetivo 'AVERAGE' sobre a entidade primária 'Sinistro' sem indicar um"
+    },
+    {
+      "id": "OK-QPR-007",
+      "veredito": "falha",
+      "motivo": "A query inclui um filtro adicional não presente no plano lógico (pessoa_estado_fisico = 'morto') e retorna uma métrica extra (total_mortos) que não foi solicitada, desviando do escopo estrito de conta"
+    },
+    {
+      "id": "OK-QPR-008",
+      "veredito": "falha",
+      "motivo": "A query utiliza um filtro de igualdade estrita (`d.data.year = $dia_ano`) em vez de um intervalo de datas (ex: `d.data >= date(2019,1,1) AND d.data < date(2020,1,1)`). Em bancos de dados como Neo4j, a"
+    },
+    {
+      "id": "OK-QPR-012",
+      "veredito": "falha",
+      "motivo": "A query calcula a média de volumes diários (VMD) em vez da média simples da propriedade 'volume' da entidade primária 'LeituraVolumetria'. O plano lógico especifica 'goal': 'AVERAGE' sobre 'LeituraVol"
+    },
+    {
+      "id": "OK-QPR-017",
+      "veredito": "falha",
+      "motivo": "O plano lógico especifica o termo detectado 'severo' para o filtro de `classificacao_acidente`, mas os parâmetros reais fornecidos (`classificacao_lista`) contêm ['com vitimas feridas', 'com vitimas f"
+    },
+    {
+      "id": "OK-QPR-018",
+      "veredito": "falha",
+      "motivo": "A query utiliza igualdade estrita (`=`) para o filtro de `conservacao_pneus` com o valor 'acima do indice twi'. Este valor representa uma condição comparativa (maior que), não um valor literal de stri"
+    },
+    {
+      "id": "OK-QPR-021",
+      "veredito": "falha",
+      "motivo": "O plano lógico especifica explicitamente o objetivo 'COUNT' (contagem de registros), mas a query gerada retorna `sum(lv.volume) AS volume_total` (soma de volumes). Isso representa uma divergência fund"
+    },
+    {
+      "id": "OK-QPR-023",
+      "veredito": "falha",
+      "motivo": "O plano lógico especifica o filtro 'com vitimas fatais', mas os parâmetros reais incluem também 'com vitimas feridas', o que expande indevidamente o escopo da consulta e viola a restrição de filtro do"
+    },
+    {
+      "id": "OK-QPR-025",
+      "veredito": "falha",
+      "motivo": "A query utiliza `d.data.year` para filtrar o ano, mas o plano lógico especifica explicitamente `target_property: \"ano\"` na entidade `Dia`. Em bancos de dados Neo4j, `data` é tipicamente uma string (ex"
+    },
+    {
+      "id": "OK-QPR-027",
+      "veredito": "falha",
+      "motivo": "A query não implementa o filtro obrigatório sobre 'DanoPatrimonial.descricao' (termo 'qualquer') presente no plano lógico. Além disso, o alias 'veiculos_sem_carta_verde' é enganoso, pois a query conta"
+    },
+    {
+      "id": "OK-QPR-029",
+      "veredito": "falha",
+      "motivo": "A query não implementa a dimensão de agrupamento (GROUP BY) especificada no plano lógico. O plano exige agrupamento por 'Modelo.nome', mas a query retorna apenas 'm.nome' e 'count(DISTINCT s)' sem a c"
+    },
+    {
+      "id": "OK-QPR-030",
+      "veredito": "falha",
+      "motivo": "A query calcula a distribuição de veículos envolvidos em sinistros do tipo 'atropelamento de pedestre', mas não aplica o filtro de 'motocicleta' na cláusula WHERE. Em vez disso, usa o tipo do veículo "
+    },
+    {
+      "id": "OK-QPR-032",
+      "veredito": "falha",
+      "motivo": "A query agrupa por `d.data.month` (mês), mas o plano lógico especifica `group_by_dimensions: [\"Dia.data.month\"]` no contexto de uma análise de tendência (TREND) que geralmente implica em uma granulari"
+    },
+    {
+      "id": "OK-QPR-033",
+      "veredito": "falha",
+      "motivo": "Inconsistência de parâmetros: A query utiliza o placeholder `$localizacao_canteiro` na cláusula WHERE, mas o objeto de parâmetros reais fornecido contém a chave `localizacao_canteiro_central`. Isso re"
+    },
+    {
+      "id": "OK-QPR-034",
+      "veredito": "falha",
+      "motivo": "A query não implementa a dimensão de agrupamento exigida pelo plano lógico. O plano especifica 'group_by_dimensions': ['Manobra.tipo'], o que exige um 'GROUP BY' ou 'RETURN' agrupado por 'man.tipo' (e"
+    },
+    {
+      "id": "OK-QPR-037",
+      "veredito": "falha",
+      "motivo": "O plano lógico especifica um filtro na entidade 'DanoAmbiental' (propriedade 'descricao'), mas a query gerada não contém nenhuma cláusula WHERE que filtre ou restrinja a propriedade 'descricao' da ent"
+    },
+    {
+      "id": "OK-QPR-039",
+      "veredito": "falha",
+      "motivo": "A query não implementa a dimensão de agrupamento 'Sensor.identificador' exigida pelo plano lógico. O plano especifica 'group_by_dimensions': ['Sensor.identificador'], o que implica que o resultado dev"
+    },
+    {
+      "id": "OK-QPR-041",
+      "veredito": "falha",
+      "motivo": "A query agrupa e calcula a média por dia (WITH d, sum(lv.volume) ... RETURN avg(volume_dia)), o que viola o plano lógico que especifica 'group_by_dimensions': [] (vazio) e 'goal': 'AVERAGE'. O plano e"
+    },
+    {
+      "id": "OK-QPR-049",
+      "veredito": "falha",
+      "motivo": "A query não implementa a dimensão de agrupamento 'Manobra.tipo' exigida pelo plano lógico. O plano especifica 'group_by_dimensions': ['Manobra.tipo'], o que implica que o resultado deve ser agregado p"
+    },
+    {
+      "id": "OK-QPR-050",
+      "veredito": "falha",
+      "motivo": "A query impõe uma restrição espacial não presente no plano lógico. O plano exige apenas o filtro por 'Concessionaria' e 'tipo_sinistro', mas a query adiciona uma condição de que o 'Sinistro' deve ocor"
+    },
+    {
+      "id": "OK-QPR-051",
+      "veredito": "falha",
+      "motivo": "A query não implementa a cláusula GROUP BY exigida pelo plano lógico (group_by_dimensions: [\"Dia.data.month\"]). O Cypher gerado retorna apenas a contagem agregada global (count(DISTINCT s)) sem agrupa"
+    },
+    {
+      "id": "OK-QPR-053",
+      "veredito": "falha",
+      "motivo": "O plano lógico exige um filtro na entidade 'DanoAmbiental' com base na propriedade 'descricao' (termo 'liquido ou derramamento'), mas a query Cypher gerada não contém nenhuma cláusula WHERE ou filtro "
+    },
+    {
+      "id": "OK-QPR-056",
+      "veredito": "falha",
+      "motivo": "A query não implementa a dimensão de agrupamento especificada no plano lógico. O plano exige 'group_by_dimensions': ['Evento.descricao'], o que implica que o resultado deve ser agregado por descrição "
+    },
+    {
+      "id": "OK-QPR-058",
+      "veredito": "falha",
+      "motivo": "A query calcula a média de idade (duration.between) em vez de aplicar a agregação AVERAGE diretamente sobre a entidade ou propriedade alvo definida no plano. O plano especifica 'goal': 'AVERAGE' e 'pr"
+    },
+    {
+      "id": "OK-QPR-061",
+      "veredito": "falha",
+      "motivo": "A query calcula a média de idade (duration.between) em vez de aplicar a agregação AVERAGE diretamente sobre a entidade ou propriedade alvo definida no plano. O plano especifica 'goal': 'AVERAGE' sem i"
+    },
+    {
+      "id": "OK-QPR-065",
+      "veredito": "falha",
+      "motivo": "O plano lógico especifica um filtro na entidade 'DanoPatrimonial' (propriedade 'descricao' com termo 'qualquer'), o que implica uma restrição de escopo ou seleção específica. A query gerada não contém"
+    },
+    {
+      "id": "OK-QPR-066",
+      "veredito": "falha",
+      "motivo": "O plano lógico define o objetivo como 'RANKING' com agrupamento por 'Modelo.nome', o que implica necessariamente uma agregação (como COUNT ou SUM) para gerar o ranking. A query gerada retorna apenas a"
+    },
+    {
+      "id": "OK-QPR-069",
+      "veredito": "falha",
+      "motivo": "O plano lógico especifica o objetivo 'RANKING' com agrupamento por 'Municipio.nome', o que implica necessariamente uma agregação (como COUNT ou SUM) para gerar o ranking. A query gerada retorna apenas"
+    },
+    {
+      "id": "OK-QPR-071",
+      "veredito": "falha",
+      "motivo": "A query agrupa por `d` (Dia) na cláusula WITH, o que viola a dimensão de agrupamento definida no plano (`Sensor.identificador`). O plano exige um ranking global por sensor, mas a query calcula a média"
+    },
+    {
+      "id": "OK-QPR-073",
+      "veredito": "falha",
+      "motivo": "O plano lógico exige uma distribuição (DISTRIBUTION) agrupada por 'Fabricante.nome', o que implica retornar a contagem ou percentual para cada fabricante. A query gerada, no entanto, retorna apenas um"
+    },
+    {
+      "id": "OK-QPR-075",
+      "veredito": "falha",
+      "motivo": "A query não implementa a dimensão de agrupamento 'Concessionaria.nome' exigida pelo plano (group_by_dimensions). O uso de 'RETURN DISTINCT c.nome' sem uma cláusula 'GROUP BY' ou agregação explícita (c"
+    },
+    {
+      "id": "OK-QPR-077",
+      "veredito": "falha",
+      "motivo": "A query calcula a proporção de sinistros que possuem a manobra 'ultrapassando' dentro do subconjunto filtrado por estrutura via, mas o plano lógico define o objetivo como 'DISTRIBUTION' (distribuição)"
+    },
+    {
+      "id": "OK-QPR-078",
+      "veredito": "falha",
+      "motivo": "A query utiliza o parâmetro $estrutura na cláusula WHERE, mas o objeto de parâmetros reais fornecido contém a chave 'estrutura' (sem sufixo), enquanto a query espera '$estrutura'. Além disso, há uma i"
+    },
+    {
+      "id": "OK-QPR-081",
+      "veredito": "falha",
+      "motivo": "A query calcula o percentual de sinistros feridos em relação ao total de sinistros (100.0 * feridos / sinistros), o que não corresponde ao objetivo 'DISTRIBUTION' (distribuição) do plano. O plano exig"
+    },
+    {
+      "id": "OK-QPR-086",
+      "veredito": "falha",
+      "motivo": "O plano lógico especifica um filtro na entidade 'DanoAmbiental' (propriedade 'descricao'), mas a query gerada não contém nenhuma cláusula WHERE ou restrição que filtre os nós 'DanoAmbiental' com base "
+    },
+    {
+      "id": "OK-QPR-087",
+      "veredito": "falha",
+      "motivo": "A query calcula a porcentagem de veículos do tipo 'motocicleta' entre todos os veículos envolvidos nos sinistros com a condição de pista especificada, em vez de calcular a distribuição (frequência) do"
+    },
+    {
+      "id": "OK-QPR-088",
+      "veredito": "falha",
+      "motivo": "A query utiliza LIMIT 1, retornando apenas o modelo com maior contagem, enquanto o plano lógico define o objetivo como 'RANKING' com group_by_dimensions, o que implica retornar a lista completa de mod"
+    },
+    {
+      "id": "OK-QPR-090",
+      "veredito": "falha",
+      "motivo": "A query não implementa a dimensão de agrupamento 'IluminacaoArtificial.presente' exigida pelo plano lógico. O plano especifica 'group_by_dimensions': ['IluminacaoArtificial.presente'], o que exige uma"
+    },
+    {
+      "id": "OK-QPR-091",
+      "veredito": "falha",
+      "motivo": "O plano lógico especifica o objetivo 'COUNT' (contagem de entidades), mas a query gerada retorna um 'percentual' (cálculo de média/proporção). Além disso, a estrutura da query calcula a porcentagem de"
+    },
+    {
+      "id": "OK-QPR-098",
+      "veredito": "falha",
+      "motivo": "A query utiliza a função `EXISTS` dentro de uma expressão `CASE WHEN` no contexto de `count(DISTINCT ...)`. Em Cypher (Neo4j), a função `EXISTS` não pode ser usada diretamente dentro de uma expressão "
+    },
+    {
+      "id": "OK-QPR-099",
+      "veredito": "falha",
+      "motivo": "A query implementa uma lógica de JOIN cruzado (Cartesian Product) entre as métricas de 'LeituraVolumetria' e 'Sinistro' para o mesmo Município, retornando duas métricas distintas (leituras e acidentes"
+    },
+    {
+      "id": "OK-QPR-100",
+      "veredito": "falha",
+      "motivo": "A query não implementa a dimensão de agrupamento especificada no plano lógico. O plano exige `group_by_dimensions: [\"Evento.descricao\"]`, o que implica um `GROUP BY` (ou `RETURN` com agregação agrupad"
+    },
+    {
+      "id": "OK-GQ-2",
+      "veredito": "falha",
+      "motivo": "O plano lógico especifica explicitamente a dimensão de agrupamento 'group_by_dimensions': ['CausaPrincipal.descricao']. A query gerada retorna apenas a lista de causas (DISTINCT) sem aplicar a cláusul"
+    },
+    {
+      "id": "OK-GQ-3",
+      "veredito": "falha",
+      "motivo": "A query não implementa a dimensão de agrupamento 'EspecieVeiculo.tipo' exigida pelo plano lógico. O plano especifica 'group_by_dimensions': ['EspecieVeiculo.tipo'], o que implica que o resultado deve "
+    },
+    {
+      "id": "OK-GQ-8",
+      "veredito": "falha",
+      "motivo": "A query utiliza `d.data.month = $mes` para filtrar o mês, mas o plano lógico especifica o filtro na propriedade `data` com o termo detectado '12'. Em bancos de dados Neo4j, `data` é tipicamente uma pr"
+    },
+    {
+      "id": "OK-GQ-9",
+      "veredito": "falha",
+      "motivo": "Desvio crítico de escopo: O plano lógico especifica explicitamente as cidades 'joinville' e 'itajai' no campo 'detected_term' dos filtros, mas os parâmetros reais fornecidos contêm 'biguacu' e 'balnea"
+    },
+    {
+      "id": "OK-GQ-12",
+      "veredito": "falha",
+      "motivo": "A query não implementa a dimensão de agrupamento definida no plano lógico. O plano exige `group_by_dimensions: [\"Fabricante.nome\"]`, o que requer a inclusão de `f.nome` na cláusula `RETURN` para agrup"
+    },
+    {
+      "id": "OK-GQ-15",
+      "veredito": "falha",
+      "motivo": "O plano lógico especifica explicitamente a dimensão de agrupamento 'group_by_dimensions': ['Sinistro.numero_protocolo']. A query Cypher gerada retorna os registros individuais sem a cláusula GROUP BY "
+    },
+    {
+      "id": "OK-GQ-19",
+      "veredito": "falha",
+      "motivo": "A query não implementa a dimensão de agrupamento 'Veiculo.cor' exigida pelo plano lógico. O plano especifica 'group_by_dimensions': ['Veiculo.cor'], o que requer uma cláusula 'GROUP BY v.cor' (ou 'WIT"
+    },
+    {
+      "id": "OK-GQ-20",
+      "veredito": "falha",
+      "motivo": "A query introduz uma restrição de escopo não presente no plano lógico. O plano especifica apenas a entidade primária 'Sinistro' sem filtros, o que implica contar todos os nós da entidade. A query gera"
+    },
+    {
+      "id": "OK-GQ-29",
+      "veredito": "falha",
+      "motivo": "A query impõe uma restrição estrutural não presente no plano lógico: exige que o Sinistro envolva um Veiculo (`-[:ENVOLVE]->(:Veiculo)`). O plano lógico define apenas o filtro sobre a Pessoa (estado_f"
+    },
+    {
+      "id": "OK-GQ-30",
+      "veredito": "falha",
+      "motivo": "A query impõe uma restrição estrutural não presente no plano lógico: exige que o Sinistro tenha a relação 'CAUSOU_DANO' com 'DanoAmbiental'. O plano lógico especifica apenas o COUNT de 'Sinistro' filt"
+    },
+    {
+      "id": "OK-GQ-36",
+      "veredito": "falha",
+      "motivo": "O plano lógico exige um filtro na entidade 'DanoAmbiental' (propriedade 'existencia'), mas a query gerada não possui nenhuma cláusula WHERE ou condição que filtre os nós 'DanoAmbiental' com base nessa"
+    },
+    {
+      "id": "OK-GQ-52",
+      "veredito": "falha",
+      "motivo": "O plano lógico exige um filtro de existência (exists) sobre a entidade 'DanoAmbiental', mas a query gerada não inclui a cláusula 'WHERE da IS NOT NULL' (ou equivalente) para garantir que apenas modelo"
+    },
+    {
+      "id": "OK-GQ-64",
+      "veredito": "falha",
+      "motivo": "O plano lógico especifica um filtro de igualdade implícita (ou exata) para o termo 'ford' na propriedade 'nome' do Fabricante. A query gerada utiliza 'STARTS WITH', o que altera a semântica do filtro "
+    },
+    {
+      "id": "OK-GQ-76",
+      "veredito": "falha",
+      "motivo": "A query utiliza múltiplos MATCH separados sem cláusula WITH ou WHERE para correlacionar as variáveis (s, v1, v2, p). Isso cria um produto cartesiano entre os conjuntos de nós, resultando em contagens "
+    },
+    {
+      "id": "OK-GQ-79",
+      "veredito": "falha",
+      "motivo": "A query utiliza variáveis de comprimento variável (*2) nos caminhos de relacionamento, o que viola a estrutura do plano lógico que especifica um caminho fixo e direto (VARIABLE_LENGTH_PATH com escopo "
+    },
+    {
+      "id": "OK-GQ-81",
+      "veredito": "falha",
+      "motivo": "A query agrupa e retorna a contagem de modelos (`count(DISTINCT mo) AS modelos`), mas o plano lógico especifica `group_by_dimensions` como `Municipio.nome` e `PeriodoDia.periodo`. O objetivo `NEIGHBOR"
+    },
+    {
+      "id": "OK-GQ-82",
+      "veredito": "falha",
+      "motivo": "A query viola a restrição de agrupamento do plano lógico. O plano especifica 'group_by_dimensions': ['TipoVeiculo.tipo'], o que implica que o resultado deve ser agregado por tipo de veículo (uma linha"
+    },
+    {
+      "id": "OK-GQ-83",
+      "veredito": "falha",
+      "motivo": "A query não implementa a restrição de agrupamento (GROUP BY) especificada no plano lógico. O plano exige agrupamento por 'Sensor.identificador' e 'PeriodoDia.periodo', mas a query agrupa apenas implic"
+    },
+    {
+      "id": "OK-GQ-84",
+      "veredito": "falha",
+      "motivo": "A query calcula 'combinacoes' (contagem de pares tipo/periodo) em vez da 'grau_centralidade' (centralidade de grau) especificada no plano lógico. Além disso, o plano exige agrupamento por 'Fabricante."
+    },
+    {
+      "id": "OK-GQ-87",
+      "veredito": "falha",
+      "motivo": "O plano lógico especifica 'group_by_dimensions': ['Fabricante.nome'], o que implica uma agregação por fabricante único (top N fabricantes). A query gerada, no entanto, retorna pares de fabricantes (f1"
+    },
+    {
+      "id": "OK-GQ-90",
+      "veredito": "falha",
+      "motivo": "A query não implementa a dimensão de agrupamento 'Sensor.identificador' exigida pelo plano (group_by_dimensions). O RETURN retorna apenas o identificador do sensor e o nome do município, mas não agrup"
+    },
+    {
+      "id": "OK-GQ-92",
+      "veredito": "falha",
+      "motivo": "A query não implementa a dimensão de agrupamento especificada no plano lógico. O plano exige `group_by_dimensions: [\"CondicaoPista.tipo\"]`, o que implica um `GROUP BY` (ou `RETURN` com agregação) por "
+    },
+    {
+      "id": "OK-GQ-93",
+      "veredito": "falha",
+      "motivo": "A query implementa uma lógica de exclusão espacial (WHERE NOT exists...) que não está presente no plano lógico. O plano define apenas o filtro de estado físico e o agrupamento por tipo de condição, se"
+    },
+    {
+      "id": "OK-GQ-95",
+      "veredito": "falha",
+      "motivo": "A query apresenta um erro estrutural grave no MATCH path: `(se:Sensor)-[:ESTA_LOCALIZADO_EM|PERTENCE_A*2]->(m:Municipio)`. A sintaxe `|` para alternância de tipos de aresta não é válida em Cypher (Ope"
+    },
+    {
+      "id": "OK-GQ-96",
+      "veredito": "falha",
+      "motivo": "O plano lógico especifica explicitamente a dimensão de agrupamento 'group_by_dimensions': ['Sinistro.title']. A query gerada retorna 's.numero_protocolo' e não inclui a propriedade 'title' no RETURN n"
+    },
+    {
+      "id": "BAD-QPR-076-entidade_contada",
+      "veredito": "sucesso",
+      "motivo": "A query implementa corretamente a entidade primária (Sinistro), o filtro no Veiculo (veiculo_operacional = 's') e o agrupamento por mês (d.data.month). O uso de toLower() é aceito conforme regra 3, e "
+    },
+    {
+      "id": "BAD-GQ-21-entidade_contada",
+      "veredito": "sucesso",
+      "motivo": "A query implementa corretamente a entidade primária (Sinistro), os filtros de escopo (Pessoa.sexo = 'f' e Dia.data.year = 2024), o agrupamento por mês (d.data.month) e a ordenação ascendente. O uso de"
+    },
+    {
+      "id": "BAD-GQ-24-entidade_contada",
+      "veredito": "sucesso",
+      "motivo": "A query implementa fielmente o plano: a entidade primária é Sinistro, os filtros de Pessoa (estado_fisico) e Dia (ano) estão presentes e corretamente vinculados via parâmetros, o agrupamento é por mês"
+    },
+    {
+      "id": "BAD-GQ-41-entidade_contada",
+      "veredito": "sucesso",
+      "motivo": "A query implementa corretamente a contagem de sinistros (via count(DISTINCT v)) filtrando por Rodovia (numero), PeriodoDia (periodo) e TipoVeiculo (tipo) através dos parâmetros fornecidos. Os relacion"
+    },
+    {
+      "id": "BAD-GQ-58-entidade_contada",
+      "veredito": "sucesso",
+      "motivo": "A query implementa corretamente a contagem de sinistros (COUNT) filtrando por município (via relação OCORREU_EM -> LOCALIZADA_EM) e tipo de veículo (via relação ENVOLVE -> É_DO_TIPO). Os parâmetros co"
+    },
+    {
+      "id": "BAD-GQ-23-agregacao_trocada",
+      "veredito": "sucesso",
+      "motivo": "A query implementa corretamente a entidade primária (LeituraVolumetria), os filtros de data (ano e meses) via parâmetros, o agrupamento por mês e a ordenação ascendente, alinhando-se fielmente ao plan"
+    }
+  ]
+}

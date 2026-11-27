@@ -1,0 +1,433 @@
+{
+ "datasets": {
+  "por_ano": {
+   "query": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia) RETURN d.data.year AS ano, count(DISTINCT s) AS total ORDER BY ano",
+   "rows": [
+    {
+     "ano": 2017,
+     "total": 4100
+    },
+    {
+     "ano": 2018,
+     "total": 3321
+    },
+    {
+     "ano": 2019,
+     "total": 3343
+    },
+    {
+     "ano": 2020,
+     "total": 2841
+    },
+    {
+     "ano": 2021,
+     "total": 3330
+    },
+    {
+     "ano": 2022,
+     "total": 3200
+    },
+    {
+     "ano": 2023,
+     "total": 3399
+    },
+    {
+     "ano": 2024,
+     "total": 3024
+    }
+   ]
+  },
+  "top_municipios": {
+   "query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio) RETURN m.nome AS municipio, count(DISTINCT s) AS total ORDER BY total DESC LIMIT 8",
+   "rows": [
+    {
+     "municipio": "palhoca",
+     "total": 4228
+    },
+    {
+     "municipio": "biguacu",
+     "total": 3533
+    },
+    {
+     "municipio": "sao jose",
+     "total": 3361
+    },
+    {
+     "municipio": "balneario camboriu",
+     "total": 3268
+    },
+    {
+     "municipio": "itajai",
+     "total": 2517
+    },
+    {
+     "municipio": "itapema",
+     "total": 1309
+    },
+    {
+     "municipio": "tubarao",
+     "total": 1031
+    },
+    {
+     "municipio": "imbituba",
+     "total": 906
+    }
+   ]
+  },
+  "condicao": {
+   "query": "MATCH (s:Sinistro)-[:TEVE_CONDICAO]->(c:CondicaoClimatica) RETURN c.tipo AS condicao, count(DISTINCT s) AS total ORDER BY total DESC",
+   "rows": [
+    {
+     "condicao": "chuva",
+     "total": 3862
+    },
+    {
+     "condicao": "vento",
+     "total": 3846
+    },
+    {
+     "condicao": "sol",
+     "total": 3830
+    },
+    {
+     "condicao": "nevoeiro/neblina",
+     "total": 3804
+    },
+    {
+     "condicao": "ceu claro",
+     "total": 3744
+    },
+    {
+     "condicao": "nublado",
+     "total": 3742
+    },
+    {
+     "condicao": "garoa/chuvisco",
+     "total": 3730
+    }
+   ]
+  },
+  "tipo_veic": {
+   "query": "MATCH (lv:LeituraVolumetria)-[:CONTOU_VEICULO]->(t:TipoVeiculoContado) RETURN t.tipo AS tipo_veiculo, sum(lv.volume) AS volume ORDER BY volume DESC",
+   "rows": [
+    {
+     "tipo_veiculo": "leve",
+     "volume": 133358915
+    },
+    {
+     "tipo_veiculo": "pesado",
+     "volume": 33336136
+    },
+    {
+     "tipo_veiculo": "moto",
+     "volume": 8090473
+    }
+   ]
+  },
+  "fatais_ano": {
+   "query": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(s.classificacao_acidente)='com vitimas fatais' RETURN d.data.year AS ano, count(DISTINCT s) AS fatais ORDER BY ano",
+   "rows": [
+    {
+     "ano": 2017,
+     "fatais": 106
+    },
+    {
+     "ano": 2018,
+     "fatais": 83
+    },
+    {
+     "ano": 2019,
+     "fatais": 120
+    },
+    {
+     "ano": 2020,
+     "fatais": 87
+    },
+    {
+     "ano": 2021,
+     "fatais": 88
+    },
+    {
+     "ano": 2022,
+     "fatais": 92
+    },
+    {
+     "ano": 2023,
+     "fatais": 102
+    },
+    {
+     "ano": 2024,
+     "fatais": 86
+    }
+   ]
+  }
+ },
+ "itens": [
+  {
+   "id": "LC01",
+   "dataset": "por_ano",
+   "pergunta": "Qual a média anual de sinistros desses anos?",
+   "numeros": [
+    3319.75
+   ],
+   "termos": [],
+   "operacao": "media"
+  },
+  {
+   "id": "LC02",
+   "dataset": "por_ano",
+   "pergunta": "Qual a soma total de sinistros da lista?",
+   "numeros": [
+    26558
+   ],
+   "termos": [],
+   "operacao": "soma"
+  },
+  {
+   "id": "LC03",
+   "dataset": "por_ano",
+   "pergunta": "Qual ano teve o maior número de sinistros?",
+   "numeros": [
+    4100
+   ],
+   "termos": [
+    "2017"
+   ],
+   "operacao": "maximo"
+  },
+  {
+   "id": "LC04",
+   "dataset": "por_ano",
+   "pergunta": "Em quantos desses anos houve mais de 3.300 sinistros?",
+   "numeros": [
+    5
+   ],
+   "termos": [],
+   "operacao": "contagem_condicional"
+  },
+  {
+   "id": "LC05",
+   "dataset": "por_ano",
+   "pergunta": "Qual a variação percentual entre 2022 e 2023?",
+   "numeros": [
+    6.22
+   ],
+   "termos": [],
+   "operacao": "variacao"
+  },
+  {
+   "id": "LC06",
+   "dataset": "por_ano",
+   "pergunta": "Qual a participação de 2020 no total?",
+   "numeros": [
+    10.7
+   ],
+   "termos": [],
+   "operacao": "proporcao"
+  },
+  {
+   "id": "LC07",
+   "dataset": "top_municipios",
+   "pergunta": "Qual a média de sinistros desses municípios?",
+   "numeros": [
+    2519.12
+   ],
+   "termos": [],
+   "operacao": "media"
+  },
+  {
+   "id": "LC08",
+   "dataset": "top_municipios",
+   "pergunta": "Qual município ficou em último na lista e quantos sinistros teve?",
+   "numeros": [
+    906
+   ],
+   "termos": [
+    "imbituba"
+   ],
+   "operacao": "minimo"
+  },
+  {
+   "id": "LC09",
+   "dataset": "top_municipios",
+   "pergunta": "Quantos desses municípios têm mais de 3.000 sinistros?",
+   "numeros": [
+    4
+   ],
+   "termos": [],
+   "operacao": "contagem_condicional"
+  },
+  {
+   "id": "LC10",
+   "dataset": "top_municipios",
+   "pergunta": "Quantos sinistros Palhoça teve a mais que Biguaçu?",
+   "numeros": [
+    695
+   ],
+   "termos": [],
+   "operacao": "diferenca"
+  },
+  {
+   "id": "LC11",
+   "dataset": "top_municipios",
+   "pergunta": "Qual a soma dos sinistros de Itajaí e Balneário Camboriú?",
+   "numeros": [
+    5785
+   ],
+   "termos": [],
+   "operacao": "soma_parcial"
+  },
+  {
+   "id": "LC12",
+   "dataset": "top_municipios",
+   "pergunta": "Qual a proporção de Palhoça no total desses municípios?",
+   "numeros": [
+    20.98
+   ],
+   "termos": [],
+   "operacao": "proporcao"
+  },
+  {
+   "id": "LC13",
+   "dataset": "condicao",
+   "pergunta": "Qual a diferença entre a condição mais frequente e a menos frequente?",
+   "numeros": [
+    132
+   ],
+   "termos": [],
+   "operacao": "diferenca"
+  },
+  {
+   "id": "LC14",
+   "dataset": "condicao",
+   "pergunta": "Qual a média de sinistros por condição meteorológica?",
+   "numeros": [
+    3794.0
+   ],
+   "termos": [],
+   "operacao": "media"
+  },
+  {
+   "id": "LC15",
+   "dataset": "condicao",
+   "pergunta": "Quantas condições têm mais de 3.800 sinistros?",
+   "numeros": [
+    4
+   ],
+   "termos": [],
+   "operacao": "contagem_condicional"
+  },
+  {
+   "id": "LC16",
+   "dataset": "condicao",
+   "pergunta": "Qual a participação da chuva no total?",
+   "numeros": [
+    14.54
+   ],
+   "termos": [],
+   "operacao": "proporcao"
+  },
+  {
+   "id": "LC17",
+   "dataset": "condicao",
+   "pergunta": "Qual o total de sinistros somando todas as condições?",
+   "numeros": [
+    26558
+   ],
+   "termos": [],
+   "operacao": "soma"
+  },
+  {
+   "id": "LC18",
+   "dataset": "tipo_veic",
+   "pergunta": "Qual o volume total somando os três tipos?",
+   "numeros": [
+    174785524
+   ],
+   "termos": [],
+   "operacao": "soma"
+  },
+  {
+   "id": "LC19",
+   "dataset": "tipo_veic",
+   "pergunta": "Qual a proporção de veículos pesados no volume total?",
+   "numeros": [
+    19.07
+   ],
+   "termos": [],
+   "operacao": "proporcao"
+  },
+  {
+   "id": "LC20",
+   "dataset": "tipo_veic",
+   "pergunta": "Quantas vezes o volume de veículos leves é maior que o de pesados?",
+   "numeros": [
+    4.0
+   ],
+   "termos": [],
+   "operacao": "razao"
+  },
+  {
+   "id": "LC21",
+   "dataset": "tipo_veic",
+   "pergunta": "Qual a média de volume por tipo de veículo?",
+   "numeros": [
+    58261841.33
+   ],
+   "termos": [],
+   "operacao": "media"
+  },
+  {
+   "id": "LC22",
+   "dataset": "fatais_ano",
+   "pergunta": "Qual a média anual de sinistros fatais?",
+   "numeros": [
+    95.5
+   ],
+   "termos": [],
+   "operacao": "media"
+  },
+  {
+   "id": "LC23",
+   "dataset": "fatais_ano",
+   "pergunta": "Qual ano teve menos sinistros fatais?",
+   "numeros": [
+    83
+   ],
+   "termos": [
+    "2018"
+   ],
+   "operacao": "minimo"
+  },
+  {
+   "id": "LC24",
+   "dataset": "fatais_ano",
+   "pergunta": "Qual a variação percentual de 2023 para 2024?",
+   "numeros": [
+    -15.69
+   ],
+   "termos": [],
+   "operacao": "variacao"
+  },
+  {
+   "id": "LC25",
+   "dataset": "fatais_ano",
+   "pergunta": "Quantos sinistros fatais houve de 2021 a 2024?",
+   "numeros": [
+    368
+   ],
+   "termos": [],
+   "operacao": "soma_parcial"
+  },
+  {
+   "id": "LC26",
+   "dataset": "fatais_ano",
+   "pergunta": "Em quantos anos houve mais de 100 sinistros fatais?",
+   "numeros": [
+    3
+   ],
+   "termos": [],
+   "operacao": "contagem_condicional"
+  }
+ ]
+}

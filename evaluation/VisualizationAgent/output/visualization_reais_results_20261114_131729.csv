@@ -1,0 +1,123 @@
+﻿id,esperado,tracos,sucesso,tentativas,tipo_ok,modificadores_ok,colunas_ausentes,latencia_s,erro,codigo
+QPR-051,TREND,scatter,True,1,True,True,,2.72,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpw6q2wj0i.csv')
+
+meses = {
+    1: 'Janeiro', 2: 'Fevereiro', 3: 'Março', 4: 'Abril',
+    5: 'Maio', 6: 'Junho', 7: 'Julho', 8: 'Agosto',
+    9: 'Setembro', 10: 'Outubro', 11: 'Novembro', 12: 'Dezembro'
+}
+
+df['mes_nome'] = df['mes'].map(meses)
+
+fig = px.line(
+    df.sort_values('mes'),
+    x='mes_nome',
+    y='total_acidentes',
+    markers=True,
+    title='Tendência Mensal de Acidentes em 2022 Envolvendo Motonetas',
+    labels={'mes_nome': 'Mês', 'total_acidentes': 'Total de Acidentes'}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+QPR-076,TREND,bar,True,1,True,True,,1.95,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp69ubtkpy.csv')
+
+meses_pt = {
+    1: 'Janeiro',
+    2: 'Fevereiro',
+    3: 'Março',
+    4: 'Abril',
+    5: 'Maio',
+    6: 'Junho',
+    7: 'Julho',
+    8: 'Agosto',
+    9: 'Setembro',
+    10: 'Outubro',
+    11: 'Novembro',
+    12: 'Dezembro'
+}
+
+df['mes_nome'] = df['mes'].map(meses_pt)
+
+fig = px.bar(
+    df.sort_values('mes'),
+    x='mes_nome',
+    y='acidentes_viaturas',
+    title='Quantidade de sinistros mensais envolvendo veículos oficiais da PRF',
+    labels={'mes_nome': 'Mês', 'acidentes_viaturas': 'Quantidade de sinistros'}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+QPR-085,TREND,scatter,True,1,True,True,,1.86,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv(r'<HOME>\AppData\Local\Temp\tmplgzozvc3.csv')
+
+mes_map = {
+    10: 'Outubro',
+    11: 'Novembro',
+    12: 'Dezembro'
+}
+
+df['mes_nome'] = df['mes'].map(mes_map)
+
+df = df.sort_values('mes')
+
+fig = px.line(
+    df,
+    x='mes_nome',
+    y='acidentes',
+    markers=True,
+    title='Curva de sinistros nos meses 10, 11 e 12',
+    labels={'mes_nome': 'Mês', 'acidentes': 'Quantidade de ocorrências'}
+)
+
+fig.update_traces(line=dict(width=3), marker=dict(size=10))
+fig.update_layout(xaxis_title='Mês', yaxis_title='Quantidade de ocorrências')
+
+fig.write_html(r'<PROJETO>\data\evaluation\VisualizationAgent\output\tmp_plot.html')"
+QPR-092,DISTRIBUTION,bar,True,1,True,True,,1.6,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpgwzbpoyp.csv')
+
+df = df.sort_values(by='acidentes', ascending=False)
+
+fig = px.bar(
+    df,
+    x='estado_civil',
+    y='acidentes',
+    color='estado_civil',
+    title='Volume de acidentes na BR-101 segmentado pelo estado civil das vítimas feridas gravemente',
+    labels={'estado_civil': 'Estado civil', 'acidentes': 'Volume de acidentes'}
+)
+
+fig.update_layout(
+    xaxis_title='Estado civil',
+    yaxis_title='Volume de acidentes',
+    showlegend=False
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+QPR-100,DISTRIBUTION,bar,True,1,True,True,,1.48,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpj1a1pqr0.csv')
+
+df_agg = df.groupby('descricao_evento', as_index=False)['total_ocorrencias'].sum().sort_values('total_ocorrencias', ascending=False)
+
+fig = px.bar(
+    df_agg,
+    x='descricao_evento',
+    y='total_ocorrencias',
+    title='Total de eventos descritos nos acidentes em via em obras',
+    labels={'descricao_evento': 'Descrição do evento', 'total_ocorrencias': 'Total de ocorrências'}
+)
+
+fig.update_layout(xaxis_tickangle=-45)
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"

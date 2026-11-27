@@ -1,0 +1,21 @@
+{
+  "n": 10,
+  "Single_Shot_EX": 80.0,
+  "Ranker_EX": 80.0,
+  "Delta_EX_pp": 0.0,
+  "Oraculo_at_3": 80.0,
+  "MRR": 0.8,
+  "NDCG_at_3": 0.8,
+  "Itens_com_resultados_iguais": 10,
+  "Itens_com_resultados_divergentes": 0,
+  "Divergentes_single_shot_EX": null,
+  "Divergentes_ranker_EX": null,
+  "Ranker_corrigiu": 0,
+  "Ranker_piorou": 0,
+  "EX_por_temperatura": {
+    "0.0": 80.0,
+    "0.4": 80.0,
+    "0.8": 80.0
+  },
+  "Falhas": 0
+}

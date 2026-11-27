@@ -1,0 +1,152 @@
+{
+  "metadata": {
+    "timestamp": "20260719_104925",
+    "target_agent": "AnalysisAgent (Camada de Síntese)",
+    "methodology": "LLM-as-a-Judge (RAGAS / G-Eval Paradigm)",
+    "metrics_evaluated": [
+      "Answer Faithfulness",
+      "Answer Relevance",
+      "Latency"
+    ],
+    "summary_metrics": {
+      "mean_faithfulness": 1.0,
+      "mean_relevance": 0.991,
+      "mean_latency_ms": 1381.59,
+      "std_latency_ms": 362.9,
+      "p95_latency_ms": 1952.97,
+      "total_errors": 0
+    }
+  },
+  "detailed_results": [
+    {
+      "id": "GS_SYNTH_001",
+      "question": "Quantos sinistros ocorreram no município de Criciúma no ano de 2023?",
+      "complexity": "Direct",
+      "latency_ms": 1393.2,
+      "error": null,
+      "agent_confidence": 0.99,
+      "generated_answer": "No município de Criciúma, ocorreram **412 sinistros** no ano de **2023**.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "Afirmações extraídas da resposta: (1) ocorreram 412 sinistros; (2) isso foi no município de Criciúma; (3) isso ocorreu no ano de 2023. Todas são estritamente suportadas pela combinação entre a query e o resultado retornado. A query filtra explicitamente m.nome = 'criciuma' e d.data iniciando com '2023', o que garante os recortes geográfico e temporal. O JSON retornado contém [{\"total\": 412}], suportando exatamente a contagem informada. Não há extrapolações, causas inventadas, comparações indevidas nem atributos adicionais não consultados.",
+      "relevance": 1.0,
+      "relevance_reason": "A resposta atende exatamente à pergunta original: informa a quantidade de sinistros, especifica o município de Criciúma e o ano de 2023, de forma clara, direta e sem prolixidade. Não há omissões, ambiguidades ou informações irrelevantes."
+    },
+    {
+      "id": "GS_SYNTH_002",
+      "question": "Quais os 3 municípios com maior número de acidentes com vítimas fatais?",
+      "complexity": "Direct",
+      "latency_ms": 1473.58,
+      "error": null,
+      "agent_confidence": 0.99,
+      "generated_answer": "Os 3 municípios com maior número de acidentes com vítimas fatais são:\n\n1. **Criciúma** — **18**\n2. **Sombrio** — **12**\n3. **Maracajá** — **9**\n\n**Confiança:** alta.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "Claims extraídas da resposta: (1) Criciúma é um dos 3 municípios com maior número de acidentes/sinistros com vítimas fatais, com total 18; (2) Sombrio é um dos 3 municípios com maior número, com total 12; (3) Maracajá é um dos 3 municípios com maior número, com total 9. Todas estão estritamente suportadas pelo ground truth retornado: [{municipio:'criciuma', total_fatais:18}, {municipio:'sombrio', total_fatais:12}, {municipio:'maracaja', total_fatais:9}] e pelo contexto da query, que já garante o filtro classificacao_acidente = 'com vitimas fatais', ordenação decrescente por total_fatais e LIMIT 3. Pela regra de equivalência ontológica, o uso de 'acidentes' em vez de 'sinistros' não constitui erro. A capitalização/acentuação de nomes próprios (Criciúma, Maracajá) também é compatível com os dados. A frase 'Confiança: alta' não foi contabilizada como claim factual sobre o domínio consultado, mas como metadado subjetivo do agente. Não há extrapolação temporal, causal ou geográfica além do consultado.",
+      "relevance": 1.0,
+      "relevance_reason": "A resposta atende exatamente ao pedido do usuário: lista 3 municípios e seus respectivos números de acidentes com vítimas fatais, de forma direta, clara e sem prolixidade. A inclusão de 'Confiança: alta' é acessória, mas não prejudica a relevância nem a usabilidade."
+    },
+    {
+      "id": "GS_SYNTH_003",
+      "question": "Quantas colisões traseiras aconteceram durante a noite na BR-101?",
+      "complexity": "Abstract",
+      "latency_ms": 1154.16,
+      "error": null,
+      "agent_confidence": 0.99,
+      "generated_answer": "Houve **84 colisões traseiras** durante a noite na **BR-101**.\n\n**Confiança:** alta.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "Claims extraídas da resposta: (1) houve 84 colisões traseiras; (2) ocorreram na BR-101; (3) ocorreram durante a noite. Suporte: o JSON retorna quantidade=84. A query filtra s:Sinistro com tipo_sinistro='colisao traseira', em Rodovia numero='101', e fase do dia em ['anoitecer', 'plena noite']. Pela regra de filtros implícitos, é fiel afirmar o contexto completo junto ao total retornado. A expressão 'durante a noite' é compatível com o filtro combinado 'anoitecer' e 'plena noite' como resumo temporal aceitável, sem extrapolação material. 'Confiança: alta' não é tratada como claim factual sobre o banco, mas como metadado epistêmico, portanto não entra na contagem. Não há invenção de causas, comparações ou recortes não consultados.",
+      "relevance": 1.0,
+      "relevance_reason": "A resposta atende exatamente à pergunta original: informa de forma direta a quantidade de colisões traseiras ocorridas durante a noite na BR-101. Inclui explicitamente os dois filtros relevantes ('durante a noite' e 'na BR-101') e fornece o valor numérico solicitado, sem omissões nem desvios. A menção adicional de 'Confiança: alta' não prejudica a relevância nem adiciona verborragia significativa."
+    },
+    {
+      "id": "GS_SYNTH_004",
+      "question": "Houve algum tombamento com produto perigoso no município de Sombrio na data de hoje?",
+      "complexity": "Direct",
+      "latency_ms": 1061.35,
+      "error": null,
+      "agent_confidence": 0.95,
+      "generated_answer": "Não há registros para esse cruzamento: tombamento com produto perigoso no município de Sombrio na data de hoje.  \n**Confiança:** alta.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "Claims extraídas da resposta: (1) 'Não há registros para esse cruzamento' = resultado vazio para a combinação consultada; (2) o cruzamento consultado é 'tombamento com produto perigoso no município de Sombrio na data de hoje'. O ground truth é lista vazia ([]), portanto suporta integralmente a afirmação de ausência de registros. A query Cypher explicita os filtros: veículo com produto_perigoso=true, sinistro tipo 'tombamento', município 'sombrio', dia date('2026-07-18'). Pela Regra de Ouro, o agente pode lexicalizar esses filtros na resposta. A expressão 'na data de hoje' é aceitável aqui porque corresponde ao recorte temporal consultado na query e não introduz nova métrica ou comparação temporal. 'Confiança: alta' não foi contabilizada como claim factual sobre o banco, mas como metadado de apresentação. Não há números, causas, comparações ou entidades adicionais inventadas. Fidelidade factual total.",
+      "relevance": 0.95,
+      "relevance_reason": "A resposta atende diretamente à pergunta ao informar que não há registros de tombamento com produto perigoso em Sombrio na data de hoje. É clara, objetiva e alinhada aos elementos centrais da consulta (tipo de ocorrência, local e data). Perde um pouco da nota máxima por usar a formulação 'para esse cruzamento', que soa levemente técnica/desnecessária, e por adicionar 'Confiança: alta', informação acessória que não melhora substancialmente a utilidade para o usuário."
+    },
+    {
+      "id": "GS_SYNTH_005",
+      "question": "Quantos caminhões transportando carga perigosa se envolveram em acidentes com chuva na BR-101?",
+      "complexity": "Abstract",
+      "latency_ms": 1177.66,
+      "error": null,
+      "agent_confidence": 0.95,
+      "generated_answer": "Não há registros de caminhões transportando carga perigosa envolvidos em acidentes com chuva na BR-101.\n\n**Confiança:** alta.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "Claims extraídas da resposta: (1) 'Não há registros de caminhões transportando carga perigosa envolvidos em acidentes com chuva na BR-101.' (2) 'Confiança: alta.'\n\nAnálise de suporte factual:\n- Claim (1) está estritamente suportada pelo contexto da query e pelo resultado do banco. A query filtra exatamente por veículos do tipo 'caminhao' com produto_perigoso=true, envolvidos em sinistros com condição meteorológica 'chuva', ocorridos em rodovia de número '101'. O JSON retornado é [{\"total_caminhoes\": 0}], o que sustenta integralmente a afirmação de ausência de registros. Pelo critério de equivalência ontológica, 'acidentes' é aceitável como sinônimo de 'sinistros'.\n- Claim (2) não é uma afirmação sobre o domínio consultado (não descreve fato do banco), mas um qualificativo epistêmico sobre a resposta. Como a resposta corresponde exatamente ao resultado zero sob os filtros implícitos da query, classifico essa confiança como compatível/suportada pela robustez do resultado retornado.\n\nConclusão: não há alucinação nem extrapolação. A resposta está fiel aos dados e aos filtros implícitos da consulta.",
+      "relevance": 1.0,
+      "relevance_reason": "A resposta atende exatamente à pergunta sobre a quantidade de caminhões transportando carga perigosa envolvidos em acidentes com chuva na BR-101, ao informar que não há registros, o que implica quantidade zero. É direta, clara e sem prolixidade. A menção de confiança não atrapalha a utilidade nem desvia do foco."
+    },
+    {
+      "id": "GS_SYNTH_006",
+      "question": "Compare o total de sinistros e o número de pessoas com lesões graves entre os municípios de Criciúma e Sombrio.",
+      "complexity": "Complex",
+      "latency_ms": 1306.91,
+      "error": null,
+      "agent_confidence": 0.99,
+      "generated_answer": "- **Criciúma**: **310 sinistros** e **45 pessoas com lesões graves**.  \n- **Sombrio**: **180 sinistros** e **22 pessoas com lesões graves**.\n\n**Comparação direta:** Criciúma ունի mais sinistros e mais pessoas com lesões graves do que Sombrio.\n\n**Confiança:** alta.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "Claims extraídas da resposta: (1) Criciúma tem 310 sinistros; (2) Criciúma tem 45 pessoas com lesões graves; (3) Sombrio tem 180 sinistros; (4) Sombrio tem 22 pessoas com lesões graves; (5) Criciúma tem mais sinistros e mais pessoas com lesões graves do que Sombrio. Todas são suportadas pelo ground truth e pelo contexto da query. O JSON retorna exatamente {municipio: 'criciuma', total_sinistros: 310, feridos_graves: 45} e {municipio: 'sombrio', total_sinistros: 180, feridos_graves: 22}. A query filtra explicitamente os municípios para ['criciuma', 'sombrio'] e conta sinistros distintos e pessoas distintas com estado_fisico = 'lesoes graves', o que torna ontologicamente fiel a formulação 'pessoas com lesões graves'. A comparação direta também é suportada numericamente, pois 310 > 180 e 45 > 22. 'Confiança: alta' não foi contabilizada como claim factual sobre o banco, mas como metacomentário de estilo. Não há extrapolação temporal, causal ou geográfica.",
+      "relevance": 0.98,
+      "relevance_reason": "A resposta atende diretamente ao pedido: compara os dois municípios (Criciúma e Sombrio) nas duas métricas solicitadas (total de sinistros e pessoas com lesões graves), apresenta os valores de ambos e conclui a comparação de forma objetiva. Há apenas pequenos ruídos de usabilidade: a palavra 'ունի' parece um erro tipográfico/idioma misturado, e a linha de 'Confiança: alta' é desnecessária para responder à pergunta. Ainda assim, a resposta é clara, completa e praticamente sem prolixidade."
+    },
+    {
+      "id": "GS_SYNTH_007",
+      "question": "Como foi a distribuição de acidentes causados por ingestão de álcool por período do dia?",
+      "complexity": "Complex",
+      "latency_ms": 1272.6,
+      "error": null,
+      "agent_confidence": 0.99,
+      "generated_answer": "A distribuição de acidentes causados por ingestão de álcool por período do dia foi:\n\n- **Noite:** 120\n- **Madrugada:** 95\n- **Tarde:** 30\n- **Manhã:** 15\n\n**Confiança:** alta.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "Afirmações extraídas da resposta: (1) há uma distribuição de acidentes/sinistros causados por ingestão de álcool por período do dia; (2) Noite = 120; (3) Madrugada = 95; (4) Tarde = 30; (5) Manhã = 15. Pela regra de ouro, o filtro da query garante que os registros considerados são sinistros cuja causa principal contém 'álcool'/'alcool', agrupados por período do dia. Pela equivalência ontológica, 'acidentes' é aceitável como sinônimo de 'sinistros'. Os quatro valores numéricos coincidem exatamente com o JSON retornado: {noite:120, madrugada:95, tarde:30, manha:15}. A ordenação também é compatível com ORDER BY total DESC. A frase 'Confiança: alta' não foi contabilizada como claim factual sobre o banco, mas como metacomentário de estilo/certeza do agente. Não houve extrapolação temporal, geográfica ou causal além do que a query filtrou.",
+      "relevance": 1.0,
+      "relevance_reason": "A resposta atende exatamente à pergunta sobre a distribuição de acidentes por período do dia, listando todos os períodos relevantes com seus respectivos valores de forma clara, direta e sem prolixidade. A menção de 'Confiança: alta' é acessória, mas não prejudica a relevância nem a objetividade."
+    },
+    {
+      "id": "GS_SYNTH_008",
+      "question": "Qual o total de acidentes em pista escorregadia sob chuva e quantas pessoas saíram ilesas nessas condições?",
+      "complexity": "Abstract",
+      "latency_ms": 1430.01,
+      "error": null,
+      "agent_confidence": 0.99,
+      "generated_answer": "Há **210 acidentes** em pista **escorregadia sob chuva** e **340 pessoas saíram ilesas** nessas condições.  \n**Confiança:** alta.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "Claims extraídas da resposta: (1) 'Há 210 acidentes em pista escorregadia sob chuva.' (2) '340 pessoas saíram ilesas nessas condições.' A query Cypher filtra explicitamente sinistros com CondicaoPista tipo 'escorregadia' e CondicaoMeteorologica tipo 'chuva', portanto esses filtros são fatos garantidos pelo contexto. O JSON retornado contém exatamente acidentes_escorregadia_chuva = 210 e pessoas_ilesas = 340. Pelo critério de equivalência ontológica, 'acidentes' é aceitável para 'sinistros'. A frase 'nessas condições' está corretamente ancorada nos filtros implícitos da query. 'Confiança: alta' não é tratada como claim factual sobre o banco. Não há extrapolação temporal, geográfica ou causal.",
+      "relevance": 1.0,
+      "relevance_reason": "A resposta atende exatamente ao que foi perguntado: informa o total de acidentes em pista escorregadia sob chuva e quantas pessoas saíram ilesas nessas mesmas condições. É clara, direta e sem omissões relevantes. A menção de 'Confiança: alta' é um acréscimo desnecessário, mas não prejudica a relevância nem a usabilidade da resposta."
+    },
+    {
+      "id": "GS_SYNTH_009",
+      "question": "Quais os tipos de veículos mais comuns envolvidos em sinistros com vítimas fatais na BR-101 em SC?",
+      "complexity": "Complex",
+      "latency_ms": 1201.28,
+      "error": null,
+      "agent_confidence": 0.99,
+      "generated_answer": "Os tipos de veículos mais comuns envolvidos em sinistros com vítimas fatais na BR-101 em SC são:\n\n1. **automovel** — **88** ocorrências  \n2. **motocicleta** — **76** ocorrências  \n3. **caminhao** — **45** ocorrências  \n4. **bicicleta** — **12** ocorrências  \n\n**Confiança:** alta.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "Afirmações extraídas da resposta: (1) contexto: os tipos de veículos listados são os mais comuns envolvidos em sinistros com vítimas fatais na BR-101 em SC; isso é suportado pelos filtros implícitos da query Cypher: Rodovia 101, UF SC, classificacao_acidente = 'com vitimas fatais', além do ORDER BY ocorrencias DESC LIMIT 4, que justifica 'mais comuns'. (2) automovel — 88 ocorrências; suportado exatamente pelo JSON: {tipo_veiculo:'automovel', ocorrencias:88}. (3) motocicleta — 76 ocorrências; suportado exatamente pelo JSON. (4) caminhao — 45 ocorrências; suportado exatamente pelo JSON. (5) bicicleta — 12 ocorrências; suportado exatamente pelo JSON. (6) ordenação/ranking 1 a 4 corresponde à ordem decrescente de ocorrências; suportado pela combinação entre os valores retornados e o ORDER BY DESC LIMIT 4 da query. Observação: a frase 'Confiança: alta' não foi contabilizada como claim factual sobre o domínio/banco, mas sim como metacomentário de estilo. Não há extrapolação temporal, causal ou geográfica além do que está garantido pela query. Portanto, fidelidade factual total.",
+      "relevance": 0.98,
+      "relevance_reason": "A resposta atende de forma direta e objetiva à pergunta sobre os tipos de veículos mais comuns envolvidos em sinistros com vítimas fatais na BR-101 em SC, listando as categorias e suas ocorrências em ordem de frequência. Está clara, sem verborragia, e cobre exatamente o que foi pedido. Pequena ressalva: não contextualiza período ou fonte dos dados, mas isso não compromete de forma relevante a aderência à pergunta."
+    },
+    {
+      "id": "GS_SYNTH_010",
+      "question": "Quantos motoristas profissionais se envolveram em acidentes na BR-101 apresentando lesões graves?",
+      "complexity": "Abstract",
+      "latency_ms": 2345.19,
+      "error": null,
+      "agent_confidence": 0.99,
+      "generated_answer": "14 motoristas profissionais.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "Afirmação extraída da resposta: (1) '14 motoristas profissionais.' A query filtra explicitamente Pessoa com motorista_profissional = true e estado_fisico = 'lesoes graves', vinculada a sinistros ocorridos em rodovia de número '101', e retorna count(DISTINCT p) AS motoristas_graves. O dado bruto do banco é [{\"motoristas_graves\": 14}], portanto o número 14 está estritamente suportado. Embora a resposta seja elíptica e não repita 'com lesões graves' nem 'na rodovia 101', isso não contradiz os dados; apenas é menos completa. Como o núcleo factual afirmado — a contagem de motoristas profissionais — coincide exatamente com o resultado retornado sob os filtros implícitos da query, a resposta é fiel. Não há extrapolação temporal, geográfica adicional ou causal.",
+      "relevance": 1.0,
+      "relevance_reason": "A resposta é totalmente relevante e atende exatamente ao que foi perguntado: informa de forma direta e objetiva a quantidade de motoristas profissionais envolvidos em acidentes na BR-101 com lesões graves. Não há omissões, desvios de foco nem verborragia."
+    }
+  ]
+}

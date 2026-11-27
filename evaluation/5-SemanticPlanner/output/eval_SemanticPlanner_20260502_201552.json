@@ -1,0 +1,2198 @@
+{
+  "timestamp": "2026-05-02T20:15:52.507669",
+  "total_samples": 100,
+  "quadro_24_metrics": {
+    "exact_match_structure": 0.0,
+    "reasoning_quality": 0.39199999999999996,
+    "planning_length_avg": 2.0
+  },
+  "details": [
+    {
+      "id": "1",
+      "question": "Quantos sinistros ocorreram em Joinville em 2023?",
+      "expected": {
+        "goal": "COUNT",
+        "target": "Sinistro",
+        "conditions": [
+          "municipio",
+          "ano"
+        ]
+      },
+      "predicted": {
+        "goal": "CONTAR SINISTROS OCORRIDOS EM JOINVILLE EM 2023",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "2",
+      "question": "Liste as vítimas fatais envolvidas em colisões frontais.",
+      "expected": {
+        "goal": "LIST",
+        "target": "Pessoa",
+        "conditions": [
+          "estado_fisico",
+          "evento"
+        ]
+      },
+      "predicted": {
+        "goal": "LISTAR AS VÍTIMAS FATAIS ENVOLVIDAS EM COLISÕES FRONTAIS",
+        "target": "Pessoa",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.8,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "3",
+      "question": "Qual o VMD de veículos pesados no Morro dos Cavalos?",
+      "expected": {
+        "goal": "AVERAGE",
+        "target": "Volumetria",
+        "conditions": [
+          "tipo_veiculo",
+          "localizacao"
+        ]
+      },
+      "predicted": {
+        "goal": "OBTER O VMD DE VEÍCULOS PESADOS NO MORRO DOS CAVALOS",
+        "target": "Volumetria",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "4",
+      "question": "Plote a evolução mensal de acidentes no km 200 da BR-101.",
+      "expected": {
+        "goal": "TREND",
+        "target": "Sinistro",
+        "conditions": [
+          "mes",
+          "km",
+          "rodovia"
+        ]
+      },
+      "predicted": {
+        "goal": "PLOTAR A EVOLUÇÃO MENSAL DE ACIDENTES NO KM 200 DA BR-101",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "5",
+      "question": "Qual a marca de caminhão que mais tomba na BR-101?",
+      "expected": {
+        "goal": "RANKING",
+        "target": "Veiculo",
+        "conditions": [
+          "tipo_veiculo",
+          "evento",
+          "rodovia"
+        ]
+      },
+      "predicted": {
+        "goal": "IDENTIFICAR A MARCA (FABRICANTE.NOME) DE CAMINHÃO QUE APRESENTA A MAIOR QUANTIDADE DE ACIDENTES DO TIPO TOMBAMENTO NA RODOVIA BR-101",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.0,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "6",
+      "question": "Média de idade dos condutores sob efeito de álcool.",
+      "expected": {
+        "goal": "AVERAGE",
+        "target": "Pessoa",
+        "conditions": [
+          "causa_principal"
+        ]
+      },
+      "predicted": {
+        "goal": "CALCULAR A MÉDIA DE IDADE DAS PESSOAS CONDUTORAS SOB EFEITO DE ÁLCOOL",
+        "target": "Pessoa",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "7",
+      "question": "Compare o volume de tráfego entre Itapema e BC.",
+      "expected": {
+        "goal": "COMPARE",
+        "target": "Volumetria",
+        "conditions": [
+          "municipio"
+        ]
+      },
+      "predicted": {
+        "goal": "COMPARAR O VOLUME DE TRÁFEGO ENTRE OS MUNICÍPIOS DE ITAPEMA E BC (BALNEÁRIO CAMBORIÚ)",
+        "target": "Volumetria",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "8",
+      "question": "Quantas colisões traseiras ocorreram com pista molhada?",
+      "expected": {
+        "goal": "COUNT",
+        "target": "Sinistro",
+        "conditions": [
+          "evento",
+          "condicao_pista"
+        ]
+      },
+      "predicted": {
+        "goal": "CONTAR QUANTOS SINISTROS DO TIPO COLISÃO TRASEIRA OCORRERAM COM CONDIÇÃO DE PISTA MOLHADA",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "9",
+      "question": "O fluxo de veículos aumentou no feriado de Carnaval em Laguna?",
+      "expected": {
+        "goal": "TREND",
+        "target": "Volumetria",
+        "conditions": [
+          "dia_feriado",
+          "municipio"
+        ]
+      },
+      "predicted": {
+        "goal": "VERIFICAR SE O FLUXO DE VEÍCULOS AUMENTOU NO FERIADO DE CARNAVAL EM LAGUNA",
+        "target": "Volumetria",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "10",
+      "question": "Mostre a distribuição do estado físico de ciclistas atropelados.",
+      "expected": {
+        "goal": "DISTRIBUTION",
+        "target": "Pessoa",
+        "conditions": [
+          "tipo_veiculo",
+          "evento"
+        ]
+      },
+      "predicted": {
+        "goal": "MOSTRAR A DISTRIBUIÇÃO DO ESTADO FÍSICO DAS PESSOAS CICLISTAS ATROPELADAS",
+        "target": "Pessoa",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "11",
+      "question": "Quantos atropelamentos de pedestres ocorreram no período noturno?",
+      "expected": {
+        "goal": "COUNT",
+        "target": "Sinistro",
+        "conditions": [
+          "periodo_dia",
+          "evento"
+        ]
+      },
+      "predicted": {
+        "goal": "CONTAR QUANTOS SINISTROS DO TIPO ATROPELAMENTO DE PEDESTRES OCORRERAM NO PERÍODO NOTURNO",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "12",
+      "question": "Liste os sinistros causados por defeito na via em Palhoça.",
+      "expected": {
+        "goal": "LIST",
+        "target": "Sinistro",
+        "conditions": [
+          "municipio",
+          "causa_principal"
+        ]
+      },
+      "predicted": {
+        "goal": "LISTAR SINISTROS CAUSADOS POR DEFEITO NA VIA NO MUNICÍPIO DE PALHOÇA",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.8,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "13",
+      "question": "Mostre a tendência anual de acidentes com motos.",
+      "expected": {
+        "goal": "TREND",
+        "target": "Sinistro",
+        "conditions": [
+          "tipo_veiculo",
+          "ano"
+        ]
+      },
+      "predicted": {
+        "goal": "MOSTRAR A TENDÊNCIA ANUAL DE ACIDENTES COM MOTOS",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "14",
+      "question": "Qual rodovia tem o maior índice de colisões transversais?",
+      "expected": {
+        "goal": "RANKING",
+        "target": "Sinistro",
+        "conditions": [
+          "evento",
+          "rodovia"
+        ]
+      },
+      "predicted": {
+        "goal": "IDENTIFICAR A RODOVIA COM O MAIOR ÍNDICE DE COLISÕES TRANSVERSAIS, CONSIDERANDO SINISTROS DO TIPO ACIDENTE 'COLISÕES TRANSVERSAIS' E AGREGANDO POR RODOVIA.",
+        "target": "Rodovia",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.0,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "15",
+      "question": "Compare a gravidade das lesões em acidentes com e sem cinto de segurança.",
+      "expected": {
+        "goal": "COMPARE",
+        "target": "Pessoa",
+        "conditions": [
+          "equipamento_seguranca",
+          "estado_fisico"
+        ]
+      },
+      "predicted": {
+        "goal": "COMPARAR A GRAVIDADE DAS LESÕES EM ACIDENTES COM E SEM CINTO DE SEGURANÇA",
+        "target": "Pessoa",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "16",
+      "question": "Média de ocupantes por veículo de passeio em engavetamentos.",
+      "expected": {
+        "goal": "AVERAGE",
+        "target": "Pessoa",
+        "conditions": [
+          "tipo_veiculo",
+          "evento"
+        ]
+      },
+      "predicted": {
+        "goal": "CALCULAR A MÉDIA DE OCUPANTES POR VEÍCULO PARA CASOS DE ENGAVETAMENTO, CONSIDERANDO APENAS VEÍCULOS DE PASSEIO.",
+        "target": "Veiculo",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.0,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "17",
+      "question": "Mostre a distribuição de sinistros por condição meteorológica no verão.",
+      "expected": {
+        "goal": "DISTRIBUTION",
+        "target": "Sinistro",
+        "conditions": [
+          "condicao_meteorologica",
+          "estacao_ano"
+        ]
+      },
+      "predicted": {
+        "goal": "MOSTRAR A DISTRIBUIÇÃO DE SINISTROS POR CONDIÇÃO METEOROLÓGICA",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "18",
+      "question": "Quantos ônibus de turismo se acidentaram em 2024?",
+      "expected": {
+        "goal": "COUNT",
+        "target": "Veiculo",
+        "conditions": [
+          "tipo_veiculo",
+          "ano"
+        ]
+      },
+      "predicted": {
+        "goal": "CONTAR QUANTOS VEÍCULOS DO TIPO ÔNIBUS DE TURISMO SE ACIDENTARAM EM 2024",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.0,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "19",
+      "question": "Liste os veículos pesados envolvidos em acidentes com derramamento de carga química.",
+      "expected": {
+        "goal": "LIST",
+        "target": "Veiculo",
+        "conditions": [
+          "tipo_veiculo",
+          "dano_ambiental"
+        ]
+      },
+      "predicted": {
+        "goal": "LISTAR VEÍCULOS PESADOS ENVOLVIDOS EM ACIDENTES COM DERRAMAMENTO DE CARGA QUÍMICA",
+        "target": "Veiculo",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.8,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "20",
+      "question": "Qual a proporção de motoristas homens e mulheres envolvidos em acidentes fatais?",
+      "expected": {
+        "goal": "DISTRIBUTION",
+        "target": "Pessoa",
+        "conditions": [
+          "estado_fisico",
+          "sexo"
+        ]
+      },
+      "predicted": {
+        "goal": "CALCULAR A PROPORÇÃO DE MOTORISTAS HOMENS E MULHERES ENVOLVIDOS EM ACIDENTES FATAIS",
+        "target": "Pessoa",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "21",
+      "question": "Mostre a evolução diária de fluxo em Biguaçu.",
+      "expected": {
+        "goal": "TREND",
+        "target": "Volumetria",
+        "conditions": [
+          "dia",
+          "municipio"
+        ]
+      },
+      "predicted": {
+        "goal": "MOSTRAR A EVOLUÇÃO DIÁRIA DE FLUXO EM BIGUAÇU",
+        "target": "Volumetria",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "22",
+      "question": "Quantos acidentes com vítimas presas em ferragens ocorreram no sentido Sul?",
+      "expected": {
+        "goal": "COUNT",
+        "target": "Sinistro",
+        "conditions": [
+          "estado_fisico",
+          "sentido_via"
+        ]
+      },
+      "predicted": {
+        "goal": "CONTAR ACIDENTES COM VÍTIMAS PRESAS EM FERRAGENS NO SENTIDO SUL",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "23",
+      "question": "Liste os acidentes com danos ao meio ambiente em trechos de serra.",
+      "expected": {
+        "goal": "LIST",
+        "target": "Sinistro",
+        "conditions": [
+          "estrutura_via",
+          "dano_ambiental"
+        ]
+      },
+      "predicted": {
+        "goal": "LISTAR ACIDENTES COM DANOS AO MEIO AMBIENTE EM TRECHOS DE SERRA",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.8,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "24",
+      "question": "Média de acidentes por quilômetro na BR-101 em SC.",
+      "expected": {
+        "goal": "AVERAGE",
+        "target": "Sinistro",
+        "conditions": [
+          "rodovia",
+          "uf"
+        ]
+      },
+      "predicted": {
+        "goal": "CALCULAR A MÉDIA DE ACIDENTES POR QUILÔMETRO NA RODOVIA BR-101 NO ESTADO DE SC",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "25",
+      "question": "Compare tombamentos entre carretas e caminhões simples.",
+      "expected": {
+        "goal": "COMPARE",
+        "target": "Sinistro",
+        "conditions": [
+          "tipo_veiculo",
+          "evento"
+        ]
+      },
+      "predicted": {
+        "goal": "COMPARAR TOMBAMENTOS ENTRE CARRETAS E CAMINHÕES SIMPLES",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "26",
+      "question": "Quais os 5 municípios com mais saídas de pista à noite?",
+      "expected": {
+        "goal": "RANKING",
+        "target": "Municipio",
+        "conditions": [
+          "periodo_dia",
+          "evento"
+        ]
+      },
+      "predicted": {
+        "goal": "LISTAR OS 5 MUNICÍPIOS COM MAIOR NÚMERO DE SINISTROS DO TIPO SAÍDA DE PISTA NO PERÍODO DA NOITE",
+        "target": "Municipio",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "27",
+      "question": "Mostre a distribuição de tipos de pavimentos nos locais de derrapagem.",
+      "expected": {
+        "goal": "DISTRIBUTION",
+        "target": "Localizacao",
+        "conditions": [
+          "evento",
+          "tipo_pavimento"
+        ]
+      },
+      "predicted": {
+        "goal": "MOSTRAR A DISTRIBUIÇÃO DE TIPOS DE PAVIMENTOS NOS LOCAIS DE DERRAPAGEM",
+        "target": "TipoPavimento",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.0,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "28",
+      "question": "Quantos sinistros ocorreram em canteiro central no mês de Janeiro?",
+      "expected": {
+        "goal": "COUNT",
+        "target": "Sinistro",
+        "conditions": [
+          "mes",
+          "canteiro_central"
+        ]
+      },
+      "predicted": {
+        "goal": "CONTAR QUANTOS SINISTROS OCORRERAM EM CANTEIRO CENTRAL NO MÊS DE JANEIRO",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "29",
+      "question": "Qual o fabricante de automóveis mais frequente em colisões traseiras?",
+      "expected": {
+        "goal": "RANKING",
+        "target": "Fabricante",
+        "conditions": [
+          "tipo_veiculo",
+          "evento"
+        ]
+      },
+      "predicted": {
+        "goal": "IDENTIFICAR O FABRICANTE DE AUTOMÓVEIS MAIS FREQUENTE EM SINISTROS DO TIPO COLISÃO TRASEIRA",
+        "target": "Fabricante",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "30",
+      "question": "Qual a média de velocidade no acesso a Florianópolis?",
+      "expected": {
+        "goal": "AVERAGE",
+        "target": "Volumetria",
+        "conditions": [
+          "localizacao"
+        ]
+      },
+      "predicted": {
+        "goal": "CALCULAR A MÉDIA DE VELOCIDADE NO ACESSO A FLORIANÓPOLIS",
+        "target": "Volumetria",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "31",
+      "question": "Liste as colisões frontais que ocorreram em vias de pista simples.",
+      "expected": {
+        "goal": "LIST",
+        "target": "Sinistro",
+        "conditions": [
+          "evento",
+          "tipo_pista"
+        ]
+      },
+      "predicted": {
+        "goal": "LISTAR SINISTROS DO TIPO COLISÃO FRONTAL OCORRIDOS EM VIAS DE PISTA SIMPLES.",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.8,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "32",
+      "question": "Quantos atropelamentos de animais resultaram em danos materiais?",
+      "expected": {
+        "goal": "COUNT",
+        "target": "Sinistro",
+        "conditions": [
+          "evento",
+          "dano_patrimonial"
+        ]
+      },
+      "predicted": {
+        "goal": "CONTAR QUANTOS SINISTROS DO TIPO ATROPELAMENTO DE ANIMAIS RESULTARAM EM DANOS MATERIAIS.",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "33",
+      "question": "Compare o número de vítimas fatais entre dias úteis e finais de semana.",
+      "expected": {
+        "goal": "COMPARE",
+        "target": "Pessoa",
+        "conditions": [
+          "estado_fisico",
+          "tipo_dia"
+        ]
+      },
+      "predicted": {
+        "goal": "COMPARAR O NÚMERO DE VÍTIMAS FATAIS ENTRE DIAS ÚTEIS E FINAIS DE SEMANA",
+        "target": "Pessoa",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "34",
+      "question": "Qual a fase do dia com maior letalidade em acidentes de moto?",
+      "expected": {
+        "goal": "RANKING",
+        "target": "FaseDia",
+        "conditions": [
+          "tipo_veiculo",
+          "estado_fisico"
+        ]
+      },
+      "predicted": {
+        "goal": "IDENTIFICAR A FASE DO DIA COM MAIOR LETALIDADE EM ACIDENTES DE MOTO, AGRUPANDO POR FASE DO DIA E COMPARANDO A LETALIDADE",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.0,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "35",
+      "question": "Média de veículos envolvidos por engavetamento em dias de neblina.",
+      "expected": {
+        "goal": "AVERAGE",
+        "target": "Veiculo",
+        "conditions": [
+          "condicao_meteorologica",
+          "evento"
+        ]
+      },
+      "predicted": {
+        "goal": "CALCULAR A MÉDIA DE VEÍCULOS ENVOLVIDOS POR SINISTRO DO TIPO ENGAVETAMENTO, CONSIDERANDO APENAS OCORRÊNCIAS EM DIAS DE NEBLINA.",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.0,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "36",
+      "question": "Apresente a tendência de acidentes em cruzamentos nos últimos 5 anos.",
+      "expected": {
+        "goal": "TREND",
+        "target": "Sinistro",
+        "conditions": [
+          "estrutura_via",
+          "ano"
+        ]
+      },
+      "predicted": {
+        "goal": "APRESENTAR A TENDÊNCIA DE ACIDENTES EM CRUZAMENTOS, CONTANDO SINISTROS POR ANO NOS ÚLTIMOS 5 ANOS",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "37",
+      "question": "Mostre a distribuição dos tipos de acidentes no km 100.",
+      "expected": {
+        "goal": "DISTRIBUTION",
+        "target": "Sinistro",
+        "conditions": [
+          "km"
+        ]
+      },
+      "predicted": {
+        "goal": "MOSTRAR A DISTRIBUIÇÃO DOS TIPOS DE ACIDENTES FILTRADOS NO KM 100",
+        "target": "TipoAcidente",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.0,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "38",
+      "question": "Quantos acidentes envolveram motoristas inabilitados em Garuva?",
+      "expected": {
+        "goal": "COUNT",
+        "target": "Pessoa",
+        "conditions": [
+          "municipio",
+          "causa_principal"
+        ]
+      },
+      "predicted": {
+        "goal": "CONTAR ACIDENTES ENVOLVENDO MOTORISTAS INABILITADOS NO MUNICÍPIO DE GARUVA",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.0,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "39",
+      "question": "Quais as causas concorrentes mais comuns em capotamentos?",
+      "expected": {
+        "goal": "RANKING",
+        "target": "CausaConcorrente",
+        "conditions": [
+          "evento"
+        ]
+      },
+      "predicted": {
+        "goal": "IDENTIFICAR AS CAUSAS CONCORRENTES MAIS COMUNS EM CAPOTAMENTOS",
+        "target": "CausaConcorrente",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "40",
+      "question": "Compare o VMD no trecho Norte e Sul.",
+      "expected": {
+        "goal": "COMPARE",
+        "target": "Volumetria",
+        "conditions": [
+          "localizacao"
+        ]
+      },
+      "predicted": {
+        "goal": "COMPARAR O VMD ENTRE OS TRECHOS NORTE E SUL",
+        "target": "Volumetria",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "41",
+      "question": "Liste os feridos graves em acidentes com caminhão-tanque.",
+      "expected": {
+        "goal": "LIST",
+        "target": "Pessoa",
+        "conditions": [
+          "tipo_veiculo",
+          "estado_fisico"
+        ]
+      },
+      "predicted": {
+        "goal": "LISTAR PESSOAS FERIDAS GRAVES EM ACIDENTES COM CAMINHÃO-TANQUE",
+        "target": "Pessoa",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.8,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "42",
+      "question": "Quantas quedas de motociclistas ocorreram sob chuva forte?",
+      "expected": {
+        "goal": "COUNT",
+        "target": "Sinistro",
+        "conditions": [
+          "condicao_meteorologica",
+          "evento"
+        ]
+      },
+      "predicted": {
+        "goal": "CONTAR OCORRÊNCIAS DE QUEDAS DE MOTOCICLISTAS SOB CHUVA FORTE",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "43",
+      "question": "Média de acidentes aos domingos na alta temporada.",
+      "expected": {
+        "goal": "AVERAGE",
+        "target": "Sinistro",
+        "conditions": [
+          "dia_semana",
+          "estacao_ano"
+        ]
+      },
+      "predicted": {
+        "goal": "CALCULAR A MÉDIA DE ACIDENTES FILTRANDO OCORRÊNCIAS AOS DOMINGOS NA ALTA TEMPORADA",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "44",
+      "question": "Qual o município com mais veículos estrangeiros acidentados?",
+      "expected": {
+        "goal": "RANKING",
+        "target": "Municipio",
+        "conditions": [
+          "origem_placa"
+        ]
+      },
+      "predicted": {
+        "goal": "IDENTIFICAR O MUNICÍPIO COM MAIOR QUANTIDADE DE VEÍCULOS ESTRANGEIROS ENVOLVIDOS EM SINISTROS",
+        "target": "Municipio",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "45",
+      "question": "Mostre a evolução de saídas de pista no inverno de 2023.",
+      "expected": {
+        "goal": "TREND",
+        "target": "Sinistro",
+        "conditions": [
+          "ano",
+          "evento",
+          "estacao_ano"
+        ]
+      },
+      "predicted": {
+        "goal": "MOSTRAR A EVOLUÇÃO DE SINISTROS DO TIPO 'SAÍDAS DE PISTA' NO INVERNO DE 2023",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "46",
+      "question": "Mostre a proporção de acidentes por tipo de iluminação.",
+      "expected": {
+        "goal": "DISTRIBUTION",
+        "target": "Sinistro",
+        "conditions": [
+          "iluminacao_artificial"
+        ]
+      },
+      "predicted": {
+        "goal": "MOSTRAR A PROPORÇÃO DE ACIDENTES POR TIPO DE ILUMINAÇÃO",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "47",
+      "question": "Quantos incêndios em veículos ocorreram em 2022?",
+      "expected": {
+        "goal": "COUNT",
+        "target": "Sinistro",
+        "conditions": [
+          "evento",
+          "ano"
+        ]
+      },
+      "predicted": {
+        "goal": "CONTAR OCORRÊNCIAS DE INCÊNDIOS EM VEÍCULOS",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "48",
+      "question": "Liste os acidentes que necessitaram de apoio dos Bombeiros.",
+      "expected": {
+        "goal": "LIST",
+        "target": "Sinistro",
+        "conditions": [
+          "apoio_orgao"
+        ]
+      },
+      "predicted": {
+        "goal": "LISTAR OS ACIDENTES (SINISTRO) QUE NECESSITARAM DE APOIO DOS BOMBEIROS",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.8,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "49",
+      "question": "Compare o número de colisões entre os meses de Dezembro e Janeiro.",
+      "expected": {
+        "goal": "COMPARE",
+        "target": "Sinistro",
+        "conditions": [
+          "mes"
+        ]
+      },
+      "predicted": {
+        "goal": "COMPARAR O NÚMERO DE COLISÕES ENTRE OS MESES DE DEZEMBRO E JANEIRO",
+        "target": "TipoAcidente",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.0,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "50",
+      "question": "Qual o ranking de defeitos mecânicos que causaram sinistros?",
+      "expected": {
+        "goal": "RANKING",
+        "target": "CausaPrincipal",
+        "conditions": [
+          "causa_principal"
+        ]
+      },
+      "predicted": {
+        "goal": "GERAR O RANKING DE DEFEITOS MECÂNICOS QUE CAUSARAM SINISTROS",
+        "target": "CausaPrincipal",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.8,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "51",
+      "question": "Quantas vítimas ilesas saíram de colisões transversais?",
+      "expected": {
+        "goal": "COUNT",
+        "target": "Pessoa",
+        "conditions": [
+          "estado_fisico",
+          "evento"
+        ]
+      },
+      "predicted": {
+        "goal": "CONTAR VÍTIMAS ILESAS EM COLISÕES TRANSVERSAIS",
+        "target": "Pessoa",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "52",
+      "question": "Liste os sinistros noturnos em trechos sem iluminação artificial.",
+      "expected": {
+        "goal": "LIST",
+        "target": "Sinistro",
+        "conditions": [
+          "iluminacao_artificial",
+          "periodo_dia"
+        ]
+      },
+      "predicted": {
+        "goal": "LISTAR OS SINISTROS NOTURNOS EM TRECHOS SEM ILUMINAÇÃO ARTIFICIAL",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.8,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "53",
+      "question": "Qual a média mensal de acidentes com bicicletas em Tubarão?",
+      "expected": {
+        "goal": "AVERAGE",
+        "target": "Sinistro",
+        "conditions": [
+          "tipo_veiculo",
+          "mes",
+          "municipio"
+        ]
+      },
+      "predicted": {
+        "goal": "CALCULAR A MÉDIA MENSAL DE ACIDENTES COM BICICLETAS NO MUNICÍPIO DE TUBARÃO",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "54",
+      "question": "Gere a tendência de fluxo de veículos comerciais durante o outono.",
+      "expected": {
+        "goal": "TREND",
+        "target": "Volumetria",
+        "conditions": [
+          "tipo_veiculo",
+          "estacao_ano"
+        ]
+      },
+      "predicted": {
+        "goal": "GERAR A TENDÊNCIA DE FLUXO DE VEÍCULOS COMERCIAIS",
+        "target": "Volumetria",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "55",
+      "question": "Ranking dos tipos de carga mais frequentes em tombamentos.",
+      "expected": {
+        "goal": "RANKING",
+        "target": "TipoCarga",
+        "conditions": [
+          "evento"
+        ]
+      },
+      "predicted": {
+        "goal": "RANKEAR OS TIPOS DE CARGA MAIS FREQUENTES ENTRE ACIDENTES DO TIPO TOMBAMENTO",
+        "target": "TipoCarga",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "56",
+      "question": "Compare as vítimas entre automóveis e SUVs.",
+      "expected": {
+        "goal": "COMPARE",
+        "target": "Pessoa",
+        "conditions": [
+          "tipo_veiculo"
+        ]
+      },
+      "predicted": {
+        "goal": "COMPARAR AS VÍTIMAS ENTRE AUTOMÓVEIS E SUVS",
+        "target": "Pessoa",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "57",
+      "question": "Distribuição de sinistros conforme o tipo de pavimento na BR-101.",
+      "expected": {
+        "goal": "DISTRIBUTION",
+        "target": "Sinistro",
+        "conditions": [
+          "tipo_pavimento",
+          "rodovia"
+        ]
+      },
+      "predicted": {
+        "goal": "DISTRIBUIR/CONTAR SINISTROS POR TIPO DE PAVIMENTO, FILTRANDO PELA RODOVIA BR-101",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "58",
+      "question": "Quantos choques em barreira de concreto ocorreram em pista dupla?",
+      "expected": {
+        "goal": "COUNT",
+        "target": "Sinistro",
+        "conditions": [
+          "evento",
+          "tipo_pista"
+        ]
+      },
+      "predicted": {
+        "goal": "CONTAR QUANTOS SINISTROS DO TIPO ACIDENTE 'CHOQUE EM BARREIRA DE CONCRETO' OCORRERAM EM PISTA DUPLA",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "59",
+      "question": "Quais as concessionárias com maior índice de acidentes no seu trecho?",
+      "expected": {
+        "goal": "RANKING",
+        "target": "Concessionaria",
+        "conditions": [
+          "sinistro"
+        ]
+      },
+      "predicted": {
+        "goal": "IDENTIFICAR E RANQUEAR AS CONCESSIONÁRIAS COM MAIOR ÍNDICE DE ACIDENTES EM SEUS RESPECTIVOS TRECHOS",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.0,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "60",
+      "question": "Qual a evolução do VMD ao longo de 2023?",
+      "expected": {
+        "goal": "TREND",
+        "target": "Volumetria",
+        "conditions": [
+          "ano"
+        ]
+      },
+      "predicted": {
+        "goal": "ANALISAR A EVOLUÇÃO DO VMD AO LONGO DE 2023",
+        "target": "Volumetria",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "61",
+      "question": "Liste os sinistros que envolveram mais de 3 veículos.",
+      "expected": {
+        "goal": "LIST",
+        "target": "Sinistro",
+        "conditions": [
+          "quantidade_veiculos"
+        ]
+      },
+      "predicted": {
+        "goal": "LISTAR SINISTROS QUE ENVOLVERAM MAIS DE 3 VEÍCULOS",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.8,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "62",
+      "question": "Quantas ocorrências registraram pista escorregadia por óleo?",
+      "expected": {
+        "goal": "COUNT",
+        "target": "Sinistro",
+        "conditions": [
+          "condicao_pista"
+        ]
+      },
+      "predicted": {
+        "goal": "CONTAR OCORRÊNCIAS (SINISTROS) COM CONDIÇÃO DE PISTA ESCORREGADIA POR ÓLEO",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "63",
+      "question": "Média de mortes por engavetamento na região de Araranguá.",
+      "expected": {
+        "goal": "AVERAGE",
+        "target": "Pessoa",
+        "conditions": [
+          "estado_fisico",
+          "municipio",
+          "evento"
+        ]
+      },
+      "predicted": {
+        "goal": "CALCULAR A MÉDIA DE MORTES EM SINISTROS DO TIPO ENGAVETAMENTO NA REGIÃO DE ARARANGUÁ",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.0,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "64",
+      "question": "Compare o total de colisões traseiras entre pista seca e molhada.",
+      "expected": {
+        "goal": "COMPARE",
+        "target": "Sinistro",
+        "conditions": [
+          "evento",
+          "condicao_pista"
+        ]
+      },
+      "predicted": {
+        "goal": "COMPARAR O TOTAL DE SINISTROS DO TIPO COLISÃO TRASEIRA ENTRE CONDIÇÃO DE PISTA SECA E MOLHADA",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "65",
+      "question": "Mostre a distribuição da faixa etária das vítimas em 2024.",
+      "expected": {
+        "goal": "DISTRIBUTION",
+        "target": "Pessoa",
+        "conditions": [
+          "idade",
+          "ano"
+        ]
+      },
+      "predicted": {
+        "goal": "MOSTRAR A DISTRIBUIÇÃO DA FAIXA ETÁRIA DAS VÍTIMAS",
+        "target": "Pessoa",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "66",
+      "question": "Quais locais registram mais acidentes no amanhecer?",
+      "expected": {
+        "goal": "RANKING",
+        "target": "Localizacao",
+        "conditions": [
+          "fase_dia"
+        ]
+      },
+      "predicted": {
+        "goal": "IDENTIFICAR QUAIS LOCAIS REGISTRAM MAIS ACIDENTES NO AMANHECER",
+        "target": "Localizacao",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "67",
+      "question": "Mostre a tendência para acidentes fatais nas madrugadas.",
+      "expected": {
+        "goal": "TREND",
+        "target": "Sinistro",
+        "conditions": [
+          "periodo_dia",
+          "estado_fisico"
+        ]
+      },
+      "predicted": {
+        "goal": "ANALISAR A TENDÊNCIA DE ACIDENTES FATAIS OCORRIDOS NAS MADRUGADAS AO LONGO DO TEMPO",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "68",
+      "question": "Quantos veículos de passeio capotaram após estouro de pneu?",
+      "expected": {
+        "goal": "COUNT",
+        "target": "Veiculo",
+        "conditions": [
+          "tipo_veiculo",
+          "evento",
+          "causa_principal"
+        ]
+      },
+      "predicted": {
+        "goal": "CONTAR VEÍCULOS DE PASSEIO ENVOLVIDOS EM ACIDENTES DO TIPO CAPOTAMENTO CUJA CAUSA PRINCIPAL FOI ESTOURO DE PNEU",
+        "target": "Veiculo",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "69",
+      "question": "Liste os acidentes registrados no acesso ao aeroporto.",
+      "expected": {
+        "goal": "LIST",
+        "target": "Sinistro",
+        "conditions": [
+          "estrutura_via"
+        ]
+      },
+      "predicted": {
+        "goal": "LISTAR OS ACIDENTES REGISTRADOS NO ACESSO AO AEROPORTO",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.8,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "70",
+      "question": "Compare o fluxo em fins de semana normais vs feriados prolongados.",
+      "expected": {
+        "goal": "COMPARE",
+        "target": "Volumetria",
+        "conditions": [
+          "dia_feriado",
+          "tipo_dia"
+        ]
+      },
+      "predicted": {
+        "goal": "COMPARAR O FLUXO (VOLUMETRIA) ENTRE FINS DE SEMANA NORMAIS E FERIADOS PROLONGADOS",
+        "target": "Volumetria",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "71",
+      "question": "Quantos pedestres foram atropelados fora da faixa em 2023?",
+      "expected": {
+        "goal": "COUNT",
+        "target": "Pessoa",
+        "conditions": [
+          "tipo_pessoa",
+          "evento",
+          "causa_principal",
+          "ano"
+        ]
+      },
+      "predicted": {
+        "goal": "CONTAR PEDESTRES ATROPELADOS FORA DA FAIXA EM 2023",
+        "target": "Pessoa",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "72",
+      "question": "Média de ocupação dos ônibus acidentados no trecho Norte.",
+      "expected": {
+        "goal": "AVERAGE",
+        "target": "Veiculo",
+        "conditions": [
+          "tipo_veiculo",
+          "localizacao"
+        ]
+      },
+      "predicted": {
+        "goal": "CALCULAR A MÉDIA DE OCUPAÇÃO DOS ÔNIBUS ENVOLVIDOS EM SINISTROS, FILTRANDO PELO TRECHO NORTE.",
+        "target": "Veiculo",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "73",
+      "question": "Ranking de acidentes por zona urbana ou rural.",
+      "expected": {
+        "goal": "RANKING",
+        "target": "Sinistro",
+        "conditions": [
+          "zona"
+        ]
+      },
+      "predicted": {
+        "goal": "GERAR RANKING DE ACIDENTES POR ZONA URBANA OU RURAL",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.8,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "74",
+      "question": "Qual a distribuição percentual de colisões por tipo de via?",
+      "expected": {
+        "goal": "DISTRIBUTION",
+        "target": "Sinistro",
+        "conditions": [
+          "tipo_via"
+        ]
+      },
+      "predicted": {
+        "goal": "CALCULAR A DISTRIBUIÇÃO PERCENTUAL DE SINISTROS DO TIPO COLISÃO AGRUPADA POR TIPO DE VIA.",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "75",
+      "question": "Evolução de acidentes por sono ao volante ao longo dos meses.",
+      "expected": {
+        "goal": "TREND",
+        "target": "Sinistro",
+        "conditions": [
+          "mes",
+          "causa_principal"
+        ]
+      },
+      "predicted": {
+        "goal": "ANALISAR A EVOLUÇÃO MENSAL DE ACIDENTES CUJA CAUSA PRINCIPAL É SONO AO VOLANTE",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "76",
+      "question": "Compare acidentes com reboque e semirreboque.",
+      "expected": {
+        "goal": "COMPARE",
+        "target": "Veiculo",
+        "conditions": [
+          "tipo_veiculo"
+        ]
+      },
+      "predicted": {
+        "goal": "COMPARAR ACIDENTES ENVOLVENDO REBOQUE E SEMIRREBOQUE",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.0,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "77",
+      "question": "Quantas colisões laterais ocorreram no sentido Norte de Içara?",
+      "expected": {
+        "goal": "COUNT",
+        "target": "Sinistro",
+        "conditions": [
+          "sentido_via",
+          "evento",
+          "municipio"
+        ]
+      },
+      "predicted": {
+        "goal": "CONTAR QUANTAS OCORRÊNCIAS DE TIPO DE ACIDENTE 'COLISÃO LATERAL' ACONTECERAM NO SENTIDO 'NORTE' NO MUNICÍPIO DE IÇARA.",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "78",
+      "question": "Liste os motoristas alcoolizados envolvidos em sinistros na véspera de Natal.",
+      "expected": {
+        "goal": "LIST",
+        "target": "Pessoa",
+        "conditions": [
+          "dia_feriado",
+          "causa_principal"
+        ]
+      },
+      "predicted": {
+        "goal": "LISTAR MOTORISTAS ALCOOLIZADOS ENVOLVIDOS EM SINISTROS NA VÉSPERA DE NATAL",
+        "target": "Pessoa",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.8,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "79",
+      "question": "Qual a cor de veículo mais envolvida em colisões na BR-101?",
+      "expected": {
+        "goal": "RANKING",
+        "target": "Veiculo",
+        "conditions": [
+          "cor_veiculo",
+          "rodovia"
+        ]
+      },
+      "predicted": {
+        "goal": "IDENTIFICAR A COR DE VEÍCULO MAIS ENVOLVIDA EM COLISÕES NA BR-101",
+        "target": "Veiculo",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "80",
+      "question": "Mostre o VMD de veículos leves por hora do dia.",
+      "expected": {
+        "goal": "DISTRIBUTION",
+        "target": "Volumetria",
+        "conditions": [
+          "tipo_veiculo",
+          "hora_dia"
+        ]
+      },
+      "predicted": {
+        "goal": "MOSTRAR O VMD POR HORA DO DIA PARA VEÍCULOS LEVES",
+        "target": "Volumetria",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "81",
+      "question": "Quantos acidentes ocorreram devido a animais soltos em trechos sem acostamento?",
+      "expected": {
+        "goal": "COUNT",
+        "target": "Sinistro",
+        "conditions": [
+          "acostamento",
+          "causa_principal"
+        ]
+      },
+      "predicted": {
+        "goal": "CONTAR ACIDENTES OCORRIDOS DEVIDO A ANIMAIS SOLTOS EM TRECHOS SEM ACOSTAMENTO",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "82",
+      "question": "Liste as lesões graves ocorridas em colisões contra defensa metálica.",
+      "expected": {
+        "goal": "LIST",
+        "target": "Pessoa",
+        "conditions": [
+          "estado_fisico",
+          "evento"
+        ]
+      },
+      "predicted": {
+        "goal": "LISTAR LESÕES GRAVES OCORRIDAS EM COLISÕES CONTRA DEFENSA METÁLICA",
+        "target": "Pessoa",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.8,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "83",
+      "question": "Média de acidentes diários em SC no mês de Fevereiro.",
+      "expected": {
+        "goal": "AVERAGE",
+        "target": "Sinistro",
+        "conditions": [
+          "mes",
+          "uf"
+        ]
+      },
+      "predicted": {
+        "goal": "CALCULAR A MÉDIA DE ACIDENTES DIÁRIOS, FILTRANDO POR UF SC E MÊS DE FEVEREIRO",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "84",
+      "question": "Quais modelos de motocicletas têm maior taxa de fatalidade?",
+      "expected": {
+        "goal": "RANKING",
+        "target": "Modelo",
+        "conditions": [
+          "tipo_veiculo",
+          "estado_fisico"
+        ]
+      },
+      "predicted": {
+        "goal": "IDENTIFICAR QUAIS MODELOS DE MOTOCICLETAS POSSUEM MAIOR TAXA DE FATALIDADE, COMPARANDO FATALIDADES EM RELAÇÃO AO TOTAL DE OCORRÊNCIAS POR MODELO.",
+        "target": "Modelo",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "85",
+      "question": "Mostre a tendência histórica de atropelamentos de 2018 a 2024.",
+      "expected": {
+        "goal": "TREND",
+        "target": "Sinistro",
+        "conditions": [
+          "evento",
+          "ano"
+        ]
+      },
+      "predicted": {
+        "goal": "MOSTRAR A TENDÊNCIA HISTÓRICA DE SINISTROS DO TIPO ATROPELAMENTO DE 2018 A 2024",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "86",
+      "question": "Compare as ocorrências de derrapagem em asfalto vs concreto.",
+      "expected": {
+        "goal": "COMPARE",
+        "target": "Sinistro",
+        "conditions": [
+          "evento",
+          "tipo_pavimento"
+        ]
+      },
+      "predicted": {
+        "goal": "COMPARAR A QUANTIDADE DE OCORRÊNCIAS DE DERRAPAGEM POR TIPO DE PAVIMENTO, ESPECIFICAMENTE ASFALTO VERSUS CONCRETO",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "87",
+      "question": "Distribuição do status de encaminhamento de vítimas.",
+      "expected": {
+        "goal": "DISTRIBUTION",
+        "target": "Pessoa",
+        "conditions": [
+          "status_encaminhamento"
+        ]
+      },
+      "predicted": {
+        "goal": "OBTER A DISTRIBUIÇÃO DO STATUS DE ENCAMINHAMENTO DE VÍTIMAS",
+        "target": "StatusEncaminhamento",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.0,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "88",
+      "question": "Quantas ocorrências registraram nevoeiro denso no período da manhã?",
+      "expected": {
+        "goal": "COUNT",
+        "target": "Sinistro",
+        "conditions": [
+          "periodo_dia",
+          "condicao_meteorologica"
+        ]
+      },
+      "predicted": {
+        "goal": "CONTAR OCORRÊNCIAS (SINISTRO) COM CONDIÇÃO METEOROLÓGICA 'NEVOEIRO DENSO' NO PERÍODO DA MANHÃ",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "89",
+      "question": "Quais as rodovias com menor número de acidentes no estado?",
+      "expected": {
+        "goal": "RANKING",
+        "target": "Rodovia",
+        "conditions": [
+          "uf"
+        ]
+      },
+      "predicted": {
+        "goal": "IDENTIFICAR AS RODOVIAS COM MENOR NÚMERO DE ACIDENTES, RESTRINGINDO AO ESTADO ESPECIFICADO NA PERGUNTA",
+        "target": "Rodovia",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "90",
+      "question": "Mostre a evolução de fluxo veicular durante o fechamento do contorno viário.",
+      "expected": {
+        "goal": "TREND",
+        "target": "Volumetria",
+        "conditions": [
+          "estrutura_via"
+        ]
+      },
+      "predicted": {
+        "goal": "MOSTRAR A EVOLUÇÃO DO FLUXO VEICULAR DURANTE O FECHAMENTO DO CONTORNO VIÁRIO",
+        "target": "Volumetria",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "91",
+      "question": "Quantos caminhões carregados de produtos inflamáveis capotaram?",
+      "expected": {
+        "goal": "COUNT",
+        "target": "Veiculo",
+        "conditions": [
+          "tipo_veiculo",
+          "tipo_carga",
+          "evento"
+        ]
+      },
+      "predicted": {
+        "goal": "CONTAR SINISTROS ENVOLVENDO CAMINHÕES CARREGADOS DE PRODUTOS INFLAMÁVEIS QUE CAPOTARAM",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.0,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "92",
+      "question": "Liste os sinistros com dano patrimonial superior ao limite na BR-101.",
+      "expected": {
+        "goal": "LIST",
+        "target": "Sinistro",
+        "conditions": [
+          "rodovia",
+          "dano_patrimonial"
+        ]
+      },
+      "predicted": {
+        "goal": "LISTAR SINISTROS COM DANO PATRIMONIAL SUPERIOR AO LIMITE NA RODOVIA BR-101",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.8,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "93",
+      "question": "Média de acidentes provocados por excesso de velocidade por município.",
+      "expected": {
+        "goal": "AVERAGE",
+        "target": "Sinistro",
+        "conditions": [
+          "municipio",
+          "causa_principal"
+        ]
+      },
+      "predicted": {
+        "goal": "CALCULAR A MÉDIA DE ACIDENTES POR MUNICÍPIO, CONSIDERANDO APENAS ACIDENTES PROVOCADOS POR EXCESSO DE VELOCIDADE.",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "94",
+      "question": "Compare os acidentes entre dias chuvosos e ensolarados.",
+      "expected": {
+        "goal": "COMPARE",
+        "target": "Sinistro",
+        "conditions": [
+          "condicao_meteorologica"
+        ]
+      },
+      "predicted": {
+        "goal": "COMPARAR A QUANTIDADE DE ACIDENTES ENTRE CONDIÇÕES METEOROLÓGICAS CHUVOSAS E ENSOLARADAS",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "95",
+      "question": "Quais os estados de origem mais comuns das placas dos veículos acidentados em BC?",
+      "expected": {
+        "goal": "RANKING",
+        "target": "UF",
+        "conditions": [
+          "origem_placa",
+          "municipio"
+        ]
+      },
+      "predicted": {
+        "goal": "IDENTIFICAR OS ESTADOS DE ORIGEM MAIS COMUNS DAS PLACAS DOS VEÍCULOS ENVOLVIDOS EM SINISTROS EM BC",
+        "target": "TipoPlaca",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.0,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "96",
+      "question": "Mostre a distribuição de sinistros ao longo das horas do dia.",
+      "expected": {
+        "goal": "DISTRIBUTION",
+        "target": "Sinistro",
+        "conditions": [
+          "hora_dia"
+        ]
+      },
+      "predicted": {
+        "goal": "MOSTRAR A DISTRIBUIÇÃO DE SINISTROS AO LONGO DAS HORAS DO DIA",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "97",
+      "question": "Quantas vezes a Polícia Rodoviária Federal prestou apoio em Joinville?",
+      "expected": {
+        "goal": "COUNT",
+        "target": "Sinistro",
+        "conditions": [
+          "apoio_orgao",
+          "municipio"
+        ]
+      },
+      "predicted": {
+        "goal": "CONTAR QUANTAS VEZES A POLÍCIA RODOVIÁRIA FEDERAL PRESTOU APOIO EM JOINVILLE",
+        "target": "ApoioOutrosOrgaos",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.0,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "98",
+      "question": "Apresente a tendência mensal de capotamentos de SUVs em pista de terra.",
+      "expected": {
+        "goal": "TREND",
+        "target": "Veiculo",
+        "conditions": [
+          "tipo_veiculo",
+          "mes",
+          "evento",
+          "tipo_pavimento"
+        ]
+      },
+      "predicted": {
+        "goal": "APRESENTAR A TENDÊNCIA MENSAL DE CAPOTAMENTOS DE SUVS EM PISTA DE TERRA",
+        "target": "Sinistro",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.0,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "99",
+      "question": "Compare o índice de letalidade entre condutores masculinos e femininos em 2023.",
+      "expected": {
+        "goal": "COMPARE",
+        "target": "Pessoa",
+        "conditions": [
+          "estado_fisico",
+          "sexo",
+          "ano"
+        ]
+      },
+      "predicted": {
+        "goal": "COMPARAR O ÍNDICE DE LETALIDADE ENTRE CONDUTORES DO SEXO MASCULINO E FEMININO EM 2023",
+        "target": "Pessoa",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.4,
+        "planning_length": 2
+      }
+    },
+    {
+      "id": "100",
+      "question": "Liste os veículos pesados que apresentaram falha de freios no declive do km 210.",
+      "expected": {
+        "goal": "LIST",
+        "target": "Veiculo",
+        "conditions": [
+          "tipo_veiculo",
+          "km",
+          "causa_principal"
+        ]
+      },
+      "predicted": {
+        "goal": "LISTAR VEÍCULOS PESADOS QUE APRESENTARAM FALHA DE FREIOS NO DECLIVE DO KM 210",
+        "target": "Veiculo",
+        "conditions": []
+      },
+      "metrics": {
+        "is_exact_match": false,
+        "reasoning_score": 0.8,
+        "planning_length": 2
+      }
+    }
+  ]
+}

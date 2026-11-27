@@ -1,0 +1,22 @@
+{
+  "modelo": "gpt-5.4-mini",
+  "total": 26,
+  "Acuracia": 100.0,
+  "Por_operacao": {
+    "contagem_condicional": "4/4",
+    "diferenca": "2/2",
+    "maximo": "1/1",
+    "media": "5/5",
+    "minimo": "2/2",
+    "proporcao": "4/4",
+    "razao": "1/1",
+    "soma": "3/3",
+    "soma_parcial": "2/2",
+    "variacao": "2/2"
+  },
+  "Respostas_trocadas_pelo_resumo": 0,
+  "Acerto_sem_troca": "26/26",
+  "Latencia_media_ms": 1711.7,
+  "Latencia_p95_ms": 2026.4,
+  "Erros": []
+}

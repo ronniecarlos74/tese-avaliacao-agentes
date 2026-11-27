@@ -1,0 +1,53 @@
+{
+    "timestamp": "20260726_142204",
+    "gold_standard_reference": "gold_standard_visualization_agent.json",
+    "summary": {
+        "task_completion_rate_pass_at_k": "100.0%",
+        "visual_semantic_alignment": "100.0%",
+        "data_fidelity_zero_hallucination": "100.0%",
+        "step_efficiency_avg": 1.0,
+        "latency_avg_seconds": 2.92,
+        "total_cost_usd": 0.0
+    },
+    "details": [
+        {
+            "test_id": "TC_01",
+            "question": "Crie um gráfico de barras com o total de acidentes por município.",
+            "task_completion": 1.0,
+            "step_efficiency": 1,
+            "latency_sec": 5.1,
+            "cost_usd": 0.0,
+            "tokens_used": 420,
+            "semantic_alignment": 1.0,
+            "data_fidelity": 1.0,
+            "reasoning": "O código gera corretamente um gráfico de barras (px.bar) com x='municipio' e y='total_acidentes', exatamente como պահանջido. Também usa apenas as colunas mandatórias 'municipio' e 'total_acidentes', sem inventar variáveis ou colunas extras relevantes para o gráfico.",
+            "error_msg": ""
+        },
+        {
+            "test_id": "TC_02",
+            "question": "Faça um gráfico de pizza mostrando a proporção de acidentes por fase do dia.",
+            "task_completion": 1.0,
+            "step_efficiency": 1,
+            "latency_sec": 1.46,
+            "cost_usd": 0.0,
+            "tokens_used": 412,
+            "semantic_alignment": 1.0,
+            "data_fidelity": 1.0,
+            "reasoning": "O código gera exatamente um gráfico de pizza com names='fase_dia' e values='quantidade', correspondendo ao Gold Standard e usando somente as colunas obrigatórias especificadas. Não há indícios de colunas inventadas ou mapeamento incorreto.",
+            "error_msg": ""
+        },
+        {
+            "test_id": "TC_03",
+            "question": "Gere um gráfico de linhas da evolução mensal de vítimas graves em 2023.",
+            "task_completion": 1.0,
+            "step_efficiency": 1,
+            "latency_sec": 2.21,
+            "cost_usd": 0.0,
+            "tokens_used": 565,
+            "semantic_alignment": 1.0,
+            "data_fidelity": 1.0,
+            "reasoning": "O código gera um gráfico de linhas, usa 'mes' no eixo x e 'vitimas_graves' no eixo y, exatamente como պահանջido. Também não inventa colunas além das obrigatórias; apenas acessa 'mes' e 'vitimas_graves'. A ordenação por categorias de mês é consistente com a evolução mensal em 2023.",
+            "error_msg": ""
+        }
+    ]
+}

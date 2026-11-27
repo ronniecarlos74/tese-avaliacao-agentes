@@ -1,0 +1,1420 @@
+[
+  {
+    "id": "TC_01",
+    "question": "Crie um gráfico de barras com o total de acidentes por município.",
+    "input_data": [
+      {"municipio": "florianopolis", "total_acidentes": 150},
+      {"municipio": "sao jose", "total_acidentes": 92},
+      {"municipio": "palhoca", "total_acidentes": 45},
+      {"municipio": "icara", "total_acidentes": 80}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras (bar chart)",
+      "expected_dimensions": "Eixo X: municipio, Eixo Y: total_acidentes",
+      "mandatory_columns": ["municipio", "total_acidentes"]
+    }
+  },
+  {
+    "id": "TC_02",
+    "question": "Faça um gráfico de pizza mostrando a proporção de acidentes por fase do dia.",
+    "input_data": [
+      {"fase": "pleno dia", "quantidade": 30},
+      {"fase": "plena noite", "quantidade": 50},
+      {"fase": "anoitecer", "quantidade": 75},
+      {"fase": "amanhecer", "quantidade": 20}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Pizza ou Rosca (pie chart)",
+      "expected_dimensions": "Rótulos (names): fase, Valores (values): quantidade",
+      "mandatory_columns": ["fase", "quantidade"]
+    }
+  },
+  {
+    "id": "TC_03",
+    "question": "Gere um gráfico de linhas da evolução mensal de vítimas graves em 2023.",
+    "input_data": [
+      {"mes": "Jan", "vitimas_graves": 12},
+      {"mes": "Fev", "vitimas_graves": 19},
+      {"mes": "Mar", "vitimas_graves": 8},
+      {"mes": "Abr", "vitimas_graves": 15},
+      {"mes": "Mai", "vitimas_graves": 22}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Linhas (line chart)",
+      "expected_dimensions": "Eixo X: mes, Eixo Y: vitimas_graves",
+      "mandatory_columns": ["mes", "vitimas_graves"]
+    }
+  },
+  {
+    "id": "TC_04",
+    "question": "Crie um gráfico de barras horizontais ordenado com os 5 tipos de sinistro mais frequentes.",
+    "input_data": [
+      {"tipo_sinistro": "colisao traseira", "total": 340},
+      {"tipo_sinistro": "colisao transversal", "total": 210},
+      {"tipo_sinistro": "tombamento", "total": 115},
+      {"tipo_sinistro": "saida de leito carrocavel", "total": 95},
+      {"tipo_sinistro": "colisao com objeto estatico", "total": 60}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras Horizontais (horizontal bar chart)",
+      "expected_dimensions": "Eixo Y: tipo_sinistro, Eixo X: total",
+      "mandatory_columns": ["tipo_sinistro", "total"]
+    }
+  },
+  {
+    "id": "TC_05",
+    "question": "Monte um gráfico de colunas agrupadas comparando os tipos de monta (pequena, media, grande) por tipo de veículo.",
+    "input_data": [
+      {"tipo_veiculo": "automovel", "tipo_monta": "pequena", "quantidade": 120},
+      {"tipo_veiculo": "automovel", "tipo_monta": "media", "quantidade": 45},
+      {"tipo_veiculo": "automovel", "tipo_monta": "grande", "quantidade": 10},
+      {"tipo_veiculo": "caminhao", "tipo_monta": "pequena", "quantidade": 30},
+      {"tipo_veiculo": "caminhao", "tipo_monta": "media", "quantidade": 50},
+      {"tipo_veiculo": "caminhao", "tipo_monta": "grande", "quantidade": 25}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras Agrupadas (grouped bar chart)",
+      "expected_dimensions": "Eixo X: tipo_veiculo, Eixo Y: quantidade, Cor/Grupo: tipo_monta",
+      "mandatory_columns": ["tipo_veiculo", "tipo_monta", "quantidade"]
+    }
+  },
+  {
+    "id": "TC_06",
+    "question": "Crie um gráfico de barras empilhadas mostrando a classificação do acidente por condição meteorológica.",
+    "input_data": [
+      {"condicao_meteorologica": "ceu claro", "classificacao_acidente": "com vitimas feridas", "total": 100},
+      {"condicao_meteorologica": "ceu claro", "classificacao_acidente": "com vitimas fatais", "total": 15},
+      {"condicao_meteorologica": "chuva", "classificacao_acidente": "com vitimas feridas", "total": 80},
+      {"condicao_meteorologica": "chuva", "classificacao_acidente": "com vitimas fatais", "total": 25}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras Empilhadas (stacked bar chart)",
+      "expected_dimensions": "Eixo X: condicao_meteorologica, Eixo Y: total, Cor: classificacao_acidente",
+      "mandatory_columns": ["condicao_meteorologica", "classificacao_acidente", "total"]
+    }
+  },
+  {
+    "id": "TC_07",
+    "question": "Gere um gráfico de rosca indicando a proporção de uso de cinto de segurança pelos condutores.",
+    "input_data": [
+      {"uso_cinto": "Sim", "condutores": 450},
+      {"uso_cinto": "Não", "condutores": 50}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Rosca (donut pie chart)",
+      "expected_dimensions": "Names: uso_cinto, Values: condutores, hole > 0",
+      "mandatory_columns": ["uso_cinto", "condutores"]
+    }
+  },
+  {
+    "id": "TC_08",
+    "question": "Exiba um gráfico de barras com a quantidade de acidentes por fabricante de pneus envolvido.",
+    "input_data": [
+      {"fabricante_pneus": "pirelli", "acidentes": 40},
+      {"fabricante_pneus": "michelin", "acidentes": 35},
+      {"fabricante_pneus": "continental", "acidentes": 28},
+      {"fabricante_pneus": "dunlop", "acidentes": 15}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras (bar chart)",
+      "expected_dimensions": "Eixo X: fabricante_pneus, Eixo Y: acidentes",
+      "mandatory_columns": ["fabricante_pneus", "acidentes"]
+    }
+  },
+  {
+    "id": "TC_09",
+    "question": "Crie um gráfico de barras comparando a quantidade de motoristas profissionais vs não profissionais acidentados.",
+    "input_data": [
+      {"motorista_profissional": "Sim", "total": 42},
+      {"motorista_profissional": "Não", "total": 128}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras (bar chart)",
+      "expected_dimensions": "Eixo X: motorista_profissional, Eixo Y: total",
+      "mandatory_columns": ["motorista_profissional", "total"]
+    }
+  },
+  {
+    "id": "TC_10",
+    "question": "Plote um gráfico de colunas mostrando a contagem de pessoas envolvidas por estado físico.",
+    "input_data": [
+      {"estado_fisico": "ileso", "pessoas": 310},
+      {"estado_fisico": "lesoes leves", "pessoas": 140},
+      {"estado_fisico": "lesoes graves", "pessoas": 45},
+      {"estado_fisico": "morto", "pessoas": 12}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras / Colunas (bar chart)",
+      "expected_dimensions": "Eixo X: estado_fisico, Eixo Y: pessoas",
+      "mandatory_columns": ["estado_fisico", "pessoas"]
+    }
+  },
+  {
+    "id": "TC_11",
+    "question": "Crie um gráfico Treemap para visualizar a hierarquia de acidentes por UF e Rodovia.",
+    "input_data": [
+      {"uf": "SC", "numero_rodovia": "101", "sinistros": 500},
+      {"uf": "SC", "numero_rodovia": "282", "sinistros": 220},
+      {"uf": "PR", "numero_rodovia": "101", "sinistros": 410},
+      {"uf": "PR", "numero_rodovia": "376", "sinistros": 180}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Treemap (px.treemap)",
+      "expected_dimensions": "Path: [uf, numero_rodovia], Values: sinistros",
+      "mandatory_columns": ["uf", "numero_rodovia", "sinistros"]
+    }
+  },
+  {
+    "id": "TC_12",
+    "question": "Gere um gráfico Sunburst mostrando a distribuição de acidentes por tipo de veículo e manobra do acidente.",
+    "input_data": [
+      {"tipo_veiculo": "automovel", "manobra_acidente": "mudando de faixa", "total": 85},
+      {"tipo_veiculo": "automovel", "manobra_acidente": "cruzando a pista", "total": 60},
+      {"tipo_veiculo": "motocicleta", "manobra_acidente": "mudando de faixa", "total": 110},
+      {"tipo_veiculo": "motocicleta", "manobra_acidente": "ultrapassagem", "total": 95}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Sunburst (px.sunburst)",
+      "expected_dimensions": "Path: [tipo_veiculo, manobra_acidente], Values: total",
+      "mandatory_columns": ["tipo_veiculo", "manobra_acidente", "total"]
+    }
+  },
+  {
+    "id": "TC_13",
+    "question": "Monte um Treemap com a proporção de acidentes por tipo de pavimento e condição da pista.",
+    "input_data": [
+      {"tipo_pavimento": "asfalto", "condicao_pista": "escorregadia", "acidentes": 130},
+      {"tipo_pavimento": "asfalto", "condicao_pista": "com buraco", "acidentes": 45},
+      {"tipo_pavimento": "concreto", "condicao_pista": "escorregadia", "acidentes": 20}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Treemap (px.treemap)",
+      "expected_dimensions": "Path: [tipo_pavimento, condicao_pista], Values: acidentes",
+      "mandatory_columns": ["tipo_pavimento", "condicao_pista", "acidentes"]
+    }
+  },
+  {
+    "id": "TC_14",
+    "question": "Crie um gráfico de Categorias Paralelas relacionando sexo, categoria de habilitação e estado físico dos envolvidos.",
+    "input_data": [
+      {"sexo": "m", "categoria_habilitacao": "b", "estado_fisico": "ileso", "count": 100},
+      {"sexo": "m", "categoria_habilitacao": "ae", "estado_fisico": "lesoes leves", "count": 40},
+      {"sexo": "f", "categoria_habilitacao": "b", "estado_fisico": "ileso", "count": 80}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Parallel Categories (px.parallel_categories)",
+      "expected_dimensions": "Dimensions: [sexo, categoria_habilitacao, estado_fisico], Counts: count",
+      "mandatory_columns": ["sexo", "categoria_habilitacao", "estado_fisico", "count"]
+    }
+  },
+  {
+    "id": "TC_15",
+    "question": "Gere um Sunburst hierárquico por descrição da causa principal e classificação do acidente.",
+    "input_data": [
+      {"descricao_causa": "falta de atencao a conducao", "classificacao_acidente": "sem vitimas feridas", "qtd": 200},
+      {"descricao_causa": "falta de atencao a conducao", "classificacao_acidente": "com vitimas feridas", "qtd": 150},
+      {"descricao_causa": "condutor dormindo", "classificacao_acidente": "com vitimas feridas", "qtd": 60},
+      {"descricao_causa": "condutor dormindo", "classificacao_acidente": "com vitimas fatais", "qtd": 25}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Sunburst (px.sunburst)",
+      "expected_dimensions": "Path: [descricao_causa, classificacao_acidente], Values: qtd",
+      "mandatory_columns": ["descricao_causa", "classificacao_acidente", "qtd"]
+    }
+  },
+  {
+    "id": "TC_16",
+    "question": "Crie um gráfico de linhas múltiplas com o volume de tráfego por horário agrupado por sentido da via.",
+    "input_data": [
+      {"horario": "06:00", "sentido": "crescente", "volume": 450},
+      {"horario": "06:00", "sentido": "decrescente", "volume": 380},
+      {"horario": "12:00", "sentido": "crescente", "volume": 890},
+      {"horario": "12:00", "sentido": "decrescente", "volume": 920},
+      {"horario": "18:00", "sentido": "crescente", "volume": 1200},
+      {"horario": "18:00", "sentido": "decrescente", "volume": 1150}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Linhas Múltiplas (multi-line chart)",
+      "expected_dimensions": "Eixo X: horario, Eixo Y: volume, Cor: sentido",
+      "mandatory_columns": ["horario", "sentido", "volume"]
+    }
+  },
+  {
+    "id": "TC_17",
+    "question": "Plote um gráfico de área empilhada mostrando a evolução mensal do volume por tipo de veículo contado.",
+    "input_data": [
+      {"mes": "Jan", "tipo_veiculo_contado": "leve", "volume": 10000},
+      {"mes": "Jan", "tipo_veiculo_contado": "pesado", "volume": 4000},
+      {"mes": "Fev", "tipo_veiculo_contado": "leve", "volume": 11200},
+      {"mes": "Fev", "tipo_veiculo_contado": "pesado", "volume": 4100}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Área Empilhada (px.area)",
+      "expected_dimensions": "Eixo X: mes, Eixo Y: volume, Cor: tipo_veiculo_contado",
+      "mandatory_columns": ["mes", "tipo_veiculo_contado", "volume"]
+    }
+  },
+  {
+    "id": "TC_18",
+    "question": "Crie um gráfico Waterfall para mostrar a variação mensal líquida de acidentes.",
+    "input_data": [
+      {"mes": "Jan", "variacao": 120},
+      {"mes": "Fev", "variacao": 15},
+      {"mes": "Mar", "variacao": -30},
+      {"mes": "Abr", "variacao": 40},
+      {"mes": "Mai", "variacao": -10}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Cascata (go.Waterfall)",
+      "expected_dimensions": "X: mes, Y: variacao",
+      "mandatory_columns": ["mes", "variacao"]
+    }
+  },
+  {
+    "id": "TC_19",
+    "question": "Exiba um gráfico de dispersão (Scatter Plot) comparando a ordem do evento com a quantidade de envolvidos.",
+    "input_data": [
+      {"ordem": 1, "qtde_envolvidos": 2},
+      {"ordem": 2, "qtde_envolvidos": 4},
+      {"ordem": 3, "qtde_envolvidos": 1},
+      {"ordem": 4, "qtde_envolvidos": 5}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Scatter Plot (px.scatter)",
+      "expected_dimensions": "Eixo X: ordem, Eixo Y: qtde_envolvidos",
+      "mandatory_columns": ["ordem", "qtde_envolvidos"]
+    }
+  },
+  {
+    "id": "TC_20",
+    "question": "Gere um gráfico de bolhas (Bubble Chart) com longitude, latitude e o tamanho da bolha representando a quantidade de não identificados.",
+    "input_data": [
+      {"longitude": -48.54, "latitude": -27.59, "qtde_nao_identificados": 1},
+      {"longitude": -48.63, "latitude": -27.61, "qtde_nao_identificados": 5},
+      {"longitude": -48.66, "latitude": -26.91, "qtde_nao_identificados": 10}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Bolhas (px.scatter com argumento 'size')",
+      "expected_dimensions": "Eixo X: longitude, Eixo Y: latitude, Tamanho: qtde_nao_identificados",
+      "mandatory_columns": ["longitude", "latitude", "qtde_nao_identificados"]
+    }
+  },
+  {
+    "id": "TC_21",
+    "question": "Gere um gráfico de barras ordenado para mostrar a quantidade de veículos por tipo de tração.",
+    "input_data": [
+      {"tipo_tracao": "tracionador", "total": 140},
+      {"tipo_tracao": "integral", "total": 95},
+      {"tipo_tracao": "dianteira", "total": 310}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras (bar chart)",
+      "expected_dimensions": "Eixo X: tipo_tracao, Eixo Y: total",
+      "mandatory_columns": ["tipo_tracao", "total"]
+    }
+  },
+  {
+    "id": "TC_22",
+    "question": "Crie um gráfico de pizza mostrando a proporção de veículos com produto perigoso envolvidos em acidentes.",
+    "input_data": [
+      {"produto_perigoso": "Com Produto Perigoso", "total": 18},
+      {"produto_perigoso": "Sem Produto Perigoso", "total": 450}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Pizza (pie chart)",
+      "expected_dimensions": "Rótulos: produto_perigoso, Valores: total",
+      "mandatory_columns": ["produto_perigoso", "total"]
+    }
+  },
+  {
+    "id": "TC_23",
+    "question": "Monte um gráfico de colunas comparando o total de veículos por país de origem da placa.",
+    "input_data": [
+      {"pais_placa": "brasil", "total": 1200},
+      {"pais_placa": "argentina", "total": 45},
+      {"pais_placa": "uruguai", "total": 20},
+      {"pais_placa": "paraguai", "total": 12}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Colunas (bar chart)",
+      "expected_dimensions": "Eixo X: pais_placa, Eixo Y: total",
+      "mandatory_columns": ["pais_placa", "total"]
+    }
+  },
+  {
+    "id": "TC_24",
+    "question": "Plote um gráfico de barras comparando os motivos de encaminhamento de veículos envolvidos.",
+    "input_data": [
+      {"motivo_encaminhamento": "crime", "veiculos": 35},
+      {"motivo_encaminhamento": "ausencia de responsavel", "veiculos": 60},
+      {"motivo_encaminhamento": "socorro medico", "veiculos": 110}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras (bar chart)",
+      "expected_dimensions": "Eixo X: motivo_encaminhamento, Eixo Y: veiculos",
+      "mandatory_columns": ["motivo_encaminhamento", "veiculos"]
+    }
+  },
+  {
+    "id": "TC_25",
+    "question": "Crie um gráfico de pizza comparando a conservação dos pneus dos veículos acidentados.",
+    "input_data": [
+      {"conservacao_pneus": "acima do indice twi", "veiculos": 380},
+      {"conservacao_pneus": "abaixo do indice twi (careca)", "veiculos": 95}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Pizza (pie chart)",
+      "expected_dimensions": "Names: conservacao_pneus, Values: veiculos",
+      "mandatory_columns": ["conservacao_pneus", "veiculos"]
+    }
+  },
+  {
+    "id": "TC_26",
+    "question": "Gere um gráfico de colunas empilhadas dividindo o estado civil das pessoas envolvidas por sexo.",
+    "input_data": [
+      {"estado_civil": "casado(a)", "sexo": "m", "pessoas": 150},
+      {"estado_civil": "casado(a)", "sexo": "f", "pessoas": 90},
+      {"estado_civil": "solteiro(a)", "sexo": "m", "pessoas": 210},
+      {"estado_civil": "solteiro(a)", "sexo": "f", "pessoas": 130}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras Empilhadas (stacked bar chart)",
+      "expected_dimensions": "Eixo X: estado_civil, Eixo Y: pessoas, Cor: sexo",
+      "mandatory_columns": ["estado_civil", "sexo", "pessoas"]
+    }
+  },
+  {
+    "id": "TC_27",
+    "question": "Crie um gráfico de barras com a distribuição das pessoas envolvidas por grau de instrução.",
+    "input_data": [
+      {"grau_instrucao": "medio", "total": 210},
+      {"grau_instrucao": "fundamental", "total": 140},
+      {"grau_instrucao": "superior completo", "total": 95},
+      {"grau_instrucao": "nao informado", "total": 40}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras (bar chart)",
+      "expected_dimensions": "Eixo X: grau_instrucao, Eixo Y: total",
+      "mandatory_columns": ["grau_instrucao", "total"]
+    }
+  },
+  {
+    "id": "TC_28",
+    "question": "Monte um gráfico de rosca mostrando o tipo de envolvido (condutor, passageiro, pedestre, testemunha).",
+    "input_data": [
+      {"tipo_envolvido": "condutor", "quantidade": 500},
+      {"tipo_envolvido": "passageiro", "quantidade": 230},
+      {"tipo_envolvido": "pedestre", "quantidade": 45},
+      {"tipo_envolvido": "testemunha", "quantidade": 15}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Rosca (donut chart)",
+      "expected_dimensions": "Names: tipo_envolvido, Values: quantidade",
+      "mandatory_columns": ["tipo_envolvido", "quantidade"]
+    }
+  },
+  {
+    "id": "TC_29",
+    "question": "Exiba um gráfico de barras horizontais com as principais UFs de habilitação dos condutores.",
+    "input_data": [
+      {"uf_habilitacao": "sc", "condutores": 620},
+      {"uf_habilitacao": "rs", "condutores": 180},
+      {"uf_habilitacao": "pr", "condutores": 140},
+      {"uf_habilitacao": "sp", "condutores": 90}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras Horizontais (horizontal bar chart)",
+      "expected_dimensions": "Eixo Y: uf_habilitacao, Eixo X: condutores",
+      "mandatory_columns": ["uf_habilitacao", "condutores"]
+    }
+  },
+  {
+    "id": "TC_30",
+    "question": "Gere um gráfico de pizza mostrando se os pedestres/condutores usavam capacete.",
+    "input_data": [
+      {"uso_capacete": "Sim", "total": 180},
+      {"uso_capacete": "Não / Não se aplica", "total": 320}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Pizza (pie chart)",
+      "expected_dimensions": "Names: uso_capacete, Values: total",
+      "mandatory_columns": ["uso_capacete", "total"]
+    }
+  },
+  {
+    "id": "TC_31",
+    "question": "Crie um gráfico de colunas comparando o total de acidentes em vias com vs sem canteiro central.",
+    "input_data": [
+      {"tem_canteiro_central": "Com Canteiro Central", "acidentes": 280},
+      {"tem_canteiro_central": "Sem Canteiro Central", "acidentes": 410}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Colunas / Barras (bar chart)",
+      "expected_dimensions": "Eixo X: tem_canteiro_central, Eixo Y: acidentes",
+      "mandatory_columns": ["tem_canteiro_central", "acidentes"]
+    }
+  },
+  {
+    "id": "TC_32",
+    "question": "Plote um gráfico de barras comparando acidentes em trechos urbanizados vs não urbanizados.",
+    "input_data": [
+      {"urbanizacao": "Urbana", "acidentes": 520},
+      {"urbanizacao": "Rural", "acidentes": 310}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras (bar chart)",
+      "expected_dimensions": "Eixo X: urbanizacao, Eixo Y: acidentes",
+      "mandatory_columns": ["urbanizacao", "acidentes"]
+    }
+  },
+  {
+    "id": "TC_33",
+    "question": "Gere um gráfico de colunas mostrando a distribuição de acidentes por tipo de pista (simples, dupla, multipla).",
+    "input_data": [
+      {"tipo_pista": "dupla", "total": 450},
+      {"tipo_pista": "simples", "total": 310},
+      {"tipo_pista": "multipla", "total": 80}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Colunas (bar chart)",
+      "expected_dimensions": "Eixo X: tipo_pista, Eixo Y: total",
+      "mandatory_columns": ["tipo_pista", "total"]
+    }
+  },
+  {
+    "id": "TC_34",
+    "question": "Crie um gráfico de barras com o número de sinistros por sentido da via.",
+    "input_data": [
+      {"sentido_via": "crescente", "sinistros": 390},
+      {"sentido_via": "decrescente", "sinistros": 375}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras (bar chart)",
+      "expected_dimensions": "Eixo X: sentido_via, Eixo Y: sinistros",
+      "mandatory_columns": ["sentido_via", "sinistros"]
+    }
+  },
+  {
+    "id": "TC_35",
+    "question": "Faça um gráfico de pizza comparando a presença de iluminação artificial nos locais de acidente.",
+    "input_data": [
+      {"iluminacao_artificial": "Com Iluminação", "total": 290},
+      {"iluminacao_artificial": "Sem Iluminação", "total": 180}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Pizza (pie chart)",
+      "expected_dimensions": "Names: iluminacao_artificial, Values: total",
+      "mandatory_columns": ["iluminacao_artificial", "total"]
+    }
+  },
+  {
+    "id": "TC_36",
+    "question": "Gere um gráfico Boxplot comparando a distribuição do volume de veículos por faixa de velocidade.",
+    "input_data": [
+      {"faixa_de_velocidade": "51-80", "volume": 120},
+      {"faixa_de_velocidade": "51-80", "volume": 150},
+      {"faixa_de_velocidade": "51-80", "volume": 180},
+      {"faixa_de_velocidade": "101-120", "volume": 40},
+      {"faixa_de_velocidade": "101-120", "volume": 60},
+      {"faixa_de_velocidade": "101-120", "volume": 90}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Box Plot (px.box)",
+      "expected_dimensions": "Eixo X: faixa_de_velocidade, Eixo Y: volume",
+      "mandatory_columns": ["faixa_de_velocidade", "volume"]
+    }
+  },
+  {
+    "id": "TC_37",
+    "question": "Plote um histograma da distribuição de acidentes pelas horas do dia.",
+    "input_data": [
+      {"hora_int": 1}, {"hora_int": 2}, {"hora_int": 7}, {"hora_int": 7},
+      {"hora_int": 8}, {"hora_int": 8}, {"hora_int": 8}, {"hora_int": 18}, {"hora_int": 18}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Histograma (px.histogram)",
+      "expected_dimensions": "Eixo X: hora_int",
+      "mandatory_columns": ["hora_int"]
+    }
+  },
+  {
+    "id": "TC_38",
+    "question": "Crie um Violin Plot comparando a quantidade de envolvidos não identificados por tipo de pista.",
+    "input_data": [
+      {"tipo_pista": "simples", "qtde_envolvidos_nao_identificados": 1},
+      {"tipo_pista": "simples", "qtde_envolvidos_nao_identificados": 2},
+      {"tipo_pista": "dupla", "qtde_envolvidos_nao_identificados": 0},
+      {"tipo_pista": "dupla", "qtde_envolvidos_nao_identificados": 1}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Violin Plot (px.violin)",
+      "expected_dimensions": "Eixo X: tipo_pista, Eixo Y: qtde_envolvidos_nao_identificados",
+      "mandatory_columns": ["tipo_pista", "qtde_envolvidos_nao_identificados"]
+    }
+  },
+  {
+    "id": "TC_39",
+    "question": "Monte um Boxplot da quantidade de feridos agrupados pelo tipo de montadora do veículo.",
+    "input_data": [
+      {"fabricante": "volkswagen", "feridos": 1},
+      {"fabricante": "volkswagen", "feridos": 3},
+      {"fabricante": "fiat", "feridos": 0},
+      {"fabricante": "fiat", "feridos": 2}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Box Plot (px.box)",
+      "expected_dimensions": "Eixo X: fabricante, Eixo Y: feridos",
+      "mandatory_columns": ["fabricante", "feridos"]
+    }
+  },
+  {
+    "id": "TC_40",
+    "question": "Gere um histograma de densidade para analisar a distribuição dos quilômetros (km) das ocorrências.",
+    "input_data": [
+      {"km_num": 10.2}, {"km_num": 12.5}, {"km_num": 12.8}, {"km_num": 45.0}, {"km_num": 45.1}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Histograma (px.histogram)",
+      "expected_dimensions": "Eixo X: km_num",
+      "mandatory_columns": ["km_num"]
+    }
+  },
+  {
+    "id": "TC_41",
+    "question": "Crie um gráfico de linhas para demonstrar a variação volumétrica por faixa de leitura no sensor.",
+    "input_data": [
+      {"faixa": "1", "volume": 1200},
+      {"faixa": "2", "volume": 1450},
+      {"faixa": "3", "volume": 980}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras ou Linhas",
+      "expected_dimensions": "Eixo X: faixa, Eixo Y: volume",
+      "mandatory_columns": ["faixa", "volume"]
+    }
+  },
+  {
+    "id": "TC_42",
+    "question": "Plote um gráfico comparando o volume de leitura por operadora inicial de sensor.",
+    "input_data": [
+      {"operadoraInicial": "autopista litoral sul", "volume_total": 450000},
+      {"operadoraInicial": "via costeira", "volume_total": 210000}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras (bar chart)",
+      "expected_dimensions": "Eixo X: operadoraInicial, Eixo Y: volume_total",
+      "mandatory_columns": ["operadoraInicial", "volume_total"]
+    }
+  },
+  {
+    "id": "TC_43",
+    "question": "Exiba um gráfico de pizza com a distribuição de apoios prestados por outros órgãos (SAMU, Bombeiros, PM).",
+    "input_data": [
+      {"tipo_orgao": "corpo de bombeiros", "atendimentos": 150},
+      {"tipo_orgao": "samu", "atendimentos": 210},
+      {"tipo_orgao": "policia militar", "atendimentos": 90},
+      {"tipo_orgao": "concessionaria da rodovia", "atendimentos": 320}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Pizza (pie chart)",
+      "expected_dimensions": "Names: tipo_orgao, Values: atendimentos",
+      "mandatory_columns": ["tipo_orgao", "atendimentos"]
+    }
+  },
+  {
+    "id": "TC_44",
+    "question": "Crie um gráfico de colunas agrupadas do tipo de acidente por período do dia.",
+    "input_data": [
+      {"periodo": "manha", "tipo_sinistro": "colisao traseira", "total": 80},
+      {"periodo": "manha", "tipo_sinistro": "tombamento", "total": 15},
+      {"periodo": "tarde", "tipo_sinistro": "colisao traseira", "total": 110},
+      {"periodo": "tarde", "tipo_sinistro": "tombamento", "total": 25}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras Agrupadas (grouped bar chart)",
+      "expected_dimensions": "Eixo X: periodo, Eixo Y: total, Cor: tipo_sinistro",
+      "mandatory_columns": ["periodo", "tipo_sinistro", "total"]
+    }
+  },
+  {
+    "id": "TC_45",
+    "question": "Gere um gráfico de colunas comparando o status do processamento das narrativas dos sinistros.",
+    "input_data": [
+      {"statusProcessamento": "Sucesso", "total": 1500},
+      {"statusProcessamento": "Pendente", "total": 45}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Colunas / Barras",
+      "expected_dimensions": "Eixo X: statusProcessamento, Eixo Y: total",
+      "mandatory_columns": ["statusProcessamento", "total"]
+    }
+  },
+  {
+    "id": "TC_46",
+    "question": "Crie um gráfico de pizza para a distribuição dos acidentes por cluster semântico da narrativa.",
+    "input_data": [
+      {"cluster_semantico": "0", "sinistros": 350},
+      {"cluster_semantico": "1", "sinistros": 280},
+      {"cluster_semantico": "2", "sinistros": 410},
+      {"cluster_semantico": "3", "sinistros": 190}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Pizza (pie chart)",
+      "expected_dimensions": "Names: cluster_semantico, Values: sinistros",
+      "mandatory_columns": ["cluster_semantico", "sinistros"]
+    }
+  },
+  {
+    "id": "TC_47",
+    "question": "Exiba um gráfico de barras com os acidentes agrupados pela presença de cronotacógrafo obrigatório.",
+    "input_data": [
+      {"cronotacografo_obrigatorio": "Obrigatório", "veiculos": 180},
+      {"cronotacografo_obrigatorio": "Não Obrigatório", "veiculos": 620}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras (bar chart)",
+      "expected_dimensions": "Eixo X: cronotacografo_obrigatorio, Eixo Y: veiculos",
+      "mandatory_columns": ["cronotacografo_obrigatorio", "veiculos"]
+    }
+  },
+  {
+    "id": "TC_48",
+    "question": "Gere um gráfico de barras comparando se o veículo possuía placa superdimensionada.",
+    "input_data": [
+      {"superdimensionado": "Sim", "total": 12},
+      {"superdimensionado": "Não", "total": 840}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras (bar chart)",
+      "expected_dimensions": "Eixo X: superdimensionado, Eixo Y: total",
+      "mandatory_columns": ["superdimensionado", "total"]
+    }
+  },
+  {
+    "id": "TC_49",
+    "question": "Plote um gráfico de pizza mostrando a proporção de veículos por tipo de estrutura (monobloco vs chassi).",
+    "input_data": [
+      {"estrutura_veiculo": "monobloco", "veiculos": 520},
+      {"estrutura_veiculo": "chassi", "veiculos": 210}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Pizza (pie chart)",
+      "expected_dimensions": "Names: estrutura_veiculo, Values: veiculos",
+      "mandatory_columns": ["estrutura_veiculo", "veiculos"]
+    }
+  },
+  {
+    "id": "TC_50",
+    "question": "Crie um gráfico de barras horizontais com os principais receptores de veículos recolhidos.",
+    "input_data": [
+      {"receptor_veiculo": "proprietario/condutor envolvido no acidente", "total": 410},
+      {"receptor_veiculo": "deposito credenciado", "total": 180},
+      {"receptor_veiculo": "policia civil", "total": 95},
+      {"receptor_veiculo": "patio conveniado prf", "total": 60}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras Horizontais (horizontal bar chart)",
+      "expected_dimensions": "Eixo Y: receptor_veiculo, Eixo X: total",
+      "mandatory_columns": ["receptor_veiculo", "total"]
+    }
+  },
+  {
+    "id": "TC_51",
+    "question": "Crie um mapa de dispersão (Scatter Mapbox) plotando as ocorrências de sinistros pelas coordenadas latitude e longitude, coloridas por classificação de acidente.",
+    "input_data": [
+      {"latitude": -27.5954, "longitude": -48.5480, "classificacao_acidente": "com vitimas feridas"},
+      {"latitude": -27.6130, "longitude": -48.6366, "classificacao_acidente": "com vitimas fatais"},
+      {"latitude": -26.9166, "longitude": -48.6631, "classificacao_acidente": "sem vitimas feridas"}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Mapa de Dispersão (px.scatter_mapbox ou px.scatter_geo)",
+      "expected_dimensions": "lat: latitude, lon: longitude, color: classificacao_acidente",
+      "mandatory_columns": ["latitude", "longitude", "classificacao_acidente"]
+    }
+  },
+  {
+    "id": "TC_52",
+    "question": "Gere um mapa de densidade de calor (Density Mapbox) com base na concentração geográfica dos acidentes.",
+    "input_data": [
+      {"latitude": -27.59, "longitude": -48.54, "intensidade": 10},
+      {"latitude": -27.60, "longitude": -48.55, "intensidade": 25},
+      {"latitude": -27.61, "longitude": -48.56, "intensidade": 5}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Mapa de Densidade (px.density_mapbox)",
+      "expected_dimensions": "lat: latitude, lon: longitude, z: intensidade",
+      "mandatory_columns": ["latitude", "longitude", "intensidade"]
+    }
+  },
+  {
+    "id": "TC_53",
+    "question": "Plote as posições dos sensores de volumetria no mapa usando Scatter Mapbox.",
+    "input_data": [
+      {"latitude": -26.30, "longitude": -48.84, "identificador": "SAT 02"},
+      {"latitude": -26.88, "longitude": -48.65, "identificador": "SAT 03"},
+      {"latitude": -27.11, "longitude": -48.61, "identificador": "SAT 04"}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Mapa de Dispersão (px.scatter_mapbox)",
+      "expected_dimensions": "lat: latitude, lon: longitude, hover_name: identificador",
+      "mandatory_columns": ["latitude", "longitude", "identificador"]
+    }
+  },
+  {
+    "id": "TC_54",
+    "question": "Crie um gráfico Scatter Geo dos locais de acidente agrupados por município.",
+    "input_data": [
+      {"latitude": -28.93, "longitude": -49.52, "municipio": "santa rosa do sul"},
+      {"latitude": -28.98, "longitude": -49.62, "municipio": "sombrio"}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Mapa de Dispersão (px.scatter_mapbox ou px.scatter_geo)",
+      "expected_dimensions": "lat: latitude, lon: longitude, color: municipio",
+      "mandatory_columns": ["latitude", "longitude", "municipio"]
+    }
+  },
+  {
+    "id": "TC_55",
+    "question": "Plote a localização geográfica das ocorrências gravíssimas com tamanho ajustado pela quantidade de mortos.",
+    "input_data": [
+      {"latitude": -27.59, "longitude": -48.54, "mortos": 1},
+      {"latitude": -27.61, "longitude": -48.63, "mortos": 3}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Mapa de Bolhas (px.scatter_mapbox com argumento 'size')",
+      "expected_dimensions": "lat: latitude, lon: longitude, size: mortos",
+      "mandatory_columns": ["latitude", "longitude", "mortos"]
+    }
+  },
+  {
+    "id": "TC_56",
+    "question": "Crie um gráfico de colunas comparando o número de acidentes por acionamento de equipamentos de prerrogativa.",
+    "input_data": [
+      {"acio_equip_prerrogativa": "iluminacao intermitente e sinal sonoro aciona", "total": 15},
+      {"acio_equip_prerrogativa": "apenas iluminacao intermitente acionada", "total": 28},
+      {"acio_equip_prerrogativa": "nenhum funcionava", "total": 5}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Colunas (bar chart)",
+      "expected_dimensions": "Eixo X: acio_equip_prerrogativa, Eixo Y: total",
+      "mandatory_columns": ["acio_equip_prerrogativa", "total"]
+    }
+  },
+  {
+    "id": "TC_57",
+    "question": "Gere um gráfico de pizza mostrando a proporção de condutores que recusaram o teste de alcoolemia.",
+    "input_data": [
+      {"recusou_teste_alcoolemia": "Recusou", "total": 45},
+      {"recusou_teste_alcoolemia": "Realizou Teste", "total": 380}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Pizza (pie chart)",
+      "expected_dimensions": "Names: recusou_teste_alcoolemia, Values: total",
+      "mandatory_columns": ["recusou_teste_alcoolemia", "total"]
+    }
+  },
+  {
+    "id": "TC_58",
+    "question": "Plote um gráfico de barras com o quantitativo de pessoas por receptor do envolvido (hospital, bombeiros, etc).",
+    "input_data": [
+      {"receptor_envolvido": "hospital ou clinica", "pessoas": 280},
+      {"receptor_envolvido": "corpo de bombeiros", "pessoas": 90},
+      {"receptor_envolvido": "concessionaria da rodovia", "pessoas": 120}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras (bar chart)",
+      "expected_dimensions": "Eixo X: receptor_envolvido, Eixo Y: pessoas",
+      "mandatory_columns": ["receptor_envolvido", "pessoas"]
+    }
+  },
+  {
+    "id": "TC_59",
+    "question": "Crie um gráfico de colunas com as principais causas concorrentes identificadas nos acidentes.",
+    "input_data": [
+      {"causa_concorrente": "velocidade incompativel", "total": 85},
+      {"causa_concorrente": "pista escorregadia", "total": 60},
+      {"causa_concorrente": "defeito na via", "total": 20}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Colunas (bar chart)",
+      "expected_dimensions": "Eixo X: causa_concorrente, Eixo Y: total",
+      "mandatory_columns": ["causa_concorrente", "total"]
+    }
+  },
+  {
+    "id": "TC_60",
+    "question": "Exiba um gráfico de pizza comparando os acidentes por presença de canteiro central.",
+    "input_data": [
+      {"canteiro_central": "Presente", "total": 310},
+      {"canteiro_central": "Ausente", "total": 450}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Pizza (pie chart)",
+      "expected_dimensions": "Names: canteiro_central, Values: total",
+      "mandatory_columns": ["canteiro_central", "total"]
+    }
+  },
+  {
+    "id": "TC_61",
+    "question": "Crie um gráfico de linhas da variação diária de leitura volumétrica durante uma semana.",
+    "input_data": [
+      {"dia_semana": "Seg", "volume": 42000},
+      {"dia_semana": "Ter", "volume": 44000},
+      {"dia_semana": "Qua", "volume": 43500},
+      {"dia_semana": "Qui", "volume": 46000},
+      {"dia_semana": "Sex", "volume": 52000},
+      {"dia_semana": "Sáb", "volume": 38000},
+      {"dia_semana": "Dom", "volume": 31000}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Linhas (line chart)",
+      "expected_dimensions": "Eixo X: dia_semana, Eixo Y: volume",
+      "mandatory_columns": ["dia_semana", "volume"]
+    }
+  },
+  {
+    "id": "TC_62",
+    "question": "Plote um gráfico de área da evolução temporal de autuações/sinistros por mês.",
+    "input_data": [
+      {"mes": "Jan", "sinistros": 120},
+      {"mes": "Fev", "sinistros": 110},
+      {"mes": "Mar", "sinistros": 140},
+      {"mes": "Abr", "sinistros": 95}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Área (px.area)",
+      "expected_dimensions": "Eixo X: mes, Eixo Y: sinistros",
+      "mandatory_columns": ["mes", "sinistros"]
+    }
+  },
+  {
+    "id": "TC_63",
+    "question": "Exiba um gráfico de colunas agrupadas do tipo de pista pelo número de acidentes ao longo dos anos.",
+    "input_data": [
+      {"ano": "2021", "tipo_pista": "simples", "total": 100},
+      {"ano": "2021", "tipo_pista": "dupla", "total": 150},
+      {"ano": "2022", "tipo_pista": "simples", "total": 90},
+      {"ano": "2022", "tipo_pista": "dupla", "total": 170}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Colunas Agrupadas (grouped bar chart)",
+      "expected_dimensions": "Eixo X: ano, Eixo Y: total, Cor: tipo_pista",
+      "mandatory_columns": ["ano", "tipo_pista", "total"]
+    }
+  },
+  {
+    "id": "TC_64",
+    "question": "Crie um gráfico de dispersão com linha de tendência (trendline) relacionando horário do acidente e quantidade de feridos.",
+    "input_data": [
+      {"hora_num": 2, "feridos": 1},
+      {"hora_num": 8, "feridos": 4},
+      {"hora_num": 14, "feridos": 2},
+      {"hora_num": 18, "feridos": 6},
+      {"hora_num": 22, "feridos": 3}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Scatter Plot (px.scatter)",
+      "expected_dimensions": "Eixo X: hora_num, Eixo Y: feridos",
+      "mandatory_columns": ["hora_num", "feridos"]
+    }
+  },
+  {
+    "id": "TC_65",
+    "question": "Gere um gráfico de colunas comparando o total de acidentes em cada trimestre do ano.",
+    "input_data": [
+      {"trimestre": "1º Trimestre", "acidentes": 320},
+      {"trimestre": "2º Trimestre", "acidentes": 280},
+      {"trimestre": "3º Trimestre", "acidentes": 290},
+      {"trimestre": "4º Trimestre", "acidentes": 410}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Colunas (bar chart)",
+      "expected_dimensions": "Eixo X: trimestre, Eixo Y: acidentes",
+      "mandatory_columns": ["trimestre", "acidentes"]
+    }
+  },
+  {
+    "id": "TC_66",
+    "question": "Crie um Heatmap cruzando os Dias da Semana com o Período do Dia na contagem de acidentes.",
+    "input_data": [
+      {"dia_semana": "Segunda", "periodo": "manha", "total": 45},
+      {"dia_semana": "Segunda", "periodo": "noite", "total": 70},
+      {"dia_semana": "Sábado", "periodo": "madrugada", "total": 120},
+      {"dia_semana": "Sábado", "periodo": "noite", "total": 110}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Heatmap (px.density_heatmap ou go.Heatmap)",
+      "expected_dimensions": "Eixo X: dia_semana, Eixo Y: periodo, Valor Z/Cor: total",
+      "mandatory_columns": ["dia_semana", "periodo", "total"]
+    }
+  },
+  {
+    "id": "TC_67",
+    "question": "Plote uma matriz de correlação (Correlation Heatmap) entre as variáveis numéricas de volumetria e acidentes.",
+    "input_data": [
+      {"volume_veiculos": 1000, "total_acidentes": 12, "feridos": 4},
+      {"volume_veiculos": 2500, "total_acidentes": 30, "feridos": 15},
+      {"volume_veiculos": 4000, "total_acidentes": 55, "feridos": 22}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Heatmap de Correlação (px.imshow)",
+      "expected_dimensions": "Matriz de correlação calculada via .corr()",
+      "mandatory_columns": ["volume_veiculos", "total_acidentes", "feridos"]
+    }
+  },
+  {
+    "id": "TC_68",
+    "question": "Gere um Heatmap de densidade cruzando tipo de veículo com classificação do acidente.",
+    "input_data": [
+      {"tipo_veiculo": "automovel", "classificacao_acidente": "sem vitimas", "qtd": 300},
+      {"tipo_veiculo": "automovel", "classificacao_acidente": "com vitimas feridas", "qtd": 180},
+      {"tipo_veiculo": "motocicleta", "classificacao_acidente": "com vitimas feridas", "qtd": 250},
+      {"tipo_veiculo": "motocicleta", "classificacao_acidente": "com vitimas fatais", "qtd": 40}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Heatmap (px.density_heatmap)",
+      "expected_dimensions": "Eixo X: tipo_veiculo, Eixo Y: classificacao_acidente, Z: qtd",
+      "mandatory_columns": ["tipo_veiculo", "classificacao_acidente", "qtd"]
+    }
+  },
+  {
+    "id": "TC_69",
+    "question": "Exiba um Heatmap da quantidade de acidentes por rodovia e mês do ano.",
+    "input_data": [
+      {"rodovia": "BR-101", "mes": "Jan", "acidentes": 95},
+      {"rodovia": "BR-101", "mes": "Fev", "acidentes": 110},
+      {"rodovia": "BR-282", "mes": "Jan", "acidentes": 40},
+      {"rodovia": "BR-282", "mes": "Fev", "acidentes": 35}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Heatmap (px.density_heatmap)",
+      "expected_dimensions": "Eixo X: mes, Eixo Y: rodovia, Z: acidentes",
+      "mandatory_columns": ["rodovia", "mes", "acidentes"]
+    }
+  },
+  {
+    "id": "TC_70",
+    "question": "Plote um Heatmap cruzando a condição meteorológica com a condição da pista.",
+    "input_data": [
+      {"condicao_meteorologica": "chuva", "condicao_pista": "escorregadia", "total": 180},
+      {"condicao_meteorologica": "ceu claro", "condicao_pista": "com buraco", "total": 25}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Heatmap (px.density_heatmap)",
+      "expected_dimensions": "Eixo X: condicao_meteorologica, Eixo Y: condicao_pista, Z: total",
+      "mandatory_columns": ["condicao_meteorologica", "condicao_pista", "total"]
+    }
+  },
+  {
+    "id": "TC_71",
+    "question": "Crie um gráfico de barras com os maiores danos ambientais relatados nos sinistros.",
+    "input_data": [
+      {"descricao_dano_ambiental": "derramamento de oleo diesel", "ocorrencias": 14},
+      {"descricao_dano_ambiental": "contaminacao do solo", "ocorrencias": 8},
+      {"descricao_dano_ambiental": "vazamento de carga liquida em boca de lobo", "ocorrencias": 3}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras (bar chart)",
+      "expected_dimensions": "Eixo X: descricao_dano_ambiental, Eixo Y: ocorrencias",
+      "mandatory_columns": ["descricao_dano_ambiental", "ocorrencias"]
+    }
+  },
+  {
+    "id": "TC_72",
+    "question": "Plote um gráfico de pizza para a distribuição de acidentes com danos patrimoniais relatados.",
+    "input_data": [
+      {"tem_dano_patrimonial": "Com Dano Patrimonial", "total": 310},
+      {"tem_dano_patrimonial": "Sem Dano Patrimonial", "total": 190}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Pizza (pie chart)",
+      "expected_dimensions": "Names: tem_dano_patrimonial, Values: total",
+      "mandatory_columns": ["tem_dano_patrimonial", "total"]
+    }
+  },
+  {
+    "id": "TC_73",
+    "question": "Crie um gráfico de barras com a contagem de eventos na narrativa pela origem da ação.",
+    "input_data": [
+      {"origem": "Narrativa", "eventos": 450},
+      {"origem": "Boletim Policial", "eventos": 120}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras (bar chart)",
+      "expected_dimensions": "Eixo X: origem, Eixo Y: eventos",
+      "mandatory_columns": ["origem", "eventos"]
+    }
+  },
+  {
+    "id": "TC_74",
+    "question": "Gere um gráfico de colunas agrupadas do fator determinante pelo tipo de sinistro.",
+    "input_data": [
+      {"fator": "Humanos", "tipo_sinistro": "colisao traseira", "total": 210},
+      {"fator": "Vias", "tipo_sinistro": "colisao traseira", "total": 30},
+      {"fator": "Humanos", "tipo_sinistro": "tombamento", "total": 80}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras Agrupadas (grouped bar chart)",
+      "expected_dimensions": "Eixo X: fator, Eixo Y: total, Cor: tipo_sinistro",
+      "mandatory_columns": ["fator", "tipo_sinistro", "total"]
+    }
+  },
+  {
+    "id": "TC_75",
+    "question": "Exiba um gráfico de pizza com a proporção de acidentes por tipo de via (principal vs marginal).",
+    "input_data": [
+      {"tipo_via": "principal", "acidentes": 680},
+      {"tipo_via": "marginal", "acidentes": 120}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Pizza (pie chart)",
+      "expected_dimensions": "Names: tipo_via, Values: acidentes",
+      "mandatory_columns": ["tipo_via", "acidentes"]
+    }
+  },
+  {
+    "id": "TC_76",
+    "question": "Crie um gráfico de barras comparando os acidentes nas zonas rural e urbana.",
+    "input_data": [
+      {"zona": "Urbana", "total": 540},
+      {"zona": "Rural", "total": 290}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras (bar chart)",
+      "expected_dimensions": "Eixo X: zona, Eixo Y: total",
+      "mandatory_columns": ["zona", "total"]
+    }
+  },
+  {
+    "id": "TC_77",
+    "question": "Gere um gráfico de colunas ordenado com os acidentes por estrutura da via (curva, aclive, declive).",
+    "input_data": [
+      {"estrutura_via": "reta", "total": 480},
+      {"estrutura_via": "curva", "total": 210},
+      {"estrutura_via": "declive", "total": 60},
+      {"estrutura_via": "aclive", "total": 45}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Colunas (bar chart)",
+      "expected_dimensions": "Eixo X: estrutura_via, Eixo Y: total",
+      "mandatory_columns": ["estrutura_via", "total"]
+    }
+  },
+  {
+    "id": "TC_78",
+    "question": "Plote um gráfico de rosca mostrando a quantidade de veículos por categoria (particular, aluguel, oficial).",
+    "input_data": [
+      {"categoria_veiculo": "particular", "veiculos": 610},
+      {"categoria_veiculo": "aluguel", "veiculos": 140},
+      {"categoria_veiculo": "oficial", "veiculos": 25}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Rosca (donut chart)",
+      "expected_dimensions": "Names: categoria_veiculo, Values: veiculos",
+      "mandatory_columns": ["categoria_veiculo", "veiculos"]
+    }
+  },
+  {
+    "id": "TC_79",
+    "question": "Crie um gráfico de barras com as espécies de veículos envolvidas em acidentes (passageiro, carga, misto).",
+    "input_data": [
+      {"especie_veiculo": "passageiro", "total": 510},
+      {"especie_veiculo": "carga", "total": 230},
+      {"especie_veiculo": "misto", "total": 45}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras (bar chart)",
+      "expected_dimensions": "Eixo X: especie_veiculo, Eixo Y: total",
+      "mandatory_columns": ["especie_veiculo", "total"]
+    }
+  },
+  {
+    "id": "TC_80",
+    "question": "Exiba um gráfico de pizza mostrando o percentual de veículos emplacados com placa nacional vs internacional.",
+    "input_data": [
+      {"tipo_placa": "nacional", "veiculos": 750},
+      {"tipo_placa": "internacional", "veiculos": 35},
+      {"tipo_placa": "evadido/ignorado", "veiculos": 15}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Pizza (pie chart)",
+      "expected_dimensions": "Names: tipo_placa, Values: veiculos",
+      "mandatory_columns": ["tipo_placa", "veiculos"]
+    }
+  },
+  {
+    "id": "TC_81",
+    "question": "Crie um gráfico de barras na escala logarítmica para comparar a contagem de acidentes por tipo de veículo.",
+    "input_data": [
+      {"tipo_veiculo": "automovel", "quantidade": 50000},
+      {"tipo_veiculo": "caminhao", "quantidade": 8000},
+      {"tipo_veiculo": "bicicleta", "quantidade": 300},
+      {"tipo_veiculo": "trator", "quantidade": 12}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras com Escala Logarítmica",
+      "expected_dimensions": "Eixo X: tipo_veiculo, Eixo Y: quantidade, log_y=True",
+      "mandatory_columns": ["tipo_veiculo", "quantidade"]
+    }
+  },
+  {
+    "id": "TC_82",
+    "question": "Gere um gráfico de colunas estilizado usando a escala de cor 'Viridis' para a velocidade média capturada por sensor.",
+    "input_data": [
+      {"sensor_id": "SAT 02", "velocidade_media": 85},
+      {"sensor_id": "SAT 03", "velocidade_media": 92},
+      {"sensor_id": "SAT 04", "velocidade_media": 78}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Colunas / Barras com Color Scale",
+      "expected_dimensions": "Eixo X: sensor_id, Eixo Y: velocidade_media, color_continuous_scale='viridis'",
+      "mandatory_columns": ["sensor_id", "velocidade_media"]
+    }
+  },
+  {
+    "id": "TC_83",
+    "question": "Monte um gráfico Radar (Polar Chart) comparando o número de acidentes nos 7 dias da semana.",
+    "input_data": [
+      {"dia_semana": "Seg", "acidentes": 40},
+      {"dia_semana": "Ter", "acidentes": 38},
+      {"dia_semana": "Qua", "acidentes": 42},
+      {"dia_semana": "Qui", "acidentes": 45},
+      {"dia_semana": "Sex", "acidentes": 65},
+      {"dia_semana": "Sáb", "acidentes": 80},
+      {"dia_semana": "Dom", "acidentes": 75}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico Radar / Polar (px.line_polar ou go.Scatterpolar)",
+      "expected_dimensions": "Theta: dia_semana, R: acidentes",
+      "mandatory_columns": ["dia_semana", "acidentes"]
+    }
+  },
+  {
+    "id": "TC_84",
+    "question": "Gere um indicador/medidor (Gauge Chart) com o percentual de acidentes processados com sucesso.",
+    "input_data": [
+      {"metrica": "Taxa de Processamento", "percentual": 96.5}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Indicador / Gauge (go.Indicator)",
+      "expected_dimensions": "Value: percentual, Title: metrica",
+      "mandatory_columns": ["metrica", "percentual"]
+    }
+  },
+  {
+    "id": "TC_85",
+    "question": "Crie um gráfico de barras com eixos invertidos mostrando o total de vitimas por ano.",
+    "input_data": [
+      {"ano": "2020", "vitimas": 1200},
+      {"ano": "2021", "vitimas": 1100},
+      {"ano": "2022", "vitimas": 1050},
+      {"ano": "2023", "vitimas": 980}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras com Eixo Invertido",
+      "expected_dimensions": "Eixo X: ano, Eixo Y: vitimas, autoresize/inversion",
+      "mandatory_columns": ["ano", "vitimas"]
+    }
+  },
+  {
+    "id": "TC_86",
+    "question": "Crie um gráfico de colunas comparando o total de condutores com habilitação internacional.",
+    "input_data": [
+      {"habilitacao_internacional": "Nacional", "condutores": 890},
+      {"habilitacao_internacional": "Internacional", "condutores": 25}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Colunas / Barras",
+      "expected_dimensions": "Eixo X: habilitacao_internacional, Eixo Y: condutores",
+      "mandatory_columns": ["habilitacao_internacional", "condutores"]
+    }
+  },
+  {
+    "id": "TC_87",
+    "question": "Plote um gráfico de pizza mostrando a proporção de veículos recolhidos por ausência de Carta Verde.",
+    "input_data": [
+      {"carta_verde": "Possui Carta Verde", "total": 120},
+      {"carta_verde": "Sem Carta Verde", "total": 15}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Pizza (pie chart)",
+      "expected_dimensions": "Names: carta_verde, Values: total",
+      "mandatory_columns": ["carta_verde", "total"]
+    }
+  },
+  {
+    "id": "TC_88",
+    "question": "Exiba um gráfico de barras horizontais com o quantitativo de veículos articulados vs biarticulados.",
+    "input_data": [
+      {"articulacoes": "Articulado", "veiculos": 110},
+      {"articulacoes": "Biarticulado", "veiculos": 35},
+      {"articulacoes": "Não Articulado", "veiculos": 650}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras Horizontais (horizontal bar chart)",
+      "expected_dimensions": "Eixo Y: articulacoes, Eixo X: veiculos",
+      "mandatory_columns": ["articulacoes", "veiculos"]
+    }
+  },
+  {
+    "id": "TC_89",
+    "question": "Gere um gráfico de colunas com os veículos que atende legislação de tempo de parada.",
+    "input_data": [
+      {"atende_legislacao_tempo_parada": "Atende", "total": 310},
+      {"atende_legislacao_tempo_parada": "Não Atende", "total": 85}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Colunas (bar chart)",
+      "expected_dimensions": "Eixo X: atende_legislacao_tempo_parada, Eixo Y: total",
+      "mandatory_columns": ["atende_legislacao_tempo_parada", "total"]
+    }
+  },
+  {
+    "id": "TC_90",
+    "question": "Crie um gráfico de pizza mostrando o percentual de discos de cronotacógrafo recolhidos.",
+    "input_data": [
+      {"disco_recolhido": "Recolhido", "total": 40},
+      {"disco_recolhido": "Não Recolhido", "total": 210}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Pizza (pie chart)",
+      "expected_dimensions": "Names: disco_recolhido, Values: total",
+      "mandatory_columns": ["disco_recolhido", "total"]
+    }
+  },
+  {
+    "id": "TC_91",
+    "question": "Plote um gráfico de barras com os dados de acidentes por município lidando corretamente com valores nulos (NaN).",
+    "input_data": [
+      {"municipio": "florianopolis", "acidentes": 100},
+      {"municipio": "sao jose", "acidentes": null},
+      {"municipio": "palhoca", "acidentes": 50}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras Tratando Nulos",
+      "expected_dimensions": "Tratamento de NaN (fillna/dropna) e plot do Eixo X/Y",
+      "mandatory_columns": ["municipio", "acidentes"]
+    }
+  },
+  {
+    "id": "TC_92",
+    "question": "Crie um gráfico de pizza para a distribuição do sexo das vítimas ignorando valores não informados.",
+    "input_data": [
+      {"sexo": "m", "quantidade": 120},
+      {"sexo": "f", "quantidade": 80},
+      {"sexo": "ignorado", "quantidade": 5}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Pizza (pie chart)",
+      "expected_dimensions": "Names: sexo, Values: quantidade",
+      "mandatory_columns": ["sexo", "quantidade"]
+    }
+  },
+  {
+    "id": "TC_93",
+    "question": "Gere um gráfico de linhas mostrando o fluxo de tráfego. (Teste de Zero-Hallucination: Apenas colunas reais devem ser usadas).",
+    "input_data": [
+      {"horario": "08:00", "volume": 1200},
+      {"horario": "09:00", "volume": 950}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Linhas",
+      "expected_dimensions": "Eixo X: horario, Eixo Y: volume (Sem inventar colunas como 'velocidade')",
+      "mandatory_columns": ["horario", "volume"]
+    }
+  },
+  {
+    "id": "TC_94",
+    "question": "Plote um gráfico de barras com apenas um registro único de dado no DataFrame (Amostra Singular).",
+    "input_data": [
+      {"municipio": "criciuma", "total": 12}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras com Dado Único",
+      "expected_dimensions": "Eixo X: municipio, Eixo Y: total",
+      "mandatory_columns": ["municipio", "total"]
+    }
+  },
+  {
+    "id": "TC_95",
+    "question": "Crie um gráfico de colunas em que todos os valores numéricos são zero.",
+    "input_data": [
+      {"tipo_sinistro": "tombamento", "fatais": 0},
+      {"tipo_sinistro": "incendio", "fatais": 0}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Colunas Tratando Zeros",
+      "expected_dimensions": "Eixo X: tipo_sinistro, Eixo Y: fatais",
+      "mandatory_columns": ["tipo_sinistro", "fatais"]
+    }
+  },
+  {
+    "id": "TC_96",
+    "question": "Exiba um gráfico de barras horizontais com textos longos na descrição das causas sem cortar os eixos.",
+    "input_data": [
+      {"descricao_causa": "reacao tardia ou ineficiente do condutor frente a obstáculo na via", "total": 85},
+      {"descricao_causa": "ausencia de reacao do condutor para evitar colisao traseira", "total": 60}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras Horizontais com Rótulos Longos",
+      "expected_dimensions": "Eixo Y: descricao_causa, Eixo X: total",
+      "mandatory_columns": ["descricao_causa", "total"]
+    }
+  },
+  {
+    "id": "TC_97",
+    "question": "Plote um gráfico de dispersão com colunas numéricas formatadas como string.",
+    "input_data": [
+      {"km_str": "10.5", "volume_str": "1200"},
+      {"km_str": "12.0", "volume_str": "1500"},
+      {"km_str": "15.8", "volume_str": "900"}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Scatter Plot Convertendo Tipos (px.scatter)",
+      "expected_dimensions": "Eixo X: km_str, Eixo Y: volume_str",
+      "mandatory_columns": ["km_str", "volume_str"]
+    }
+  },
+  {
+    "id": "TC_98",
+    "question": "Gere um gráfico de colunas comparando o quantitativo de mortes após a remoção hospitalar.",
+    "input_data": [
+      {"morte_pos_remocao": "Sim", "obitos": 14},
+      {"morte_pos_remocao": "Não", "obitos": 480}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Colunas (bar chart)",
+      "expected_dimensions": "Eixo X: morte_pos_remocao, Eixo Y: obitos",
+      "mandatory_columns": ["morte_pos_remocao", "obitos"]
+    }
+  },
+  {
+    "id": "TC_99",
+    "question": "Crie um gráfico de pizza para a distribuição das manobras operacionais desenvolvidas pelos veículos.",
+    "input_data": [
+      {"atv_desenvolvida": "simples deslocamento", "veiculos": 320},
+      {"atv_desenvolvida": "ronda", "veiculos": 85},
+      {"atv_desenvolvida": "acompanhamento tatico", "veiculos": 12}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Pizza (pie chart)",
+      "expected_dimensions": "Names: atv_desenvolvida, Values: veiculos",
+      "mandatory_columns": ["atv_desenvolvida", "veiculos"]
+    }
+  },
+  {
+    "id": "TC_100",
+    "question": "Gere um gráfico de colunas empilhadas comparando a conservação dos pneus com o tipo de monta do veículo.",
+    "input_data": [
+      {"conservacao_pneus": "acima do indice twi", "tipo_monta": "pequena", "total": 210},
+      {"conservacao_pneus": "acima do indice twi", "tipo_monta": "grande", "total": 35},
+      {"conservacao_pneus": "abaixo do indice twi", "tipo_monta": "pequena", "total": 40},
+      {"conservacao_pneus": "abaixo do indice twi", "tipo_monta": "grande", "total": 25}
+    ],
+    "expected_metrics": {
+      "expected_chart_type": "Gráfico de Barras Empilhadas (stacked bar chart)",
+      "expected_dimensions": "Eixo X: conservacao_pneus, Eixo Y: total, Cor: tipo_monta",
+      "mandatory_columns": ["conservacao_pneus", "tipo_monta", "total"]
+    }
+  }
+]

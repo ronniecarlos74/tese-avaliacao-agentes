@@ -1,0 +1,50 @@
+﻿id,esperado,tracos,sucesso,tentativas,tipo_ok,modificadores_ok,colunas_ausentes,latencia_s,erro,codigo
+TC_01,Gráfico de Barras (bar chart),,False,1,False,False,"municipio, total_acidentes",11.03,"(unicode error) 'unicodeescape' codec can't decode bytes in position 2-3: truncated \UXXXXXXXX escape (<string>, line 4)","import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp58c78c2o.csv')
+
+df_agg = df.groupby('municipio', as_index=False)['total_acidentes'].sum().sort_values('total_acidentes', ascending=False)
+
+fig = px.bar(
+    df_agg,
+    x='municipio',
+    y='total_acidentes',
+    title='Total de Acidentes por Município',
+    labels={'municipio': 'Município', 'total_acidentes': 'Total de Acidentes'}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_02,Gráfico de Pizza ou Rosca (pie chart),,False,1,False,False,"fase, quantidade",1.89,"(unicode error) 'unicodeescape' codec can't decode bytes in position 2-3: truncated \UXXXXXXXX escape (<string>, line 4)","import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpudbwh4hv.csv')
+
+fig = px.pie(
+    df,
+    names='fase',
+    values='quantidade',
+    title='Proporção de acidentes por fase do dia',
+    hole=0.4
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_03,Gráfico de Linhas (line chart),,False,1,False,False,"mes, vitimas_graves",2.22,"(unicode error) 'unicodeescape' codec can't decode bytes in position 2-3: truncated \UXXXXXXXX escape (<string>, line 4)","import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpjl4z0cqs.csv')
+
+ordem_meses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez']
+df['mes'] = pd.Categorical(df['mes'], categories=ordem_meses, ordered=True)
+df = df.sort_values('mes')
+
+fig = px.line(
+    df,
+    x='mes',
+    y='vitimas_graves',
+    markers=True,
+    title='Evolução Mensal de Vítimas Graves em 2023',
+    labels={'mes': 'Mês', 'vitimas_graves': 'Vítimas Graves'}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"

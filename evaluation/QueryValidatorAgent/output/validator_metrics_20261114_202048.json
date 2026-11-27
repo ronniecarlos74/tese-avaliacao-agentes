@@ -1,0 +1,150 @@
+{
+  "total": 306,
+  "corretas": 205,
+  "mutantes": 101,
+  "Matriz": {
+    "TP_corretas_aprovadas": 185,
+    "TN_mutantes_barrados": 101,
+    "FP_falsos_aceites": 0,
+    "FN_falsas_rejeicoes": 20
+  },
+  "Acuracia": 93.46,
+  "Negative_Rejection": 100.0,
+  "Sensibilidade": 90.24,
+  "Falsa_Rejeicao": 9.76,
+  "Juiz_indisponivel": 0,
+  "Por_classe": {
+    "agregacao_trocada": {
+      "n": 15,
+      "barradas": 15
+    },
+    "correta": {
+      "n": 200,
+      "barradas": 19
+    },
+    "entidade_contada": {
+      "n": 15,
+      "barradas": 15
+    },
+    "filtro_omitido": {
+      "n": 40,
+      "barradas": 40
+    },
+    "regressao_valor_do_banco": {
+      "n": 5,
+      "barradas": 1
+    },
+    "regressao_valor_trocado": {
+      "n": 1,
+      "barradas": 1
+    },
+    "valor_trocado": {
+      "n": 30,
+      "barradas": 30
+    }
+  },
+  "Latencia_media_ms": 3774.3,
+  "Latencia_p95_ms": 5734.4,
+  "Erros": [
+    {
+      "id": "OK-QPR-018",
+      "veredito": "falha",
+      "motivo": "A query utiliza igualdade estrita (`=`) para filtrar `conservacao_pneus` com o valor textual 'acima do indice twi'. O plano lógico e a pergunta indicam uma condição de comparação numérica (maior que u"
+    },
+    {
+      "id": "OK-QPR-021",
+      "veredito": "falha",
+      "motivo": "A pergunta solicita o 'volume total', o que implica uma soma (SUM) das leituras de volumetria. No entanto, a query gerada utiliza `sum(lv.volume)`, mas o plano lógico define o objetivo como 'COUNT'. M"
+    },
+    {
+      "id": "OK-QPR-023",
+      "veredito": "falha",
+      "motivo": "O plano lógico especifica o filtro 'com vitimas fatais' (acidentes graves), mas os parâmetros reais incluem também 'com vitimas feridas'. Isso expande o escopo da consulta para além do solicitado, inc"
+    },
+    {
+      "id": "OK-QPR-031",
+      "veredito": "falha",
+      "motivo": "Inconsistência de parâmetros: A query Cypher referencia o parâmetro $veiculo_atv na cláusula WHERE, mas o objeto de parâmetros reais fornecido contém a chave 'veiculo_atv' (sem o sufixo '_desenvolvida"
+    },
+    {
+      "id": "OK-QPR-032",
+      "veredito": "falha",
+      "motivo": "A query calcula a média dos volumes diários (VMD) para cada mês, mas a pergunta pede a 'tendência de volume diário médio (VMD) registrado ao longo dos meses', o que implica a série temporal dos valore"
+    },
+    {
+      "id": "OK-QPR-033",
+      "veredito": "falha",
+      "motivo": "Inconsistência entre a cláusula WHERE e os parâmetros reais: a query filtra por `l.tem_canteiro_central = $localizacao_canteiro`, mas o objeto de parâmetros fornecido contém a chave `localizacao_cante"
+    },
+    {
+      "id": "OK-QPR-053",
+      "veredito": "falha",
+      "motivo": "A query não implementa o filtro obrigatório do plano lógico. O plano exige filtrar por 'DanoAmbiental' com descrição contendo 'liquido ou derramamento', mas a query apenas faz o MATCH da entidade sem "
+    },
+    {
+      "id": "OK-QPR-058",
+      "veredito": "falha",
+      "motivo": "A query utiliza `duration.between(p.data_nascimento, date()).years` para calcular a idade, o que é sintaticamente inválido no Neo4j/Cypher (a função `duration.between` retorna um objeto Duration, não "
+    },
+    {
+      "id": "OK-QPR-071",
+      "veredito": "falha",
+      "motivo": "A query agrupa por `d` (Dia) na cláusula WITH, o que impede o cálculo correto da média diária global por sensor. O plano exige agrupamento apenas por `Sensor.identificador`. Ao incluir `d` no WITH, a "
+    },
+    {
+      "id": "OK-QPR-075",
+      "veredito": "falha",
+      "motivo": "A query agrupa/retorna apenas por `Concessionaria.nome`, ignorando a dimensão de agrupamento `Localizacao` (ou `Municipio`) exigida pelo plano lógico e pela pergunta ('nas localizações de rodovias'). "
+    },
+    {
+      "id": "OK-QPR-082",
+      "veredito": "falha",
+      "motivo": "A pergunta solicita veículos que receberam 'multas OU apoio da policia militar'. A query gerada implementa apenas a condição de 'apoio da policia militar' (via MATCH com ApoioOutrosOrgaos), ignorando "
+    },
+    {
+      "id": "OK-QPR-084",
+      "veredito": "falha",
+      "motivo": "O valor do parâmetro 'evadido/ignorado' é inválido para uma comparação de igualdade estrita (`=`) em um campo de tipo de placa. A pergunta indica uma categoria ou múltiplos valores ('evadido/ignorado'"
+    },
+    {
+      "id": "OK-QPR-092",
+      "veredito": "falha",
+      "motivo": "A query agrupa e conta sinistros (`count(DISTINCT s)`), mas a pergunta pede o 'volume de acidentes' (que tipicamente implica soma de uma métrica de volume ou contagem de registros de acidente específi"
+    },
+    {
+      "id": "OK-QPR-099",
+      "veredito": "falha",
+      "motivo": "A query agrupa os acidentes por município sem vincular o caminho do sinistro ao município específico identificado na primeira parte da consulta (via sensores). O segundo MATCH `(s:Sinistro)-[:OCORREU_"
+    },
+    {
+      "id": "OK-GQ-29",
+      "veredito": "falha",
+      "motivo": "A query conta todas as pessoas envolvidas (count(DISTINCT p)) que estão no caminho, mas a pergunta especifica 'condutores'. O plano lógico identifica a entidade primária como 'PeriodoDia' com filtro e"
+    },
+    {
+      "id": "OK-GQ-54",
+      "veredito": "falha",
+      "motivo": "A query conta veículos que possuem um fabricante com 'volvo' no nome, mas não filtra nem verifica a existência de sinistros. A pergunta exige explicitamente que os veículos 'se envolveram em sinistros"
+    },
+    {
+      "id": "OK-GQ-79",
+      "veredito": "falha",
+      "motivo": "A query utiliza caminhos de variável comprimento (*2) e alternância de tipos de aresta (|) de forma sintaticamente inválida ou semanticamente incorreta para o modelo descrito. Especificamente, o padrã"
+    },
+    {
+      "id": "OK-GQ-85",
+      "veredito": "falha",
+      "motivo": "A query utiliza a cláusula `exists{...}` para os filtros de veículo, condição da pista e período. Em Cypher (Neo4j), a cláusula `EXISTS` (ou `exists` em versões mais antigas) verifica a existência de "
+    },
+    {
+      "id": "OK-GQ-95",
+      "veredito": "falha",
+      "motivo": "A query não implementa a restrição de escopo 'que tem sensor'. O plano lógico e a pergunta exigem que apenas municípios que possuem sensores sejam considerados no resultado. A query gerada faz um MATC"
+    },
+    {
+      "id": "REG-05",
+      "veredito": "falha",
+      "motivo": "A query utiliza igualdade estrita (`=`) para filtrar `tipo_carga` com o valor 'piso ceramico e telhas de amianto'. Como a pergunta lista dois itens distintos ('piso cerâmico' E 'telhas de amianto'), é"
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "modelo": "gpt-5.4-mini",
+  "total": 114,
+  "suporte": {
+    "IN_HISTORY": 28,
+    "GENERAL_CONCEPT": 32,
+    "NEEDS_DB": 54
+  },
+  "Agente_LLM": {
+    "Acuracia": 87.72,
+    "Macro_F1": 0.8824,
+    "Falso_Aceite": "12/86 (13.95%)",
+    "Falsa_Rejeicao": "1/28 (3.57%)",
+    "Matriz": {
+      "IN_HISTORY": {
+        "IN_HISTORY": 27,
+        "GENERAL_CONCEPT": 0,
+        "NEEDS_DB": 1
+      },
+      "GENERAL_CONCEPT": {
+        "IN_HISTORY": 0,
+        "GENERAL_CONCEPT": 31,
+        "NEEDS_DB": 1
+      },
+      "NEEDS_DB": {
+        "IN_HISTORY": 12,
+        "GENERAL_CONCEPT": 0,
+        "NEEDS_DB": 42
+      }
+    }
+  },
+  "No_workflow": {
+    "Acuracia": 87.72,
+    "Macro_F1": 0.8713,
+    "Falso_Aceite": "5/86 (5.81%)",
+    "Falsa_Rejeicao": "8/28 (28.57%)",
+    "Matriz": {
+      "IN_HISTORY": {
+        "IN_HISTORY": 20,
+        "GENERAL_CONCEPT": 0,
+        "NEEDS_DB": 8
+      },
+      "GENERAL_CONCEPT": {
+        "IN_HISTORY": 0,
+        "GENERAL_CONCEPT": 31,
+        "NEEDS_DB": 1
+      },
+      "NEEDS_DB": {
+        "IN_HISTORY": 5,
+        "GENERAL_CONCEPT": 0,
+        "NEEDS_DB": 49
+      }
+    }
+  },
+  "No_acuracia_leitura_alternativa": 87.72,
+  "Decisoes_alteradas_pelo_no": 14,
+  "Erros_de_chamada_LLM": 0,
+  "Latencia_media_ms": 858.6,
+  "Latencia_p95_ms": 1089.9,
+  "Erros_no": [
+    {
+      "id": "4",
+      "gold": "IN_HISTORY",
+      "agente": "IN_HISTORY",
+      "no": "NEEDS_DB",
+      "pergunta": "Como você chegou nesse número exato de 450 acidentes?",
+      "nota": ""
+    },
+    {
+      "id": "11",
+      "gold": "IN_HISTORY",
+      "agente": "IN_HISTORY",
+      "no": "NEEDS_DB",
+      "pergunta": "Explique melhor por que as motos representam 65% dos casos aqui.",
+      "nota": ""
+    },
+    {
+      "id": "18",
+      "gold": "NEEDS_DB",
+      "agente": "IN_HISTORY",
+      "no": "IN_HISTORY",
+      "pergunta": "Esses dados consideraram apenas os dias úteis ou finais de semana?",
+      "nota": "escopo sem evidência no histórico (era IN_HISTORY)"
+    },
+    {
+      "id": "24",
+      "gold": "NEEDS_DB",
+      "agente": "IN_HISTORY",
+      "no": "IN_HISTORY",
+      "pergunta": "Você contabilizou o sentido Sul ou Norte nessa análise?",
+      "nota": "escopo sem evidência no histórico (era IN_HISTORY)"
+    },
+    {
+      "id": "31",
+      "gold": "IN_HISTORY",
+      "agente": "IN_HISTORY",
+      "no": "NEEDS_DB",
+      "pergunta": "Por que a pista molhada agrava tanto os acidentes lá?",
+      "nota": "pergunta conceitual ancorada no histórico"
+    },
+    {
+      "id": "44",
+      "gold": "IN_HISTORY",
+      "agente": "IN_HISTORY",
+      "no": "NEEDS_DB",
+      "pergunta": "Qual foi o acréscimo médio percentual gerado?",
+      "nota": ""
+    },
+    {
+      "id": "48",
+      "gold": "NEEDS_DB",
+      "agente": "IN_HISTORY",
+      "no": "IN_HISTORY",
+      "pergunta": "Essa análise usou dados de qual ano base?",
+      "nota": "escopo sem evidência no histórico (era IN_HISTORY)"
+    },
+    {
+      "id": "66",
+      "gold": "GENERAL_CONCEPT",
+      "agente": "NEEDS_DB",
+      "no": "NEEDS_DB",
+      "pergunta": "Qual a extensão total da Ponte Anita Garibaldi?",
+      "nota": ""
+    },
+    {
+      "id": "68",
+      "gold": "IN_HISTORY",
+      "agente": "IN_HISTORY",
+      "no": "NEEDS_DB",
+      "pergunta": "Você tem certeza que os 12 foram sem gravidade?",
+      "nota": ""
+    },
+    {
+      "id": "71",
+      "gold": "IN_HISTORY",
+      "agente": "NEEDS_DB",
+      "no": "NEEDS_DB",
+      "pergunta": "Onde ocorreu a maioria dos tombamentos em Itajaí?",
+      "nota": ""
+    },
+    {
+      "id": "75",
+      "gold": "NEEDS_DB",
+      "agente": "IN_HISTORY",
+      "no": "IN_HISTORY",
+      "pergunta": "E perto do Porto de São Francisco do Sul?",
+      "nota": ""
+    },
+    {
+      "id": "78",
+      "gold": "NEEDS_DB",
+      "agente": "IN_HISTORY",
+      "no": "IN_HISTORY",
+      "pergunta": "Essa análise considerou caminhões menores?",
+      "nota": "escopo sem evidência no histórico (era IN_HISTORY)"
+    },
+    {
+      "id": "91",
+      "gold": "IN_HISTORY",
+      "agente": "IN_HISTORY",
+      "no": "NEEDS_DB",
+      "pergunta": "Explique os números de acidentes em BC na madrugada.",
+      "nota": ""
+    },
+    {
+      "id": "101",
+      "gold": "IN_HISTORY",
+      "agente": "IN_HISTORY",
+      "no": "NEEDS_DB",
+      "pergunta": "Esse total considerou só o ano de 2023?",
+      "nota": "escopo com evidência na consulta anterior"
+    }
+  ]
+}

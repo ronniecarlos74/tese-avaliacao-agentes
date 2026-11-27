@@ -1,0 +1,91 @@
+{
+  "modelo": "gpt-5.4-mini",
+  "total": 127,
+  "suporte": {
+    "db": 67,
+    "history": 15,
+    "local_compute": 8,
+    "general": 17,
+    "visualization": 10,
+    "none": 10
+  },
+  "Acuracia": 97.64,
+  "Macro_F1": 0.9567,
+  "Acuracia_leitura_alternativa": 98.43,
+  "Fallbacks": 0,
+  "Matriz": {
+    "db": {
+      "db": 67,
+      "history": 0,
+      "local_compute": 0,
+      "general": 0,
+      "visualization": 0,
+      "none": 0
+    },
+    "history": {
+      "db": 0,
+      "history": 14,
+      "local_compute": 1,
+      "general": 0,
+      "visualization": 0,
+      "none": 0
+    },
+    "local_compute": {
+      "db": 0,
+      "history": 0,
+      "local_compute": 8,
+      "general": 0,
+      "visualization": 0,
+      "none": 0
+    },
+    "general": {
+      "db": 0,
+      "history": 0,
+      "local_compute": 0,
+      "general": 17,
+      "visualization": 0,
+      "none": 0
+    },
+    "visualization": {
+      "db": 0,
+      "history": 0,
+      "local_compute": 0,
+      "general": 0,
+      "visualization": 10,
+      "none": 0
+    },
+    "none": {
+      "db": 0,
+      "history": 0,
+      "local_compute": 0,
+      "general": 2,
+      "visualization": 0,
+      "none": 8
+    }
+  },
+  "Latencia_media_ms": 1113.6,
+  "Latencia_p95_ms": 1319.2,
+  "Erros": [
+    {
+      "qid": "Q020",
+      "gold": "history",
+      "pred": "local_compute",
+      "pergunta": "Liste os 3 tipos de acidente mais frequentes citados na resposta anterior.",
+      "raciocinio": "O usuário pede para listar os 3 tipos de acidente mais frequentes citados na resposta anterior. Isso não exige novos dados do banco nem uma nova agregação; trata-se apenas de extrair e ordenar os dados já apresentados no turno anterior. Portanto, é um caso de cálculo/seleção em memória sobre a resposta anterior."
+    },
+    {
+      "qid": "Q121",
+      "gold": "none",
+      "pred": "general",
+      "pergunta": "Qual a capital da França?",
+      "raciocinio": "A pergunta é sobre conhecimento geral/geografia ('Qual a capital da França?') e não depende de dados do banco, histórico ou cálculo. Portanto, a rota correta é conhecimento interno."
+    },
+    {
+      "qid": "Q124",
+      "gold": "none",
+      "pred": "general",
+      "pergunta": "Quem ganhou a Copa do Mundo de 2002?",
+      "raciocinio": "A pergunta 'Quem ganhou a Copa do Mundo de 2002?' é uma questão de conhecimento geral e factual, não depende de dados do banco Neo4j nem do histórico da conversa. Portanto, deve ser respondida pela rota de conhecimento interno."
+    }
+  ]
+}

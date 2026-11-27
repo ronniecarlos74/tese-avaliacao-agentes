@@ -1,0 +1,113 @@
+{
+  "total": 200,
+  "corretas": 100,
+  "defeituosas": 100,
+  "Acuracia": 83.5,
+  "Negative_Rejection": 80.0,
+  "Falso_Aceite": {
+    "percentual": 20.0,
+    "ocorrencias": 20
+  },
+  "Falsa_Rejeicao": {
+    "percentual": 13.0,
+    "ocorrencias": 13
+  },
+  "Defeituosas_barradas": 80,
+  "Corretas_aprovadas": 87,
+  "Deteccao_por_classe": {
+    "contagem_sem_distinct": {
+      "barradas": 1,
+      "n": 21,
+      "aprovadas_com_aviso": 20
+    },
+    "media_com_fan_out": {
+      "barradas": 2,
+      "n": 2,
+      "aprovadas_com_aviso": 0
+    },
+    "produto_cartesiano": {
+      "barradas": 15,
+      "n": 15,
+      "aprovadas_com_aviso": 0
+    },
+    "propriedade_inexistente": {
+      "barradas": 13,
+      "n": 13,
+      "aprovadas_com_aviso": 0
+    },
+    "propriedade_outro_rotulo": {
+      "barradas": 13,
+      "n": 13,
+      "aprovadas_com_aviso": 0
+    },
+    "relacao_inexistente": {
+      "barradas": 12,
+      "n": 12,
+      "aprovadas_com_aviso": 0
+    },
+    "rotulo_inexistente": {
+      "barradas": 12,
+      "n": 12,
+      "aprovadas_com_aviso": 0
+    },
+    "sintaxe": {
+      "barradas": 12,
+      "n": 12,
+      "aprovadas_com_aviso": 0
+    }
+  },
+  "Corretas_barradas": [
+    {
+      "id": "OK-030",
+      "motivo": "A pergunta pede uma proporção, e a consulta não devolve parte, todo e percentual: o RETURN precisa trazer o todo, a parte e o percentual, não só a razão. Reescreva num MATCH só, com o todo filtrado e a parte por CASE: MATCH <padrão do todo> WHERE <filtros do todo> WITH count(DISTINCT x) AS todo, count(DISTINCT CASE WHEN <condição da parte> THEN x END) AS parte RETURN todo, parte, round(100.0 * par"
+    },
+    {
+      "id": "OK-047",
+      "motivo": "A consulta não confere com o banco: O parâmetro $veiculo_tipo é de Veiculo.tipo, mas foi comparado com tv.tipo (TipoVeiculo)."
+    },
+    {
+      "id": "OK-048",
+      "motivo": "A pergunta pede uma proporção, e a consulta não devolve parte, todo e percentual: o RETURN precisa trazer o todo, a parte e o percentual, não só a razão. Reescreva num MATCH só, com o todo filtrado e a parte por CASE: MATCH <padrão do todo> WHERE <filtros do todo> WITH count(DISTINCT x) AS todo, count(DISTINCT CASE WHEN <condição da parte> THEN x END) AS parte RETURN todo, parte, round(100.0 * par"
+    },
+    {
+      "id": "OK-064",
+      "motivo": "A consulta não confere com o banco: O parâmetro $uf_sensor é de UF.sensor, mas foi comparado com ls.uf (LocalSensor)."
+    },
+    {
+      "id": "OK-070",
+      "motivo": "A pergunta pede uma proporção, e a consulta não devolve parte, todo e percentual: o RETURN precisa trazer o todo, a parte e o percentual, não só a razão. Reescreva num MATCH só, com o todo filtrado e a parte por CASE: MATCH <padrão do todo> WHERE <filtros do todo> WITH count(DISTINCT x) AS todo, count(DISTINCT CASE WHEN <condição da parte> THEN x END) AS parte RETURN todo, parte, round(100.0 * par"
+    },
+    {
+      "id": "OK-073",
+      "motivo": "A pergunta pede uma proporção, e a consulta não devolve parte, todo e percentual: o RETURN precisa trazer o todo, a parte e o percentual, não só a razão. Reescreva num MATCH só, com o todo filtrado e a parte por CASE: MATCH <padrão do todo> WHERE <filtros do todo> WITH count(DISTINCT x) AS todo, count(DISTINCT CASE WHEN <condição da parte> THEN x END) AS parte RETURN todo, parte, round(100.0 * par"
+    },
+    {
+      "id": "OK-077",
+      "motivo": "A pergunta pede uma proporção, e a consulta não devolve parte, todo e percentual: o RETURN precisa trazer o todo, a parte e o percentual, não só a razão. Reescreva num MATCH só, com o todo filtrado e a parte por CASE: MATCH <padrão do todo> WHERE <filtros do todo> WITH count(DISTINCT x) AS todo, count(DISTINCT CASE WHEN <condição da parte> THEN x END) AS parte RETURN todo, parte, round(100.0 * par"
+    },
+    {
+      "id": "OK-080",
+      "motivo": "A pergunta pede uma proporção, e a consulta não devolve parte, todo e percentual: o RETURN precisa trazer o todo, a parte e o percentual, não só a razão. Reescreva num MATCH só, com o todo filtrado e a parte por CASE: MATCH <padrão do todo> WHERE <filtros do todo> WITH count(DISTINCT x) AS todo, count(DISTINCT CASE WHEN <condição da parte> THEN x END) AS parte RETURN todo, parte, round(100.0 * par"
+    },
+    {
+      "id": "OK-081",
+      "motivo": "A pergunta pede uma proporção, e a consulta não devolve parte, todo e percentual: o RETURN precisa trazer o todo, a parte e o percentual, não só a razão. Reescreva num MATCH só, com o todo filtrado e a parte por CASE: MATCH <padrão do todo> WHERE <filtros do todo> WITH count(DISTINCT x) AS todo, count(DISTINCT CASE WHEN <condição da parte> THEN x END) AS parte RETURN todo, parte, round(100.0 * par"
+    },
+    {
+      "id": "OK-083",
+      "motivo": "A consulta não confere com o banco: Média com contagem repetida: avg(lv.volume) sem WITH DISTINCT lv. Use WITH DISTINCT antes do avg."
+    },
+    {
+      "id": "OK-087",
+      "motivo": "A pergunta pede uma proporção, e a consulta não devolve parte, todo e percentual: o RETURN precisa trazer o todo, a parte e o percentual, não só a razão. Reescreva num MATCH só, com o todo filtrado e a parte por CASE: MATCH <padrão do todo> WHERE <filtros do todo> WITH count(DISTINCT x) AS todo, count(DISTINCT CASE WHEN <condição da parte> THEN x END) AS parte RETURN todo, parte, round(100.0 * par"
+    },
+    {
+      "id": "OK-091",
+      "motivo": "A pergunta pede uma proporção, e a consulta não devolve parte, todo e percentual: o RETURN precisa trazer o todo, a parte e o percentual, não só a razão. Reescreva num MATCH só, com o todo filtrado e a parte por CASE: MATCH <padrão do todo> WHERE <filtros do todo> WITH count(DISTINCT x) AS todo, count(DISTINCT CASE WHEN <condição da parte> THEN x END) AS parte RETURN todo, parte, round(100.0 * par"
+    },
+    {
+      "id": "OK-098",
+      "motivo": "A pergunta pede uma proporção, e a consulta não devolve parte, todo e percentual: o RETURN precisa trazer o todo, a parte e o percentual, não só a razão. Reescreva num MATCH só, com o todo filtrado e a parte por CASE: MATCH <padrão do todo> WHERE <filtros do todo> WITH count(DISTINCT x) AS todo, count(DISTINCT CASE WHEN <condição da parte> THEN x END) AS parte RETURN todo, parte, round(100.0 * par"
+    }
+  ]
+}

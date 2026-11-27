@@ -1,0 +1,101 @@
+QID,query,expected_complexity,regra,params,dificuldade_pipeline
+Q01,Qual foi o total de sinistros registrados em Itajaí no ano de 2022?,simple,só filtros ou contagem global,"{""municipio_nome"": ""itajai"", ""ano"": 2022}",Simples
+Q02,Liste os condutores com lesões graves em sinistros de capotamento.,simple,só filtros ou contagem global,"{""pessoa_tipo_envolvido"": ""condutor"", ""pessoa_estado_fisico"": ""lesoes graves"", ""sinistro_tipo_sinistro"": ""capotamento""}",Simples
+Q03,Qual o VMD de motos no Morro do Boi?,complex,"duas agregações encadeadas (soma diária, depois média)","{""localsensor_rodovia"": ""br-101"", ""localsensor_km"": 140.0, ""tipoveiculocontado_tipo"": ""moto""}",Complexa
+Q04,Mostre em um gráfico a evolução anual de sinistros no km 150 da BR-101.,complex,temporal dinamico,"{""localizacao_km"": ""150,00"", ""rodovia_numero"": ""101""}",Moderada
+Q05,Qual a idade média dos pedestres que morreram em sinistros?,simple,"média global, sem agrupamento","{""pessoa_tipo_envolvido"": ""pedestre"", ""pessoa_estado_fisico"": ""morto""}",Moderada
+Q06,Gere um gráfico de linhas com o total de sinistros por mês em Biguaçu em 2022.,moderate,agrupamento,"{""ano"": 2022, ""municipio_nome"": ""biguacu""}",Moderada
+Q07,Monte um gráfico de barras comparando Itajaí e Tubarão por mês em 2022.,complex,comparacao,"{""ano"": 2022, ""municipio_nome_list"": [""itajai"", ""tubarao""]}",Complexa
+Q08,Quais foram as 3 causas mais frequentes de sinistros em Tubarão em 2022?,moderate,agrupamento,"{""municipio_nome"": ""tubarao"", ""ano"": 2022}",Moderada
+Q09,Quantos tombamentos aconteceram em Biguaçu em 2021?,simple,só filtros ou contagem global,"{""ano"": 2021, ""sinistro_tipo_sinistro"": ""tombamento"", ""municipio_nome"": ""biguacu""}",Simples
+Q10,Quantos deles envolveram caminhão?,simple,só filtros ou contagem global,"{""ano"": 2021, ""sinistro_tipo_sinistro"": ""tombamento"", ""municipio_nome"": ""biguacu"", ""tipoveiculo_tipo"": ""caminhao""}",Simples
+Q11,Compare o número de sinistros com causa concorrente de velocidade incompatível em pista molhada e em pista seca.,complex,comparacao,"{""causaconcorrente_descricao"": ""velocidade incompativel"", ""condicaopista_tipo_list"": [""molhada"", ""seca""]}",Complexa
+Q12,Qual a quantidade de sinistros agrupados por condição meteorológica em 2023?,moderate,agrupamento,"{""ano"": 2023}",Moderada
+Q13,Qual o percentual de sinistros com vítimas fatais entre os que tiveram como fator a perda de controle do veículo?,complex,proporcao/diferenca,"{""fator_nome"": ""Perda de controle do veículo"", ""sinistro_classificacao_acidente"": ""com vitimas fatais""}",Complexa
+Q14,Quais os 3 municípios com mais sinistros com vítimas fatais?,moderate,agrupamento,"{""sinistro_classificacao_acidente"": ""com vitimas fatais""}",Moderada
+Q15,Qual o total de sinistros na BR-101 durante o mês de janeiro de 2023?,simple,só filtros ou contagem global,"{""rodovia_numero"": ""101"", ""ano"": 2023, ""mes"": 1}",Simples
+Q16,Quantos sinistros do tipo saída de leito carroçável ocorreram no período da noite?,simple,só filtros ou contagem global,"{""sinistro_tipo_sinistro"": ""saida de leito carrocavel"", ""periododia_periodo"": ""noite""}",Simples
+Q17,Qual a quantidade de sinistros envolvendo veículos da cor preta e da cor branca? Agrupe os totais pela cor do veículo.,moderate,agrupamento,"{""veiculo_cor_list"": [""preta"", ""branca""]}",Moderada
+Q18,Faça a evolução anual do número de atropelamentos de pedestres.,complex,temporal dinamico,"{""sinistro_tipo_sinistro"": ""atropelamento de pedestre""}",Moderada
+Q19,Qual a média de veículos envolvidos por sinistro em 2023?,moderate,média por sinistro (exemplo do prompt),"{""ano"": 2023}",Moderada
+Q20,Quantos sinistros precisaram de apoio do corpo de bombeiros?,simple,só filtros ou contagem global,"{""apoio_tipo_orgao"": ""corpo de bombeiros""}",Simples
+Q21,Quantos condutores do sexo masculino morreram em sinistros?,simple,só filtros ou contagem global,"{""pessoa_tipo_envolvido"": ""condutor"", ""pessoa_sexo"": ""m"", ""pessoa_estado_fisico"": ""morto""}",Simples
+Q22,"Entre os sinistros em que o veículo 1 colidiu na traseira do veículo 2, qual a proporção que ocorreu sob chuva?",complex,proporcao/diferenca,"{""evento_descricao"": ""v1 colidiu na traseira de v2"", ""condicaometeorologica_tipo"": ""chuva""}",Complexa
+Q23,"Entre os veículos tracionadores envolvidos em sinistros com vítimas fatais, compare quantos eram da espécie carga e quantos da espécie passageiro.",complex,comparacao,"{""sinistro_classificacao_acidente"": ""com vitimas fatais"", ""tipotracao_tipo"": ""tracionador"", ""especieveiculo_tipo_list"": [""carga"", ""passageiro""]}",Complexa
+Q24,Qual o percentual de veículos envolvidos em sinistros que têm proprietário registrado?,complex,proporcao/diferenca,{},Complexa
+Q25,Liste a quantidade de vítimas com lesões graves agrupadas por sexo.,moderate,agrupamento,"{""pessoa_estado_fisico"": ""lesoes graves""}",Moderada
+Q26,Quantos motoristas profissionais se envolveram em sinistros em 2023?,simple,só filtros ou contagem global,"{""pessoa_motorista_profissional"": true, ""ano"": 2023}",Simples
+Q27,Quantos pedestres morreram atropelados no período da noite?,simple,só filtros ou contagem global,"{""sinistro_tipo_sinistro"": ""atropelamento de pedestre"", ""pessoa_tipo_envolvido"": ""pedestre"", ""pessoa_estado_fisico"": ""morto"", ""periododia_periodo"": ""noite""}",Simples
+Q28,Compare o número de sinistros em pavimento de terra e de asfalto na zona rural.,complex,comparacao,"{""tipopavimento_tipo_list"": [""terra"", ""asfalto""], ""zona_tipo"": ""Rural""}",Complexa
+Q29,Quantos motociclistas estavam sem capacete em sinistros?,simple,só filtros ou contagem global,"{""tipoveiculo_tipo"": ""motocicleta"", ""pessoa_uso_capacete"": false}",Simples
+Q30,Qual a distribuição do grau de instrução dos envolvidos em sinistros?,moderate,agrupamento,{},Moderada
+Q31,Qual a proporção de sinistros com causa concorrente de ingestão de álcool pelo condutor que ocorreram na madrugada?,complex,proporcao/diferenca,"{""causaconcorrente_descricao"": ""ingestao de alcool pelo condutor"", ""periododia_periodo"": ""madrugada""}",Complexa
+Q32,Quantos veículos tiveram monta grande nos sinistros de 2023?,simple,só filtros ou contagem global,"{""ano"": 2023, ""tipomonta_tipo"": ""grande""}",Simples
+Q33,Quais as 3 marcas de veículos mais envolvidas em sinistros?,moderate,agrupamento,{},Moderada
+Q34,Quantos veículos com placa internacional se envolveram em sinistros?,simple,só filtros ou contagem global,"{""tipoplaca_tipo"": ""internacional""}",Simples
+Q35,Qual a quantidade de veículos oficiais que sofreram sinistros?,simple,só filtros ou contagem global,"{""categoriaveiculo_tipo"": ""oficial""}",Simples
+Q36,Qual a proporção de sinistros ocorridos em plena noite em locais com iluminação artificial?,complex,proporcao/diferenca,"{""fasedia_fase"": ""plena noite"", ""iluminacaoartificial_presente"": true}",Complexa
+Q37,"Nos sinistros em que o veículo 1 colidiu frontalmente com o veículo 2, compare o número de pessoas mortas e de pessoas com lesões graves.",complex,comparacao,"{""evento_descricao"": ""v1 colidiu frontalmente com v2"", ""pessoa_estado_fisico_list"": [""morto"", ""lesoes graves""]}",Complexa
+Q38,Faça o ranking dos 5 tipos de manobra que mais resultaram em sinistros.,moderate,agrupamento,{},Moderada
+Q39,Quantos automóveis da cor vermelha bateram na BR-101?,simple,só filtros ou contagem global,"{""rodovia_numero"": ""101"", ""tipoveiculo_tipo"": ""automovel"", ""veiculo_cor"": ""vermelha""}",Simples
+Q40,"Em qual estrutura de via ocorreram mais sinistros com vítimas fatais e quantos desses sinistros, nessa estrutura, tiveram como causa principal a velocidade incompatível?",complex,duas etapas: a segunda usa o resultado da primeira,"{""sinistro_classificacao_acidente"": ""com vitimas fatais"", ""causaprincipal_descricao"": ""velocidade incompativel""}",Complexa
+Q41,Quantos sinistros foram causados por pista escorregadia?,simple,só filtros ou contagem global,"{""causaprincipal_descricao"": ""pista escorregadia""}",Simples
+Q42,Qual a quantidade de sinistros por fase do dia?,moderate,agrupamento,{},Moderada
+Q43,Quantos sinistros aconteceram sob chuva ou garoa?,simple,só filtros ou contagem global,"{""condicaometeorologica_tipo_list"": [""chuva"", ""garoa/chuvisco""]}",Simples
+Q44,Qual a manobra mais realizada pelos veículos em sinistros com vítimas fatais e quantos sinistros fatais com essa manobra ocorreram em pista simples?,complex,duas etapas: a segunda usa o resultado da primeira,"{""sinistro_classificacao_acidente"": ""com vitimas fatais"", ""tipopista_tipo"": ""simples""}",Complexa
+Q45,Qual a evolução anual de sinistros com derramamento de carga?,complex,temporal dinamico,"{""sinistro_tipo_sinistro"": ""derramamento de carga""}",Moderada
+Q46,Liste o total de sinistros agrupados por sentido da via (crescente ou decrescente).,moderate,agrupamento,{},Moderada
+Q47,Quantas colisões traseiras ocorreram em pista com buraco?,simple,só filtros ou contagem global,"{""sinistro_tipo_sinistro"": ""colisao traseira"", ""condicaopista_tipo"": ""com buraco""}",Simples
+Q48,Mostre o total de sinistros em locais sem iluminação artificial à noite.,simple,só filtros ou contagem global,"{""periododia_periodo"": ""noite"", ""ia_presente"": false}",Simples
+Q49,"Compare, por ano entre 2020 e 2024, o número de sinistros com dano patrimonial e com dano ambiental.",complex,comparacao,"{""ano_inicio"": 2020, ""ano_fim"": 2024}",Complexa
+Q50,Qual o total de sinistros fatais causados por falta de atenção?,simple,só filtros ou contagem global,"{""sinistro_classificacao_acidente"": ""com vitimas fatais"", ""causaprincipal_descricao"": ""falta de atencao""}",Simples
+Q51,Quantos sinistros aconteceram em zonas urbanas na BR-101?,simple,só filtros ou contagem global,"{""rodovia_numero"": ""101"", ""zona_tipo"": ""urbana""}",Simples
+Q52,Quais os 10 municípios com mais sinistros no estado de SC?,moderate,agrupamento,"{""uf_sigla"": ""sc""}",Moderada
+Q53,Qual a quantidade de sinistros em curvas?,simple,só filtros ou contagem global,"{""estruturavia_tipo"": ""curva""}",Simples
+Q54,Quantos sinistros ocorreram no sentido decrescente das rodovias?,simple,só filtros ou contagem global,"{""sentidovia_sentido"": ""decrescente""}",Simples
+Q55,Mostre o total de sinistros registrados em vias marginais da rodovia BR-101 em SC.,simple,só filtros ou contagem global,"{""rodovia_numero"": ""101"", ""tipovia_tipo"": ""marginal"", ""uf_sigla"": ""sc""}",Simples
+Q56,Qual órgão de apoio foi mais acionado nos sinistros com vítimas fatais e quantos desses sinistros ocorreram com a pista molhada?,complex,duas etapas: a segunda usa o resultado da primeira,"{""sinistro_classificacao_acidente"": ""com vitimas fatais"", ""condicaopista_tipo"": ""molhada""}",Complexa
+Q57,Plote o número de sinistros por cidade na BR-101.,moderate,agrupamento,"{""rodovia_numero"": ""101""}",Moderada
+Q58,Qual dos dois períodos registrou mais sinistros com vítimas fatais no ano de 2023: a madrugada ou a tarde?,complex,comparação entre duas entidades (A ou B),"{""ano"": 2023, ""sinistro_classificacao_acidente"": ""com vitimas fatais"", ""periododia_periodo_list"": [""madrugada"", ""tarde""]}",Moderada
+Q59,Quais as 5 principais causas de sinistros envolvendo motos na rodovia BR-101?,moderate,agrupamento,"{""rodovia_numero"": ""101"", ""tipoveiculo_tipo"": ""motocicleta""}",Moderada
+Q60,Quantos sinistros ocorreram entre o km 200 e km 220 da BR-101?,simple,só filtros ou contagem global,"{""rodovia_numero"": ""101"", ""km_inicio"": 200, ""km_fim"": 220}",Simples
+Q61,Quantos sinistros precisaram de apoio do SAMU em 2022?,simple,só filtros ou contagem global,"{""apoio_tipo_orgao"": ""samu"", ""ano"": 2022}",Simples
+Q62,Evolução do número de sinistros com apoio da polícia militar.,complex,temporal dinamico,"{""apoio_tipo_orgao"": ""policia militar""}",Moderada
+Q63,Qual mês de 2023 registrou o maior número de sinistros?,moderate,agrupamento,"{""ano"": 2023}",Moderada
+Q64,Compare o número de sinistros sob nevoeiro ou neblina no amanhecer e no anoitecer.,complex,comparacao,"{""condicaometeorologica_tipo"": ""nevoeiro/neblina"", ""fasedia_fase_list"": [""amanhecer"", ""anoitecer""]}",Complexa
+Q65,Qual a variação percentual do número de sinistros com veículos da categoria aluguel entre 2022 e 2023?,complex,"temporal dinamico, proporcao/diferenca","{""categoriaveiculo_tipo"": ""aluguel"", ""ano_list"": [2022, 2023]}",Complexa
+Q66,Qual a quantidade de sinistros no estado de SC no ano de 2023?,simple,só filtros ou contagem global,"{""ano"": 2023, ""uf_sigla"": ""sc""}",Simples
+Q67,Quantos sinistros com a presença do IML ou DML foram registrados?,simple,só filtros ou contagem global,"{""apoio_tipo_orgao"": ""iml ou dml""}",Simples
+Q68,Compare o volume de veículos pesados e de veículos leves registrado pelos sensores da concessionária Autopista Litoral Sul em 2023.,complex,comparacao,"{""concessionaria_nome"": ""autopista litoral sul"", ""tipoveiculocontado_tipo_list"": [""pesado"", ""leve""], ""ano"": 2023}",Complexa
+Q69,Quais os 3 sensores que registraram o maior volume total de tráfego de motos?,moderate,agrupamento,"{""tipoveiculocontado_tipo"": ""moto""}",Moderada
+Q70,Quantos sensores de tráfego existem em SC?,simple,só filtros ou contagem global,"{""uf_sigla"": ""sc""}",Simples
+Q71,Qual a média de volume por faixa de velocidade?,moderate,agrupamento,{},Moderada
+Q72,Quantos veículos pesados foram contados no SAT 05?,simple,só filtros ou contagem global,"{""sensor_identificador"": ""SAT 05"", ""tipoveiculocontado_tipo"": ""pesado""}",Simples
+Q73,Qual a proporção de veículos com placa internacional entre os veículos da espécie carga envolvidos em sinistros?,complex,proporcao/diferenca,"{""especieveiculo_tipo"": ""carga"", ""tipoplaca_tipo"": ""internacional""}",Complexa
+Q74,Qual a distribuição do volume total de tráfego agrupado por tipo de veículo contado?,moderate,agrupamento,{},Moderada
+Q75,Volume de tráfego de motos na faixa 1 no SAT 02.,simple,só filtros ou contagem global,"{""sensor_identificador"": ""SAT 02"", ""leituravolumetria_faixa"": ""1"", ""tipoveiculocontado_tipo"": ""moto""}",Simples
+Q76,Quais os 3 municípios com mais sinistros no sentido crescente da BR-101 e qual o percentual de sinistros com vítimas fatais em cada um?,complex,proporcao/diferenca,"{""sentidovia_sentido"": ""crescente"", ""rodovia_numero"": ""101"", ""sinistro_classificacao_acidente"": ""com vitimas fatais""}",Complexa
+Q77,Quais são os 2 sensores que mais registram veículos?,moderate,agrupamento,{},Moderada
+Q78,Qual foi o mês de maior volume de veículos leves em 2023?,moderate,agrupamento,"{""ano"": 2023, ""tipoveiculocontado_tipo"": ""leve""}",Moderada
+Q79,Compare o número de sinistros em vias marginais e em vias principais na zona urbana.,complex,comparacao,"{""tipovia_tipo_list"": [""marginal"", ""principal""], ""zona_tipo"": ""Urbana""}",Complexa
+Q80,Qual a evolução anual de volumes contabilizados nos sensores de Palhoça?,complex,temporal dinamico,"{""municipio_nome"": ""palhoca""}",Moderada
+Q81,Compare o número de sinistros com chuva entre carros e motos em SC no ano de 2023.,complex,comparacao,"{""ano"": 2023, ""uf_sigla"": ""sc"", ""condicaometeorologica_tipo"": ""chuva"", ""tipoveiculo_tipo_list"": [""automovel"", ""motocicleta""]}",Complexa
+Q82,"Quais os 3 modelos de veículo com mais registros de monta grande em sinistros, indicando o fabricante de cada um?",moderate,agrupamento,"{""tipomonta_tipo"": ""grande""}",Moderada
+Q83,Compare o volume total de tráfego de veículos pesados entre o sensor SAT 02 e o sensor SAT 05 no ano de 2023.,complex,comparacao,"{""sensor_identificador_list"": [""SAT 02"", ""SAT 05""], ""tipoveiculocontado_tipo"": ""pesado"", ""ano"": 2023}",Complexa
+Q84,Média de vítimas fatais por sinistro à noite em pista escorregadia.,moderate,média por sinistro (exemplo do prompt),"{""periododia_periodo"": ""noite"", ""condicaopista_tipo"": ""escorregadia"", ""pessoa_estado_fisico"": ""morto""}",Moderada
+Q85,Quantos veículos do tipo utilitário ou caminhonete tiveram perda grande?,simple,só filtros ou contagem global,"{""tipoveiculo_tipo_list"": [""utilitario"", ""caminhonete""], ""tipomonta_tipo"": ""grande""}",Simples
+Q86,Qual a evolução anual do número de sinistros causados por condutores que dormiram ao volante na rodovia BR-101?,complex,temporal dinamico,"{""causaprincipal_descricao"": ""condutor dormindo"", ""rodovia_numero"": ""101""}",Moderada
+Q87,Qual a quantidade de sinistros com dano patrimonial por tipo de zona?,moderate,agrupamento,{},Moderada
+Q88,Quantas ocorrências envolveram veículos classificados como espécie de carga?,simple,só filtros ou contagem global,"{""especieveiculo_tipo"": ""carga""}",Simples
+Q89,Liste os fabricantes de veículos mais frequentes em sinistros com buraco na pista.,moderate,agrupamento,"{""condicaopista_tipo"": ""com buraco""}",Moderada
+Q90,Qual o total de sinistros que geraram contaminação do solo?,simple,só filtros ou contagem global,"{""danoambiental_descricao"": ""contaminacao do solo""}",Simples
+Q91,Compare o volume diário de veículos pesados com o número total de sinistros fatais por dia em 2023.,complex,"duas fontes de fatos, comparacao, multi-etapa","{""ano"": 2023, ""tipoveiculocontado_tipo"": ""pesado"", ""sinistro_classificacao_acidente"": ""com vitimas fatais""}",Complexa
+Q92,"Qual a relação, dia a dia, entre o volume total de veículos e a quantidade de acidentes na cidade de Palhoça durante o mês de janeiro de 2023?",complex,"duas fontes de fatos, multi-etapa","{""ano"": 2023, ""mes"": 1, ""municipio_nome"": ""palhoca""}",Complexa
+Q93,"Quais os 5 municípios de SC com maior volume de tráfego, e quantos sinistros com motos ocorreram neles em 2023?",complex,"duas fontes de fatos, multi-etapa","{""uf_sigla"": ""sc"", ""ano"": 2023, ""tipoveiculo_tipo"": ""motocicleta""}",Complexa
+Q94,"Agrupado por mês em 2023, compare o volume de tráfego de motos com o total de sinistros envolvendo motos.",complex,"duas fontes de fatos, comparacao, multi-etapa","{""ano"": 2023, ""tipoveiculocontado_tipo"": ""moto"", ""tipoveiculo_tipo_acidente"": ""motocicleta""}",Complexa
+Q95,"Compare, mês a mês em 2023, o volume total de veículos e o número de mortes de motociclistas ocorridos entre o km 200 e 240 da BR-101.",complex,"duas fontes de fatos, comparacao, temporal dinamico, multi-etapa","{""ano"": 2023, ""rodovia_numero"": ""101"", ""km_inicio"": 200, ""km_fim"": 240, ""localsensor_rodovia"": ""br-101""}",Complexa
+Q96,"Para cada dia em que houve colisão traseira sob chuva na BR-101, qual foi o volume total de veículos registrado pelos sensores de SC e a quantidade dessas colisões?",complex,"duas fontes de fatos, multi-etapa","{""condicaometeorologica_tipo"": ""chuva"", ""sinistro_tipo_sinistro"": ""colisao traseira"", ""rodovia_numero"": ""101"", ""uf_sigla"": ""sc""}",Complexa
+Q97,Qual a relação entre o tráfego acima de 120 km/h e a quantidade de sinistros com lesões graves por município em 2023?,complex,"duas fontes de fatos, multi-etapa","{""ano"": 2023, ""leituravolumetria_faixa_de_velocidade_list"": [""121-140"", ""141-160"", ""160""], ""pessoa_estado_fisico"": ""lesoes graves""}",Complexa
+Q98,Compare o volume total registrado pela Autopista Litoral Sul e o número de acidentes com derramamento de carga na área de concessão em 2023.,complex,"duas fontes de fatos, comparacao, multi-etapa","{""concessionaria_nome"": ""Autopista Litoral Sul"", ""ano"": 2023, ""sinistro_tipo_sinistro"": ""derramamento de carga""}",Complexa
+Q99,"Compare, mês a mês em 2023, o volume de veículos pesados registrado nos sensores da pista principal com a ocorrência de sinistros envolvendo caminhões em pistas duplas.",complex,"duas fontes de fatos, comparacao, temporal dinamico, multi-etapa","{""ano"": 2023, ""localsensor_tipo_de_pista"": ""principal"", ""tipoveiculocontado_tipo"": ""pesado"", ""tipopista_tipo"": ""dupla"", ""tipoveiculo_tipo"": ""caminhao""}",Complexa
+Q100,Analise o total mensal de tráfego de veículos e a quantidade de acidentes com danos patrimoniais no estado de SC no ano de 2023.,complex,"duas fontes de fatos, multi-etapa","{""uf_sigla"": ""sc"", ""ano"": 2023}",Complexa

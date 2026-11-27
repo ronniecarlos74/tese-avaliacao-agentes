@@ -1,0 +1,441 @@
+
+🚀 Avaliação do pipeline: EX estrito (comparação determinística) + juiz LLM em coluna separada
+
+Subconjunto: 3 pergunta(s) (Q01, Q04, Q03)
+
+=====================================================================================
+⏳ [Q01] Avaliando: 'Qual foi o total de sinistros registrados em Itajaí no ano de 2022?'
+=====================================================================================
+2026-11-17 08:57:04,870 - INFO - Executando Cypher:
+QUERY:
+MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(m.nome) = toLower($municipio_nome) AND d.data.year = $ano RETURN count(DISTINCT s) AS total
+PARAMS: {'municipio_nome': 'itajai', 'ano': 2022}
+2026-11-17 08:57:06,329 - INFO - ✅ Neo4j retornou 1 linha(s). Amostra: [{'total': 318}]
+2026-11-17 08:57:06,332 - INFO - 🚀 Iniciando execução para a sessão: EVAL_Q01_1794916624
+--- 🚦 NÓ MASTER: Classificação Inicial ---
+2026-11-17 08:57:06,434 - INFO - Atualizando cache do schema...
+2026-11-17 08:57:29,786 - ERROR - Falha ao criar Graph RAG: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}
+✅ Schema salvo em: data\dicionario\nl2cypher_schema.json
+2026-11-17 08:57:34,772 - INFO - [DomainValues] Dicionário atualizado: 67 propriedades.
+2026-11-17 08:57:34,772 - INFO - [SessionManager] Nova sessão criada: EVAL_Q01_1794916624
+2026-11-17 08:57:36,509 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-17 08:57:36,527 - INFO - [DecisionAgent] Raciocínio: Não há histórico, então a pergunta é uma consulta nova. O usuário quer o total de sinistros registrados em Itajaí em 2022, ou seja, um número agregado que ainda não foi mostrado e só pode vir do banco Neo4j. Não se trata de explicação, cálculo sobre dados já retornados, conceito geral ou gráfico. A rota correta é db.
+2026-11-17 08:57:36,527 - INFO - [DecisionAgent] Decisão: db
+--- 🔗 NÓ 0: Resolução de Correferências ---
+2026-11-17 08:57:36,527 - INFO - [SessionManager] Sessão recuperada: EVAL_Q01_1794916624
+--- ⏳ NÓ HISTÓRICO: Checando Memória e Intenção ---
+2026-11-17 08:57:36,527 - INFO - [SessionManager] Sessão recuperada: EVAL_Q01_1794916624
+2026-11-17 08:57:36,527 - INFO - [HistoryCheck] Bypass semântico ativado: Intenção 'db' herdada do Master Router.
+2026-11-17 08:57:36,527 - INFO - --- SCHEMA LINKING (SAFE FILTERING) ---
+2026-11-17 08:57:36,541 - INFO - ✅ Dicionário semântico carregado com sucesso de '<PROJETO>\data\dicionario\domain_semantics.json' (18376 caracteres).
+2026-11-17 08:57:38,344 - WARNING - [SchemaLinker] Erro ao gerar embedding da pergunta: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}
+2026-11-17 08:57:39,544 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-17 08:57:39,558 - INFO - [SchemaLinker] Sucesso! Schema reduzido de 41 para 4 nós.
+--- 🧠 NÓ 3: Planejamento Lógico (Dynamic Few-Shot) ---
+2026-11-17 08:57:39,562 - INFO - [SemanticPlanner] Exemplos do JSON injetados com sucesso.
+2026-11-17 08:57:39,562 - INFO - [SemanticPlannerAgent] Invocando planner RESDSQL. question=Qual foi o total de sinistros registrados em Itajaí no ano de 2022? schema_chars=3168
+2026-11-17 08:57:39,562 - INFO - ✅ Dicionário semântico carregado com sucesso de '<PROJETO>\data\dicionario\domain_semantics.json' (18376 caracteres).
+2026-11-17 08:57:43,297 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-17 08:57:43,303 - INFO - [SemanticPlanner] Plano lógico desacoplado gerado com sucesso: {'goal': 'COUNT', 'primary_entity': 'Sinistro', 'filters': [{'target_entity': 'Municipio', 'target_property': 'nome', 'detected_term': 'itajai'}, {'target_entity': 'Dia', 'target_property': 'data', 'detected_term': '2022'}], 'group_by_dimensions': [], 'sort_logic': None, 'time_frame': '2022'}
+2026-11-17 08:57:43,303 - INFO - [SemanticPlannerNode] Plano bruto recebido. question=Qual foi o total de sinistros registrados em Itajaí no ano de 2022? filters=[{"target_entity": "Municipio", "target_property": "nome", "detected_term": "itajai"}, {"target_entity": "Dia", "target_property": "data", "detected_term": "2022"}] primary_entity=Sinistro goal=COUNT
+2026-11-17 08:57:43,306 - INFO - [SemanticPlannerNode] Plano sanitizado. filters=[{"target_entity": "Municipio", "target_property": "nome", "detected_term": "itajai"}, {"target_entity": "Dia", "target_property": "data", "detected_term": "2022"}] primary_entity=Sinistro goal=COUNT
+--- 🔍 NÓ 2: Refinamento de Entidades (Guiado) ---
+2026-11-17 08:57:43,306 - INFO - [EntityRefiner] 🚀 Iniciando Ancoragem Semântica SOTA (Domain-Agnostic).
+2026-11-17 08:57:43,345 - INFO - [EntityRefiner] Parâmetros finais: {'municipio_nome': 'itajai', 'ano': 2022}
+--- 🎯 NÓ 1.5: Classificação de Complexidade (DIN-SQL) ---
+2026-11-17 08:57:50,883 - INFO - [ComplexityClassifier] Classificação: SIMPLE | Decomposição: False
+--- Complexidade: SIMPLE | Decomposição: False ---
+--- Padrões detectados: ['filtro direto', 'contagem global'] ---
+--- 🔭 NÓ 2: Exploração Data-Driven (Validação + Probing) ---
+2026-11-17 08:57:51,030 - INFO - [Router SOTA] Query verdadeiramente atômica e mono-entidade. Ativando Fast Path.
+--- ⚡ NÓ 4: Geração de Query Cypher ---
+--- ⚡ Query Generation Mode: SIMPLE/DIRECT ---
+2026-11-17 08:57:51,032 - INFO - [QueryGen] Usando geração simples (SIMPLE/DIRECT)
+2026-11-17 08:57:51,034 - INFO - ✅ Dicionário semântico carregado com sucesso de '<PROJETO>\data\dicionario\domain_semantics.json' (18376 caracteres).
+2026-11-17 08:57:55,892 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+--- 🔄 NÓ 4.5: Refinamento Iterativo (SOTA 2025) ---
+2026-11-17 08:57:55,892 - INFO - [Refinement] Iteração 1/3
+2026-11-17 08:57:57,993 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-17 08:57:57,993 - INFO - [Refinement] ✅ Query válida na iteração 1
+--- ✅ Query válida na primeira tentativa ---
+--- 📝 NÓ 4.6: CypherLint - Validação de Estilo ---
+--- ✅ Query excelente! Score: 10.0/10 ---
+--- ✅ NÓ 6: Validação de Query ---
+--- 🚀 NÓ 5: Execução ---
+2026-11-17 08:58:01,181 - INFO - Executando Cypher:
+QUERY:
+MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(toString(m.nome)) = toLower(toString($municipio_nome)) AND d.data.year = toInteger($ano) RETURN count(DISTINCT s) AS total_sinistros
+PARAMS: {'municipio_nome': 'itajai', 'ano': 2022}
+2026-11-17 08:58:01,283 - INFO - ✅ Neo4j retornou 1 linha(s). Amostra: [{'total_sinistros': 318}]
+--- 🚦 ROTEADOR APÓS EXECUÇÃO ---
+✅ Query executada sem erros no motor. Indo para o Sanity Check.
+--- 🔍 NÓ 5.5: Sanity Check ---
+2026-11-17 08:58:01,298 - INFO - [SanityCheck SOTA] ✅ SUCESSO: Inspeção profunda de AST e cardinalidade aprovadas.
+--- 🚦 ROTEADOR APÓS SANITY CHECK PREVENTIVO ---
+2026-11-17 08:58:01,298 - INFO - [Router SOTA 2026] Dados reais validados com sucesso. Roteando para síntese em linguagem natural.
+--- 📊 NÓ 7: Análise Final ---
+2026-11-17 08:58:02,775 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+--- 🎯 NÓ 8: Calculando Confiança ---
+2026-11-17 08:58:06,702 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-17 08:58:06,702 - INFO - [ConfidenceScorer] 🎯 Score de Confiança Computado: 0.96
+--- 🏁 NÓ FINAL: Preparando Resposta ---
+2026-11-17 08:58:06,718 - INFO - Fluxo finalizado com ALTA CONFIANÇA (0.96).
+
+======================================================================
+💬 RESPOSTA FINAL GERADA PELO PIPELINE:
+======================================================================
+Foram registrados 318 sinistros em Itajaí no ano de 2022.
+
+Esse número considera todos os sinistros do município nesse período, sem separar por tipo de via, gravidade ou outra condição.
+======================================================================
+
+2026-11-17 08:58:06,718 - INFO - [Learning] 🧠 Memorizando sucesso para o futuro...
+2026-11-17 08:58:06,718 - INFO - [SessionManager] Sessão recuperada: EVAL_Q01_1794916624
+2026-11-17 08:58:06,718 - INFO - [Session EVAL_Q01_1794916624] Turno salvo com dados.
+2026-11-17 08:58:06,718 - INFO - [Session] Turno salvo de forma serializável. Histórico: 1 turnos
+2026-11-17 08:58:06,746 - INFO - Executando Cypher:
+QUERY:
+MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(m.nome) = toLower($municipio_nome) AND d.data.year = $ano RETURN count(DISTINCT s) AS total
+PARAMS: {'municipio_nome': 'itajai', 'ano': 2022}
+2026-11-17 08:58:06,789 - INFO - ✅ Neo4j retornou 1 linha(s). Amostra: [{'total': 318}]
+2026-11-17 08:58:06,789 - INFO - Executando Cypher:
+QUERY:
+MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(m.nome) = toLower($municipio_nome) AND d.data.year = $ano RETURN count(DISTINCT s) AS total
+PARAMS: {'municipio_nome': 'itajai', 'ano': 2022}
+2026-11-17 08:58:06,816 - INFO - ✅ Neo4j retornou 1 linha(s). Amostra: [{'total': 318}]
+2026-11-17 08:58:06,816 - INFO - Executando Cypher:
+QUERY:
+MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(m.nome) = toLower($municipio_nome) AND d.data.year = $ano RETURN count(DISTINCT s) AS total
+PARAMS: {'municipio_nome': 'itajai', 'ano': 2022}
+2026-11-17 08:58:06,839 - INFO - ✅ Neo4j retornou 1 linha(s). Amostra: [{'total': 318}]
+2026-11-17 08:58:06,839 - INFO - Executando Cypher:
+QUERY:
+MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(toString(m.nome)) = toLower(toString($municipio_nome)) AND d.data.year = toInteger($ano) RETURN count(DISTINCT s) AS total_sinistros
+PARAMS: {'municipio_nome': 'itajai', 'ano': 2022}
+2026-11-17 08:58:06,868 - INFO - ✅ Neo4j retornou 1 linha(s). Amostra: [{'total_sinistros': 318}]
+2026-11-17 08:58:06,868 - INFO - Executando Cypher:
+QUERY:
+MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(toString(m.nome)) = toLower(toString($municipio_nome)) AND d.data.year = toInteger($ano) RETURN count(DISTINCT s) AS total_sinistros
+PARAMS: {'municipio_nome': 'itajai', 'ano': 2022}
+2026-11-17 08:58:06,896 - INFO - ✅ Neo4j retornou 1 linha(s). Amostra: [{'total_sinistros': 318}]
+2026-11-17 08:58:06,896 - INFO - Executando Cypher:
+QUERY:
+MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(toString(m.nome)) = toLower(toString($municipio_nome)) AND d.data.year = toInteger($ano) RETURN count(DISTINCT s) AS total_sinistros
+PARAMS: {'municipio_nome': 'itajai', 'ano': 2022}
+2026-11-17 08:58:06,915 - INFO - ✅ Neo4j retornou 1 linha(s). Amostra: [{'total_sinistros': 318}]
+   -> ✅ MATCH EXATO | Passos: 17 | Autocuras: 0 | Latência E2E: 60.39s | Recall Topo: 100.0% | Âncoras: 100.0% | Avaliação: 62.0s
+
+=====================================================================================
+⏳ [Q03] Avaliando: 'Qual o VMD de motos no Morro do Boi?'
+=====================================================================================
+2026-11-17 08:58:06,915 - INFO - Executando Cypher:
+QUERY:
+MATCH (ls:LocalSensor) WHERE toLower(ls.rodovia) = toLower($localsensor_rodovia) WITH ls, abs(toFloat(ls.km) - toFloat($localsensor_km)) AS diff ORDER BY diff ASC LIMIT 1 MATCH (v:LeituraVolumetria)-[:REGISTRADA_POR]->(se:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls) MATCH (v)-[:CONTOU_VEICULO]->(tv:TipoVeiculoContado), (v)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(tv.tipo) = toLower($tipoveiculocontado_tipo) WITH ls, d, sum(v.volume) AS volume_dia RETURN avg(volume_dia) AS vmd, ls.km AS km_encontrado
+PARAMS: {'localsensor_rodovia': 'br-101', 'localsensor_km': 140.0, 'tipoveiculocontado_tipo': 'moto'}
+2026-11-17 08:58:07,379 - INFO - ✅ Neo4j retornou 1 linha(s). Amostra: [{'vmd': 2720.497777777778, 'km_encontrado': 137.8}]
+2026-11-17 08:58:07,379 - INFO - 🚀 Iniciando execução para a sessão: EVAL_Q03_1794916686
+--- 🚦 NÓ MASTER: Classificação Inicial ---
+2026-11-17 08:58:07,384 - INFO - [SessionManager] Nova sessão criada: EVAL_Q03_1794916686
+2026-11-17 08:58:09,012 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-17 08:58:09,012 - INFO - [DecisionAgent] Raciocínio: Não há histórico. O usuário pergunta pelo VMD (Volume Médio Diário) de motos no Morro do Boi. É um dado estatístico novo, que depende de consulta ao banco Neo4j e não é uma definição geral nem um cálculo sobre dados já exibidos. Rota db.
+2026-11-17 08:58:09,012 - INFO - [DecisionAgent] Decisão: db
+--- 🔗 NÓ 0: Resolução de Correferências ---
+2026-11-17 08:58:09,012 - INFO - [SessionManager] Sessão recuperada: EVAL_Q03_1794916686
+--- ⏳ NÓ HISTÓRICO: Checando Memória e Intenção ---
+2026-11-17 08:58:09,016 - INFO - [SessionManager] Sessão recuperada: EVAL_Q03_1794916686
+2026-11-17 08:58:09,017 - INFO - [HistoryCheck] Bypass semântico ativado: Intenção 'db' herdada do Master Router.
+2026-11-17 08:58:09,017 - INFO - --- SCHEMA LINKING (SAFE FILTERING) ---
+2026-11-17 08:58:09,020 - INFO - ✅ Dicionário semântico carregado com sucesso de '<PROJETO>\data\dicionario\domain_semantics.json' (18376 caracteres).
+2026-11-17 08:58:11,360 - WARNING - [SchemaLinker] Erro ao gerar embedding da pergunta: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}
+2026-11-17 08:58:12,831 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-17 08:58:12,831 - INFO - [SchemaLinker] Sucesso! Schema reduzido de 41 para 5 nós.
+--- 🧠 NÓ 3: Planejamento Lógico (Dynamic Few-Shot) ---
+2026-11-17 08:58:12,831 - INFO - [SemanticPlanner] Exemplos do JSON injetados com sucesso.
+2026-11-17 08:58:12,831 - INFO - [SemanticPlannerAgent] Invocando planner RESDSQL. question=Qual o VMD de motos no Morro do Boi? schema_chars=3195
+2026-11-17 08:58:12,841 - INFO - ✅ Dicionário semântico carregado com sucesso de '<PROJETO>\data\dicionario\domain_semantics.json' (18376 caracteres).
+2026-11-17 08:58:15,494 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-17 08:58:15,510 - INFO - [SemanticPlanner] Plano lógico desacoplado gerado com sucesso: {'goal': 'AVERAGE', 'primary_entity': 'LeituraVolumetria', 'filters': [{'target_entity': 'TipoVeiculoContado', 'target_property': 'tipo', 'detected_term': 'moto'}, {'target_entity': 'LocalSensor', 'target_property': 'km', 'detected_term': 'Morro do Boi'}], 'group_by_dimensions': [], 'sort_logic': None, 'time_frame': None}
+2026-11-17 08:58:15,510 - INFO - [SemanticPlannerNode] Plano bruto recebido. question=Qual o VMD de motos no Morro do Boi? filters=[{"target_entity": "TipoVeiculoContado", "target_property": "tipo", "detected_term": "moto"}, {"target_entity": "LocalSensor", "target_property": "km", "detected_term": "Morro do Boi"}] primary_entity=LeituraVolumetria goal=AVERAGE
+2026-11-17 08:58:15,510 - INFO - [SemanticPlannerNode] Plano sanitizado. filters=[{"target_entity": "TipoVeiculoContado", "target_property": "tipo", "detected_term": "moto"}, {"target_entity": "LocalSensor", "target_property": "km", "detected_term": "Morro do Boi"}] primary_entity=LeituraVolumetria goal=AVERAGE
+--- 🔍 NÓ 2: Refinamento de Entidades (Guiado) ---
+2026-11-17 08:58:15,510 - INFO - [EntityRefiner] 🚀 Iniciando Ancoragem Semântica SOTA (Domain-Agnostic).
+2026-11-17 08:58:15,558 - INFO - Executando Cypher:
+QUERY:
+MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio) WHERE toLower(s.narrativa) CONTAINS toLower($term) OPTIONAL MATCH (l)-[:NA_RODOVIA]->(r:Rodovia) RETURN m.nome AS municipio, r.numero AS br, l.km AS km, count(DISTINCT s) AS ocorrencias ORDER BY ocorrencias DESC LIMIT 15
+PARAMS: {'term': 'morro do boi'}
+2026-11-17 08:58:16,128 - INFO - ✅ Neo4j retornou 9 linha(s). Amostra: [{'municipio': 'balneario camboriu', 'br': '101', 'km': '140,00', 'ocorrencias': 13}, {'municipio': 'balneario camboriu', 'br': '101', 'km': '141,00', 'ocorrencias': 5}, {'municipio': 'balneario camboriu', 'br': '101', 'km': '139,00', 'ocorrencias': 5}]
+2026-11-17 08:58:18,057 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-17 08:58:18,065 - INFO - [EntityRefiner] Parâmetros finais: {'tipoveiculocontado_tipo': 'moto', 'localsensor_km': 140.0, 'localsensor_rodovia': 'br-101'}
+--- 🎯 NÓ 1.5: Classificação de Complexidade (DIN-SQL) ---
+2026-11-17 08:58:22,034 - INFO - [ComplexityClassifier] Classificação: SIMPLE | Decomposição: False
+--- Complexidade: SIMPLE | Decomposição: False ---
+--- Padrões detectados: ['filtro direto', 'métrica única'] ---
+--- 🔭 NÓ 2: Exploração Data-Driven (Validação + Probing) ---
+2026-11-17 08:58:22,154 - INFO - [Router SOTA] Query verdadeiramente atômica e mono-entidade. Ativando Fast Path.
+--- ⚡ NÓ 4: Geração de Query Cypher ---
+--- ⚡ Query Generation Mode: SIMPLE/DIRECT ---
+2026-11-17 08:58:22,154 - INFO - [QueryGen] Usando geração simples (SIMPLE/DIRECT)
+2026-11-17 08:58:22,160 - INFO - ✅ Dicionário semântico carregado com sucesso de '<PROJETO>\data\dicionario\domain_semantics.json' (18376 caracteres).
+2026-11-17 08:58:27,763 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+--- 🔄 NÓ 4.5: Refinamento Iterativo (SOTA 2025) ---
+2026-11-17 08:58:27,763 - INFO - [Refinement] Iteração 1/3
+2026-11-17 08:58:31,357 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-17 08:58:31,357 - INFO - [Refinement] ✅ Query válida na iteração 1
+--- ✅ Query válida na primeira tentativa ---
+--- 📝 NÓ 4.6: CypherLint - Validação de Estilo ---
+--- ✅ Query excelente! Score: 9.5/10 ---
+--- ✅ NÓ 6: Validação de Query ---
+--- 🚀 NÓ 5: Execução ---
+2026-11-17 08:58:34,864 - INFO - Executando Cypher:
+QUERY:
+MATCH (ls:LocalSensor) WHERE toLower(toString(ls.rodovia)) = toLower(toString($localsensor_rodovia)) WITH ls ORDER BY abs(toFloat(ls.km) - toFloat($localsensor_km)) ASC LIMIT 1 MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(sen:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls), (lv)-[:CONTOU_VEICULO]->(tvc:TipoVeiculoContado), (lv)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(toString(tvc.tipo)) = toLower(toString($tipoveiculocontado_tipo)) WITH ls, d, sum(lv.volume) AS volume_dia RETURN ls.km AS km_encontrado, avg(volume_dia) AS vmd
+PARAMS: {'tipoveiculocontado_tipo': 'moto', 'localsensor_km': 140.0, 'localsensor_rodovia': 'br-101'}
+2026-11-17 08:58:34,942 - INFO - ✅ Neo4j retornou 1 linha(s). Amostra: [{'km_encontrado': 137.8, 'vmd': 2720.497777777778}]
+--- 🚦 ROTEADOR APÓS EXECUÇÃO ---
+✅ Query executada sem erros no motor. Indo para o Sanity Check.
+--- 🔍 NÓ 5.5: Sanity Check ---
+2026-11-17 08:58:34,966 - INFO - [SanityCheck SOTA] ✅ SUCESSO: Inspeção profunda de AST e cardinalidade aprovadas.
+--- 🚦 ROTEADOR APÓS SANITY CHECK PREVENTIVO ---
+2026-11-17 08:58:34,968 - INFO - [Router SOTA 2026] Dados reais validados com sucesso. Roteando para síntese em linguagem natural.
+--- 📊 NÓ 7: Análise Final ---
+2026-11-17 08:58:36,999 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+--- 🎯 NÓ 8: Calculando Confiança ---
+2026-11-17 08:58:41,019 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-17 08:58:41,021 - INFO - [ConfidenceScorer] 🎯 Score de Confiança Computado: 0.72
+2026-11-17 08:58:41,021 - WARNING - [Router Confidence] ⚠️ Baixa confiança detectada (0.72). Roteando para o Fact Checker.
+--- 🔎 NÓ 9: Fact Check ---
+--- 🏁 NÓ FINAL: Preparando Resposta ---
+
+======================================================================
+💬 RESPOSTA FINAL GERADA PELO PIPELINE:
+======================================================================
+O VMD (volume médio diário) de motos é de 2.720,50 veículos.
+
+Esse valor se refere ao recorte de motos na BR-101. O recorte da busca não incluiu um filtro específico para o trecho do Morro do Boi, portanto não dá para afirmar que o número vale só para esse local.
+
+**Observação:** não há sensor de tráfego no km 140. O dado vem do sensor mais próximo, no km 137,8.
+======================================================================
+
+2026-11-17 08:58:42,073 - INFO - [SessionManager] Sessão recuperada: EVAL_Q03_1794916686
+2026-11-17 08:58:42,073 - INFO - [Session EVAL_Q03_1794916686] Turno salvo com dados.
+2026-11-17 08:58:42,073 - INFO - [Session] Turno salvo de forma serializável. Histórico: 1 turnos
+2026-11-17 08:58:42,077 - INFO - Executando Cypher:
+QUERY:
+MATCH (ls:LocalSensor) WHERE toLower(ls.rodovia) = toLower($localsensor_rodovia) WITH ls, abs(toFloat(ls.km) - toFloat($localsensor_km)) AS diff ORDER BY diff ASC LIMIT 1 MATCH (v:LeituraVolumetria)-[:REGISTRADA_POR]->(se:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls) MATCH (v)-[:CONTOU_VEICULO]->(tv:TipoVeiculoContado), (v)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(tv.tipo) = toLower($tipoveiculocontado_tipo) WITH ls, d, sum(v.volume) AS volume_dia RETURN avg(volume_dia) AS vmd, ls.km AS km_encontrado
+PARAMS: {'localsensor_rodovia': 'br-101', 'localsensor_km': 140.0, 'tipoveiculocontado_tipo': 'moto'}
+2026-11-17 08:58:42,117 - INFO - ✅ Neo4j retornou 1 linha(s). Amostra: [{'vmd': 2720.497777777778, 'km_encontrado': 137.8}]
+2026-11-17 08:58:42,117 - INFO - Executando Cypher:
+QUERY:
+MATCH (ls:LocalSensor) WHERE toLower(ls.rodovia) = toLower($localsensor_rodovia) WITH ls, abs(toFloat(ls.km) - toFloat($localsensor_km)) AS diff ORDER BY diff ASC LIMIT 1 MATCH (v:LeituraVolumetria)-[:REGISTRADA_POR]->(se:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls) MATCH (v)-[:CONTOU_VEICULO]->(tv:TipoVeiculoContado), (v)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(tv.tipo) = toLower($tipoveiculocontado_tipo) WITH ls, d, sum(v.volume) AS volume_dia RETURN avg(volume_dia) AS vmd, ls.km AS km_encontrado
+PARAMS: {'localsensor_rodovia': 'br-101', 'localsensor_km': 140.0, 'tipoveiculocontado_tipo': 'moto'}
+2026-11-17 08:58:42,149 - INFO - ✅ Neo4j retornou 1 linha(s). Amostra: [{'vmd': 2720.497777777778, 'km_encontrado': 137.8}]
+2026-11-17 08:58:42,149 - INFO - Executando Cypher:
+QUERY:
+MATCH (ls:LocalSensor) WHERE toLower(ls.rodovia) = toLower($localsensor_rodovia) WITH ls, abs(toFloat(ls.km) - toFloat($localsensor_km)) AS diff ORDER BY diff ASC LIMIT 1 MATCH (v:LeituraVolumetria)-[:REGISTRADA_POR]->(se:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls) MATCH (v)-[:CONTOU_VEICULO]->(tv:TipoVeiculoContado), (v)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(tv.tipo) = toLower($tipoveiculocontado_tipo) WITH ls, d, sum(v.volume) AS volume_dia RETURN avg(volume_dia) AS vmd, ls.km AS km_encontrado
+PARAMS: {'localsensor_rodovia': 'br-101', 'localsensor_km': 140.0, 'tipoveiculocontado_tipo': 'moto'}
+2026-11-17 08:58:42,178 - INFO - ✅ Neo4j retornou 1 linha(s). Amostra: [{'vmd': 2720.497777777778, 'km_encontrado': 137.8}]
+2026-11-17 08:58:42,178 - INFO - Executando Cypher:
+QUERY:
+MATCH (ls:LocalSensor) WHERE toLower(toString(ls.rodovia)) = toLower(toString($localsensor_rodovia)) WITH ls ORDER BY abs(toFloat(ls.km) - toFloat($localsensor_km)) ASC LIMIT 1 MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(sen:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls), (lv)-[:CONTOU_VEICULO]->(tvc:TipoVeiculoContado), (lv)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(toString(tvc.tipo)) = toLower(toString($tipoveiculocontado_tipo)) WITH ls, d, sum(lv.volume) AS volume_dia RETURN ls.km AS km_encontrado, avg(volume_dia) AS vmd
+PARAMS: {'tipoveiculocontado_tipo': 'moto', 'localsensor_km': 140.0, 'localsensor_rodovia': 'br-101'}
+2026-11-17 08:58:42,215 - INFO - ✅ Neo4j retornou 1 linha(s). Amostra: [{'km_encontrado': 137.8, 'vmd': 2720.497777777778}]
+2026-11-17 08:58:42,215 - INFO - Executando Cypher:
+QUERY:
+MATCH (ls:LocalSensor) WHERE toLower(toString(ls.rodovia)) = toLower(toString($localsensor_rodovia)) WITH ls ORDER BY abs(toFloat(ls.km) - toFloat($localsensor_km)) ASC LIMIT 1 MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(sen:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls), (lv)-[:CONTOU_VEICULO]->(tvc:TipoVeiculoContado), (lv)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(toString(tvc.tipo)) = toLower(toString($tipoveiculocontado_tipo)) WITH ls, d, sum(lv.volume) AS volume_dia RETURN ls.km AS km_encontrado, avg(volume_dia) AS vmd
+PARAMS: {'tipoveiculocontado_tipo': 'moto', 'localsensor_km': 140.0, 'localsensor_rodovia': 'br-101'}
+2026-11-17 08:58:42,251 - INFO - ✅ Neo4j retornou 1 linha(s). Amostra: [{'km_encontrado': 137.8, 'vmd': 2720.497777777778}]
+2026-11-17 08:58:42,251 - INFO - Executando Cypher:
+QUERY:
+MATCH (ls:LocalSensor) WHERE toLower(toString(ls.rodovia)) = toLower(toString($localsensor_rodovia)) WITH ls ORDER BY abs(toFloat(ls.km) - toFloat($localsensor_km)) ASC LIMIT 1 MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(sen:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls), (lv)-[:CONTOU_VEICULO]->(tvc:TipoVeiculoContado), (lv)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(toString(tvc.tipo)) = toLower(toString($tipoveiculocontado_tipo)) WITH ls, d, sum(lv.volume) AS volume_dia RETURN ls.km AS km_encontrado, avg(volume_dia) AS vmd
+PARAMS: {'tipoveiculocontado_tipo': 'moto', 'localsensor_km': 140.0, 'localsensor_rodovia': 'br-101'}
+2026-11-17 08:58:42,277 - INFO - ✅ Neo4j retornou 1 linha(s). Amostra: [{'km_encontrado': 137.8, 'vmd': 2720.497777777778}]
+   -> ✅ MATCH EXATO | Passos: 18 | Autocuras: 0 | Latência E2E: 34.70s | Recall Topo: 100.0% | Âncoras: 100.0% | Avaliação: 35.4s
+
+=====================================================================================
+⏳ [Q04] Avaliando: 'Mostre em um gráfico a evolução anual de sinistros no km 150 da BR-101.'
+=====================================================================================
+2026-11-17 08:58:42,277 - INFO - Executando Cypher:
+QUERY:
+MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia) WHERE l.km = $localizacao_km AND r.numero = $rodovia_numero MATCH (s)-[:OCORREU_NO_DIA]->(d:Dia) RETURN d.data.year AS ano, count(DISTINCT s) AS total ORDER BY ano
+PARAMS: {'localizacao_km': '150,00', 'rodovia_numero': '101'}
+2026-11-17 08:58:42,534 - INFO - ✅ Neo4j retornou 8 linha(s). Amostra: [{'ano': 2017, 'total': 10}, {'ano': 2018, 'total': 14}, {'ano': 2019, 'total': 15}]
+2026-11-17 08:58:42,534 - INFO - 🚀 Iniciando execução para a sessão: EVAL_Q04_1794916722
+--- 🚦 NÓ MASTER: Classificação Inicial ---
+2026-11-17 08:58:42,538 - INFO - [SessionManager] Nova sessão criada: EVAL_Q04_1794916722
+2026-11-17 08:58:44,923 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-17 08:58:44,925 - INFO - [DecisionAgent] Raciocínio: Não há histórico, então nenhum dado foi consultado antes. O usuário pede um gráfico da evolução anual de sinistros no km 150 da BR-101, o que exige agregar os sinistros por ano nesse local. Esses dados ainda não foram retornados, e pela regra crítica para gráficos o sistema precisa ir ao banco primeiro. A rota visualization não serve porque não há dados anteriores para plotar. A rota correta é db.
+2026-11-17 08:58:44,925 - INFO - [DecisionAgent] Decisão: db
+--- 🔗 NÓ 0: Resolução de Correferências ---
+2026-11-17 08:58:44,926 - INFO - [SessionManager] Sessão recuperada: EVAL_Q04_1794916722
+--- ⏳ NÓ HISTÓRICO: Checando Memória e Intenção ---
+2026-11-17 08:58:44,926 - INFO - [SessionManager] Sessão recuperada: EVAL_Q04_1794916722
+2026-11-17 08:58:44,926 - INFO - [HistoryCheck] Bypass semântico ativado: Intenção 'db' herdada do Master Router.
+2026-11-17 08:58:44,926 - INFO - --- SCHEMA LINKING (SAFE FILTERING) ---
+2026-11-17 08:58:44,926 - INFO - ✅ Dicionário semântico carregado com sucesso de '<PROJETO>\data\dicionario\domain_semantics.json' (18376 caracteres).
+2026-11-17 08:58:46,889 - WARNING - [SchemaLinker] Erro ao gerar embedding da pergunta: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}
+2026-11-17 08:58:48,065 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-17 08:58:48,083 - INFO - [SchemaLinker] Sucesso! Schema reduzido de 41 para 4 nós.
+--- 🧠 NÓ 3: Planejamento Lógico (Dynamic Few-Shot) ---
+2026-11-17 08:58:48,086 - INFO - [SemanticPlanner] Exemplos do JSON injetados com sucesso.
+2026-11-17 08:58:48,086 - INFO - [SemanticPlannerAgent] Invocando planner RESDSQL. question=Mostre em um gráfico a evolução anual de sinistros no km 150 da BR-101. schema_chars=3250
+2026-11-17 08:58:48,086 - INFO - ✅ Dicionário semântico carregado com sucesso de '<PROJETO>\data\dicionario\domain_semantics.json' (18376 caracteres).
+2026-11-17 08:58:50,709 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-17 08:58:50,722 - INFO - [SemanticPlanner] Plano lógico desacoplado gerado com sucesso: {'goal': 'TREND', 'primary_entity': 'Sinistro', 'filters': [{'target_entity': 'Localizacao', 'target_property': 'km', 'detected_term': '150,00'}, {'target_entity': 'Rodovia', 'target_property': 'numero', 'detected_term': '101'}], 'group_by_dimensions': ['Dia.data.year'], 'sort_logic': {'order_by': 'Dia.data.year', 'direction': 'ASC'}, 'time_frame': None}
+2026-11-17 08:58:50,722 - INFO - [SemanticPlannerNode] Plano bruto recebido. question=Mostre em um gráfico a evolução anual de sinistros no km 150 da BR-101. filters=[{"target_entity": "Localizacao", "target_property": "km", "detected_term": "150,00"}, {"target_entity": "Rodovia", "target_property": "numero", "detected_term": "101"}] primary_entity=Sinistro goal=TREND
+2026-11-17 08:58:50,725 - INFO - [SemanticPlannerNode] Plano sanitizado. filters=[{"target_entity": "Localizacao", "target_property": "km", "detected_term": "150,00"}, {"target_entity": "Rodovia", "target_property": "numero", "detected_term": "101"}] primary_entity=Sinistro goal=TREND
+--- 🔍 NÓ 2: Refinamento de Entidades (Guiado) ---
+2026-11-17 08:58:50,725 - INFO - [EntityRefiner] 🚀 Iniciando Ancoragem Semântica SOTA (Domain-Agnostic).
+2026-11-17 08:58:50,804 - INFO - [EntityRefiner] Parâmetros finais: {'localizacao_km': '150,00', 'rodovia_numero': '101'}
+--- 🎯 NÓ 1.5: Classificação de Complexidade (DIN-SQL) ---
+--- Complexidade: COMPLEX | Decomposição: True ---
+--- Padrões detectados: ['padrão_complexo_detectado'] ---
+2026-11-17 08:58:50,806 - INFO - [Router] 🛡️ Guardrail ativado: Termo temporal/visual/comparativo detectado em cenário mono-fato. Bloqueando decomposição para evitar N+1 queries.
+--- 🔭 NÓ 2: Exploração Data-Driven (Validação + Probing) ---
+2026-11-17 08:58:50,840 - INFO - [Router SOTA] Multi-entidades identificadas no schema filtrado: {'Sinistro'}. Forçando desvio para QueryPlanner para mapeamento do esqueleto relacional.
+--- 📝 NÓ 3.5: Planejamento de Query ---
+2026-11-17 08:58:50,840 - INFO - [QueryPlanner] Inicio. question=Mostre em um gráfico a evolução anual de sinistros no km 150 da BR-101. filters=[{"target_entity": "Localizacao", "target_property": "km", "detected_term": "150,00"}, {"target_entity": "Rodovia", "target_property": "numero", "detected_term": "101"}] params={"localizacao_km": "150,00", "rodovia_numero": "101"}
+2026-11-17 08:58:55,145 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-17 08:58:55,148 - INFO - [QueryPlanner] Plano gerado com sucesso.
+2026-11-17 08:58:55,148 - INFO - [QueryPlanner] Plano estrutural={"goal": "Mostrar a evolução anual (tendência por ano) da quantidade de sinistros ocorridos no km 150,00 da BR-101, ordenada cronologicamente para exibição em gráfico.", "match_patterns": ["(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (s)-[:OCORREU_NO_DIA]->(d:Dia)"], "where_clauses": ["l.km = $localizacao_km", "r.numero = $rodovia_numero"], "aggregation_type": "COUNT", "aggregation_target": "DISTINCT s", "aggregation_alias": "total_sinistros", "group_by": ["d.data.year AS ano"], "with_clause": "WITH d.data.year AS ano, count(DISTINCT s) AS total_sinistros", "return_values": ["ano", "total_sinistros"], "order_by": ["ano ASC"], "params_used": ["$localizacao_km", "$rodovia_numero"]}
+--- 🚦 ROTEADOR APÓS PLANEJAMENTO ---
+2026-11-17 08:58:55,148 - INFO - [Router] ✅ Plano validado. Roteando para Geração de Query (Nó 4).
+--- ⚡ NÓ 4: Geração de Query Cypher ---
+--- ⚡ Query Generation Mode: SIMPLE/DIRECT ---
+2026-11-17 08:58:55,148 - INFO - [QueryGen] Usando geração simples (SIMPLE/DIRECT)
+2026-11-17 08:58:55,163 - INFO - ✅ Dicionário semântico carregado com sucesso de '<PROJETO>\data\dicionario\domain_semantics.json' (18376 caracteres).
+2026-11-17 08:59:05,669 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+--- 🔄 NÓ 4.5: Refinamento Iterativo (SOTA 2025) ---
+2026-11-17 08:59:05,765 - INFO - [Refinement] Iteração 1/3
+2026-11-17 08:59:08,403 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-17 08:59:08,403 - INFO - [Refinement] ✅ Query válida na iteração 1
+--- ✅ Query válida na primeira tentativa ---
+--- 📝 NÓ 4.6: CypherLint - Validação de Estilo ---
+--- ⚠️ Query boa, mas pode melhorar. Score: 8.5/10 ---
+--- ✅ NÓ 6: Validação de Query ---
+--- 🚀 NÓ 5: Execução ---
+2026-11-17 08:59:11,112 - INFO - Executando Cypher:
+QUERY:
+MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (s)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(toString(l.km)) = toLower(toString($localizacao_km)) AND toLower(toString(r.numero)) = toLower(toString($rodovia_numero)) AND d.data IS NOT NULL WITH d.data.year AS ano, count(DISTINCT s) AS total_sinistros RETURN ano, total_sinistros ORDER BY ano ASC
+PARAMS: {'localizacao_km': '150,00', 'rodovia_numero': '101'}
+2026-11-17 08:59:11,149 - INFO - ✅ Neo4j retornou 8 linha(s). Amostra: [{'ano': 2017, 'total_sinistros': 10}, {'ano': 2018, 'total_sinistros': 14}, {'ano': 2019, 'total_sinistros': 15}]
+--- 🚦 ROTEADOR APÓS EXECUÇÃO ---
+✅ Query executada sem erros no motor. Indo para o Sanity Check.
+--- 🔍 NÓ 5.5: Sanity Check ---
+2026-11-17 08:59:11,164 - INFO - [SanityCheck SOTA] ✅ SUCESSO: Inspeção profunda de AST e cardinalidade aprovadas.
+--- 🚦 ROTEADOR APÓS SANITY CHECK PREVENTIVO ---
+2026-11-17 08:59:11,164 - INFO - [Router SOTA 2026] Dados reais validados com sucesso. Roteando para síntese em linguagem natural.
+--- 📊 NÓ 7: Análise Final ---
+2026-11-17 08:59:13,970 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+--- 🎯 NÓ 8: Calculando Confiança ---
+2026-11-17 08:59:17,570 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-17 08:59:17,579 - INFO - [ConfidenceScorer] 🎯 Score de Confiança Computado: 0.93
+2026-11-17 08:59:17,579 - INFO - [Router Confidence] Pedido ativo de criação de gráfico detectado. Desviando para o Visualizer.
+2026-11-17 08:59:17,580 - INFO - [SessionManager] Sessão recuperada: EVAL_Q04_1794916722
+2026-11-17 08:59:20,375 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-17 08:59:22,613 - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-11-17 08:59:22,619 - WARNING - Python REPL can execute arbitrary code. Use with caution.
+--- 🏁 NÓ FINAL: Preparando Resposta ---
+2026-11-17 08:59:29,617 - INFO - Fluxo finalizado com GERAÇÃO DE GRÁFICO.
+
+======================================================================
+💬 RESPOSTA FINAL GERADA PELO PIPELINE:
+======================================================================
+📊 **Gráfico Interativo Gerado** (8 registros):
+
+<iframe src='/images/output_plot.html' width='100%' height='600px' frameBorder='0' scrolling='no'></iframe>
+
+[🔗 Clique aqui para abrir em tela cheia](/images/output_plot.html)
+======================================================================
+
+2026-11-17 08:59:29,617 - INFO - [Learning] 🧠 Memorizando sucesso para o futuro...
+2026-11-17 08:59:29,617 - INFO - [SessionManager] Sessão recuperada: EVAL_Q04_1794916722
+2026-11-17 08:59:29,617 - INFO - [Session EVAL_Q04_1794916722] Turno salvo com dados.
+2026-11-17 08:59:29,617 - INFO - [Session] Turno salvo de forma serializável. Histórico: 1 turnos
+2026-11-17 08:59:29,617 - INFO - Executando Cypher:
+QUERY:
+MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia) WHERE l.km = $localizacao_km AND r.numero = $rodovia_numero MATCH (s)-[:OCORREU_NO_DIA]->(d:Dia) RETURN d.data.year AS ano, count(DISTINCT s) AS total ORDER BY ano
+PARAMS: {'localizacao_km': '150,00', 'rodovia_numero': '101'}
+2026-11-17 08:59:29,633 - INFO - ✅ Neo4j retornou 8 linha(s). Amostra: [{'ano': 2017, 'total': 10}, {'ano': 2018, 'total': 14}, {'ano': 2019, 'total': 15}]
+2026-11-17 08:59:29,633 - INFO - Executando Cypher:
+QUERY:
+MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia) WHERE l.km = $localizacao_km AND r.numero = $rodovia_numero MATCH (s)-[:OCORREU_NO_DIA]->(d:Dia) RETURN d.data.year AS ano, count(DISTINCT s) AS total ORDER BY ano
+PARAMS: {'localizacao_km': '150,00', 'rodovia_numero': '101'}
+2026-11-17 08:59:29,655 - INFO - ✅ Neo4j retornou 8 linha(s). Amostra: [{'ano': 2017, 'total': 10}, {'ano': 2018, 'total': 14}, {'ano': 2019, 'total': 15}]
+2026-11-17 08:59:29,655 - INFO - Executando Cypher:
+QUERY:
+MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia) WHERE l.km = $localizacao_km AND r.numero = $rodovia_numero MATCH (s)-[:OCORREU_NO_DIA]->(d:Dia) RETURN d.data.year AS ano, count(DISTINCT s) AS total ORDER BY ano
+PARAMS: {'localizacao_km': '150,00', 'rodovia_numero': '101'}
+2026-11-17 08:59:29,665 - INFO - ✅ Neo4j retornou 8 linha(s). Amostra: [{'ano': 2017, 'total': 10}, {'ano': 2018, 'total': 14}, {'ano': 2019, 'total': 15}]
+2026-11-17 08:59:29,665 - INFO - Executando Cypher:
+QUERY:
+MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (s)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(toString(l.km)) = toLower(toString($localizacao_km)) AND toLower(toString(r.numero)) = toLower(toString($rodovia_numero)) AND d.data IS NOT NULL WITH d.data.year AS ano, count(DISTINCT s) AS total_sinistros RETURN ano, total_sinistros ORDER BY ano ASC
+PARAMS: {'localizacao_km': '150,00', 'rodovia_numero': '101'}
+2026-11-17 08:59:29,681 - INFO - ✅ Neo4j retornou 8 linha(s). Amostra: [{'ano': 2017, 'total_sinistros': 10}, {'ano': 2018, 'total_sinistros': 14}, {'ano': 2019, 'total_sinistros': 15}]
+2026-11-17 08:59:29,681 - INFO - Executando Cypher:
+QUERY:
+MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (s)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(toString(l.km)) = toLower(toString($localizacao_km)) AND toLower(toString(r.numero)) = toLower(toString($rodovia_numero)) AND d.data IS NOT NULL WITH d.data.year AS ano, count(DISTINCT s) AS total_sinistros RETURN ano, total_sinistros ORDER BY ano ASC
+PARAMS: {'localizacao_km': '150,00', 'rodovia_numero': '101'}
+2026-11-17 08:59:29,701 - INFO - ✅ Neo4j retornou 8 linha(s). Amostra: [{'ano': 2017, 'total_sinistros': 10}, {'ano': 2018, 'total_sinistros': 14}, {'ano': 2019, 'total_sinistros': 15}]
+2026-11-17 08:59:29,701 - INFO - Executando Cypher:
+QUERY:
+MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (s)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(toString(l.km)) = toLower(toString($localizacao_km)) AND toLower(toString(r.numero)) = toLower(toString($rodovia_numero)) AND d.data IS NOT NULL WITH d.data.year AS ano, count(DISTINCT s) AS total_sinistros RETURN ano, total_sinistros ORDER BY ano ASC
+PARAMS: {'localizacao_km': '150,00', 'rodovia_numero': '101'}
+2026-11-17 08:59:29,712 - INFO - ✅ Neo4j retornou 8 linha(s). Amostra: [{'ano': 2017, 'total_sinistros': 10}, {'ano': 2018, 'total_sinistros': 14}, {'ano': 2019, 'total_sinistros': 15}]
+   -> ✅ MATCH EXATO | Passos: 19 | Autocuras: 0 | Latência E2E: 47.08s | Recall Topo: 100.0% | Âncoras: 100.0% | Avaliação: 47.4s
+
+=====================================================================================
+📊 QUADRO RESUMO
+=====================================================================================
+QID        Status  EX-Acc Juiz  EX+Juiz  Executável  Soft F1  Fidelidade Numérica  Chamadas LLM  Tokens   VES  EX 1ª Tentativa  Acerto por Autocorreção  Retries  Passos Grafo  Latência E2E (s)  Gold DB Latency (s)  Viz-Gen  Topo-Recall  Âncoras (%)  Linhas Pipeline  Linhas Gabarito Dificuldade Complexidade  Gráfico Pedido Leitura do Gabarito  EX Leitura Principal
+Q01 ✅ MATCH EXATO       1             1           1      1.0                    1             9   50055 0.989                1                        0        0            17             60.39                1.460        0        100.0        100.0                1                1     Simples       SIMPLE               0           principal                     1
+Q03 ✅ MATCH EXATO       1             1           1      1.0                    1            11   53031 0.931                1                        0        0            18             34.70                0.464        0        100.0        100.0                1                1    Complexa       SIMPLE               0           principal                     1
+Q04 ✅ MATCH EXATO       1             1           1      1.0                    1            11   58264 0.998                1                        0        0            19             47.08                0.257        1        100.0        100.0                8                8    Moderada      COMPLEX               1           principal                     1
+
+📋 MÉTRICAS GERAIS
+                                                    Métrica    Valor Contagem IC 95% (Wilson)                                               Observação
+EX — acurácia de execução estrita (qualquer leitura válida)   100,0%      3/3     43,8–100,0%                      0 acerto(s) por leitura alternativa
+                         EX — leitura principal do gabarito   100,0%      3/3     43,8–100,0%                   comparável a gabarito de leitura única
+                               EX + aprovados pelo juiz LLM   100,0%      3/3     43,8–100,0%                                 0 aprovação(ões) do juiz
+                                   Taxa de execução (Exec.)   100,0%      3/3     43,8–100,0%                     consulta gerada e executada sem erro
+                                          Soft F1 por linha     1,00      n=3               -                     mediana 1,00; só questões executadas
+                      EX na 1ª tentativa (sem autocorreção)   100,0%      3/3     43,8–100,0%                                                         
+                           Acertos obtidos por autocorreção     0,0%      0/3       0,0–56,2%                                                         
+                   VES (questões com EX=1 e consulta única)     0,97      n=3               -                                             mediana 0,99
+                          Recall de esquema (rótulos de nó)  100,00%      n=3               -                                          mediana 100,00%
+                                  Recall de esquema estrito   100,0%      3/3     43,8–100,0%                todos os rótulos do gabarito selecionados
+                                Recall de valores (âncoras)  100,00%      n=3               -                                          mediana 100,00%
+                            Fidelidade numérica da resposta   100,0%      3/3     43,8–100,0%                  todos os números do texto vêm dos dados
+               Gráfico gerado (perguntas que pedem gráfico)   100,0%      1/1     20,7–100,0%                                                         
+                                   Latência E2E do pipeline  47,39 s      n=3               -                                          mediana 47,08 s
+                                 Chamadas a LLM por questão    10,33      n=3               -                                            mediana 11,00
+                                         Tokens por questão 53783,33      n=3               - mediana 53031,00; entrada + saída, modelos via LangChain
+                                  Autocorreções por questão     0,00      n=3               -                                             mediana 0,00
+                                   Nós do grafo percorridos    18,00      n=3               -                                            mediana 18,00
+              Concordância do classificador de complexidade    33,3%      1/3       6,1–79,2%       classe do pipeline igual à dificuldade do gabarito
+
+📋 ACERTO POR CLASSE
+              Classe  Questões   EX estrito      IC 95% EX leitura principal EX + juiz Latência E2E média
+               Todas         3 100,0% (3/3) 43,8–100,0%               100,0%    100,0%             47,4 s
+ Dificuldade Simples         1 100,0% (1/1) 20,7–100,0%               100,0%    100,0%             60,4 s
+Dificuldade Moderada         1 100,0% (1/1) 20,7–100,0%               100,0%    100,0%             47,1 s
+Dificuldade Complexa         1 100,0% (1/1) 20,7–100,0%               100,0%    100,0%             34,7 s
+       Pedem gráfico         1 100,0% (1/1) 20,7–100,0%               100,0%    100,0%             47,1 s
+   Não pedem gráfico         2 100,0% (2/2) 34,2–100,0%               100,0%    100,0%             47,5 s
+
+📋 RESULTADO POR STATUS
+       Status  Questões     %
+✅ MATCH EXATO         3 100,0
+
+🏆 EX estrito: 100.0%
+⚖️ EX + aprovados pelo juiz: 100.0% (0 aprovação(ões) do juiz)
+⚡ EX na 1ª tentativa: 100.0%
+🩹 Acertos obtidos por autocorreção: 0
+▶️ Taxa de execução: 100.0%
+🚀 VES médio (questões com EX=1, consulta única): 0.973
+⏱️ Latência E2E média do pipeline: 47.39s
+🕸️ Recall topológico médio: 100.0%
+⚓ Âncoras corretas (parâmetros do gabarito reproduzidos): 100.0%
+Tokens por modelo: {"claude-sonnet-5-5": {"calls": 15, "input": 19087, "output": 3440}, "claude-opus-5-5": {"calls": 10, "input": 126706, "output": 2704}, "qwen/qwen3.8-27b": {"calls": 6, "input": 8897, "output": 516}}
+
+💾 Por questão: <PROJETO>/data/evaluation/Pipeline/claude_test\avaliacao_pipeline_20261117_085704.csv
+💾 Quadro-resumo: <PROJETO>/data/evaluation/Pipeline/claude_test\resumo_avaliacao_20261117_085704.md (e resumo_avaliacao_20261117_085704.csv)

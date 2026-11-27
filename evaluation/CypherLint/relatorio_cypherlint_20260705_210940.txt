@@ -1,0 +1,93 @@
+=======================================================================
+RELATÓRIO DE DESEMPENHO: CYPHER LINT AGENT
+Executado em: 05/07/2026 21:09:40
+=======================================================================
+
+📊 METRICAS DO QUADRO DE AUDITORIA:
+-----------------------------------------------------------------------
+Acurácia de Validação: 100.00%
+Negative Rejection (Taxa de Rejeição de Código Ruim): 100.00%
+Falso Aceite (Queries ruins que passaram): 0.00% (0 ocorrências)
+Falsa Rejeição (Queries boas que foram barradas): 0.00% (0 ocorrências)
+
+📈 MATRIZ DE CONFUSÃO BRUTA:
+-----------------------------------------------------------------------
+[Verdadeiros Positivos - Barrados Certo]: 3
+[Verdadeiros Negativos - Aceitos Certo]: 7
+[Falsos Positivos - Vazamentos]: 0
+[Falsos Negativos - Overblocking]: 0
+Total de Casos Avaliados: 10
+
+📝 DETALHAMENTO POR CASO DE TESTE:
+-----------------------------------------------------------------------
+
+Caso #1: Query perfeitamente otimizada com filtros inline e contagem distinta protegida.
+Query: MATCH (s:Sinistro {tipo_sinistro: $tipo}) RETURN COUNT(DISTINCT s) AS total
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 10.0
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: []
+-----------------------------------------------------------------------
+Caso #2: CRÍTICO (HIGH): Uso de COUNT(s) sem DISTINCT em uma query com múltiplos MATCHs. Alto risco de Fan-out.
+Query: MATCH (s:Sinistro)-[:OCORREU_EM]->(m:Municipio) MATCH (s)-[:ENVOLVEU]->(v:Veiculo) WHERE m.nome = $municipio RETURN COUNT(s) AS total
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.5
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}]
+-----------------------------------------------------------------------
+Caso #3: AVISO (MEDIUM): Possui cláusula ORDER BY mas omite o LIMIT. Gera alerta de performance, mas o linter aprova.
+Query: MATCH (s:Sinistro)-[:OCORREU_EM]->(m:Municipio) WHERE m.nome = $municipio RETURN s.tipo_sinistro AS tipo, COUNT(DISTINCT s) AS total ORDER BY total DESC
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 8.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "MISSING_LIMIT", "mensagem": "ORDER BY sem LIMIT pode causar alto uso de memória"}]
+-----------------------------------------------------------------------
+Caso #4: AVISO (MEDIUM): Uso de COLLECT() sem DISTINCT. Pode gerar duplicatas na lista, mas a query continua válida.
+Query: MATCH (s:Sinistro)-[:OCORREU_EM]->(m:Municipio {nome: $municipio}) RETURN m.nome, COLLECT(s.tipo_sinistro) AS tipos
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 8.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "MISSING_DISTINCT_COLLECT", "mensagem": "COLLECT(s.tipo_sinistro) pode ter duplicatas com múltiplos MATCH"}]
+-----------------------------------------------------------------------
+Caso #5: ALERTA (LOW): Junção implícita por múltiplos blocos MATCH isolados. Gera aviso de produto cartesiano implícito.
+Query: MATCH (s:Sinistro) MATCH (m:Municipio) WHERE s.municipio_id = m.id RETURN COUNT(DISTINCT s)
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.0
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}, {"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #6: ALERTA (LOW): Filtro WHERE simples aplicado logo após o MATCH. O ideal para indexação seria inline: (s:Sinistro {prop: val}).
+Query: MATCH (s:Sinistro) WHERE s.tipo_sinistro = $tipo RETURN COUNT(DISTINCT s)
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #7: ALERTA (LOW): OPTIONAL MATCH seguido de cláusula WHERE restritiva externa. Poderia ser um MATCH normal.
+Query: MATCH (s:Sinistro)-[:OCORREU_EM]->(m:Municipio {nome: $municipio}) OPTIONAL MATCH (s)-[:ENVOLVEU]->(v:Veiculo) WHERE v.marca = $marca RETURN s, v
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.0
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "UNNECESSARY_OPTIONAL", "mensagem": "OPTIONAL MATCH com WHERE pode ser substituído por MATCH normal"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}]
+-----------------------------------------------------------------------
+Caso #8: CRÍTICO (HIGH): Multiplicação combinatorial ao tentar contar nós de ponta (Veículos) usando COUNT cruzado sem DISTINCT.
+Query: MATCH (m:Municipio {nome: $municipio})<-[:OCORREU_EM]-(s:Sinistro)-[:ENVOLVEU]->(v:Veiculo) RETURN COUNT(v) AS total_veiculos
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 7.0
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(v) pode duplicar resultados com múltiplos MATCH"}]
+-----------------------------------------------------------------------
+Caso #9: Query multi-hop complexa, porém totalmente blindada com DISTINCT e LIMIT adequados.
+Query: MATCH (p:Pessoa)-[:CONDUTOR_DE]->(v:Veiculo)<-[:ENVOLVEU]-(s:Sinistro)-[:OCORREU_EM]->(m:Municipio {nome: $municipio}) RETURN p.estado_fisico, COUNT(DISTINCT s) AS total_acidentes LIMIT 50
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 10.0
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: []
+-----------------------------------------------------------------------
+Caso #10: CRÍTICO (HIGH): Múltiplos saltos topológicos para agrupamento regional sem proteção de cardinalidade única no COUNT.
+Query: MATCH (s:Sinistro)-[:OCORREU_EM]->(m:Municipio) MATCH (m)-[:PERTENCE_A]->(u:UF {sigla: $uf}) RETURN COUNT(m)
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.0
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(m) pode duplicar resultados com múltiplos MATCH"}, {"regra": "CARTESIAN_PRODUCT", "mensagem": "MATCH #1 pode causar produto cartesiano (falta WHERE conectando)"}, {"regra": "CARTESIAN_PRODUCT", "mensagem": "MATCH #2 pode causar produto cartesiano (falta WHERE conectando)"}]
+-----------------------------------------------------------------------

@@ -1,0 +1,155 @@
+{
+  "total": 306,
+  "corretas": 205,
+  "mutantes": 101,
+  "Matriz": {
+    "TP_corretas_aprovadas": 184,
+    "TN_mutantes_barrados": 101,
+    "FP_falsos_aceites": 0,
+    "FN_falsas_rejeicoes": 21
+  },
+  "Acuracia": 93.14,
+  "Negative_Rejection": 100.0,
+  "Sensibilidade": 89.76,
+  "Falsa_Rejeicao": 10.24,
+  "Juiz_indisponivel": 0,
+  "Por_classe": {
+    "agregacao_trocada": {
+      "n": 15,
+      "barradas": 15
+    },
+    "correta": {
+      "n": 200,
+      "barradas": 18
+    },
+    "entidade_contada": {
+      "n": 15,
+      "barradas": 15
+    },
+    "filtro_omitido": {
+      "n": 40,
+      "barradas": 40
+    },
+    "regressao_valor_do_banco": {
+      "n": 5,
+      "barradas": 3
+    },
+    "regressao_valor_trocado": {
+      "n": 1,
+      "barradas": 1
+    },
+    "valor_trocado": {
+      "n": 30,
+      "barradas": 30
+    }
+  },
+  "Latencia_media_ms": 3868.2,
+  "Latencia_p95_ms": 5482.5,
+  "Erros": [
+    {
+      "id": "OK-QPR-018",
+      "veredito": "falha",
+      "motivo": "A query utiliza igualdade estrita (`=`) para filtrar `v.conservacao_pneus` com o valor textual 'acima do indice twi'. O plano lógico e a pergunta indicam uma condição de comparação numérica ('acima do"
+    },
+    {
+      "id": "OK-QPR-021",
+      "veredito": "falha",
+      "motivo": "A pergunta solicita o 'volume total', o que implica uma soma (SUM) dos volumes registrados. No entanto, a query gerada utiliza `sum(lv.volume)`, mas o plano lógico define o objetivo como 'COUNT'. Mais"
+    },
+    {
+      "id": "OK-QPR-023",
+      "veredito": "falha",
+      "motivo": "O plano lógico especifica o filtro 'com vitimas fatais' (acidentes graves), mas os parâmetros reais incluem também 'com vitimas feridas'. Isso expande o escopo da consulta para além do solicitado na p"
+    },
+    {
+      "id": "OK-QPR-031",
+      "veredito": "falha",
+      "motivo": "Inconsistência de parâmetros: A query Cypher referencia o parâmetro $veiculo_atv na cláusula WHERE, mas o objeto de parâmetros reais fornecido contém a chave 'veiculo_atv' (sem o sufixo '_desenvolvida"
+    },
+    {
+      "id": "OK-QPR-033",
+      "veredito": "falha",
+      "motivo": "Inconsistência entre a cláusula WHERE e os parâmetros reais: a query filtra por `l.tem_canteiro_central = $localizacao_canteiro`, mas o objeto de parâmetros fornecido contém a chave `localizacao_cante"
+    },
+    {
+      "id": "OK-QPR-053",
+      "veredito": "falha",
+      "motivo": "A query não implementa o filtro obrigatório definido no plano lógico. O plano exige filtrar `DanoAmbiental` onde `descricao` contenha 'liquido ou derramamento', mas a query gerada apenas faz o MATCH d"
+    },
+    {
+      "id": "OK-QPR-058",
+      "veredito": "falha",
+      "motivo": "A query calcula a idade das pessoas (vítimas) em vez da idade dos veículos ou objetos envolvidos, e mais criticamente, o plano lógico e a pergunta referem-se a 'vítimas', mas a query filtra por `p.rec"
+    },
+    {
+      "id": "OK-QPR-071",
+      "veredito": "falha",
+      "motivo": "A query agrupa por `d` (Dia) na cláusula WITH, o que impede o cálculo da média diária global por sensor. O plano exige agrupamento apenas por `Sensor.identificador` para calcular a média de volume diá"
+    },
+    {
+      "id": "OK-QPR-075",
+      "veredito": "falha",
+      "motivo": "A query agrupa/retorna apenas por `Concessionaria.nome`, ignorando a dimensão de agrupamento `Localizacao` (ou `Municipio`) exigida pelo plano lógico (`group_by_dimensions: [\"Concessionaria.nome\"]` es"
+    },
+    {
+      "id": "OK-QPR-082",
+      "veredito": "falha",
+      "motivo": "A pergunta solicita veículos que receberam 'multas OU apoio da policia militar'. A query gerada implementa apenas a condição de 'apoio da policia militar' (MATCH ... RECEBEU_APOIO ...), omitindo compl"
+    },
+    {
+      "id": "OK-QPR-084",
+      "veredito": "falha",
+      "motivo": "O parâmetro 'tipo_placa' está definido como 'evadido/ignorado', mas a query usa igualdade estrita (WHERE toLower(tp.tipo) = $tipo_placa). Isso resultará em zero resultados, pois o valor gravado no ban"
+    },
+    {
+      "id": "OK-QPR-092",
+      "veredito": "falha",
+      "motivo": "A query agrupa e conta sinistros (`count(DISTINCT s)`), mas a pergunta pede o 'volume de acidentes' (que tipicamente implica soma de uma métrica de volume ou contagem de registros de acidente específi"
+    },
+    {
+      "id": "OK-QPR-099",
+      "veredito": "falha",
+      "motivo": "A query agrupa os acidentes por município (`WITH m, ... count(DISTINCT s)`) sem filtrar os sinistros pelo tipo de veículo 'caminhao' antes da agregação. O filtro `WHERE toLower(tv.tipo) = $tipo_veicul"
+    },
+    {
+      "id": "OK-QPR-100",
+      "veredito": "falha",
+      "motivo": "A query agrupa e retorna apenas a contagem de sinistros por descrição do evento (count(DISTINCT s)), mas a pergunta pede o 'total de eventos' (que deveria ser count(DISTINCT e) ou similar) e o plano l"
+    },
+    {
+      "id": "OK-GQ-29",
+      "veredito": "falha",
+      "motivo": "A query conta todas as pessoas envolvidas (count(DISTINCT p)) que estão no caminho, mas não filtra especificamente se a pessoa é um 'condutor'. O plano lógico e a pergunta exigem 'condutores', o que i"
+    },
+    {
+      "id": "OK-GQ-54",
+      "veredito": "falha",
+      "motivo": "A query conta veículos envolvidos em sinistros (implícito pelo contexto de 'se envolveram em sinistros' que exigiria um caminho para a entidade Sinistro), mas a query gerada apenas conta veículos de f"
+    },
+    {
+      "id": "OK-GQ-85",
+      "veredito": "falha",
+      "motivo": "A query utiliza a cláusula `exists{...}` para verificar as condições de veículo, pista e período. Em Cypher, a cláusula `EXISTS` (ou `exists` em subqueries) retorna um booleano (true/false) e não perm"
+    },
+    {
+      "id": "OK-GQ-95",
+      "veredito": "falha",
+      "motivo": "A query não implementa a restrição de escopo 'que tem sensor'. O plano lógico e a pergunta exigem filtrar apenas os municípios que possuem sensores (existência de sensor no município) antes de contar "
+    },
+    {
+      "id": "REG-02",
+      "veredito": "falha",
+      "motivo": "A query utiliza igualdade estrita (`=`) para filtrar a descrição do dano. Como a descrição é um texto livre e o parâmetro contém uma frase específica ('danificado um poste de iluminacao central da via"
+    },
+    {
+      "id": "REG-03",
+      "veredito": "falha",
+      "motivo": "A query utiliza igualdade estrita (`=`) para comparar a descrição do dano com o parâmetro. Dado que a descrição é um texto livre e o parâmetro contém variações de formatação (espaços, pontuação, numer"
+    },
+    {
+      "id": "REG-05",
+      "veredito": "falha",
+      "motivo": "A query utiliza igualdade estrita (`=`) para filtrar `tipo_carga` com o valor composto 'piso ceramico e telhas de amianto'. Em bancos de dados, um campo de carga raramente contém a string exata com o "
+    }
+  ]
+}

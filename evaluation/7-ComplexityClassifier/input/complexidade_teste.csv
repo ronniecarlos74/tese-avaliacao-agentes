@@ -1,0 +1,101 @@
+QID,query,expected_complexity
+Q1,Quantos acidentes envolveram motocicletas em 2021?,simple
+Q2,Mostre os sinistros ocorridos no estado do Amazonas.,simple
+Q3,Liste os capotamentos que aconteceram durante a madrugada.,simple
+Q4,Qual o total de vítimas fatais em rodovias federais no ano passado?,simple
+Q5,Houve algum atropelamento de pedestre na BR-116 ontem?,simple
+Q6,Quantos veículos de passeio saíram da pista com tempo chuvoso?,simple
+Q7,Liste as ocorrências de colisão frontal no Rio de Janeiro.,simple
+Q8,Qual a média de velocidade dos veículos em acidentes graves?,simple
+Q9,Mostre os acidentes onde o motorista não usava cinto de segurança.,simple
+Q10,Quantas bicicletas foram atingidas por ônibus?,simple
+Q11,Qual o total de feridos leves no Nordeste?,simple
+Q12,Liste os sinistros com derramamento de carga.,simple
+Q13,Quantos acidentes resultaram em incêndio do veículo?,simple
+Q14,Mostre as colisões traseiras registradas no feriado de Páscoa.,simple
+Q15,Qual o número de ocorrências com motoristas alcoolizados em Minas Gerais?,simple
+Q16,Liste os acidentes que envolveram mais de cinco veículos.,simple
+Q17,Quantas pessoas foram resgatadas sem ferimentos?,simple
+Q18,Mostre os atropelamentos de animais na via Dutra.,simple
+Q19,Qual o total de veículos danificados em São Paulo?,simple
+Q20,Liste os acidentes com neblina intensa na serra gaúcha.,simple
+Q21,Quantos caminhões-trator tombaram na BR-101?,simple
+Q22,Mostre as ocorrências de queda de moto em rodovias de pista simples.,simple
+Q23,Qual o número absoluto de colisões laterais em 2020?,simple
+Q24,Liste os sinistros com vítimas do sexo feminino.,simple
+Q25,Quantos acidentes ocorreram no quilômetro 100 da BR-381?,simple
+Q26,Mostre os capotamentos envolvendo motoristas inabilitados.,simple
+Q27,Qual o total de despesas com acidentes de trânsito estimadas no mês passado?,simple
+Q28,Liste as ocorrências atendidas pela PRF no turno da tarde.,simple
+Q29,Quantos acidentes fatais ocorreram com pista molhada e buracos na via?,simple
+Q30,Mostre os sinistros envolvendo transporte de produtos perigosos.,simple
+Q31,Qual o total de acidentes com ônibus escolares?,simple
+Q32,Liste os atropelamentos ocorridos em trechos urbanos durante a noite.,simple
+Q33,Quantas vezes a pista precisou ser totalmente interditada?,simple
+Q34,Mostre as colisões transversais em cruzamentos.,simple
+Q35,Qual o número de acidentes registrados na cor preta do veículo?,simple
+Q36,Agrupe os acidentes com vítimas fatais por estado da federação.,moderate
+Q37,Qual a média de feridos graves por tipo de acidente?,moderate
+Q38,Liste os top 10 municípios com maior número de atropelamentos.,moderate
+Q39,Número de capotamentos agrupados por condição meteorológica.,moderate
+Q40,Mostre a distribuição de sinistros por dia do mês em janeiro.,moderate
+Q41,Quais as Top 5 rodovias com mais acidentes no Brasil?,moderate
+Q42,Agrupe os tombamentos de caminhão por faixa de horário.,moderate
+Q43,Média de idade das vítimas por gravidade da lesão.,moderate
+Q44,Mostre os acidentes com chuva divididos por região do país.,moderate
+Q45,Qual o ranking dos estados com mais motoristas embriagados?,moderate
+Q46,Agrupe as colisões frontais por tipo de pista.,moderate
+Q47,Número de saídas de pista agrupadas por marca do veículo.,moderate
+Q48,Quais os top 3 tipos de veículos mais envolvidos em acidentes à noite?,moderate
+Q49,Média de veículos envolvidos por ocorrência no Rio Grande do Sul.,moderate
+Q50,Distribuição de atropelamentos de animais por mês do ano.,moderate
+Q51,Agrupar os acidentes da BR-101 por quilômetro da via.,moderate
+Q52,Mostre os 10 trechos com maior índice de letalidade.,moderate
+Q53,Qual a média de passageiros por ônibus acidentado?,moderate
+Q54,Acidentes com ciclistas agrupados por dia da semana.,moderate
+Q55,Top 5 causas presumíveis de acidentes em Santa Catarina.,moderate
+Q56,Agrupe os sinistros com produtos perigosos por tipo de carga.,moderate
+Q57,Número de mortes divididas por faixa etária do condutor.,moderate
+Q58,Quais as 3 principais infrações que geraram acidentes em 2022?,moderate
+Q59,Média de tempo de interdição da via por tipo de acidente.,moderate
+Q60,Distribuição de vítimas ilesas por estado.,moderate
+Q61,Agrupe os atropelamentos de pedestres por turno.,moderate
+Q62,Mostre o ranking de municípios mineiros com mais saídas de pista.,moderate
+Q63,Média de custo financeiro dos acidentes por rodovia federal.,moderate
+Q64,Número de feridos leves agrupados por sexo e idade.,moderate
+Q65,Top 10 dias com mais registros de acidentes no ano.,moderate
+Q66,Agrupar as colisões traseiras por modelo do carro.,moderate
+Q67,Distribuição dos acidentes em feriados por estado.,moderate
+Q68,Qual a média de vítimas por capotamento em rodovias de pista dupla?,moderate
+Q69,Mostre os 5 estados do Nordeste com menos acidentes.,moderate
+Q70,Agrupe os acidentes graves por fase do dia.,moderate
+Q71,Compare o número de atropelamentos entre SP e RJ nos últimos cinco anos.,complex
+Q72,Qual a tendência de acidentes com motocicletas de 2018 a 2023?,complex
+Q73,Calcule a diferença percentual de colisões frontais entre o primeiro e o segundo semestre de 2022.,complex
+Q74,"Qual das duas rodovias, BR-101 ou BR-116, teve a maior redução de mortes?",complex
+Q75,Mostre a evolução mês a mês dos acidentes com embriaguez no Paraná.,complex
+Q76,Compare a gravidade dos acidentes envolvendo carros de passeio versus caminhões.,complex
+Q77,Qual a média móvel semestral de tombamentos de veículos de carga?,complex
+Q78,"Sintetize os dados de acidentes no Sul do Brasil, destacando a proporção de mudança entre 2021 e 2022.",complex
+Q79,Qual estado apresentou a maior taxa de crescimento em saídas de pista com chuva?,complex
+Q80,Faça um panorama geral correlacionando a condição da pista e a letalidade dos sinistros.,complex
+Q81,Qual o perfil mais provável de acidente durante o feriado de ano novo?,complex
+Q82,Compare a proporção de vítimas masculinas e femininas em acidentes noturnos.,complex
+Q83,Analise as tendências sazonais de atropelamentos de animais em rodovias rurais.,complex
+Q84,Qual a diferença de letalidade entre colisões transversais e laterais em cruzamentos urbanos?,complex
+Q85,Resuma o comportamento ano a ano dos acidentes com excesso de velocidade em Minas Gerais.,complex
+Q86,Calcule a relação entre o aumento da frota e a evolução de acidentes com motos.,complex
+Q87,Qual dos três estados da região Sul tem a pior proporção de feridos por acidente?,complex
+Q88,Compare os impactos das chuvas de verão versus chuvas de inverno nos índices de capotamento.,complex
+Q89,Qual a taxa de crescimento mensal de acidentes com ônibus de turismo?,complex
+Q90,"Analise as múltiplas agregações de acidentes por estado, severidade e tipo de veículo para encontrar o mais perigoso.",complex
+Q91,Dê a diferença relativa entre acidentes com pista seca e molhada na BR-381.,complex
+Q92,Qual a evolução histórica do custo dos acidentes para o sistema de saúde federal?,complex
+Q93,Compare os índices de colisão frontal em retas versus curvas fechadas.,complex
+Q94,"Qual região, Nordeste ou Centro-Oeste, teve maior efetividade na redução de acidentes fatais?",complex
+Q95,Sintetize as principais mudanças no perfil dos condutores acidentados na última década.,complex
+Q96,Calcule a diferença percentual no número de mortos entre feriados prolongados e finais de semana comuns.,complex
+Q97,Qual a tendência de acidentes envolvendo motoristas com menos de 1 ano de habilitação?,complex
+Q98,Compare o total de veículos envolvidos e a média de feridos entre a via Dutra e a Régis Bittencourt.,complex
+Q99,Qual o crescimento ano a ano dos acidentes com fuga do local?,complex
+Q100,Analise a correlação entre acidentes noturnos e a falta de iluminação nas rodovias ao longo dos anos.,complex

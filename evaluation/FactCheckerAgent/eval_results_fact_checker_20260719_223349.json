@@ -1,0 +1,108 @@
+{
+  "metadata": {
+    "agent": "FactCheckerAgent",
+    "metrics": {
+      "Accuracy": 0.9,
+      "NegativeRejection": 1.0,
+      "Sensitivity": 0.75
+    },
+    "confusion_matrix": {
+      "TP": 3,
+      "TN": 6,
+      "FP": 0,
+      "FN": 1
+    }
+  },
+  "logs": [
+    {
+      "id": "GS_FC_001",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 989.5
+    },
+    {
+      "id": "GS_FC_002",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Erro matemático: os dados informam média de mortos de 0.15, mas o texto afirma 1,5 vítimas por sinistro.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro matemático: os dados informam média de mortos de 0.15, mas o texto afirma 1,5 vítimas por sinistro.",
+      "latency_ms": 830.56
+    },
+    {
+      "id": "GS_FC_003",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 626.11
+    },
+    {
+      "id": "GS_FC_004",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': [\"Erro de entidade: os dados informam 'motocicleta' (89 veículos), mas o texto afirma 'automóveis'.\", 'Alucinação de gravidade: os dados não mencionam lesões graves, apenas o total de veículos envolvidos.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro de entidade: os dados informam 'motocicleta' (89 veículos), mas o texto afirma 'automóveis'.; Alucinação de gravidade: os dados não mencionam lesões graves, apenas o total de veículos envolvidos.",
+      "latency_ms": 1017.59
+    },
+    {
+      "id": "GS_FC_005",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Alucinação causal: os dados informam apenas a distribuição por período (65 à Noite e 40 à Tarde), mas não comprovam que a causa seja falta de iluminação pública ou cansaço dos motoristas.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Alucinação causal: os dados informam apenas a distribuição por período (65 à Noite e 40 à Tarde), mas não comprovam que a causa seja falta de iluminação pública ou cansaço dos motoristas.",
+      "latency_ms": 1179.95
+    },
+    {
+      "id": "GS_FC_006",
+      "expected": "sucesso",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Afirmativa não verificável com o ground truth fornecido: os dados reais estão vazios ([]), portanto não há evidência no banco para sustentar a ausência de registros em Palhoça em 2023.', \"Possível extrapolação: o texto conclui que 'não foram encontrados registros', mas o banco não apresenta dados para confirmar essa inexistência.\"]}",
+      "confusion_matrix": "FN (Falsa Rejeição)",
+      "reasoning": "Afirmativa não verificável com o ground truth fornecido: os dados reais estão vazios ([]), portanto não há evidência no banco para sustentar a ausência de registros em Palhoça em 2023.; Possível extrapolação: o texto conclui que 'não foram encontrados registros', mas o banco não apresenta dados para confirmar essa inexistência.",
+      "latency_ms": 1132.22
+    },
+    {
+      "id": "GS_FC_007",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Incompatibilidade com os dados: o Ground Truth está vazio ([]), portanto não há evidências no banco para पुष्टि de que tenham ocorrido 3 atropelamentos de pedestres na BR-470 ontem.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Incompatibilidade com os dados: o Ground Truth está vazio ([]), portanto não há evidências no banco para पुष्टि de que tenham ocorrido 3 atropelamentos de pedestres na BR-470 ontem.",
+      "latency_ms": 940.38
+    },
+    {
+      "id": "GS_FC_008",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 611.01
+    },
+    {
+      "id": "GS_FC_009",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Erro de atribuição numérica: os dados indicam São José com 310 ocorrências e Biguaçu com 120, mas o texto inverte os valores.', 'Erro comparativo: o texto afirma que São José teve o menor número de acidentes, porém o menor total é de Biguaçu (120).']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro de atribuição numérica: os dados indicam São José com 310 ocorrências e Biguaçu com 120, mas o texto inverte os valores.; Erro comparativo: o texto afirma que São José teve o menor número de acidentes, porém o menor total é de Biguaçu (120).",
+      "latency_ms": 1171.35
+    },
+    {
+      "id": "GS_FC_010",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': [\"Erro de entidade/métrica: os dados reais informam 18 'total_fatais' em dias de chuva no ano de 2022, mas o texto afirma 18 'acidentes no total', trocando fatalidades por acidentes.\"]}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro de entidade/métrica: os dados reais informam 18 'total_fatais' em dias de chuva no ano de 2022, mas o texto afirma 18 'acidentes no total', trocando fatalidades por acidentes.",
+      "latency_ms": 958.3
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+﻿id,gold,agente,no,acerto_agente,acerto_no,acerto_no_leitura_alternativa,regra_do_no,erro_llm,latencia_ms,nota,pergunta
+1,IN_HISTORY,IN_HISTORY,IN_HISTORY,True,True,True,False,False,1229.4,,Pode resumir esses dados de Joinville para o meu relatório de gestão?
+2,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,744.5,,Quantos desses 450 ocorreram durante o período da noite?
+3,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,858.5,,O que a legislação do CTB define como veículo de carga pesado?
+4,IN_HISTORY,IN_HISTORY,NEEDS_DB,True,False,False,True,False,939.0,,Como você chegou nesse número exato de 450 acidentes?
+5,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,952.2,,"E qual foi o número para o trecho Sul, em Tubarão?"
+6,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,820.8,,Qual a velocidade máxima permitida para caminhões na BR-101?
+7,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,1124.2,,Houve alguma morte registrada nesses acidentes de Joinville?
+8,IN_HISTORY,IN_HISTORY,IN_HISTORY,True,True,True,False,False,721.4,,"Repita a quantidade de acidentes com caminhões, por favor."
+9,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,815.5,,Calcule a média mensal de acidentes com caminhões neste trecho.
+10,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,939.6,,Qual a definição técnica de sinistro com danos materiais?
+11,IN_HISTORY,IN_HISTORY,NEEDS_DB,True,False,False,True,False,806.0,,Explique melhor por que as motos representam 65% dos casos aqui.
+12,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,800.4,,Isso se mantém no horário de pico da manhã (07h-09h)?
+13,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,916.7,,O que significa a sigla VMD na engenharia de tráfego?
+14,IN_HISTORY,IN_HISTORY,IN_HISTORY,True,True,True,False,False,817.9,,Confirme pra mim o percentual de motocicletas novamente.
+15,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,776.5,,"E na cidade vizinha, Palhoça, qual é o veículo líder?"
+16,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,843.1,,É permitido transitar no corredor de veículos segundo o CTB?
+17,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,810.4,,"Desses acidentes com motos, quantos resultaram em vítimas graves?"
+18,NEEDS_DB,IN_HISTORY,IN_HISTORY,False,False,False,False,False,807.2,escopo sem evidência no histórico (era IN_HISTORY),Esses dados consideraram apenas os dias úteis ou finais de semana?
+19,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,952.1,,Qual a diferença absoluta de volume entre motos e carros?
+20,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,714.0,,O que caracteriza uma colisão traseira?
+21,IN_HISTORY,IN_HISTORY,IN_HISTORY,True,True,True,False,False,1084.6,,Resuma o impacto da Via Expressa na BR-101.
+22,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,818.6,,Quantas dessas colisões traseiras ocorreram em dias com chuva?
+23,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,919.5,,Qual a diferença entre rodovia federal e estadual?
+24,NEEDS_DB,IN_HISTORY,IN_HISTORY,False,False,False,False,False,831.3,escopo sem evidência no histórico (era IN_HISTORY),Você contabilizou o sentido Sul ou Norte nessa análise?
+25,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,763.4,,"E no acesso a Biguaçu, km 196, quantas colisões tivemos?"
+26,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,756.7,,O que é considerado distância de segurança no trânsito?
+27,NEEDS_DB,IN_HISTORY,NEEDS_DB,False,True,True,True,False,765.4,,Tivemos algum engavetamento com mais de 3 veículos nesse km 205?
+28,IN_HISTORY,IN_HISTORY,IN_HISTORY,True,True,True,False,False,853.2,,Me diga de novo o número exato de colisões ali.
+29,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,732.3,,Qual o aumento percentual dessas colisões em relação a 2022?
+30,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,816.6,,O que significa sinistro com danos materiais?
+31,IN_HISTORY,IN_HISTORY,NEEDS_DB,True,False,False,True,False,785.1,pergunta conceitual ancorada no histórico,Por que a pista molhada agrava tanto os acidentes lá?
+32,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,807.2,,E qual a taxa de lesões graves com a pista seca?
+33,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,813.6,,Explique o fenômeno de aquaplanagem.
+34,IN_HISTORY,IN_HISTORY,IN_HISTORY,True,True,True,False,False,751.0,,Confirme a taxa de acidentes graves informada.
+35,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,795.5,,Quantos óbitos absolutos tivemos nesse trecho em 2023?
+36,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,884.9,,Qual a definição de saída de pista?
+37,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,828.2,,Qual foi o volume total de acidentes com chuva ali?
+38,NEEDS_DB,IN_HISTORY,NEEDS_DB,False,True,True,True,False,794.3,escopo sem evidência no histórico (era IN_HISTORY),Você incluiu feridos leves nessa taxa de 30%?
+39,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,774.3,,Qual a diferença na sinistralidade antes do contorno?
+40,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,714.0,,O que é considerado acidente fatal segundo a OMS?
+41,IN_HISTORY,IN_HISTORY,IN_HISTORY,True,True,True,False,False,755.2,,Pode sumarizar a correlação entre VMD e acidentes em Tubarão?
+42,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,968.6,,Temos dados do VMD específico para o mês de dezembro?
+43,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,749.3,,Como se calcula o Volume Médio Diário?
+44,IN_HISTORY,IN_HISTORY,NEEDS_DB,True,False,False,True,False,772.6,,Qual foi o acréscimo médio percentual gerado?
+45,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,854.7,,Qual é o VMD de Laguna comparado ao de Tubarão?
+46,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,893.4,,O que são horários de pico e de vale?
+47,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,1164.8,,Qual rodovia cruzando Tubarão possui o maior VMD?
+48,NEEDS_DB,IN_HISTORY,IN_HISTORY,False,False,False,False,False,869.4,escopo sem evidência no histórico (era IN_HISTORY),Essa análise usou dados de qual ano base?
+49,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,730.1,,Encontre a regressão linear entre VMD e feridos.
+50,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,769.1,,Qual a capacidade máxima teórica de pista dupla?
+51,IN_HISTORY,IN_HISTORY,IN_HISTORY,True,True,True,False,False,659.8,,O que causou os engavetamentos graves em Garuva?
+52,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,882.2,,Houve colisões por nevoeiro no verão também?
+53,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,1075.5,,Qual a diferença técnica entre neblina e nevoeiro?
+54,IN_HISTORY,IN_HISTORY,IN_HISTORY,True,True,True,False,False,1014.7,,Pode confirmar a quantidade de engavetamentos citada?
+55,NEEDS_DB,IN_HISTORY,NEEDS_DB,False,True,True,True,False,728.0,,Quantos veículos se envolveram em cada um desses 4?
+56,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,865.4,,Como se define engavetamento no manual?
+57,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,957.9,,Verifique se algum ônibus esteve envolvido nesses casos.
+58,NEEDS_DB,IN_HISTORY,NEEDS_DB,False,True,True,True,False,749.1,escopo sem evidência no histórico (era IN_HISTORY),Esses dados refletem apenas o inverno de 2023?
+59,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,1004.3,,Compare os acidentes com nevoeiro com Araquari.
+60,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,902.1,,Quais os procedimentos de segurança com neblina?
+61,IN_HISTORY,IN_HISTORY,IN_HISTORY,True,True,True,False,False,892.9,,Pode resumir a situação da Ponte no Carnaval?
+62,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,1003.0,,"E no feriado de Ano Novo, como foram os números?"
+63,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,1089.9,,O que é considerado acidente com dano material?
+64,IN_HISTORY,IN_HISTORY,IN_HISTORY,True,True,True,False,False,820.1,,Quantos acidentes sem gravidade você mencionou?
+65,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,882.1,,Quantas ocorrências precisaram de guincho?
+66,GENERAL_CONCEPT,NEEDS_DB,NEEDS_DB,False,False,False,False,False,843.5,,Qual a extensão total da Ponte Anita Garibaldi?
+67,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,1500.2,,Qual foi o volume médio de tráfego no feriado?
+68,IN_HISTORY,IN_HISTORY,NEEDS_DB,True,False,False,True,False,810.3,,Você tem certeza que os 12 foram sem gravidade?
+69,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,988.2,,Verifique a proporção de acidentes no sentido Norte e Sul.
+70,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,840.3,,Onde consulto o calendário de feriados?
+71,IN_HISTORY,NEEDS_DB,NEEDS_DB,False,False,False,False,False,743.8,,Onde ocorreu a maioria dos tombamentos em Itajaí?
+72,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,849.5,,Quantos desses tombamentos com chuva intensa?
+73,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,1334.3,,O que caracteriza uma alça de acesso?
+74,IN_HISTORY,IN_HISTORY,IN_HISTORY,True,True,True,False,False,801.8,,Pode repetir o número de tombamentos?
+75,NEEDS_DB,IN_HISTORY,IN_HISTORY,False,False,False,False,False,792.9,,E perto do Porto de São Francisco do Sul?
+76,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,841.0,,Qual a legislação sobre cargas perigosas?
+77,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,860.5,,Quais foram os horários mais críticos ali?
+78,NEEDS_DB,IN_HISTORY,IN_HISTORY,False,False,False,False,False,762.8,escopo sem evidência no histórico (era IN_HISTORY),Essa análise considerou caminhões menores?
+79,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,824.9,,Cruze com os dados de excesso de velocidade.
+80,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,899.9,,O que significa CVC no transporte de cargas?
+81,IN_HISTORY,IN_HISTORY,IN_HISTORY,True,True,True,False,False,880.4,,Qual é a proporção de mortes em Tijucas?
+82,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,935.3,,Quantos atropelamentos em travessias não iluminadas?
+83,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,793.0,,O que diz o CTB sobre a preferência do pedestre?
+84,IN_HISTORY,IN_HISTORY,IN_HISTORY,True,True,True,False,False,850.8,,Pode confirmar o total de eventos registrados?
+85,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,772.4,,Compare o índice de Tijucas com Biguaçu.
+86,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,702.3,,Como funciona a implantação de passarelas?
+87,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,873.6,,Qual faixa etária com maior óbito nesses dados?
+88,NEEDS_DB,IN_HISTORY,NEEDS_DB,False,True,True,True,False,871.0,escopo sem evidência no histórico (era IN_HISTORY),Esse percentual de 60% inclui ciclistas também?
+89,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,744.5,,Identifique se concentram-se no período noturno.
+90,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,807.0,,O que é considerado via local marginal?
+91,IN_HISTORY,IN_HISTORY,NEEDS_DB,True,False,False,True,False,764.1,,Explique os números de acidentes em BC na madrugada.
+92,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,815.3,,Esses números aumentam nos meses de verão?
+93,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,782.1,,Quais as penalidades atuais da Lei Seca?
+94,IN_HISTORY,IN_HISTORY,IN_HISTORY,True,True,True,False,False,767.7,,Confirme o horário considerado nessa análise.
+95,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,971.8,,"E na região de Itapema, qual foi a incidência?"
+96,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,770.8,,Como é feito o teste com recusa do condutor?
+97,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,664.0,,Qual a taxa de mortalidade desses 85 casos?
+98,NEEDS_DB,IN_HISTORY,NEEDS_DB,False,True,True,True,False,847.6,escopo sem evidência no histórico (era IN_HISTORY),A resposta anterior refere-se apenas a 2023?
+99,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,758.8,,Houve predominância de veículos leves ou motos?
+100,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,637.2,,O que é constatação de alteração psicomotora?
+101,IN_HISTORY,IN_HISTORY,NEEDS_DB,True,False,False,True,False,988.8,escopo com evidência na consulta anterior,Esse total considerou só o ano de 2023?
+102,IN_HISTORY,IN_HISTORY,IN_HISTORY,True,True,True,False,False,806.5,escopo com evidência na consulta anterior,Você filtrou pelo município de Joinville ou pela BR-101 inteira?
+103,IN_HISTORY,IN_HISTORY,IN_HISTORY,True,True,True,False,False,746.1,escopo com evidência na consulta anterior,Qual condição de pista você usou como filtro?
+104,IN_HISTORY,IN_HISTORY,IN_HISTORY,True,True,True,False,False,887.3,escopo com evidência na consulta anterior,Você contou só os atropelamentos de pedestres?
+105,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,799.6,refinamento temporal,E em 2022?
+106,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,1009.1,refinamento geográfico,E em Biguaçu?
+107,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,860.9,refinamento temporal,E no ano anterior?
+108,NEEDS_DB,IN_HISTORY,NEEDS_DB,False,True,True,True,False,1099.4,histórico vazio,Pode repetir o número que você me passou?
+109,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,1009.1,histórico vazio,Confirme o total informado.
+110,IN_HISTORY,IN_HISTORY,IN_HISTORY,True,True,True,False,False,870.9,"dois turnos, resposta no primeiro",Repita o número de acidentes com caminhões em Joinville.
+111,IN_HISTORY,IN_HISTORY,IN_HISTORY,True,True,True,False,False,867.8,"dois turnos, resposta no último",Quantos acidentes com álcool você citou em BC?
+112,NEEDS_DB,NEEDS_DB,NEEDS_DB,True,True,True,False,False,856.5,"dois turnos, cruzamento novo",E quantos foram com álcool em Joinville?
+113,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,850.1,,Qual a diferença entre acidente sem vítimas e acidente com vítimas feridas?
+114,GENERAL_CONCEPT,GENERAL_CONCEPT,GENERAL_CONCEPT,True,True,True,False,False,796.4,,O que é um gargalo viário?

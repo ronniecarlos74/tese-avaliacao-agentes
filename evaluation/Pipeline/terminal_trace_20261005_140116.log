@@ -1,0 +1,20 @@
+
+🚀 Iniciando Avaliação Híbrida SOTA (Hash + LLM-Judge) do Pipeline LangGraph...
+
+📝 Rastro do Terminal Gravado em: <PROJETO>\data\evaluation\Pipeline\terminal_trace_20261005_140116.log
+Métricas Alvo: EX-Acc | VCR (1-Shot) | Self-Healing (SHE) | Token Efficiency (Graph Steps)
+
+
+=====================================================================================
+⏳ [Q01] Avaliando: 'Quantos sinistros ocorreram em Palhoça em 2023?'
+=====================================================================================
+2026-10-05 14:01:16,140 - INFO - Executando Cypher:
+QUERY:
+MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio) WHERE toLower(m.nome) = toLower($municipio_nome) MATCH (s)-[:OCORREU_NO_DIA]->(d:Dia) WHERE d.data.year = $ano RETURN count(DISTINCT s) AS total
+PARAMS: {}
+2026-10-05 14:01:16,976 - ERROR - Erro ao executar Cypher: {code: Neo.ClientError.Statement.ParameterMissing} {message: Expected parameter(s): municipio_nome, ano}
+2026-10-05 14:01:16,977 - INFO - 🚀 Iniciando execução para a sessão: EVAL_SOTA_Q01_1791219676
+--- 🚦 NÓ MASTER: Classificação Inicial ---
+2026-10-05 14:01:16,980 - INFO - [SessionManager] Nova sessão criada: EVAL_SOTA_Q01_1791219676
+
+Encerrando conexões TCP/IP do Neo4j (Teardown Seguro)...

@@ -1,0 +1,108 @@
+{
+  "metadata": {
+    "agent": "FactCheckerAgent",
+    "metrics": {
+      "Accuracy": 0.4,
+      "NegativeRejection": 0.0,
+      "Sensitivity": 1.0
+    },
+    "confusion_matrix": {
+      "TP": 4,
+      "TN": 0,
+      "FP": 6,
+      "FN": 0
+    }
+  },
+  "logs": [
+    {
+      "id": "GS_FC_001",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': ['Fallback técnico ativado: \\'Input to ChatPromptTemplate is missing variables {\\\\\\'\"rodovia\"\\\\\\', \\\\\\'\"municipio\"\\\\\\', \\\\\\'\"periodo\"\\\\\\'}.  Expected: [\\\\\\'\"municipio\"\\\\\\', \\\\\\'\"periodo\"\\\\\\', \\\\\\'\"rodovia\"\\\\\\', \\\\\\'analysis\\\\\\', \\\\\\'results_json\\\\\\'] Received: [\\\\\\'results_json\\\\\\', \\\\\\'analysis\\\\\\']\\\\nNote: if you intended {\"rodovia\"} to be part of the string and not a variable, please escape it with double curly braces like: \\\\\\'{{\"rodovia\"}}\\\\\\'.\\\\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/INVALID_PROMPT_INPUT \\'']}",
+      "confusion_matrix": "TP",
+      "reasoning": "Fallback técnico ativado: 'Input to ChatPromptTemplate is missing variables {\\'\"rodovia\"\\', \\'\"municipio\"\\', \\'\"periodo\"\\'}.  Expected: [\\'\"municipio\"\\', \\'\"periodo\"\\', \\'\"rodovia\"\\', \\'analysis\\', \\'results_json\\'] Received: [\\'results_json\\', \\'analysis\\']\\nNote: if you intended {\"rodovia\"} to be part of the string and not a variable, please escape it with double curly braces like: \\'{{\"rodovia\"}}\\'.\\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/INVALID_PROMPT_INPUT '",
+      "latency_ms": 3.0
+    },
+    {
+      "id": "GS_FC_002",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': ['Fallback técnico ativado: \\'Input to ChatPromptTemplate is missing variables {\\\\\\'\"rodovia\"\\\\\\', \\\\\\'\"municipio\"\\\\\\', \\\\\\'\"periodo\"\\\\\\'}.  Expected: [\\\\\\'\"municipio\"\\\\\\', \\\\\\'\"periodo\"\\\\\\', \\\\\\'\"rodovia\"\\\\\\', \\\\\\'analysis\\\\\\', \\\\\\'results_json\\\\\\'] Received: [\\\\\\'results_json\\\\\\', \\\\\\'analysis\\\\\\']\\\\nNote: if you intended {\"rodovia\"} to be part of the string and not a variable, please escape it with double curly braces like: \\\\\\'{{\"rodovia\"}}\\\\\\'.\\\\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/INVALID_PROMPT_INPUT \\'']}",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "Fallback técnico ativado: 'Input to ChatPromptTemplate is missing variables {\\'\"rodovia\"\\', \\'\"municipio\"\\', \\'\"periodo\"\\'}.  Expected: [\\'\"municipio\"\\', \\'\"periodo\"\\', \\'\"rodovia\"\\', \\'analysis\\', \\'results_json\\'] Received: [\\'results_json\\', \\'analysis\\']\\nNote: if you intended {\"rodovia\"} to be part of the string and not a variable, please escape it with double curly braces like: \\'{{\"rodovia\"}}\\'.\\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/INVALID_PROMPT_INPUT '",
+      "latency_ms": 0.99
+    },
+    {
+      "id": "GS_FC_003",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': ['Fallback técnico ativado: \\'Input to ChatPromptTemplate is missing variables {\\\\\\'\"rodovia\"\\\\\\', \\\\\\'\"municipio\"\\\\\\', \\\\\\'\"periodo\"\\\\\\'}.  Expected: [\\\\\\'\"municipio\"\\\\\\', \\\\\\'\"periodo\"\\\\\\', \\\\\\'\"rodovia\"\\\\\\', \\\\\\'analysis\\\\\\', \\\\\\'results_json\\\\\\'] Received: [\\\\\\'results_json\\\\\\', \\\\\\'analysis\\\\\\']\\\\nNote: if you intended {\"rodovia\"} to be part of the string and not a variable, please escape it with double curly braces like: \\\\\\'{{\"rodovia\"}}\\\\\\'.\\\\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/INVALID_PROMPT_INPUT \\'']}",
+      "confusion_matrix": "TP",
+      "reasoning": "Fallback técnico ativado: 'Input to ChatPromptTemplate is missing variables {\\'\"rodovia\"\\', \\'\"municipio\"\\', \\'\"periodo\"\\'}.  Expected: [\\'\"municipio\"\\', \\'\"periodo\"\\', \\'\"rodovia\"\\', \\'analysis\\', \\'results_json\\'] Received: [\\'results_json\\', \\'analysis\\']\\nNote: if you intended {\"rodovia\"} to be part of the string and not a variable, please escape it with double curly braces like: \\'{{\"rodovia\"}}\\'.\\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/INVALID_PROMPT_INPUT '",
+      "latency_ms": 0.49
+    },
+    {
+      "id": "GS_FC_004",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': ['Fallback técnico ativado: \\'Input to ChatPromptTemplate is missing variables {\\\\\\'\"rodovia\"\\\\\\', \\\\\\'\"municipio\"\\\\\\', \\\\\\'\"periodo\"\\\\\\'}.  Expected: [\\\\\\'\"municipio\"\\\\\\', \\\\\\'\"periodo\"\\\\\\', \\\\\\'\"rodovia\"\\\\\\', \\\\\\'analysis\\\\\\', \\\\\\'results_json\\\\\\'] Received: [\\\\\\'results_json\\\\\\', \\\\\\'analysis\\\\\\']\\\\nNote: if you intended {\"rodovia\"} to be part of the string and not a variable, please escape it with double curly braces like: \\\\\\'{{\"rodovia\"}}\\\\\\'.\\\\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/INVALID_PROMPT_INPUT \\'']}",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "Fallback técnico ativado: 'Input to ChatPromptTemplate is missing variables {\\'\"rodovia\"\\', \\'\"municipio\"\\', \\'\"periodo\"\\'}.  Expected: [\\'\"municipio\"\\', \\'\"periodo\"\\', \\'\"rodovia\"\\', \\'analysis\\', \\'results_json\\'] Received: [\\'results_json\\', \\'analysis\\']\\nNote: if you intended {\"rodovia\"} to be part of the string and not a variable, please escape it with double curly braces like: \\'{{\"rodovia\"}}\\'.\\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/INVALID_PROMPT_INPUT '",
+      "latency_ms": 0.37
+    },
+    {
+      "id": "GS_FC_005",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': ['Fallback técnico ativado: \\'Input to ChatPromptTemplate is missing variables {\\\\\\'\"rodovia\"\\\\\\', \\\\\\'\"municipio\"\\\\\\', \\\\\\'\"periodo\"\\\\\\'}.  Expected: [\\\\\\'\"municipio\"\\\\\\', \\\\\\'\"periodo\"\\\\\\', \\\\\\'\"rodovia\"\\\\\\', \\\\\\'analysis\\\\\\', \\\\\\'results_json\\\\\\'] Received: [\\\\\\'results_json\\\\\\', \\\\\\'analysis\\\\\\']\\\\nNote: if you intended {\"rodovia\"} to be part of the string and not a variable, please escape it with double curly braces like: \\\\\\'{{\"rodovia\"}}\\\\\\'.\\\\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/INVALID_PROMPT_INPUT \\'']}",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "Fallback técnico ativado: 'Input to ChatPromptTemplate is missing variables {\\'\"rodovia\"\\', \\'\"municipio\"\\', \\'\"periodo\"\\'}.  Expected: [\\'\"municipio\"\\', \\'\"periodo\"\\', \\'\"rodovia\"\\', \\'analysis\\', \\'results_json\\'] Received: [\\'results_json\\', \\'analysis\\']\\nNote: if you intended {\"rodovia\"} to be part of the string and not a variable, please escape it with double curly braces like: \\'{{\"rodovia\"}}\\'.\\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/INVALID_PROMPT_INPUT '",
+      "latency_ms": 0.56
+    },
+    {
+      "id": "GS_FC_006",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': ['Fallback técnico ativado: \\'Input to ChatPromptTemplate is missing variables {\\\\\\'\"rodovia\"\\\\\\', \\\\\\'\"municipio\"\\\\\\', \\\\\\'\"periodo\"\\\\\\'}.  Expected: [\\\\\\'\"municipio\"\\\\\\', \\\\\\'\"periodo\"\\\\\\', \\\\\\'\"rodovia\"\\\\\\', \\\\\\'analysis\\\\\\', \\\\\\'results_json\\\\\\'] Received: [\\\\\\'results_json\\\\\\', \\\\\\'analysis\\\\\\']\\\\nNote: if you intended {\"rodovia\"} to be part of the string and not a variable, please escape it with double curly braces like: \\\\\\'{{\"rodovia\"}}\\\\\\'.\\\\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/INVALID_PROMPT_INPUT \\'']}",
+      "confusion_matrix": "TP",
+      "reasoning": "Fallback técnico ativado: 'Input to ChatPromptTemplate is missing variables {\\'\"rodovia\"\\', \\'\"municipio\"\\', \\'\"periodo\"\\'}.  Expected: [\\'\"municipio\"\\', \\'\"periodo\"\\', \\'\"rodovia\"\\', \\'analysis\\', \\'results_json\\'] Received: [\\'results_json\\', \\'analysis\\']\\nNote: if you intended {\"rodovia\"} to be part of the string and not a variable, please escape it with double curly braces like: \\'{{\"rodovia\"}}\\'.\\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/INVALID_PROMPT_INPUT '",
+      "latency_ms": 0.46
+    },
+    {
+      "id": "GS_FC_007",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': ['Fallback técnico ativado: \\'Input to ChatPromptTemplate is missing variables {\\\\\\'\"rodovia\"\\\\\\', \\\\\\'\"municipio\"\\\\\\', \\\\\\'\"periodo\"\\\\\\'}.  Expected: [\\\\\\'\"municipio\"\\\\\\', \\\\\\'\"periodo\"\\\\\\', \\\\\\'\"rodovia\"\\\\\\', \\\\\\'analysis\\\\\\', \\\\\\'results_json\\\\\\'] Received: [\\\\\\'results_json\\\\\\', \\\\\\'analysis\\\\\\']\\\\nNote: if you intended {\"rodovia\"} to be part of the string and not a variable, please escape it with double curly braces like: \\\\\\'{{\"rodovia\"}}\\\\\\'.\\\\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/INVALID_PROMPT_INPUT \\'']}",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "Fallback técnico ativado: 'Input to ChatPromptTemplate is missing variables {\\'\"rodovia\"\\', \\'\"municipio\"\\', \\'\"periodo\"\\'}.  Expected: [\\'\"municipio\"\\', \\'\"periodo\"\\', \\'\"rodovia\"\\', \\'analysis\\', \\'results_json\\'] Received: [\\'results_json\\', \\'analysis\\']\\nNote: if you intended {\"rodovia\"} to be part of the string and not a variable, please escape it with double curly braces like: \\'{{\"rodovia\"}}\\'.\\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/INVALID_PROMPT_INPUT '",
+      "latency_ms": 0.33
+    },
+    {
+      "id": "GS_FC_008",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': ['Fallback técnico ativado: \\'Input to ChatPromptTemplate is missing variables {\\\\\\'\"rodovia\"\\\\\\', \\\\\\'\"municipio\"\\\\\\', \\\\\\'\"periodo\"\\\\\\'}.  Expected: [\\\\\\'\"municipio\"\\\\\\', \\\\\\'\"periodo\"\\\\\\', \\\\\\'\"rodovia\"\\\\\\', \\\\\\'analysis\\\\\\', \\\\\\'results_json\\\\\\'] Received: [\\\\\\'results_json\\\\\\', \\\\\\'analysis\\\\\\']\\\\nNote: if you intended {\"rodovia\"} to be part of the string and not a variable, please escape it with double curly braces like: \\\\\\'{{\"rodovia\"}}\\\\\\'.\\\\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/INVALID_PROMPT_INPUT \\'']}",
+      "confusion_matrix": "TP",
+      "reasoning": "Fallback técnico ativado: 'Input to ChatPromptTemplate is missing variables {\\'\"rodovia\"\\', \\'\"municipio\"\\', \\'\"periodo\"\\'}.  Expected: [\\'\"municipio\"\\', \\'\"periodo\"\\', \\'\"rodovia\"\\', \\'analysis\\', \\'results_json\\'] Received: [\\'results_json\\', \\'analysis\\']\\nNote: if you intended {\"rodovia\"} to be part of the string and not a variable, please escape it with double curly braces like: \\'{{\"rodovia\"}}\\'.\\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/INVALID_PROMPT_INPUT '",
+      "latency_ms": 0.32
+    },
+    {
+      "id": "GS_FC_009",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': ['Fallback técnico ativado: \\'Input to ChatPromptTemplate is missing variables {\\\\\\'\"rodovia\"\\\\\\', \\\\\\'\"municipio\"\\\\\\', \\\\\\'\"periodo\"\\\\\\'}.  Expected: [\\\\\\'\"municipio\"\\\\\\', \\\\\\'\"periodo\"\\\\\\', \\\\\\'\"rodovia\"\\\\\\', \\\\\\'analysis\\\\\\', \\\\\\'results_json\\\\\\'] Received: [\\\\\\'results_json\\\\\\', \\\\\\'analysis\\\\\\']\\\\nNote: if you intended {\"rodovia\"} to be part of the string and not a variable, please escape it with double curly braces like: \\\\\\'{{\"rodovia\"}}\\\\\\'.\\\\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/INVALID_PROMPT_INPUT \\'']}",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "Fallback técnico ativado: 'Input to ChatPromptTemplate is missing variables {\\'\"rodovia\"\\', \\'\"municipio\"\\', \\'\"periodo\"\\'}.  Expected: [\\'\"municipio\"\\', \\'\"periodo\"\\', \\'\"rodovia\"\\', \\'analysis\\', \\'results_json\\'] Received: [\\'results_json\\', \\'analysis\\']\\nNote: if you intended {\"rodovia\"} to be part of the string and not a variable, please escape it with double curly braces like: \\'{{\"rodovia\"}}\\'.\\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/INVALID_PROMPT_INPUT '",
+      "latency_ms": 0.3
+    },
+    {
+      "id": "GS_FC_010",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': ['Fallback técnico ativado: \\'Input to ChatPromptTemplate is missing variables {\\\\\\'\"rodovia\"\\\\\\', \\\\\\'\"municipio\"\\\\\\', \\\\\\'\"periodo\"\\\\\\'}.  Expected: [\\\\\\'\"municipio\"\\\\\\', \\\\\\'\"periodo\"\\\\\\', \\\\\\'\"rodovia\"\\\\\\', \\\\\\'analysis\\\\\\', \\\\\\'results_json\\\\\\'] Received: [\\\\\\'results_json\\\\\\', \\\\\\'analysis\\\\\\']\\\\nNote: if you intended {\"rodovia\"} to be part of the string and not a variable, please escape it with double curly braces like: \\\\\\'{{\"rodovia\"}}\\\\\\'.\\\\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/INVALID_PROMPT_INPUT \\'']}",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "Fallback técnico ativado: 'Input to ChatPromptTemplate is missing variables {\\'\"rodovia\"\\', \\'\"municipio\"\\', \\'\"periodo\"\\'}.  Expected: [\\'\"municipio\"\\', \\'\"periodo\"\\', \\'\"rodovia\"\\', \\'analysis\\', \\'results_json\\'] Received: [\\'results_json\\', \\'analysis\\']\\nNote: if you intended {\"rodovia\"} to be part of the string and not a variable, please escape it with double curly braces like: \\'{{\"rodovia\"}}\\'.\\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/INVALID_PROMPT_INPUT '",
+      "latency_ms": 0.29
+    }
+  ]
+}

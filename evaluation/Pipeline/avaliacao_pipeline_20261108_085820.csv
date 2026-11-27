@@ -1,0 +1,611 @@
+﻿QID;Status;EX-Acc;Juiz;EX+Juiz;Executável;Soft F1;Fidelidade Numérica;Chamadas LLM;Tokens;VES;EX 1ª Tentativa;Acerto por Autocorreção;Retries;Passos Grafo;Latência E2E (s);Gold DB Latency (s);Viz-Gen;Topo-Recall;Âncoras (%);Linhas Pipeline;Linhas Gabarito;Dificuldade;Complexidade;Gráfico Pedido;Leitura do Gabarito;EX Leitura Principal;Erro do Pipeline;Motivo do Juiz;Consulta do Pipeline;Resposta
+Q01;✅ MATCH EXATO;1;;1;1;1.0;1;9;28779;1.119;1;0;0;17;48.6;8.152;0;100.0;100.0;1;1;Simples;SIMPLE;0;principal;1;;;"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE toLower(toString(m.nome)) = toLower(toString($municipio_nome))
+  AND d.data.year = toInteger($ano)
+RETURN count(DISTINCT s) AS total_sinistros";O total de sinistros registrados em Itajaí no ano de 2022 foi **318**. Isso corresponde ao recorte de **Itajai** no ano de **2022**.
+Q02;✅ MATCH EXATO;1;;1;1;1.0;1;10;36200;1.032;1;0;0;18;17.48;0.166;0;100.0;100.0;66;66;Simples;SIMPLE;0;principal;1;;;"MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro)
+WHERE toLower(toString(p.tipo_envolvido)) = toLower(toString($pessoa_tipo_envolvido))
+  AND toLower(toString(p.estado_fisico)) = toLower(toString($pessoa_estado_fisico))
+  AND toLower(toString(s.tipo_sinistro)) = toLower(toString($sinistro_tipo_sinistro))
+RETURN p.nome_envolvido AS nome_envolvido";Houve 66 condutores com lesões graves em sinistros de capotamento. | Condutor | |---| | Pessoa_0076 | | Pessoa_2711 | | Pessoa_2794 | | Pessoa_3412 | | Pessoa_3866 | | Pessoa_4227 | | Pessoa_4258 | | Pessoa_4316 | | Pessoa_4621 | | Pessoa_5565 | | Pessoa_6063 | | Pessoa_6412 | | Pessoa_6434 | | Pessoa_7591 | | Pessoa_8487 | | Pessoa_9264 | | Pessoa_9620 | | Pessoa_9708 | | Pessoa_9750 | | Pessoa_10056 | | Pessoa_10991 | | Pessoa_11273 | | Pessoa_11351 | | Pessoa_11987 | | Pessoa_12515 | | Pessoa_12962 | | Pessoa_13144 | | Pessoa_13634 | | Pessoa_13792 | | Pessoa_14133 | | Pessoa_15029 | | Pessoa_15344 | | Pessoa_16920 | | Pessoa_17818 | | Pessoa_18227 | | Pessoa_27277 | | Pessoa_27402 | | Pessoa_27689 | | Pessoa_29236 | | Pessoa_31111 | | Pessoa_31735 | | Pessoa_31908 | | Pessoa_34462 | | Pessoa_35887 | | Pessoa_35941 | | Pessoa_36128 | | Pessoa_36747 | | Pessoa_37147 | | Pessoa_37214 | | Pessoa_37297 | | Pessoa_41233 | | Pessoa_41414 | | Pessoa_41645 | | Pessoa_42209 | | Pessoa_42916 
+Q03;✅ MATCH EXATO;1;;1;1;1.0;1;10;29665;0.813;1;0;0;17;19.09;0.417;0;80.0;100.0;1;1;Complexa;SIMPLE;0;principal;1;;;"MATCH (sensor:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)
+WHERE toLower(toString(ls.rodovia)) = toLower(toString($localsensor_rodovia))
+WITH sensor, ls, abs(toFloat(ls.km) - toFloat($localsensor_km)) AS km_diff
+ORDER BY km_diff ASC
+LIMIT 1
+MATCH (lv:LeituraVolumetria)-[:CONTOU_VEICULO]->(tvc:TipoVeiculoContado),
+      (lv)-[:REGISTRADA_POR]->(sensor)
+WHERE toLower(toString(tvc.tipo)) = toLower(toString($tipoveiculocontado_tipo))
+WITH ls, date(lv.timestamp) AS d, sum(lv.volume) AS volume_dia
+RETURN ls.km AS km_encontrado, avg(volume_dia) AS vmd";O VMD de motos no Morro do Boi é **2.720,50**. Isso corresponde ao recorte de **moto** na **br-101**. **Observação:** não há sensor de tráfego no km 140. O dado vem do sensor mais próximo, no km 137,8.
+Q04;✅ MATCH EXATO;1;;1;1;1.0;1;11;32128;1.218;1;0;0;19;25.85;0.237;1;100.0;100.0;8;8;Moderada;COMPLEX;1;principal;1;;;"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (s)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE toLower(toString(l.km)) = toLower(toString($localizacao_km))
+  AND toLower(toString(r.numero)) = toLower(toString($rodovia_numero))
+RETURN d.data.year AS ano, count(DISTINCT s) AS total
+ORDER BY ano";📊 **Gráfico Interativo Gerado** (8 registros): <iframe src='/images/output_plot.html' width='100%' height='600px' frameBorder='0' scrolling='no'></iframe> [🔗 Clique aqui para abrir em tela cheia](/images/output_plot.html)
+Q05;✅ MATCH EXATO;1;;1;1;1.0;1;11;32289;0.977;1;0;0;18;17.6;0.174;0;50.0;100.0;1;1;Moderada;MODERATE;0;principal;1;;;"MATCH (p:Pessoa)
+WHERE toLower(toString(p.tipo_envolvido)) = toLower(toString($pessoa_tipo_envolvido))
+  AND toLower(toString(p.estado_fisico)) = toLower(toString($pessoa_estado_fisico))
+  AND p.data_nascimento IS NOT NULL
+RETURN avg(duration.between(p.data_nascimento, date()).years) AS media_idade";A idade média dos pedestres que morreram em sinistros foi **48,47**. Isso considera pedestres com estado físico **morto**.
+Q06;✅ MATCH EXATO;1;;1;1;1.0;1;12;33800;0.884;1;0;0;19;21.22;0.208;1;100.0;100.0;12;12;Moderada;MODERATE;1;principal;1;;;"MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio)
+WHERE d.data.year = toInteger($ano)
+  AND toLower(toString(m.nome)) = toLower(toString($municipio_nome))
+RETURN d.data.month AS mes, count(DISTINCT s) AS total
+ORDER BY mes";📊 **Gráfico Interativo Gerado** (12 registros): <iframe src='/images/output_plot.html' width='100%' height='600px' frameBorder='0' scrolling='no'></iframe> [🔗 Clique aqui para abrir em tela cheia](/images/output_plot.html)
+Q07;✅ MATCH EXATO;1;;1;1;1.0;1;14;37781;1.1;1;0;0;20;23.95;0.243;1;100.0;100.0;24;24;Complexa;COMPLEX;1;principal;1;;;"MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio)
+WHERE d.data.year = toInteger($ano)
+  AND toLower(toString(m.nome)) IN [x IN $municipio_nome | toLower(toString(x))]
+RETURN d.data.month AS mes,
+       m.nome AS municipio,
+       count(DISTINCT s) AS total
+ORDER BY mes ASC, municipio ASC";📊 **Gráfico Interativo Gerado** (24 registros): <iframe src='/images/output_plot.html' width='100%' height='600px' frameBorder='0' scrolling='no'></iframe> [🔗 Clique aqui para abrir em tela cheia](/images/output_plot.html)
+Q08;✅ MATCH EXATO;1;;1;1;1.0;1;10;33146;0.96;1;0;0;18;18.64;0.394;0;100.0;100.0;3;3;Moderada;MODERATE;0;principal;1;;;"MATCH (s:Sinistro)-[:TEM_CAUSA_PRINCIPAL]->(c:CausaPrincipal), (s)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE toLower(toString(m.nome)) = toLower(toString($municipio_nome))
+  AND d.data.year = toInteger($ano)
+WITH c.descricao AS causa, count(DISTINCT s) AS total
+ORDER BY total DESC
+LIMIT 3
+RETURN causa, total";As 3 causas mais frequentes de sinistros em Tubarão em 2022 foram: | Causa | Total | |---|---:| | desrespeitar a preferencia no cruzamento | 18 | | ingestao de alcool pelo condutor | 15 | | ausencia de reacao do condutor | 11 | Isso se refere ao município de Tubarao, no ano de 2022. **Unidade de contagem:** sinistros.
+Q09;✅ MATCH EXATO;1;;1;1;1.0;1;9;29118;0.711;1;0;0;17;13.67;0.145;0;100.0;100.0;1;1;Simples;SIMPLE;0;principal;1;;;"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE toLower(toString(s.tipo_sinistro)) = toLower(toString($sinistro_tipo_sinistro))
+  AND toLower(toString(m.nome)) = toLower(toString($municipio_nome))
+  AND d.data.year = toInteger($ano)
+RETURN count(DISTINCT s) AS quantidade_sinistros";Foram **26** tombamentos em Biguaçu em 2021. O recorte considera **tombamento** no município de **Biguacu**, no ano de **2021**.
+Q10;✅ MATCH EXATO;1;;1;1;1.0;1;12;38116;1.278;1;0;0;18;20.56;0.289;0;100.0;100.0;1;1;Simples;SIMPLE;0;principal;1;;;"MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo)
+WHERE d.data.year = toInteger($ano)
+  AND toLower(toString(s.tipo_sinistro)) = toLower(toString($sinistro_tipo_sinistro))
+  AND toLower(toString(m.nome)) = toLower(toString($municipio_nome))
+  AND toLower(toString(tv.tipo)) = toLower(toString($tipoveiculo_tipo))
+RETURN count(DISTINCT s) AS total";Foi **1** tombamento em Biguaçu em 2021 envolvendo caminhão. Isso corresponde ao recorte de **tombamento**, no município **Biguacu**, no ano **2021**, com **caminhao**.
+Q11;✅ MATCH EXATO;1;;1;1;1.0;1;9;30311;1.011;1;0;0;18;16.58;0.088;0;100.0;100.0;2;2;Complexa;COMPLEX;0;principal;1;;;"MATCH (s:Sinistro)-[:TEM_CAUSA_CONCORRENTE]->(cc:CausaConcorrente), (s)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista)
+WHERE toLower(toString(cc.descricao)) = toLower(toString($causaconcorrente_descricao))
+  AND toLower(toString(cp.tipo)) IN [x IN $condicaopista_tipo | toLower(toString(x))]
+RETURN cp.tipo AS tipo, count(DISTINCT s) AS total";"Houve mais sinistros com causa concorrente de velocidade incompatível em pista seca (156) do que em pista molhada (138). O recorte considera sinistros com causa concorrente “velocidade incompativel” em pista “molhada” e “seca”. | Condição da pista | Total | |---|---:| | seca | 156 | | molhada | 138 | **Critério usado:** 'molhada' foi entendido como molhada e seca; 'seca' foi entendido como molhada e seca."
+Q12;✅ MATCH EXATO;1;;1;1;1.0;1;11;31498;0.8;1;0;0;18;16.84;0.227;0;100.0;100.0;7;7;Moderada;MODERATE;0;principal;1;;;"MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:TEVE_CONDICAO]->(cm:CondicaoMeteorologica)
+WHERE d.data.year = toInteger($ano)
+RETURN cm.tipo AS tipo, count(DISTINCT s) AS total
+ORDER BY total DESC";Em 2023, os sinistros agrupados por condição meteorológica foram os seguintes: | condição meteorológica | total | |---|---:| | sol | 507 | | chuva | 507 | | garoa/chuvisco | 499 | | nevoeiro/neblina | 489 | | vento | 478 | | ceu claro | 466 | | nublado | 453 | O recorte usado foi o ano de 2023.
+Q13;✅ MATCH EXATO;1;;1;1;1.0;1;10;35323;1.481;0;1;1;21;20.56;0.151;0;100.0;50.0;1;1;Complexa;SIMPLE;0;principal;1;;;"MATCH (s:Sinistro)-[:TEVE_COMO_FATOR]->(f:Fator)
+WHERE toLower(toString(f.nome)) IN [x IN $fator_nome | toLower(toString(x))]
+WITH count(DISTINCT s) AS todo,
+     count(DISTINCT CASE WHEN toLower(toString(s.classificacao_acidente)) = toLower(toString($sinistro_classificacao_acidente)) THEN s END) AS parte
+RETURN todo,
+       parte,
+       round(100.0 * parte / todo, 2) AS percentual";O percentual de sinistros com vítimas fatais entre os que tiveram como fator a perda de controle do veículo foi de **2,33%**. Nesse recorte, foram considerados sinistros **com vitimas fatais** e o fator **Perda de Controle do Veículo**.
+Q14;✅ MATCH EXATO;1;;1;1;1.0;1;10;31415;0.975;1;0;0;18;16.99;0.287;0;100.0;100.0;3;3;Moderada;MODERATE;0;principal;1;;;"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio)
+WHERE toLower(toString(s.classificacao_acidente)) = toLower(toString($sinistro_classificacao_acidente))
+WITH m.nome AS nome_municipio, count(DISTINCT s) AS total
+ORDER BY total DESC
+LIMIT 3
+RETURN nome_municipio, total";Os 3 municípios com mais sinistros com vítimas fatais são: | Município | Total | |---|---:| | Itajai | 81 | | Balneario Camboriu | 76 | | Sao Jose | 75 | Esse resultado considera sinistros classificados como **com vitimas fatais**. **Unidade de contagem:** sinistros.
+Q15;✅ MATCH EXATO;1;;1;1;1.0;1;10;30393;0.86;1;0;0;17;17.12;0.121;0;100.0;100.0;1;1;Simples;SIMPLE;0;principal;1;;;"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (s)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE toLower(toString(r.numero)) = toLower(toString($rodovia_numero))
+  AND d.data.year = toInteger($ano)
+  AND d.data.month = toInteger($mes)
+RETURN count(DISTINCT s) AS total_sinistros";O total de sinistros na BR-101 durante janeiro de 2023 foi **311**. Esse resultado considera a rodovia **BR-101**, no ano **2023**, no mês **1**.
+Q16;✅ MATCH EXATO;1;;1;1;1.0;1;8;26678;1.585;1;0;0;17;11.92;0.072;0;100.0;100.0;1;1;Simples;SIMPLE;0;principal;1;;;"MATCH (s:Sinistro)-[:OCORREU_NO_PERIODO]->(p:PeriodoDia)
+WHERE toLower(toString(s.tipo_sinistro)) = toLower(toString($sinistro_tipo_sinistro))
+  AND toLower(toString(p.periodo)) = toLower(toString($periododia_periodo))
+RETURN count(DISTINCT s) AS total_sinistros";Ocorreram **590** sinistros nesse recorte. Trata-se de sinistros do tipo **saida de leito carrocavel** no período da **noite**.
+Q17;✅ MATCH EXATO;1;;1;1;1.0;1;12;35450;0.833;1;0;0;19;17.36;0.176;0;100.0;100.0;2;2;Moderada;MODERATE;0;principal;1;;;"MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)
+WHERE toLower(toString(v.cor)) IN [x IN $veiculo_cor | toLower(toString(x))]
+RETURN v.cor AS cor, count(DISTINCT s) AS total";"A cor preta teve **7.565** sinistros e a cor branca teve **10.745** sinistros. | Cor do veículo | Total | |---|---:| | preta | 7.565 | | branca | 10.745 | O recorte considerou veículos nas cores **preta** e **branca**. **Critério usado:** 'preta' foi entendido como preta e branca; 'branca' foi entendido como preta e branca."
+Q18;✅ MATCH EXATO;1;;1;1;1.0;1;10;29819;0.921;1;0;0;18;14.71;0.109;0;100.0;100.0;8;8;Moderada;COMPLEX;0;principal;1;;;"MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE toLower(toString(s.tipo_sinistro)) = toLower(toString($sinistro_tipo_sinistro))
+RETURN d.data.year AS ano, count(DISTINCT s) AS total
+ORDER BY ano";A evolução anual do número de atropelamentos de pedestres foi esta: | ano | total | |---|---:| | 2017 | 117 | | 2018 | 97 | | 2019 | 105 | | 2020 | 98 | | 2021 | 104 | | 2022 | 112 | | 2023 | 104 | | 2024 | 91 | O recorte considerado foi de sinistros do tipo **atropelamento de pedestre**.
+Q19;✅ MATCH EXATO;1;;1;1;1.0;1;10;34179;0.929;1;0;0;18;16.76;0.122;0;100.0;100.0;1;1;Moderada;MODERATE;0;principal;1;;;"MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:ENVOLVE]->(v:Veiculo)
+WHERE d.data.year = toInteger($ano)
+WITH s, count(DISTINCT v) AS qtde_veiculos
+RETURN avg(qtde_veiculos) AS media_veiculos_por_sinistro";A média de veículos envolvidos por sinistro em 2023 foi **1,64**. O recorte considera o ano **2023**.
+Q20;✅ MATCH EXATO;1;;1;1;1.0;1;8;26921;1.021;1;0;0;17;12.1;0.045;0;100.0;100.0;1;1;Simples;SIMPLE;0;principal;1;;;"MATCH (s:Sinistro)-[:RECEBEU_APOIO]->(a:ApoioOutrosOrgaos)
+WHERE toLower(toString(a.tipo_orgao)) = toLower(toString($apoiooutrosorgaos_tipo_orgao))
+RETURN count(DISTINCT s) AS total_sinistros";Foram **1.189** sinistros que precisaram de apoio do **corpo de bombeiros**. O recorte considera os sinistros em que o órgão de apoio informado foi **corpo de bombeiros**.
+Q21;✅ MATCH EXATO;1;;1;1;1.0;1;10;29669;1.159;1;0;0;17;14.02;0.102;0;50.0;100.0;1;1;Simples;SIMPLE;0;principal;1;;;"MATCH (p:Pessoa)
+WHERE toLower(toString(p.tipo_envolvido)) = toLower(toString($pessoa_tipo_envolvido))
+  AND toLower(toString(p.sexo)) = toLower(toString($pessoa_sexo))
+  AND toLower(toString(p.estado_fisico)) = toLower(toString($pessoa_estado_fisico))
+RETURN count(DISTINCT p) AS quantidade";Foram **387** condutores do sexo masculino mortos em sinistros. O recorte considera **condutor**, de **sexo masculino**, com estado físico **morto**.
+Q22;❌ DIVERGÊNCIA;0;0;0;1;0.0;1;9;30850;;0;0;0;18;20.39;0.088;0;100.0;50.0;1;1;Complexa;SIMPLE;0;;0;;Os valores totais e de chuva são diferentes (158/24 vs 297/45), indicando que o agente não aplicou o filtro correto para o evento específico ou incluiu sinistros que não atendem à condição de colisão na traseira.;"MATCH (s:Sinistro)-[:POSSUI_EVENTO]->(e:Evento), (s)-[:TEVE_CONDICAO]->(cm:CondicaoMeteorologica)
+WHERE toLower(toString(e.descricao)) IN [x IN $evento_descricao | toLower(toString(x))]
+WITH count(DISTINCT s) AS todo,
+     count(DISTINCT CASE WHEN toLower(toString(cm.tipo)) = toLower(toString($condicaometeorologica_tipo)) THEN s END) AS parte
+RETURN todo,
+       parte,
+       round(100.0 * parte / todo, 2) AS percentual";A proporção foi de **15,15%**. No recorte de sinistros com **v1 colidiu na traseira de v2** e **chuva**, isso corresponde a **45** de **297** casos. **Critério usado:** 'veiculo 1 colidiu na traseira do veiculo 2' foi entendido como v1 colidiu na traseira de v2 e v1 colidiu com a traseira do veiculo rebocado por v2 e v2 colidiu na traseira de v1 e v3 colidiu na traseira de v2 e v3 colidiu na traseira de v1.
+Q23;✅ MATCH EXATO;1;;1;1;1.0;1;9;34006;1.0;1;0;0;18;18.1;0.256;0;100.0;100.0;2;2;Complexa;COMPLEX;0;principal;1;;;"MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:TEM_TRACAO]->(tt:TipoTracao), (v)-[:TEM_ESPECIE]->(ev:EspecieVeiculo)
+WHERE toLower(toString(tt.tipo)) = toLower(toString($tipotracao_tipo))
+  AND toLower(toString(s.classificacao_acidente)) = toLower(toString($sinistro_classificacao_acidente))
+  AND toLower(toString(ev.tipo)) IN [x IN $especieveiculo_tipo | toLower(toString(x))]
+RETURN ev.tipo AS tipo, count(DISTINCT v) AS total";"Entre os veículos tracionadores envolvidos em sinistros com vítimas fatais, houve mais da espécie passageiro do que da espécie carga: 644 contra 153. O recorte considera veículos tracionadores, em sinistros com vítimas fatais, apenas nas espécies carga e passageiro. **Unidade de contagem:** veículos distintos. **Critério usado:** 'carga' foi entendido como carga e passageiro; 'passageiro' foi entendido como carga e passageiro."
+Q24;✅ MATCH EXATO;1;;1;1;1.0;1;9;32611;0.657;1;0;0;18;16.6;0.168;0;100.0;;1;1;Complexa;SIMPLE;0;principal;1;;;"MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)
+RETURN count(DISTINCT v) AS todo,
+       count(DISTINCT CASE WHEN EXISTS { (v)-[:PERTENCE_A]->(:Proprietario) } THEN v END) AS parte,
+       round(100.0 * count(DISTINCT CASE WHEN EXISTS { (v)-[:PERTENCE_A]->(:Proprietario) } THEN v END) / count(DISTINCT v), 2) AS percentual_com_proprietario";99,44% dos veículos envolvidos em sinistros têm proprietário registrado. Não há recorte informado em `{}`, então não dá para descrever local, período ou condições específicas.
+Q25;✅ MATCH EXATO;1;;1;1;1.0;1;10;31473;1.046;1;0;0;18;12.84;0.111;0;50.0;100.0;3;3;Moderada;MODERATE;0;principal;1;;;"MATCH (p:Pessoa)
+WHERE toLower(toString(p.estado_fisico)) = toLower(toString($pessoa_estado_fisico))
+RETURN p.sexo, count(DISTINCT p) AS total";A quantidade de vítimas com lesões graves, agrupadas por sexo, é: | Sexo | Total | |---|---:| | m | 3.747 | | f | 1.458 | | i | 1 | O recorte considerado foi de vítimas com **lesões graves**.
+Q26;❌ DIVERGÊNCIA;0;0;0;1;0.0;1;10;32956;;0;0;0;18;15.24;0.079;0;100.0;50.0;1;1;Simples;SIMPLE;0;;0;;O valor retornado pelo agente (5347) difere do gabarito (48), indicando que o filtro utilizado pelo agente não corresponde ao pedido de 'motoristas profissionais'.;"MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE toLower(toString(p.tipo_envolvido)) = toLower(toString($pessoa_tipo_envolvido))
+  AND d.data.year = toInteger($ano)
+RETURN count(DISTINCT p) AS total";Em 2023, se envolveram em sinistros **5.347** motoristas profissionais. Esse resultado considera o recorte de **condutor** no ano de **2023**.
+Q27;❌ DIVERGÊNCIA;0;0;0;1;0.0;1;11;34780;;0;0;0;18;48.55;0.104;0;100.0;75.0;1;1;Simples;SIMPLE;0;;0;;O agente não filtrou pelo tipo de envolvido (pedestre), resultando em um total diferente (123 vs 119).;"MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia)
+WHERE toLower(toString(p.estado_fisico)) = toLower(toString($pessoa_estado_fisico))
+  AND toLower(toString(s.tipo_sinistro)) = toLower(toString($sinistro_tipo_sinistro))
+  AND toLower(toString(pd.periodo)) = toLower(toString($periododia_periodo))
+RETURN count(DISTINCT p) AS total";Morreram atropelados 123 pedestres no período da noite. Esse recorte considera pedestres mortos em atropelamento de pedestre, no período da noite.
+Q28;✅ MATCH EXATO;1;;1;1;1.0;1;9;30467;0.819;1;0;0;18;17.19;0.187;0;100.0;100.0;2;2;Complexa;COMPLEX;0;principal;1;;;"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:TEM_PAVIMENTO]->(tp:TipoPavimento), (l)-[:TIPO_DE_ZONA]->(z:Zona)
+WHERE toLower(toString(z.tipo)) = toLower(toString($zona_tipo))
+  AND toLower(toString(tp.tipo)) IN [x IN $tipopavimento_tipo | toLower(toString(x))]
+RETURN tp.tipo AS tipo_pavimento, count(DISTINCT s) AS total";"Na zona rural, houve muito mais sinistros em pavimento de asfalto do que em pavimento de terra: 11.144 contra 4. O recorte considera a zona rural e os tipos de pavimento terra e asfalto. **Critério usado:** 'terra' foi entendido como terra e asfalto; 'asfalto' foi entendido como terra e asfalto."
+Q29;❌ DIVERGÊNCIA;0;0;0;1;0.0;1;14;50517;;0;0;1;24;22.95;0.113;0;100.0;50.0;1;1;Simples;SIMPLE;0;;0;;O agente retornou 0, enquanto o gabarito retornou 60. Além disso, o agente utilizou o filtro 'p.tipo_envolvido' em vez de 'p.uso_capacete', que é o critério específico da pergunta ('sem capacete').;"MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro), (p)-[:CONDUZ]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo)
+WHERE toLower(toString(p.tipo_envolvido)) = toLower(toString($pessoa_tipo_envolvido))
+  AND toLower(toString(tv.tipo)) = toLower(toString($tipoveiculo_tipo))
+RETURN count(DISTINCT p) AS total";Não houve sinistros nesse recorte. No recorte de motocicleta com pessoa do tipo **cavaleiro**, o total informado foi **0**.
+Q30;❌ DIVERGÊNCIA;0;0;0;1;0.9474;1;11;33787;;0;0;0;18;47.47;0.096;0;100.0;;10;9;Moderada;MODERATE;0;;0;;O agente incluiu uma linha com grau_instrucao null (37345 registros), enquanto o gabarito filtra explicitamente valores nulos (IS NOT NULL). Isso altera a distribuição apresentada.;"MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro)
+RETURN p.grau_instrucao, count(DISTINCT p) AS total
+ORDER BY total DESC";A distribuição do grau de instrução dos envolvidos em sinistros é a seguinte: | grau de instrução | total | |---|---:| | null | 37.345 | | nao informado | 11.358 | | medio | 1.667 | | fundamental | 1.209 | | superior completo | 707 | | superior incompleto | 231 | | pos graduacao/especializacao | 41 | | analfabeto | 28 | | mestrado | 7 | | doutorado | 5 | O recorte usado na busca não foi informado.
+Q31;✅ MATCH EXATO;1;;1;1;1.0;1;12;37916;0.813;0;1;1;21;20.9;0.071;0;100.0;100.0;1;1;Complexa;SIMPLE;0;principal;1;;;"MATCH (s:Sinistro)-[:TEM_CAUSA_CONCORRENTE]->(cc:CausaConcorrente)
+WHERE toLower(toString(cc.descricao)) = toLower(toString($causaconcorrente_descricao))
+OPTIONAL MATCH (s)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia)
+WITH count(DISTINCT s) AS todo,
+     count(DISTINCT CASE WHEN toLower(toString(pd.periodo)) = toLower(toString($periododia_periodo)) THEN s END) AS parte
+RETURN todo,
+       parte,
+       round(100.0 * parte / todo, 2) AS percentual";"A proporção é de **31,78%**. Isso corresponde aos sinistros com **causaconcorrente_descricao: ""ingestao de alcool pelo condutor""** ocorridos na **madrugada**. No total, foram **41** em **129**."
+Q32;✅ MATCH EXATO;1;;1;1;1.0;1;9;33312;1.024;1;0;0;18;16.01;0.117;0;100.0;100.0;1;1;Simples;SIMPLE;0;principal;1;;;"MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:TEM_MONTA]->(tm:TipoMonta), (s)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE toLower(toString(tm.tipo)) = toLower(toString($tipomonta_tipo))
+  AND d.data.year = toInteger($ano)
+RETURN count(DISTINCT v) AS total";154 veículos tiveram monta grande nos sinistros de 2023. O recorte considera veículos com monta grande no ano de 2023.
+Q33;✅ MATCH EXATO;1;;1;1;1.0;1;10;34363;1.24;1;0;0;18;15.7;0.538;0;100.0;;3;3;Moderada;MODERATE;0;contagem por veículos distintos;1;;;"MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(m:Modelo)-[:FABRICADO_POR]->(f:Fabricante)
+WITH f.nome AS nome_fabricante, count(DISTINCT v) AS total
+RETURN nome_fabricante, total
+ORDER BY total DESC
+LIMIT 3";As 3 marcas de veículos mais envolvidas em sinistros são Honda, I e Vw. | Marca | Total | |---|---:| | Honda | 11.276 | | I | 4.781 | | Vw | 4.604 | Não há informações adicionais no recorte usado na busca. **Unidade de contagem:** veículos distintos.
+Q34;✅ MATCH EXATO;1;;1;1;1.0;1;9;32481;1.102;1;0;0;18;13.97;0.059;0;100.0;100.0;1;1;Simples;SIMPLE;0;principal;1;;;"MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:TEM_PLACA]->(tp:TipoPlaca)
+WHERE toLower(toString(tp.tipo)) = toLower(toString($tipoplaca_tipo))
+RETURN count(DISTINCT v) AS total";Foram **228** veículos com placa internacional envolvidos em sinistros. Este resultado considera apenas o recorte de **placa internacional**.
+Q35;✅ MATCH EXATO;1;;1;1;1.0;1;9;32467;0.0;1;0;0;18;14.13;0.056;0;100.0;100.0;1;1;Simples;SIMPLE;0;principal;1;;;"MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:TEM_CATEGORIA]->(cv:CategoriaVeiculo)
+WHERE toLower(toString(cv.tipo)) = toLower(toString($categoriaveiculo_tipo))
+RETURN count(DISTINCT v) AS total";"Foram **469** veículos oficiais que sofreram sinistros. Esse total corresponde ao recorte de veículos com **categoriaveiculo_tipo = ""oficial""**."
+Q36;✅ MATCH EXATO;1;;1;1;1.0;1;13;38828;0.979;0;1;1;21;26.18;0.134;0;100.0;100.0;1;1;Complexa;SIMPLE;0;"base = sinistros em plena noite; parte = com iluminação";1;;;"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao), (s)-[:OCORREU_NA_FASE]->(f:FaseDia)
+WHERE toLower(toString(f.fase)) = toLower(toString($fasedia_fase))
+OPTIONAL MATCH (l)-[:TEM_ILUMINACAO]->(ia:IluminacaoArtificial)
+WITH count(DISTINCT s) AS todo,
+     count(DISTINCT CASE WHEN ia.presente = $iluminacaoartificial_presente THEN s END) AS parte
+RETURN todo,
+       parte,
+       round(100.0 * parte / todo, 2) AS percentual";A proporção é de **16,94%**. Isso corresponde a sinistros em **plena noite** com **iluminação artificial presente**.
+Q37;✅ MATCH EXATO;1;;1;1;1.0;1;10;33676;3.428;1;0;0;18;16.41;0.071;0;100.0;50.0;2;2;Complexa;COMPLEX;0;principal;1;;;"MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro)-[:POSSUI_EVENTO]->(e:Evento)
+WHERE toLower(toString(e.descricao)) = toLower(toString($evento_descricao))
+  AND toLower(toString(p.estado_fisico)) IN ['morto', toLower(toString($pessoa_estado_fisico))]
+RETURN p.estado_fisico AS estado_fisico, count(DISTINCT p) AS total";"Houve **2** pessoas mortas e **16** pessoas com **lesoes graves**; portanto, o número de pessoas com lesões graves foi maior. No recorte de veículo 1 colidiu frontalmente com veículo 2 e com pessoas em lesões graves, aparecem esses totais."
+Q38;✅ MATCH EXATO;1;;1;1;1.0;1;10;34394;0.909;1;0;0;18;16.21;0.113;0;100.0;;5;5;Moderada;MODERATE;0;principal;1;;;"MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:REALIZAVA]->(m:Manobra)
+WITH m.tipo AS tipo_manobra, count(DISTINCT s) AS total
+ORDER BY total DESC
+LIMIT 5
+RETURN tipo_manobra, total";O ranking dos 5 tipos de manobra que mais resultaram em sinistros é o seguinte: | Posição | tipo_manobra | total | |---|---|---:| | 1 | seguindo o fluxo, na faixa de rolamento | 22.479 | | 2 | mudando de faixa | 3.045 | | 3 | entrando na via | 1.866 | | 4 | outras | 1.413 | | 5 | cruzando a pista | 1.370 | Como o recorte usado na busca está vazio, não dá para descrever local, período ou condições específicas. **Unidade de contagem:** sinistros.
+Q39;✅ MATCH EXATO;1;;1;1;1.0;1;10;36067;1.603;1;0;0;18;18.8;0.237;0;100.0;100.0;1;1;Simples;SIMPLE;0;principal;1;;;"MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo), (s)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia)
+WHERE toLower(toString(tv.tipo)) = toLower(toString($tipoveiculo_tipo))
+  AND toLower(toString(v.cor)) = toLower(toString($veiculo_cor))
+  AND toLower(toString(r.numero)) = toLower(toString($rodovia_numero))
+RETURN count(DISTINCT v) AS total";Foram **1.772** automóveis vermelhos que bateram na **BR-101**. Esse total corresponde ao recorte de **automóvel**, cor **vermelha**, na rodovia **BR-101**.
+Q40;⚖️ APROVADO PELO JUIZ;0;1;1;1;0.0;1;16;64775;;0;0;0;36;31.65;0.223;0;100.0;100.0;2;1;Complexa;COMPLEX;0;;0;;Os dados trazem os mesmos fatos do gabarito: estrutura 'reta', 608 sinistros fatais e 56 com causa principal 'velocidade incompatível' nessa estrutura.;"// Sub-query: Em qual estrutura de via ocorreram mais sinistros com vítimas fatais?
+MATCH (s:Sinistro)-[:OCORREU_EM]->(loc:Localizacao)-[:POSSUI_ESTRUTURA]->(ev:EstruturaVia)
+WHERE toLower(toString(s.classificacao_acidente)) = toLower(toString($sinistro_classificacao_acidente))
+WITH ev.tipo AS tipo_estrutura, count(DISTINCT s) AS total
+ORDER BY total DESC
+LIMIT 1
+RETURN tipo_estrutura, total
+
+// Sub-query: Quantos desses sinistros, nessa estrutura, tiveram como causa principal a velocidade incompatível? Considere só os casos de ""Em qual estrutura de via ocorreram mais sinistros com vítimas fatais"" em que tipo estrutura = 'reta'.
+MATCH (s:Sinistro)-[:OCORREU_EM]->(loc:Localizacao)-[:POSSUI_ESTRUTURA]->(ev:EstruturaVia), (s)-[:TEM_CAUSA_PRINCIPAL]->(cp:CausaPrincipal)
+WHERE toLower(toString(s.classificacao_acidente)) = toLower(toString($sinistro_classificacao_acidente))
+  AND toLower(toString(cp.descricao)) = toLower(toString($causaprincipal_descricao))
+  AND toLower(toString(ev.tipo)) IN [x IN $tipo_estrutura_list | toLower(toString(x))]
+RETURN count(DISTINCT s) AS total";A estrutura de via em que ocorreram mais sinistros com vítimas fatais foi **reta**, com **608**. Nessa mesma estrutura, **56** desses sinistros tiveram como causa principal a **velocidade incompativel**. **Unidade de contagem:** sinistros.
+Q41;✅ MATCH EXATO;1;;1;1;1.0;1;10;30297;0.0;1;0;0;18;15.17;0.048;0;100.0;100.0;1;1;Simples;SIMPLE;0;principal;1;;;"MATCH (s:Sinistro)-[:TEM_CAUSA_PRINCIPAL]->(cp:CausaPrincipal)
+WHERE toLower(toString(cp.descricao)) = toLower(toString($causaprincipal_descricao))
+RETURN count(DISTINCT s) AS total";Foram causados **418** sinistros por **pista escorregadia**.
+Q42;✅ MATCH EXATO;1;;1;1;1.0;1;11;30191;0.781;1;0;0;18;17.1;0.061;0;100.0;;4;4;Moderada;MODERATE;0;principal;1;;;"MATCH (s:Sinistro)-[:OCORREU_NA_FASE]->(f:FaseDia)
+WITH f.fase AS fase, count(DISTINCT s) AS total
+RETURN fase, total
+ORDER BY fase";A quantidade de sinistros por fase do dia é a seguinte: | fase | total | |---|---:| | amanhecer | 1.647 | | anoitecer | 3.799 | | plena noite | 8.128 | | pleno dia | 12.984 | Não há recorte adicional informado.
+Q43;✅ MATCH EXATO;1;;1;1;1.0;1;10;29259;3.111;1;0;0;18;15.85;0.038;0;100.0;100.0;1;1;Simples;SIMPLE;0;principal;1;;;"MATCH (s:Sinistro)-[:TEVE_CONDICAO]->(cm:CondicaoMeteorologica)
+WHERE toLower(toString(cm.tipo)) IN [x IN $condicaometeorologica_tipo | toLower(toString(x))]
+RETURN count(DISTINCT s) AS total";"Houve **7.592** sinistros sob chuva ou garoa. Esse recorte considera condições meteorológicas do tipo **""chuva""** e **""garoa/chuvisco""**. **Critério usado:** 'chuva' foi entendido como chuva e garoa/chuvisco; 'garoa/chuvisco' foi entendido como chuva e garoa/chuvisco."
+Q44;❌ DIVERGÊNCIA;0;0;0;1;0.0;1;16;73772;;0;0;0;36;31.74;0.359;0;100.0;100.0;2;1;Complexa;COMPLEX;0;;0;;O agente contou veículos distintos (853) para achar a manobra mais realizada, mas o gabarito conta sinistros distintos (645). Embora a manobra e o total em pista simples (42) coincidam, o fato retornado para a quantidade principal está diferente.;"// Sub-query: Qual a manobra mais realizada pelos veículos em sinistros com vítimas fatais?
+MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:REALIZAVA]->(m:Manobra)
+WHERE toLower(toString(s.classificacao_acidente)) = toLower(toString($sinistro_classificacao_acidente))
+WITH m.tipo AS tipo, count(DISTINCT v) AS total
+ORDER BY total DESC
+LIMIT 1
+RETURN tipo, total
+
+// Sub-query: Quantos sinistros fatais com essa manobra ocorreram em pista simples? Considere só os casos de ""Qual a manobra mais realizada pelos veículos em sinistros com vítimas fatais"" em que tipo = 'seguindo o fluxo, na faixa de rolamento'.
+MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:TEM_TIPO_PISTA]->(tp:TipoPista), (s)-[:ENVOLVE]->(v:Veiculo)-[:REALIZAVA]->(m:Manobra)
+WHERE toLower(toString(s.classificacao_acidente)) = toLower(toString($sinistro_classificacao_acidente))
+  AND toLower(toString(tp.tipo)) = toLower(toString($tipopista_tipo))
+  AND toLower(toString(m.tipo)) IN [x IN $tipo_list | toLower(toString(x))]
+RETURN count(DISTINCT s) AS total";A manobra mais realizada pelos veículos em sinistros com vítimas fatais foi **“seguindo o fluxo, na faixa de rolamento”**, com **853**. Em pista simples, ocorreram **42** sinistros fatais com essa manobra.
+Q45;✅ MATCH EXATO;1;;1;1;1.0;1;10;29611;0.718;1;0;0;18;14.98;0.041;0;100.0;100.0;8;8;Moderada;COMPLEX;0;principal;1;;;"MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE toLower(toString(s.tipo_sinistro)) = toLower(toString($sinistro_tipo_sinistro))
+RETURN d.data.year AS ano, count(DISTINCT s) AS total
+ORDER BY ano";A evolução anual de sinistros com derramamento de carga foi a seguinte: | ano | total | |---|---:| | 2017 | 7 | | 2018 | 5 | | 2019 | 4 | | 2020 | 4 | | 2021 | 6 | | 2022 | 3 | | 2023 | 2 | | 2024 | 3 | O recorte considera sinistros do tipo derramamento de carga.
+Q46;✅ MATCH EXATO;1;;1;1;1.0;1;10;30379;1.045;1;0;0;18;15.36;0.071;0;100.0;;2;2;Moderada;MODERATE;0;principal;1;;;"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:TEM_SENTIDO]->(sv:SentidoVia)
+RETURN sv.sentido, count(DISTINCT s) AS total";Os sinistros foram agrupados por sentido da via assim: | Sentido da via | Total | |---|---:| | crescente | 21.478 | | decrescente | 5.079 | O recorte usado na busca não trouxe detalhes adicionais.
+Q47;✅ MATCH EXATO;1;;1;1;1.0;1;8;26885;1.002;1;0;0;17;13.05;0.106;0;100.0;100.0;1;1;Simples;SIMPLE;0;principal;1;;;"MATCH (s:Sinistro)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista)
+WHERE toLower(toString(s.tipo_sinistro)) = toLower(toString($sinistro_tipo_sinistro))
+  AND toLower(toString(cp.tipo)) = toLower(toString($condicaopista_tipo))
+RETURN count(DISTINCT s) AS total_sinistros";Foram registradas **2.553** colisões traseiras em pista com buraco. Esse total corresponde ao recorte de sinistros do tipo **colisao traseira** em condição de pista **com buraco**.
+Q48;✅ MATCH EXATO;1;;1;1;1.0;1;10;28802;1.165;1;0;0;17;15.05;0.118;0;100.0;100.0;1;1;Simples;SIMPLE;0;à noite = turno 'noite' (PeriodoDia);1;;;"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:TEM_ILUMINACAO]->(ia:IluminacaoArtificial), (s)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia)
+WHERE ia.presente = $iluminacaoartificial_presente
+  AND toLower(toString(pd.periodo)) = toLower(toString($periododia_periodo))
+RETURN count(DISTINCT s) AS total_sinistros";O total de sinistros em locais sem iluminação artificial à noite foi de **6.327**. Esse recorte considera **iluminacaoartificial_presente: false** e **periododia_periodo: noite**.
+Q49;✅ MATCH EXATO;1;;1;1;1.0;1;10;32200;0.917;1;0;0;18;19.01;0.3;0;100.0;100.0;5;5;Complexa;COMPLEX;0;principal;1;;;"MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE d.data.year >= toInteger($ano_inicio)
+  AND d.data.year <= toInteger($ano_fim)
+RETURN d.data.year AS ano,
+       count(DISTINCT CASE WHEN EXISTS { (s)-[:CAUSOU_DANO]->(:DanoPatrimonial) } THEN s END) AS total_dano_patrimonial,
+       count(DISTINCT CASE WHEN EXISTS { (s)-[:CAUSOU_DANO]->(:DanoAmbiental) } THEN s END) AS total_dano_ambiental
+ORDER BY ano";Entre 2020 e 2024, o número de sinistros com dano patrimonial foi maior que o de dano ambiental em todos os anos. | Ano | Dano patrimonial | Dano ambiental | |---|---:|---:| | 2020 | 122 | 3 | | 2021 | 74 | 4 | | 2022 | 61 | 5 | | 2023 | 56 | 7 | | 2024 | 36 | 1 | O recorte considera os anos de 2020 a 2024.
+Q50;✅ MATCH EXATO;1;;1;1;1.0;1;11;31239;1.137;1;0;0;18;17.5;0.048;0;100.0;50.0;1;1;Simples;SIMPLE;0;principal;1;;;"MATCH (s:Sinistro)-[:TEM_CAUSA_PRINCIPAL]->(cp:CausaPrincipal)
+WHERE toLower(toString(s.classificacao_acidente)) = toLower(toString($sinistro_classificacao_acidente))
+  AND toLower(toString(cp.descricao)) IN [x IN $causaprincipal_descricao | toLower(toString(x))]
+RETURN count(DISTINCT s) AS total";O total de sinistros fatais causados por falta de atenção é **208**. Esse total considera sinistros **com vítimas fatais** em que a causa principal foi **falta de atencao a conducao** ou **falta de atencao do pedestre**. **Critério usado:** 'falta de atencao' foi entendido como falta de atencao a conducao e falta de atencao do pedestre.
+Q51;✅ MATCH EXATO;1;;1;1;1.0;1;8;27324;1.117;1;0;0;17;13.65;0.101;0;100.0;100.0;1;1;Simples;SIMPLE;0;principal;1;;;"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (l)-[:TIPO_DE_ZONA]->(z:Zona)
+WHERE toLower(toString(z.tipo)) = toLower(toString($zona_tipo))
+  AND toLower(toString(r.numero)) = toLower(toString($rodovia_numero))
+RETURN count(DISTINCT s) AS total_sinistros";Houve **15.390** sinistros em zonas urbanas na **BR-101**. O recorte considera **zona_tipo: Urbana** e **rodovia_numero: BR-101**.
+Q52;✅ MATCH EXATO;1;;1;1;1.0;1;11;31910;1.157;1;0;0;18;57.22;0.185;0;100.0;100.0;10;10;Moderada;MODERATE;0;principal;1;;;"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio)-[:PERTENCE_A]->(u:UF)
+WHERE toLower(toString(u.sigla)) = toLower(toString($uf_sigla))
+RETURN m.nome AS municipio, count(DISTINCT s) AS total
+ORDER BY total DESC
+LIMIT 10";Os 10 municípios com mais sinistros em SC são os abaixo. | Município | Total | |---|---:| | Palhoca | 4.228 | | Biguacu | 3.533 | | Sao Jose | 3.361 | | Balneario Camboriu | 3.268 | | Itajai | 2.517 | | Itapema | 1.309 | | Tubarao | 1.031 | | Imbituba | 906 | | Ararangua | 887 | | Capivari de Baixo | 575 | O recorte é o estado de SC. **Unidade de contagem:** sinistros.
+Q53;✅ MATCH EXATO;1;;1;1;1.0;1;8;26684;1.158;1;0;0;17;12.1;0.048;0;100.0;100.0;1;1;Simples;SIMPLE;0;principal;1;;;"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:POSSUI_ESTRUTURA]->(e:EstruturaVia)
+WHERE toLower(toString(e.tipo)) = toLower(toString($estruturavia_tipo))
+RETURN count(DISTINCT s) AS quantidade_sinistros";"Foram registrados **2.931** sinistros em curvas. O recorte considera sinistros com **estruturavia_tipo: ""curva""**."
+Q54;✅ MATCH EXATO;1;;1;1;1.0;1;8;26723;1.073;1;0;0;17;12.43;0.041;0;100.0;100.0;1;1;Simples;SIMPLE;0;principal;1;;;"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:TEM_SENTIDO]->(sv:SentidoVia)
+WHERE toLower(toString(sv.sentido)) = toLower(toString($sentidovia_sentido))
+RETURN count(DISTINCT s) AS total_sinistros";Ocorreram **5.079** sinistros no sentido decrescente das rodovias. Nesse recorte, o filtro considera apenas os sinistros com **sentido da via decrescente**.
+Q55;✅ MATCH EXATO;1;;1;1;1.0;1;10;29663;0.916;1;0;0;17;15.27;0.195;0;100.0;100.0;1;1;Simples;SIMPLE;0;principal;1;;;"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (l)-[:TEM_TIPO_VIA]->(tv:TipoVia), (l)-[:LOCALIZADA_EM]->(m:Municipio)-[:PERTENCE_A]->(u:UF)
+WHERE toLower(toString(tv.tipo)) = toLower(toString($tipovia_tipo))
+  AND toLower(toString(r.numero)) = toLower(toString($rodovia_numero))
+  AND toLower(toString(u.sigla)) = toLower(toString($uf_sigla))
+RETURN count(DISTINCT s) AS total_sinistros";O total de sinistros registrados em vias marginais da rodovia BR-101 em SC é **8.219**. No recorte de **tipovia_tipo = marginal**, **rodovia_numero = BR-101** e **uf_sigla = SC**.
+Q56;⚖️ APROVADO PELO JUIZ;0;1;1;1;0.0;1;16;63998;;0;0;0;36;29.65;0.127;0;100.0;100.0;2;1;Complexa;COMPLEX;0;;0;;"Os dados coincidem com o gabarito: órgão 'iml ou dml', 591 sinistros fatais e 243 com pista molhada; a divisão em duas consultas não altera os fatos.";"// Sub-query: Qual órgão de apoio foi mais acionado nos sinistros com vítimas fatais?
+MATCH (s:Sinistro)-[:RECEBEU_APOIO]->(a:ApoioOutrosOrgaos)
+WHERE toLower(toString(s.classificacao_acidente)) = toLower(toString($sinistro_classificacao_acidente))
+WITH a.tipo_orgao AS tipo_orgao, count(DISTINCT s) AS total
+ORDER BY total DESC
+LIMIT 1
+RETURN tipo_orgao, total
+
+// Sub-query: Quantos desses sinistros ocorreram com a pista molhada? Considere só os casos de ""Qual órgão de apoio foi mais acionado nos sinistros com vítimas fatais"" em que tipo orgao = 'iml ou dml'.
+MATCH (s:Sinistro)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista), (s)-[:RECEBEU_APOIO]->(ao:ApoioOutrosOrgaos)
+WHERE toLower(toString(s.classificacao_acidente)) = toLower(toString($sinistro_classificacao_acidente))
+  AND toLower(toString(cp.tipo)) = toLower(toString($condicaopista_tipo))
+  AND toLower(toString(ao.tipo_orgao)) IN [x IN $tipo_orgao_list | toLower(toString(x))]
+RETURN count(DISTINCT s) AS total";O órgão de apoio mais acionado nos sinistros com vítimas fatais foi **iml ou dml**, com **591** ocorrências. Nesse recorte, houve **243** sinistros com a pista molhada. **Unidade de contagem:** sinistros.
+Q57;✅ MATCH EXATO;1;;1;1;1.0;1;12;34776;1.011;1;0;0;19;21.55;0.158;1;100.0;100.0;41;41;Moderada;MODERATE;1;principal;1;;;"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (l)-[:LOCALIZADA_EM]->(m:Municipio)
+WHERE toLower(toString(r.numero)) = toLower(toString($rodovia_numero))
+RETURN m.nome AS municipio, count(DISTINCT s) AS total
+ORDER BY total DESC, municipio ASC";📊 **Gráfico Interativo Gerado** (41 registros): <iframe src='/images/output_plot.html' width='100%' height='600px' frameBorder='0' scrolling='no'></iframe> [🔗 Clique aqui para abrir em tela cheia](/images/output_plot.html)
+Q58;✅ MATCH EXATO;1;;1;1;1.0;1;10;31576;1.047;1;0;0;18;17.54;0.078;0;100.0;100.0;2;2;Moderada;COMPLEX;0;principal;1;;;"MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:OCORREU_NO_PERIODO]->(p:PeriodoDia)
+WHERE toLower(toString(s.classificacao_acidente)) = toLower(toString($sinistro_classificacao_acidente))
+  AND toLower(toString(p.periodo)) IN [x IN $periododia_periodo | toLower(toString(x))]
+  AND d.data.year = toInteger($ano)
+RETURN p.periodo AS periodo, count(DISTINCT s) AS total
+ORDER BY total DESC";"A **madrugada** registrou mais sinistros com vítimas fatais em 2023, com **23** casos, contra **21** na **tarde**. O recorte considera sinistros **com vitimas fatais** no ano de **2023**, comparando os períodos **madrugada** e **tarde**. **Unidade de contagem:** sinistros. **Critério usado:** 'madrugada' foi entendido como madrugada e tarde; 'tarde' foi entendido como madrugada e tarde."
+Q59;✅ MATCH EXATO;1;;1;1;1.0;1;11;37719;0.997;1;0;0;18;19.72;0.332;0;100.0;100.0;5;5;Moderada;MODERATE;0;motos = motocicleta;1;;;"MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo), (s)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (s)-[:TEM_CAUSA_PRINCIPAL]->(cp:CausaPrincipal)
+WHERE toLower(toString(tv.tipo)) = toLower(toString($tipoveiculo_tipo))
+  AND toLower(toString(r.numero)) = toLower(toString($rodovia_numero))
+WITH cp.descricao AS descricao, count(DISTINCT s) AS total
+ORDER BY total DESC
+LIMIT 5
+RETURN descricao, total";As 5 principais causas de sinistros envolvendo motos na BR-101 foram as seguintes: | Posição | Descrição | Total | |---|---|---:| | 1 | falta de atencao a conducao | 2.444 | | 2 | reacao tardia ou ineficiente do condutor | 806 | | 3 | manobra de mudanca de faixa | 747 | | 4 | desobediencia as normas de transito pelo condutor | 722 | | 5 | condutor deixou de manter distancia do veiculo da frente | 693 | Esse recorte considera motocicleta na rodovia BR-101. **Unidade de contagem:** sinistros.
+Q60;✅ MATCH EXATO;1;;1;1;1.0;1;8;27427;0.844;1;0;0;17;13.22;0.111;0;100.0;33.3;1;1;Simples;SIMPLE;0;principal;1;;;"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia)
+WHERE toLower(toString(r.numero)) = toLower(toString($rodovia_numero))
+  AND toFloat(replace(toString(l.km), ',', '.')) >= toFloat(replace(toString($localizacao_km[0]), ',', '.'))
+  AND toFloat(replace(toString(l.km), ',', '.')) <= toFloat(replace(toString($localizacao_km[1]), ',', '.'))
+RETURN count(DISTINCT s) AS quantidade_sinistros";Ocorreram **7.511** sinistros entre o km 200 e o km 220 da **BR-101**. O recorte considerado foi na **BR-101**, entre **200,00** e **220,00** km.
+Q61;✅ MATCH EXATO;1;;1;1;1.0;1;8;27482;0.997;1;0;0;17;13.01;0.082;0;100.0;100.0;1;1;Simples;SIMPLE;0;principal;1;;;"MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:RECEBEU_APOIO]->(a:ApoioOutrosOrgaos)
+WHERE toLower(toString(a.tipo_orgao)) = toLower(toString($apoiooutrosorgaos_tipo_orgao))
+  AND d.data.year = toInteger($ano)
+RETURN count(DISTINCT s) AS total_sinistros";Foram **37** sinistros que precisaram de apoio do **SAMU** em **2022**. Esse total considera os sinistros com apoio do órgão **samu** no ano de **2022**.
+Q62;✅ MATCH EXATO;1;;1;1;1.0;1;10;31181;1.001;1;0;0;18;16.45;0.051;0;100.0;100.0;8;8;Moderada;COMPLEX;0;principal;1;;;"MATCH (s:Sinistro)-[:RECEBEU_APOIO]->(a:ApoioOutrosOrgaos), (s)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE toLower(toString(a.tipo_orgao)) = toLower(toString($apoiooutrosorgaos_tipo_orgao))
+RETURN d.data.year AS ano, count(DISTINCT s) AS total
+ORDER BY ano";A evolução do número de sinistros com apoio da polícia militar foi de 8 em 2017 para 32 em 2024. | ano | total | |---|---:| | 2017 | 8 | | 2018 | 9 | | 2019 | 12 | | 2020 | 9 | | 2021 | 6 | | 2022 | 10 | | 2023 | 19 | | 2024 | 32 | O recorte considera sinistros com apoio da polícia militar, entre 2017 e 2024.
+Q63;✅ MATCH EXATO;1;;1;1;1.0;1;10;29938;1.112;1;0;0;18;16.56;0.125;0;100.0;100.0;1;1;Moderada;MODERATE;0;principal;1;;;"MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE d.data.year = toInteger($ano)
+RETURN d.data.month AS mes, count(DISTINCT s) AS total
+ORDER BY total DESC
+LIMIT 1";O maior número de sinistros em 2023 ocorreu em **12**, com **347** sinistros. Isso considera o recorte de **ano: 2023**.
+Q64;✅ MATCH EXATO;1;;1;1;1.0;1;11;31891;1.004;1;0;0;19;18.85;0.083;0;100.0;100.0;2;2;Complexa;COMPLEX;0;principal;1;;;"MATCH (s:Sinistro)-[:TEVE_CONDICAO]->(cm:CondicaoMeteorologica), (s)-[:OCORREU_NA_FASE]->(fd:FaseDia)
+WHERE toLower(toString(cm.tipo)) = toLower(toString($condicaometeorologica_tipo))
+  AND toLower(toString(fd.fase)) IN [x IN $fasedia_fase | toLower(toString(x))]
+RETURN fd.fase, count(DISTINCT s) AS total";"Sob nevoeiro/neblina, houve 227 sinistros no amanhecer e 547 no anoitecer. O recorte considera condições de nevoeiro/neblina e as fases do dia amanhecer e anoitecer. Assim, o número no anoitecer foi maior que no amanhecer. **Critério usado:** 'amanhecer' foi entendido como amanhecer e anoitecer; 'anoitecer' foi entendido como amanhecer e anoitecer."
+Q65;✅ MATCH EXATO;1;;1;1;1.0;1;9;34146;1.209;1;0;0;18;16.38;0.081;0;100.0;100.0;1;1;Complexa;SIMPLE;0;principal;1;;;"MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:TEM_CATEGORIA]->(cv:CategoriaVeiculo), (s)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE toLower(toString(cv.tipo)) = toLower(toString($categoriaveiculo_tipo))
+  AND d.data.year IN $ano
+WITH
+  count(DISTINCT CASE WHEN d.data.year = $ano[0] THEN s END) AS antes,
+  count(DISTINCT CASE WHEN d.data.year = $ano[1] THEN s END) AS depois
+RETURN
+  antes,
+  depois,
+  CASE
+    WHEN antes = 0 THEN null
+    ELSE round(100.0 * (depois - antes) / antes, 2)
+  END AS variacao_percentual";A variação percentual do número de sinistros com veículos da categoria aluguel entre 2022 e 2023 foi de **3,04%**. No recorte de veículos da categoria **aluguel**, comparando **2022** com **2023**, o número passou de **493** para **508**.
+Q66;✅ MATCH EXATO;1;;1;1;1.0;1;9;27872;1.088;1;0;0;17;14.05;0.134;0;100.0;100.0;1;1;Simples;SIMPLE;0;principal;1;;;"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio)-[:PERTENCE_A]->(u:UF), (s)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE toLower(toString(u.sigla)) = toLower(toString($uf_sigla))
+  AND d.data.year = toInteger($ano)
+RETURN count(DISTINCT s) AS quantidade_sinistros";A quantidade de sinistros em SC no ano de 2023 foi **3.399**. Isso considera o recorte de **SC** no ano de **2023**.
+Q67;✅ MATCH EXATO;1;;1;1;1.0;1;8;26987;1.04;1;0;0;17;12.22;0.029;0;100.0;100.0;1;1;Simples;SIMPLE;0;principal;1;;;"MATCH (s:Sinistro)-[:RECEBEU_APOIO]->(a:ApoioOutrosOrgaos)
+WHERE toLower(toString(a.tipo_orgao)) = toLower(toString($apoiooutrosorgaos_tipo_orgao))
+RETURN count(DISTINCT s) AS total_sinistros";Foram registrados **594** sinistros com a presença do **IML ou DML**. Esse total considera o recorte de sinistros com **apoio de outros órgãos** do tipo **iml ou dml**.
+Q68;✅ MATCH EXATO;1;;1;1;1.0;1;9;31220;0.966;1;0;0;18;18.96;0.272;0;100.0;100.0;2;2;Complexa;COMPLEX;0;principal;1;;;"MATCH (lv:LeituraVolumetria)-[:CONTOU_VEICULO]->(tv:TipoVeiculoContado), (lv)-[:OCORREU_NO_DIA]->(d:Dia), (lv)-[:REGISTRADA_POR]->(s:Sensor)-[:OPERADO_POR]->(c:Concessionaria)
+WHERE toLower(toString(c.nome)) = toLower(toString($concessionaria_nome))
+  AND toLower(toString(tv.tipo)) IN [x IN $tipoveiculocontado_tipo | toLower(toString(x))]
+  AND d.data.year = toInteger($ano)
+RETURN tv.tipo, sum(lv.volume) AS total";"Em 2023, os sensores da concessionária Autopista Litoral Sul registraram **48.365.096 veículos leves** e **13.167.947 veículos pesados**. O recorte considera a **Autopista Litoral Sul**, no **ano de 2023**, para veículos contados como **pesado** e **leve**. Assim, o volume de veículos leves foi bem maior que o de veículos pesados. **Critério usado:** 'pesado' foi entendido como pesado e leve; 'leve' foi entendido como pesado e leve."
+Q69;✅ MATCH EXATO;1;;1;1;1.0;1;10;30649;1.178;1;0;0;18;16.8;0.136;0;100.0;100.0;3;3;Moderada;MODERATE;0;principal;1;;;"MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(s:Sensor), (lv)-[:CONTOU_VEICULO]->(tv:TipoVeiculoContado)
+WHERE toLower(toString(tv.tipo)) = toLower(toString($tipoveiculocontado_tipo))
+WITH s, sum(lv.volume) AS total_volume
+RETURN s.identificador AS sensor, total_volume
+ORDER BY total_volume DESC
+LIMIT 3";Os 3 sensores que registraram o maior volume total de tráfego de motos foram: | Sensor | Total volume | |---|---:| | SAT 02 | 2.298.805 | | SAT 06 | 1.995.180 | | SAT 03 | 1.473.671 | O recorte considerado foi de tráfego de motos.
+Q70;✅ MATCH EXATO;1;;1;1;1.0;1;9;25898;0.0;1;0;0;17;11.47;0.062;0;50.0;100.0;1;1;Simples;SIMPLE;0;principal;1;;;"MATCH (s:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)
+WHERE toLower(toString(ls.uf)) = toLower(toString($localsensor_uf))
+RETURN count(DISTINCT s) AS total_sensores";Existem 6 sensores de tráfego em SC. O recorte considera o estado de SC.
+Q71;✅ MATCH EXATO;1;;1;1;1.0;1;11;29602;0.998;1;0;0;18;15.9;0.137;0;100.0;;8;8;Moderada;MODERATE;0;média por leitura;1;;;"MATCH (lv:LeituraVolumetria)
+WITH lv.faixa_de_velocidade AS faixa_de_velocidade, avg(lv.volume) AS media_volume
+RETURN faixa_de_velocidade, media_volume
+ORDER BY faixa_de_velocidade";A média de volume por faixa de velocidade é: | Faixa de velocidade | Média de volume | |---|---:| | 0-20 | 205,01 | | 21-50 | 596,73 | | 51-80 | 3.149,63 | | 81-100 | 2.403,53 | | 101-120 | 1.022,46 | | 121-140 | 64,69 | | 141-160 | 20,47 | | 160 | 8,09 | Não há recorte adicional informado.
+Q72;❌ DIVERGÊNCIA;0;0;0;1;0.0;1;8;26786;;0;0;0;17;13.17;0.064;0;100.0;100.0;1;1;Simples;SIMPLE;0;;0;;O agente contou leituras distintas (2885) em vez de somar o volume dos veículos pesados no SAT 05 (2803279).;"MATCH (lv:LeituraVolumetria)-[:CONTOU_VEICULO]->(tvc:TipoVeiculoContado), (lv)-[:REGISTRADA_POR]->(s:Sensor)
+WHERE toLower(toString(tvc.tipo)) = toLower(toString($tipoveiculocontado_tipo))
+  AND toLower(toString(s.identificador)) = toLower(toString($sensor_identificador))
+RETURN count(DISTINCT lv) AS quantidade";Foram contados **2.885** veículos pesados no **SAT 05**. Esse total corresponde ao recorte de veículos pesados no sensor identificado como **SAT 05**.
+Q73;✅ MATCH EXATO;1;;1;1;1.0;1;9;33689;1.11;1;0;0;18;16.36;0.079;0;100.0;100.0;1;1;Complexa;SIMPLE;0;principal;1;;;"MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:TEM_ESPECIE]->(e:EspecieVeiculo), (v)-[:TEM_PLACA]->(tp:TipoPlaca)
+WHERE toLower(toString(e.tipo)) = toLower(toString($especieveiculo_tipo))
+WITH count(DISTINCT v) AS todo,
+     count(DISTINCT CASE WHEN toLower(toString(tp.tipo)) = toLower(toString($tipoplaca_tipo)) THEN v END) AS parte
+RETURN todo, parte, round(100.0 * parte / todo, 2) AS percentual";A proporção de veículos com placa internacional entre os veículos da espécie carga envolvidos em sinistros é de **0,26%**. No recorte de **placa internacional** e **espécie carga**, foram **10** veículos de um total de **3.917**.
+Q74;✅ MATCH EXATO;1;;1;1;1.0;1;11;29926;1.046;1;0;0;18;15.36;0.137;0;100.0;;3;3;Moderada;MODERATE;0;principal;1;;;"MATCH (lv:LeituraVolumetria)-[:CONTOU_VEICULO]->(tv:TipoVeiculoContado)
+WITH tv.tipo AS tipo_veiculo, sum(lv.volume) AS volume_total
+RETURN tipo_veiculo, volume_total
+ORDER BY volume_total DESC";A distribuição do volume total de tráfego por tipo de veículo contado é: leve 133.358.915, pesado 33.336.136 e moto 8.090.473.
+Q75;✅ MATCH EXATO;1;;1;1;1.0;1;9;28310;0.865;1;0;0;17;14.71;0.101;0;100.0;100.0;1;1;Simples;SIMPLE;0;principal;1;;;"MATCH (lv:LeituraVolumetria)-[:CONTOU_VEICULO]->(tvc:TipoVeiculoContado), (lv)-[:REGISTRADA_POR]->(s:Sensor)
+WHERE toLower(toString(tvc.tipo)) = toLower(toString($tipoveiculocontado_tipo))
+  AND toLower(toString(lv.faixa)) = toLower(toString($leituravolumetria_faixa))
+  AND toLower(toString(s.identificador)) = toLower(toString($sensor_identificador))
+RETURN sum(lv.volume) AS volume";O volume de tráfego de motos na faixa 1 no SAT 02 foi **555.360**. Isso corresponde ao recorte de **moto**, **faixa 1** e **SAT 02**.
+Q76;❌ ERRO DO PIPELINE: IRRECOVERABLE_ERROR_OR_MAX_RETRIES;0;;0;0;;;16;70000;;0;0;3;25;31.83;0.358;0;100.0;66.7;0;3;Complexa;COMPLEX;0;;0;IRRECOVERABLE_ERROR_OR_MAX_RETRIES;;"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (l)-[:NA_RODOVIA]->(r:Rodovia), (l)-[:TEM_SENTIDO]->(sv:SentidoVia)
+WHERE toLower(toString(r.numero)) = toLower(toString($rodovia_numero))
+  AND toLower(toString(sv.sentido)) = toLower(toString($sentidovia_sentido))
+WITH m, count(DISTINCT s) AS total,
+     count(DISTINCT CASE WHEN toLower(toString(s.classificacao_acidente)) = toLower(toString('com vitimas fatais')) THEN s END) AS sinistros_fatais
+RETURN m.nome AS municipio,
+       total,
+       round(100.0 * sinistros_fatais / total, 2) AS percentual_sinistros_com_vitimas_fatais
+ORDER BY total DESC
+LIMIT 3";Erro: IRRECOVERABLE_ERROR_OR_MAX_RETRIES
+Q77;✅ MATCH EXATO;1;;1;1;1.0;1;10;29567;1.023;1;0;0;18;15.21;0.127;0;100.0;;2;2;Moderada;MODERATE;0;principal;1;;;"MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(s:Sensor)
+WITH s.identificador AS sensor, sum(lv.volume) AS total
+RETURN sensor, total
+ORDER BY total DESC
+LIMIT 2";Os 2 sensores que mais registram veículos são **SAT 02** e **SAT 03**. Como o recorte usado na busca está vazio, não há informação adicional de local, período ou condição para detalhar.
+Q78;✅ MATCH EXATO;1;;1;1;1.0;1;10;30366;0.968;1;0;0;18;17.48;0.159;0;100.0;100.0;1;1;Moderada;MODERATE;0;principal;1;;;"MATCH (lv:LeituraVolumetria)-[:CONTOU_VEICULO]->(tv:TipoVeiculoContado), (lv)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE toLower(toString(tv.tipo)) = toLower(toString($tipoveiculocontado_tipo))
+  AND d.data.year = toInteger($ano)
+WITH d.data.month AS mes, sum(lv.volume) AS volume
+RETURN mes, volume
+ORDER BY volume DESC
+LIMIT 1";O mês de maior volume de veículos leves em 2023 foi **12**, com **6.046.526**. No recorte de veículos leves no ano de 2023, o maior volume ocorreu no mês 12.
+Q79;✅ MATCH EXATO;1;;1;1;1.0;1;9;30500;0.994;1;0;0;18;15.82;0.12;0;100.0;100.0;2;2;Complexa;COMPLEX;0;principal;1;;;"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:TEM_TIPO_VIA]->(tv:TipoVia), (l)-[:TIPO_DE_ZONA]->(z:Zona)
+WHERE toLower(toString(tv.tipo)) IN [x IN $tipovia_tipo | toLower(toString(x))]
+  AND toLower(toString(z.tipo)) = toLower(toString($zona_tipo))
+RETURN tv.tipo AS tipo_via, count(DISTINCT s) AS total";"Na zona urbana, houve mais sinistros em vias principais (9.249) do que em vias marginais (6.141). O recorte considera vias do tipo marginal e principal, na zona urbana. **Critério usado:** 'marginal' foi entendido como marginal e principal; 'principal' foi entendido como marginal e principal."
+Q80;✅ MATCH EXATO;1;;1;1;1.0;1;10;30773;0.896;1;0;0;18;16.79;0.148;0;100.0;100.0;4;4;Moderada;COMPLEX;0;principal;1;;;"MATCH (lv:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia), (lv)-[:REGISTRADA_POR]->(s:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)-[:PERTENCE_A]->(m:Municipio)
+WHERE toLower(toString(m.nome)) = toLower(toString($municipio_nome))
+RETURN d.data.year AS ano, sum(lv.volume) AS total
+ORDER BY ano";A evolução anual dos volumes contabilizados nos sensores de Palhoça foi esta: | ano | total | |---|---:| | 2022 | 13.282.776 | | 2023 | 6.099.860 | | 2024 | 7.227.979 | | 2025 | 96.263 | O recorte é para **Palhoca**.
+Q81;✅ MATCH EXATO;1;;1;1;1.0;1;12;39013;0.848;1;0;0;19;22.63;0.41;0;100.0;100.0;2;2;Complexa;COMPLEX;0;motos = motocicleta;1;;;"MATCH (s:Sinistro)-[:TEVE_CONDICAO]->(cm:CondicaoMeteorologica),
+      (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo),
+      (s)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio)-[:PERTENCE_A]->(uf:UF),
+      (s)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE toLower(toString(cm.tipo)) = toLower(toString($condicaometeorologica_tipo))
+  AND toLower(toString(tv.tipo)) IN [x IN $tipoveiculo_tipo | toLower(toString(x))]
+  AND toLower(toString(uf.sigla)) = toLower(toString($uf_sigla))
+  AND d.data.year = toInteger($ano)
+RETURN tv.tipo AS tipo_veiculo, count(DISTINCT s) AS total";"Em SC, no ano de 2023, houve 286 sinistros com chuva envolvendo automovel e 204 envolvendo motocicleta. No recorte de chuva em SC em 2023, o número de sinistros foi maior para automovel do que para motocicleta. **Critério usado:** 'automovel' foi entendido como automovel e motocicleta; 'motocicleta' foi entendido como automovel e motocicleta."
+Q82;❌ DIVERGÊNCIA;0;0;0;1;0.6667;1;10;35040;;0;0;0;18;17.15;0.109;0;100.0;100.0;3;3;Moderada;MODERATE;0;;0;;"O agente contou DISTINCT sinistros (s) em vez de DISTINCT veículos (v), mudando o critério pedido; por isso o valor difere no 1º lugar (36 vs 35).";"MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:TEM_MONTA]->(tm:TipoMonta), (v)-[:É_UM]->(m:Modelo)-[:FABRICADO_POR]->(f:Fabricante)
+WHERE toLower(toString(tm.tipo)) = toLower(toString($tipomonta_tipo))
+WITH m, f, count(DISTINCT s) AS total
+RETURN m.nome AS modelo, f.nome AS fabricante, total
+ORDER BY total DESC
+LIMIT 3";Os 3 modelos de veículo com mais monta grande em sinistros são: | Modelo | Fabricante | Total | |---|---|---:| | gol 1.0 | Vw | 36 | | fiesta flex | Ford | 15 | | uno mille fire | Fiat | 12 | Esses valores consideram apenas o recorte de **monta grande**. **Unidade de contagem:** sinistros.
+Q83;✅ MATCH EXATO;1;;1;1;1.0;1;12;32851;0.819;1;0;0;19;21.06;0.245;0;100.0;100.0;2;2;Complexa;COMPLEX;0;principal;1;;;"MATCH (lv:LeituraVolumetria)-[:CONTOU_VEICULO]->(tv:TipoVeiculoContado), (lv)-[:REGISTRADA_POR]->(s:Sensor), (lv)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE toLower(toString(tv.tipo)) = toLower(toString($tipoveiculocontado_tipo))
+  AND toLower(toString(s.identificador)) IN [x IN $sensor_identificador | toLower(toString(x))]
+  AND d.data.year = toInteger($ano)
+RETURN s.identificador AS identificador, sum(lv.volume) AS total_volume
+ORDER BY identificador";"Em 2023, o volume total de tráfego de veículos pesados foi maior no **SAT 02**, com **4.201.558**, do que no **SAT 05**, com **249.981**. O recorte considera veículos pesados, no ano de 2023, para os sensores **SAT 02** e **SAT 05**. **Critério usado:** 'SAT 02' foi entendido como SAT 02 e SAT 05; 'SAT 05' foi entendido como SAT 02 e SAT 05."
+Q84;✅ MATCH EXATO;1;;1;1;1.0;1;11;35375;0.978;1;0;0;18;19.53;0.162;0;100.0;100.0;1;1;Moderada;MODERATE;0;média só sobre os sinistros com morte;1;;;"MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia), (s)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista)
+WHERE toLower(toString(p.estado_fisico)) = toLower(toString($pessoa_estado_fisico))
+  AND toLower(toString(pd.periodo)) = toLower(toString($periododia_periodo))
+  AND toLower(toString(cp.tipo)) = toLower(toString($condicaopista_tipo))
+WITH s, count(DISTINCT p) AS vitimas_fatais_por_sinistro
+RETURN avg(vitimas_fatais_por_sinistro) AS media_vitimas_fatais_por_sinistro";A média de vítimas fatais por sinistro é **1,04**. Esse valor considera sinistros com **morto** à **noite**, em pista **escorregadia**.
+Q85;✅ MATCH EXATO;1;;1;1;1.0;1;10;30288;0.592;1;0;0;18;28.77;0.074;0;75.0;100.0;1;1;Simples;SIMPLE;0;principal;1;;;"MATCH (v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo), (v)-[:TEM_MONTA]->(tm:TipoMonta)
+WHERE toLower(toString(tv.tipo)) IN [x IN $tipoveiculo_tipo | toLower(toString(x))]
+  AND toLower(toString(tm.tipo)) = toLower(toString($tipomonta_tipo))
+RETURN count(DISTINCT v) AS quantidade_veiculos";"106 veículos. No recorte de veículos do tipo **utilitario** ou **caminhonete**, com **tipomonta_tipo** igual a **grande**, foram contabilizados **106** veículos. **Critério usado:** 'utilitario' foi entendido como utilitario e caminhonete; 'caminhonete' foi entendido como utilitario e caminhonete."
+Q86;✅ MATCH EXATO;1;;1;1;1.0;1;10;32392;0.889;1;0;0;18;18.19;0.175;0;100.0;100.0;8;8;Moderada;COMPLEX;0;principal;1;;;"MATCH (s:Sinistro)-[:TEM_CAUSA_PRINCIPAL]->(c:CausaPrincipal), (s)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (s)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE toLower(toString(c.descricao)) CONTAINS toLower(toString($causaprincipal_descricao))
+  AND toLower(toString(r.numero)) = toLower(toString($rodovia_numero))
+RETURN d.data.year AS ano, count(DISTINCT s) AS total
+ORDER BY ano";"A evolução anual do número de sinistros por **condutor dormindo** na **BR-101** foi: | Ano | Total | |---|---:| | 2017 | 133 | | 2018 | 87 | | 2019 | 68 | | 2020 | 50 | | 2021 | 78 | | 2022 | 75 | | 2023 | 62 | | 2024 | 48 | Esse recorte considera sinistros com **causaprincipal_descricao = ""condutor dormindo""** na **rodovia_numero = ""BR-101""**."
+Q87;✅ MATCH EXATO;1;;1;1;1.0;1;10;31185;2.805;1;0;0;18;15.84;0.069;0;100.0;;2;2;Moderada;MODERATE;0;principal;1;;;"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:TIPO_DE_ZONA]->(z:Zona), (s)-[:CAUSOU_DANO]->(:DanoPatrimonial)
+RETURN z.tipo AS tipo_zona, count(DISTINCT s) AS total";A quantidade de sinistros com dano patrimonial por tipo de zona é de **570** na **Rural** e **663** na **Urbana**. | tipo_zona | total | |---|---:| | Rural | 570 | | Urbana | 663 |
+Q88;✅ MATCH EXATO;1;;1;1;1.0;1;9;32670;0.697;1;0;0;18;14.17;0.053;0;100.0;100.0;1;1;Simples;SIMPLE;0;principal;1;;;"MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:TEM_ESPECIE]->(ev:EspecieVeiculo)
+WHERE toLower(toString(ev.tipo)) = toLower(toString($especieveiculo_tipo))
+RETURN count(DISTINCT s) AS total";"Foram **3.655** ocorrências envolvendo veículos classificados como espécie de carga. O recorte usado na busca considerou veículos com **especieveiculo_tipo = ""carga""**."
+Q89;✅ MATCH EXATO;1;;1;1;1.0;1;11;36968;1.185;1;0;0;18;18.63;0.189;0;100.0;100.0;65;65;Moderada;MODERATE;0;contagem por veículos distintos;0;;;"MATCH (s:Sinistro)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(m:Modelo)-[:FABRICADO_POR]->(f:Fabricante)
+WHERE toLower(toString(cp.tipo)) = toLower(toString($condicaopista_tipo))
+RETURN f.nome AS fabricante, count(DISTINCT v) AS total
+ORDER BY total DESC";Os fabricantes de veículos mais frequentes em sinistros com buraco na pista foram os abaixo. | Fabricante | Total | |---|---:| | Honda | 4.095 | | I | 1.723 | | Vw | 1.602 | | Fiat | 1.196 | | Ford | 773 | | Renault | 726 | | Yamaha | 700 | | Gm | 624 | | Chevrolet | 467 | | M.benz | 466 | O recorte considera sinistros com a condição da pista **“com buraco”**. **Unidade de contagem:** veículos distintos.
+Q90;❌ DIVERGÊNCIA;0;0;0;1;0.0;1;10;28095;;0;0;0;18;13.52;0.032;0;100.0;0.0;1;1;Simples;SIMPLE;0;;0;;O gabarito filtra por descrição específica de dano ambiental (contaminação do solo), enquanto o agente conta todos os danos ambientais sem filtro, resultando em valores diferentes (1 vs 37).;"MATCH (s:Sinistro)-[:CAUSOU_DANO]->(:DanoAmbiental)
+RETURN count(DISTINCT s) AS total_sinistros";O total de sinistros que geraram contaminação do solo foi **37**.
+Q91;❌ DIVERGÊNCIA;0;0;0;1;0.9959;1;20;94481;;0;0;0;36;33.04;0.401;0;100.0;100.0;364;365;Complexa;COMPLEX;0;;0;;Faltam dias com zero em uma das séries: o agente retornou 364 linhas em vez de 365 e em 2023-01-30 trouxe volume null, enquanto o gabarito exige 0 (coalesce) para comparar todos os dias de 2023.;"// Sub-query: Qual é o volume diário de veículos pesados em 2023, considerando apenas leituras volumétricas do tipo de veículo 'pesado'?
+MATCH (lv:LeituraVolumetria)-[:CONTOU_VEICULO]->(tv:TipoVeiculoContado),
+      (lv)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE toLower(toString(tv.tipo)) = toLower(toString($tipoveiculocontado_tipo))
+  AND d.data.year = toInteger($ano)
+RETURN d.data AS data, sum(lv.volume) AS volume_diario
+ORDER BY data
+
+// Sub-query: Qual é o número total de sinistros fatais por dia em 2023, considerando apenas sinistros com classificacao_acidente = 'com vitimas fatais'?
+MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE toLower(toString(s.classificacao_acidente)) = toLower(toString($sinistro_classificacao_acidente))
+  AND d.data.year = toInteger($ano)
+RETURN d.data AS data, count(DISTINCT s) AS total
+ORDER BY data";Resultado da consulta: | data | volume_diario | parte | |---|---|---| | 2023-01-01 | 2.005 | Qual é o volume diário de veículos pesados em 2023, considerando apenas leituras volumétricas do tipo de veículo 'pesado'? | | 2023-01-02 | 6.738 | Qual é o volume diário de veículos pesados em 2023, considerando apenas leituras volumétricas do tipo de veículo 'pesado'? | | 2023-01-03 | 8.095 | Qual é o volume diário de veículos pesados em 2023, considerando apenas leituras volumétricas do tipo de veículo 'pesado'? | | 2023-01-04 | 8.451 | Qual é o volume diário de veículos pesados em 2023, considerando apenas leituras volumétricas do tipo de veículo 'pesado'? | | 2023-01-05 | 7.913 | Qual é o volume diário de veículos pesados em 2023, considerando apenas leituras volumétricas do tipo de veículo 'pesado'? | | 2023-01-06 | 7.290 | Qual é o volume diário de veículos pesados em 2023, considerando apenas leituras volumétricas do tipo de veículo 'pesado'? | | 2023-01-07 | 5.026 | Qual é o volume diá
+Q92;✅ MATCH EXATO;1;;1;1;1.0;1;21;81760;;1;0;0;37;43.58;0.258;0;100.0;100.0;31;31;Complexa;COMPLEX;0;principal;1;;;"// Sub-query: Qual é o volume total diário de veículos em Palhoça durante janeiro de 2023, agregando as leituras de volumetria por dia?
+MATCH (lv:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia), (lv)-[:REGISTRADA_POR]->(s:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)-[:PERTENCE_A]->(m:Municipio)
+WHERE toLower(toString(m.nome)) = toLower(toString($municipio_nome))
+  AND d.data.year = toInteger($ano)
+  AND d.data.month = toInteger($mes)
+RETURN d.data AS data, sum(lv.volume) AS volume_total_diario
+ORDER BY data
+
+// Sub-query: Qual é a quantidade diária de acidentes na cidade de Palhoça durante janeiro de 2023?
+MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio)
+WHERE toLower(toString(m.nome)) = toLower(toString($municipio_nome))
+  AND d.data.year = toInteger($ano)
+  AND d.data.month = toInteger($mes)
+RETURN d.data AS data, count(DISTINCT s) AS total
+ORDER BY data";Em janeiro de 2023, em Palhoça, o volume total diário de veículos variou de **37.950** a **9.766**, enquanto a quantidade diária de acidentes variou de **0** a **5**. | Data | Volume total diário | Acidentes | |---|---:|---:| | 2023-01-01 | 37.950 | 0 | | 2023-01-02 | 39.995 | 1 | | 2023-01-03 | 34.831 | 0 | | 2023-01-04 | 28.513 | 0 | | 2023-01-05 | 28.890 | 1 | | 2023-01-06 | 28.649 | 1 | | 2023-01-07 | 28.707 | 3 | | 2023-01-08 | 34.883 | 4 | | 2023-01-09 | 29.361 | 0 | | 2023-01-10 | 25.781 | 2 | No recorte usado na busca, o município é **Palhoca**, o ano é **2023** e o mês é **1**. No total do mês, aparecem **798.413** de volume total diário somado e **44** acidentes.
+Q93;❌ DIVERGÊNCIA;0;0;0;1;0.0;1;21;92682;;0;0;0;36;52.21;1.01;0;100.0;66.7;5;5;Complexa;COMPLEX;0;;0;;O agente aplicou filtro diferente no volume de tráfego (considerou apenas leituras de moto, não volume total), alterando os volumes. Além disso, os totais de sinistros com moto divergem do gabarito (ex.: Itajaí, São José e Palhoça vieram 0 em vez de 180, 202 e 236).;"// Sub-query: Quais são os 5 municípios de SC com maior volume de tráfego em 2023, usando apenas leituras volumétricas de tipo de veículo contado = moto e mantendo o escopo de UF = sc e ano = 2023?
+MATCH (lv:LeituraVolumetria)-[:CONTOU_VEICULO]->(tvc:TipoVeiculoContado),
+      (lv)-[:OCORREU_NO_DIA]->(d:Dia),
+      (lv)-[:REGISTRADA_POR]->(s:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)-[:PERTENCE_A]->(m:Municipio)-[:PERTENCE_A]->(uf:UF)
+WHERE toLower(toString(tvc.tipo)) = toLower(toString($tipoveiculocontado_tipo))
+  AND toLower(toString(uf.sigla)) = toLower(toString($uf_sigla))
+  AND d.data.year = toInteger($ano)
+RETURN m.nome AS municipio,
+       sum(lv.volume) AS volume
+ORDER BY volume DESC
+LIMIT 5
+
+// Sub-query: Para os 5 municípios retornados na subpergunta 1, quantos sinistros com motos ocorreram em 2023 em cada um desses municípios, mantendo o escopo de UF = sc e ano = 2023 e usando a travessia obrigatória Sinistro -> Localizacao -> Municipio para município e Sinistro -> Dia para ano?
+MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio)-[:PERTENCE_A]->(u:UF), (s)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo)
+WHERE toLower(toString(u.sigla)) = toLower(toString($uf_sigla))
+  AND d.data.year = toInteger($ano)
+  AND toLower(toString(m.nome)) IN [x IN $municipio_list | toLower(toString(x))]
+  AND toLower(toString(tv.tipo)) = toLower(toString($tipoveiculocontado_tipo))
+RETURN m.nome AS municipio, count(DISTINCT s) AS total
+ORDER BY total DESC, municipio";"Os 5 municípios de SC com maior volume de tráfego em 2023 foram Joinville, Sao Jose, Barra Velha, Itajai e Palhoca; para esses municípios, não houve sinistros com motos nesse recorte. | Município | Volume | Sinistros com motos em 2023 | |---|---:|---:| | Joinville | 1.649.485 | 0 | | Sao Jose | 1.023.120 | 0 | | Barra Velha | 504.018 | 0 | | Itajai | 467.277 | 0 | | Palhoca | 212.732 | 0 | Recorte: SC, ano de 2023, tipo de veículo contado = moto."
+Q94;✅ MATCH EXATO;1;;1;1;1.0;1;19;81359;;1;0;0;37;36.48;0.244;0;100.0;100.0;12;12;Complexa;COMPLEX;0;motos = motocicleta;1;;;"// Sub-query: Em 2023, agrupar por mês o volume de tráfego de motos, usando LeituraVolumetria com tipoveiculocontado_tipo = 'moto' e mantendo a restrição de ano 2023.
+MATCH (lv:LeituraVolumetria)-[:CONTOU_VEICULO]->(tvc:TipoVeiculoContado), (lv)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE toLower(toString(tvc.tipo)) = toLower(toString($tipoveiculocontado_tipo))
+  AND d.data.year = toInteger($ano)
+RETURN d.data.month AS mes, sum(lv.volume) AS total
+ORDER BY mes
+
+// Sub-query: Em 2023, agrupar por mês o total de sinistros envolvendo motocicletas, usando Sinistro ligado a Veiculo do tipo motocicleta e mantendo a restrição de ano 2023.
+MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo)
+WHERE d.data.year = toInteger($ano)
+  AND toLower(toString(tv.tipo)) = toLower(toString($tipoveiculo_tipo))
+RETURN d.data.month AS mes, count(DISTINCT s) AS total
+ORDER BY mes";Em 2023, o volume de tráfego de motos foi muito maior do que o total de sinistros envolvendo motocicletas em todos os meses. | mês | volume de tráfego de motos | sinistros envolvendo motos | |---|---:|---:| | 1 | 44.469 | 149 | | 2 | 245.112 | 101 | | 3 | 183.733 | 133 | | 4 | 248.249 | 127 | | 5 | 359.322 | 131 | | 6 | 304.059 | 101 | | 7 | 662.312 | 110 | | 8 | 640.103 | 119 | | 9 | 461.451 | 119 | | 10 | 119.221 | 95 | | 11 | 297.439 | 116 | | 12 | 347.878 | 162 | O recorte é de 2023, considerando motos no tráfego e motocicletas nos sinistros. O total anual foi de 3.913.348 no tráfego e 1.463 sinistros envolvendo motos.
+Q95;❌ DIVERGÊNCIA;0;0;0;1;0.25;1;33;163054;;0;0;3;51;71.22;0.538;0;100.0;60.0;12;12;Complexa;COMPLEX;0;;0;;Os volumes mensais batem, mas a parte de mortes não: o agente contou 0 em todos os meses. Além disso, usou filtro de km diferente (igualdade em lista, não faixa 200-240) e contou sinistros distintos, não pessoas mortas motociclistas.;"// Sub-query: Para cada mês de 2023, qual é o volume total de veículos entre os km 200 e 240 da BR-101, usando as leituras de volumetria registradas nos sensores localizados nessa faixa e mantendo o filtro de ano 2023?
+MATCH (lv:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia), (lv)-[:REGISTRADA_POR]->(s:Sensor), (s)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)
+WHERE d.data.year = toInteger($ano)
+  AND toFloat(ls.km) >= toFloat($localsensor_km[0])
+  AND toFloat(ls.km) <= toFloat($localsensor_km[1])
+  AND toLower(toString(ls.rodovia)) = toLower(toString($localsensor_rodovia))
+RETURN d.data.month AS mes, sum(lv.volume) AS volume_total
+ORDER BY mes
+
+// Sub-query: Para cada mês de 2023, quantos sinistros com mortes de motociclistas ocorreram entre os km 200 e 240 da BR-101, considerando pessoas com estado_fisico = 'morto', tipo_envolvido = 'condutor' ou 'passageiro' conforme a contagem de motociclistas, tipo de veículo 'motocicleta' e mantendo o filtro de ano 2023 e a faixa km 200 a 240?
+MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (s)-[:ENVOLVE]->(p:Pessoa), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo)
+WHERE d.data.year = toInteger($ano)
+  AND toLower(toString(p.estado_fisico)) = toLower(toString($pessoa_estado_fisico))
+  AND toLower(toString(tv.tipo)) = toLower(toString($tipoveiculo_tipo))
+  AND toLower(toString(r.numero)) = toLower(toString($rodovia_numero))
+  AND toString(l.km) IN [x IN $localizacao_km | toString(x)]
+RETURN d.data.month AS mes, count(DISTINCT s) AS total
+ORDER BY mes";"Não houve sinistros com morte de motociclistas entre os km 200 e 240 da BR-101 em 2023; portanto, o número de mortes é 0 em todos os meses. Recorte considerado: ano 2023, BR-101, faixa do km 200,00 ao km 240,00, pessoas com estado físico “morto” e veículo do tipo “motocicleta”. | Mês | Volume total de veículos | Mortes de motociclistas | |---|---:|---:| | 1 | 798.413 | 0 | | 2 | 1.224.373 | 0 | | 3 | 1.212.918 | 0 | | 4 | 2.165.954 | 0 | | 5 | 2.008.735 | 0 | | 6 | 2.004.300 | 0 | | 7 | 1.895.611 | 0 | | 8 | 969.593 | 0 | | 9 | 455.175 | 0 | | 10 | 225.758 | 0 | | 11 | 2.878.212 | 0 | | 12 | 3.156.167 | 0 |"
+Q96;❌ DIVERGÊNCIA;0;0;0;1;0.9273;1;23;107982;;0;0;0;37;57.44;1.353;0;100.0;100.0;894;894;Complexa;COMPLEX;0;;0;;O agente aplicou filtro diferente no volume: restringiu leituras a ls.rodovia = BR-101 e usou atributos de LocalSensor (ls.uf/ls.rodovia), enquanto o gabarito soma todos os sensores de SC no dia, sem filtrar rodovia do sensor. Mesmo que os dados mostrados coincidam, a consulta não garante os mesmos fatos.;"// Sub-query: Para cada dia em que houve colisão traseira sob chuva na BR-101, quais são o total diário de veículos registrados pelos sensores de SC? Considere somente sensores em SC, leituras associadas à rodovia BR-101, e mantenha o agrupamento por dia.
+MATCH (lv:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia), (lv)-[:REGISTRADA_POR]->(se:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor), (s:Sinistro)-[:OCORREU_NO_DIA]->(d), (s)-[:TEVE_CONDICAO]->(cm:CondicaoMeteorologica), (s)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia)
+WHERE toLower(toString(s.tipo_sinistro)) = toLower(toString($sinistro_tipo_sinistro))
+  AND toLower(toString(cm.tipo)) = toLower(toString($condicaometeorologica_tipo))
+  AND toLower(toString(r.numero)) = toLower(toString($rodovia_numero))
+  AND toLower(toString(ls.uf)) = toLower(toString($localsensor_uf))
+  AND toLower(toString(ls.rodovia)) = toLower(toString($localsensor_rodovia))
+RETURN d.data AS data, sum(lv.volume) AS total
+ORDER BY data
+
+// Sub-query: Para cada dia em que houve colisão traseira sob chuva na BR-101, qual é a quantidade dessas colisões? Considere somente sinistros com colisão traseira sob chuva na BR-101, mantendo o agrupamento por dia.
+MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:TEVE_CONDICAO]->(cm:CondicaoMeteorologica), (s)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia)
+WHERE toLower(toString(s.tipo_sinistro)) = toLower(toString($sinistro_tipo_sinistro))
+  AND toLower(toString(cm.tipo)) = toLower(toString($condicaometeorologica_tipo))
+  AND toLower(toString(r.numero)) = toLower(toString($rodovia_numero))
+RETURN d.data, count(DISTINCT s) AS total
+ORDER BY d.data";Para cada dia com colisão traseira sob chuva na BR-101 em SC, o volume total de veículos registrado pelos sensores de SC foi **0** em todas as datas listadas, e a quantidade de colisões variou de **1 a 4**. Recorte: **colisao traseira**, **chuva**, **BR-101**, **sc**. | data | volume total de veículos (SC) | quantidade de colisões | |---|---:|---:| | 2017-01-01 | 0 | 1 | | 2017-01-03 | 0 | 1 | | 2017-01-04 | 0 | 1 | | 2017-01-07 | 0 | 1 | | 2017-01-08 | 0 | 1 | | 2017-01-09 | 0 | 2 | | 2017-01-10 | 0 | 1 | | 2017-01-14 | 0 | 2 | | 2017-01-15 | 0 | 1 | | 2017-01-19 | 0 | 1 | | 2017-01-21 | 0 | 1 | | 2017-01-22 | 0 | 1 | | 2017-01-23 | 0 | 1 | | 2017-01-25 | 0 | 1 | | 2017-01-26 | 0 | 1 | | 2017-01-27 | 0 | 1 | | 2017-01-30 | 0 | 1 | | 2017-02-04 | 0 | 2 | | 2017-02-05 | 0 | 4 | | 2017-02-06 | 0 | 1 | | 2017-02-13 | 0 | 1 | | 2017-02-20 | 0 | 1 | | 2017-02-23 | 0 | 2 | | 2017-02-24 | 0 | 4 | | 2017-02-25 | 0 | 1 | | 2017-02-28 | 0 | 1 | | 2017-03-02 | 0 | 1 | | 2017-03-05 | 0 | 1 | | 201
+Q97;✅ MATCH EXATO;1;;1;1;1.0;1;20;91179;;1;0;0;37;38.81;0.776;0;100.0;100.0;31;31;Complexa;COMPLEX;0;principal;1;;;"// Sub-query: Qual é, por município, o tráfego acima de 120 km/h em 2023, considerando apenas as leituras de volumetria nas faixas de velocidade 121-140, 141-160 e 160?
+MATCH (lv:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia), (lv)-[:REGISTRADA_POR]->(s:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)-[:PERTENCE_A]->(m:Municipio)
+WHERE d.data.year = toInteger($ano)
+  AND toLower(toString(lv.faixa_de_velocidade)) IN [x IN $leituravolumetria_faixa_de_velocidade | toLower(toString(x))]
+RETURN m.nome AS municipio, sum(lv.volume) AS total
+
+// Sub-query: Qual é, por município, a quantidade de sinistros com lesões graves em 2023, considerando apenas sinistros ocorridos em 2023 e filtrando pessoas com estado físico 'lesoes graves'?
+MATCH (s:Sinistro)-[:ENVOLVE]->(p:Pessoa), (s)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio)
+WHERE toLower(toString(p.estado_fisico)) = toLower(toString($pessoa_estado_fisico))
+  AND d.data.year = toInteger($ano)
+RETURN m.nome AS municipio, count(DISTINCT s) AS total
+ORDER BY total DESC, municipio";No recorte de **tráfego nas faixas 121-140, 141-160 e 160 km/h** com **lesões graves** em **2023**, os valores por município são os abaixo. | Município | total_DATASET_1 | total_DATASET_2 | |---|---:|---:| | Ararangua | 0 | 25 | | Balneario Camboriu | 8.337 | 107 | | Balneario Picarras | 0 | 3 | | Barra Velha | 234.570 | 0 | | Biguacu | 0 | 63 | | Capivari de Baixo | 0 | 17 | | Criciuma | 0 | 5 | | Garopaba | 0 | 3 | | Icara | 0 | 14 | | Imbituba | 0 | 28 | | Itajai | 207.200 | 84 | | Itapema | 0 | 40 | | Jaguaruna | 0 | 5 | | Joinville | 181.639 | 0 | | Laguna | 0 | 21 | | Maracaja | 0 | 4 | | Palhoca | 7.288 | 117 | | Passo de Torres | 0 | 2 | | Paulo Lopes | 0 | 19 | | Penha | 0 | 9 | | Pescaria Brava | 0 | 5 | | Porto Belo | 0 | 14 | | Sangao | 0 | 11 | | Santa Rosa do Sul | 0 | 8 | | Santo Amaro da Imperatriz | 0 | 1 | | Sao Joao do Sul | 0 | 1 | | Sao Jose | 19.302 | 48 | | Sombrio | 0 | 8 | | Tijucas | 0 | 5 | | Treze de Maio | 0 | 1 | | Tubarao | 0 | 20 | **Critério usado:** '1
+Q98;❌ DIVERGÊNCIA;0;0;0;1;0.0;1;17;70719;;0;0;0;37;32.81;0.308;0;100.0;100.0;2;1;Complexa;COMPLEX;0;;0;;"O volume total confere, mas a contagem de acidentes foi filtrada por rodovia 101 em vez da área de concessão da concessionária solicitada; o filtro difere do pedido e do gabarito.";"// Sub-query: Qual é o volume total registrado pela Autopista Litoral Sul em 2023, mantendo o escopo da concessionária 'autopista litoral sul' e o ano de 2023?
+MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(se:Sensor)-[:OPERADO_POR]->(c:Concessionaria), (lv)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE toLower(toString(c.nome)) = toLower(toString($concessionaria_nome))
+  AND d.data.year = toInteger($ano)
+RETURN sum(lv.volume) AS total
+
+// Sub-query: Quantos acidentes com derramamento de carga ocorreram na área de concessão da rodovia 101 em 2023, mantendo o escopo geográfico da rodovia 101 e o ano de 2023, sem referenciar Concessionaria para acidentes?
+MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (s)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE toLower(toString(s.tipo_sinistro)) = toLower(toString($sinistro_tipo_sinistro))
+  AND toLower(toString(r.numero)) = toLower(toString($rodovia_numero))
+  AND d.data.year = toInteger($ano)
+RETURN count(DISTINCT s) AS total";Em 2023, a Autopista Litoral Sul registrou **65.446.391** de volume total, enquanto houve **2** acidentes com derramamento de carga na área de concessão da BR-101. No recorte da **BR-101**, no ano de **2023**, esses dois valores mostram que o volume total foi muito maior que o número de acidentes com derramamento de carga.
+Q99;✅ MATCH EXATO;1;;1;1;1.0;1;18;86224;;1;0;0;37;37.73;0.415;0;100.0;100.0;12;12;Complexa;COMPLEX;0;principal;1;;;"// Sub-query: Em 2023, por mês, qual é o volume de veículos pesados registrado nos sensores localizados em pista principal?
+MATCH (lv:LeituraVolumetria)-[:CONTOU_VEICULO]->(tvc:TipoVeiculoContado), (lv)-[:REGISTRADA_POR]->(s:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor), (lv)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE toLower(toString(tvc.tipo)) = toLower(toString($tipoveiculocontado_tipo))
+  AND toLower(toString(ls.tipo_de_pista)) = toLower(toString($localsensor_tipo_de_pista))
+  AND d.data.year = toInteger($ano)
+RETURN d.data.month AS mes, sum(lv.volume) AS volume_total
+ORDER BY mes
+
+// Sub-query: Em 2023, por mês, qual é a ocorrência de sinistros envolvendo caminhões em pistas duplas?
+MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo), (s)-[:OCORREU_EM]->(l:Localizacao)-[:TEM_TIPO_PISTA]->(tp:TipoPista)
+WHERE d.data.year = toInteger($ano)
+  AND toLower(toString(tv.tipo)) = toLower(toString($tipoveiculo_tipo))
+  AND toLower(toString(tp.tipo)) = toLower(toString($tipopista_tipo))
+RETURN d.data.month AS mes, count(DISTINCT s) AS total
+ORDER BY mes";Em 2023, o volume de veículos pesados na pista principal foi muito maior do que a ocorrência de sinistros envolvendo caminhões em pistas duplas em todos os meses. | Mês | Volume de veículos pesados | Sinistros com caminhões em pista dupla | |---|---:|---:| | 1 | 188.959 | 21 | | 2 | 1.124.409 | 8 | | 3 | 1.099.650 | 13 | | 4 | 919.435 | 10 | | 5 | 1.483.352 | 12 | | 6 | 1.260.586 | 9 | | 7 | 1.174.390 | 14 | | 8 | 1.161.849 | 16 | | 9 | 1.057.702 | 13 | | 10 | 1.049.749 | 11 | | 11 | 1.418.285 | 17 | | 12 | 1.229.581 | 14 | O recorte considera 2023, veículos pesados contados nos sensores da pista principal e sinistros com caminhões em pistas duplas. No total do ano, foram 13.167.947 de volume e 158 sinistros.
+Q100;✅ MATCH EXATO;1;;1;1;1.0;1;21;77179;;1;0;0;36;38.25;0.51;0;100.0;100.0;12;12;Complexa;COMPLEX;0;principal;1;;;"// Sub-query: Qual é o total mensal de tráfego de veículos em SC no ano de 2023, agrupado por mês, considerando as leituras de volumetria dos sensores no estado de SC?
+MATCH (lv:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia), (lv)-[:REGISTRADA_POR]->(s:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)-[:PERTENCE_A]->(m:Municipio)-[:PERTENCE_A]->(uf:UF)
+WHERE toLower(toString(uf.sigla)) = toLower(toString($uf_sigla))
+  AND d.data.year = toInteger($ano)
+RETURN d.data.month AS mes, sum(lv.volume) AS total
+ORDER BY mes
+
+// Sub-query: Qual é a quantidade mensal de acidentes com danos patrimoniais em SC no ano de 2023, agrupada por mês, contando sinistros (e não nós de dano) que tenham relação CAUSOU_DANO com DanoPatrimonial?
+MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio)-[:PERTENCE_A]->(u:UF), (s)-[:CAUSOU_DANO]->(:DanoPatrimonial)
+WHERE toLower(toString(u.sigla)) = toLower(toString($uf_sigla))
+  AND d.data.year = toInteger($ano)
+RETURN d.data.month AS mes, count(DISTINCT s) AS total
+ORDER BY mes";Em SC, no ano de 2023, o total mensal de tráfego de veículos somou **65.446.391**, e houve **56** acidentes com danos patrimoniais. | Mês | Tráfego de veículos | Acidentes com danos patrimoniais | |---|---:|---:| | 1 | 1.509.172 | 4 | | 2 | 5.442.880 | 2 | | 3 | 4.502.592 | 5 | | 4 | 4.763.271 | 7 | | 5 | 7.072.080 | 3 | | 6 | 6.241.765 | 4 | | 7 | 6.581.835 | 7 | | 8 | 5.559.246 | 4 | | 9 | 4.982.789 | 4 | | 10 | 4.130.593 | 5 | | 11 | 7.036.183 | 5 | | 12 | 7.623.985 | 6 | No tráfego de veículos, o menor valor foi em **1** e o maior em **12**. Nos acidentes com danos patrimoniais, o menor valor foi em **2** e o maior ocorreu em **4** e **7**.

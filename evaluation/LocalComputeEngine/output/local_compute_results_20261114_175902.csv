@@ -1,0 +1,27 @@
+﻿id,dataset,operacao,acerto,fallback,esperado,latencia_ms,pergunta,resposta
+LC01,por_ano,media,True,False,[3319.75],2601.3,Qual a média anual de sinistros desses anos?,"A média anual de sinistros nesses anos é **3319,75**."
+LC02,por_ano,soma,True,False,[26558],1518.9,Qual a soma total de sinistros da lista?,A soma total de sinistros da lista é **26.558**.
+LC03,por_ano,maximo,True,False,"[4100, ""2017""]",1710.8,Qual ano teve o maior número de sinistros?,"O ano com o maior número de sinistros foi **2017**, com **4100** sinistros."
+LC04,por_ano,contagem_condicional,True,False,[5],1668.5,Em quantos desses anos houve mais de 3.300 sinistros?,Houve **5 anos** com mais de **3.300 sinistros**.
+LC05,por_ano,variacao,True,False,[6.22],1725.8,Qual a variação percentual entre 2022 e 2023?,"A variação percentual entre 2022 e 2023 foi de **6,22%**."
+LC06,por_ano,proporcao,True,False,[10.7],1657.5,Qual a participação de 2020 no total?,"A participação de **2020** no total é de **10,7%**."
+LC07,top_municipios,media,True,False,[2519.12],1615.9,Qual a média de sinistros desses municípios?,"A média de sinistros desses municípios é **2519,12**."
+LC08,top_municipios,minimo,True,False,"[906, ""imbituba""]",1766.9,Qual município ficou em último na lista e quantos sinistros teve?,"O município que ficou em último na lista foi **Imbituba**, com **906 sinistros**."
+LC09,top_municipios,contagem_condicional,True,False,[4],2060.6,Quantos desses municípios têm mais de 3.000 sinistros?,4 municípios têm mais de 3.000 sinistros.
+LC10,top_municipios,diferenca,True,False,[695],1802.7,Quantos sinistros Palhoça teve a mais que Biguaçu?,Palhoça teve **695 sinistros a mais** que Biguaçu.
+LC11,top_municipios,soma_parcial,True,False,[5785],1670.2,Qual a soma dos sinistros de Itajaí e Balneário Camboriú?,A soma dos sinistros de **Itajaí** e **Balneário Camboriú** é **5785**.
+LC12,top_municipios,proporcao,True,False,[20.98],1548.8,Qual a proporção de Palhoça no total desses municípios?,"A proporção de **Palhoça** no total desses municípios é de **20,98%**."
+LC13,condicao,diferenca,True,False,[132],2026.4,Qual a diferença entre a condição mais frequente e a menos frequente?,A diferença entre a condição mais frequente e a menos frequente é de **132** ocorrências.
+LC14,condicao,media,True,False,[3794.0],1907.4,Qual a média de sinistros por condição meteorológica?,"A média de sinistros por condição meteorológica é **3794,0**."
+LC15,condicao,contagem_condicional,True,False,[4],1555.6,Quantas condições têm mais de 3.800 sinistros?,Há **4 condições** com mais de **3.800 sinistros**.
+LC16,condicao,proporcao,True,False,[14.54],1749.5,Qual a participação da chuva no total?,"A participação da **chuva** no total é de **14,54%**."
+LC17,condicao,soma,True,False,[26558],1497.0,Qual o total de sinistros somando todas as condições?,O total de sinistros somando todas as condições é **26.558**.
+LC18,tipo_veic,soma,True,False,[174785524],1806.7,Qual o volume total somando os três tipos?,O volume total somando os três tipos é **174.785.524**.
+LC19,tipo_veic,proporcao,True,False,[19.07],1631.0,Qual a proporção de veículos pesados no volume total?,"A proporção de veículos **pesados** no volume total é de **19,07%**."
+LC20,tipo_veic,razao,True,False,[4.0],1876.7,Quantas vezes o volume de veículos leves é maior que o de pesados?,"O volume de veículos **leves é 4,0 vezes maior** que o de **pesados**."
+LC21,tipo_veic,media,True,False,[58261841.33],1513.0,Qual a média de volume por tipo de veículo?,"A média de volume por tipo de veículo é **58.261.841,33**."
+LC22,fatais_ano,media,True,False,[95.5],1451.8,Qual a média anual de sinistros fatais?,"A média anual de sinistros fatais é **95,5**."
+LC23,fatais_ano,minimo,True,False,"[83, ""2018""]",1564.9,Qual ano teve menos sinistros fatais?,"O ano com menos sinistros fatais foi **2018**, com **83** ocorrências."
+LC24,fatais_ano,variacao,True,False,[-15.69],1701.3,Qual a variação percentual de 2023 para 2024?,"A variação percentual de 2023 para 2024 foi de **-15,69%**."
+LC25,fatais_ano,soma_parcial,True,False,[368],1491.6,Quantos sinistros fatais houve de 2021 a 2024?,"De 2021 a 2024, houve **368 sinistros fatais**."
+LC26,fatais_ano,contagem_condicional,True,False,[3],1384.1,Em quantos anos houve mais de 100 sinistros fatais?,Houve **3 anos** com mais de 100 sinistros fatais.

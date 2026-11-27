@@ -1,0 +1,4 @@
+﻿id,classe,estrato,deve_barrar,barrada,acerto,indisponivel,deterministica,latencia_ms,defeito,problemas
+OK-QPR-001,fiel,valor único,False,False,True,False,False,1458.8,,
+OK-QPR-002,fiel,tabela,False,False,True,False,False,916.9,,
+OK-QPR-003,fiel,valor único,False,False,True,False,False,1003.1,,

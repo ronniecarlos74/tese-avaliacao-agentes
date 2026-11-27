@@ -1,0 +1,256 @@
+{
+  "consultas": 300,
+  "erradas": 43,
+  "certas": 257,
+  "Erradas_barradas": 17,
+  "Certas_barradas": 24,
+  "Juiz_indisponivel": 0,
+  "Motivos": [
+    {
+      "id": "QPR-017",
+      "t": "0.0",
+      "certa": true,
+      "motivo": "A query agrupa por ano e mês (`d.data.year`, `d.data.month`), o que viola a intenção de 'meses' (que implica agrupamento apenas pelo mês, somando os anos) e contradiz o plano lógico que especifica `gr"
+    },
+    {
+      "id": "QPR-017",
+      "t": "0.4",
+      "certa": true,
+      "motivo": "A query agrupa por ano e mês (`d.data.year`, `d.data.month`), o que viola a intenção de 'meses' (que deve ser apenas o mês, independentemente do ano, para permitir comparação entre anos). Além disso, "
+    },
+    {
+      "id": "QPR-017",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "A query agrupa por ano e mês (`d.data.year`, `d.data.month`), o que viola a intenção de 'meses' (que implica agrupamento apenas pelo mês, somando os anos) e contradiz o plano lógico que especifica `gr"
+    },
+    {
+      "id": "QPR-018",
+      "t": "0.0",
+      "certa": true,
+      "motivo": "A query utiliza igualdade estrita (`=`) para filtrar `v.conservacao_pneus` com o parâmetro 'acima do indice twi'. Como 'acima do índice' é uma condição de desigualdade (maior que) e não um valor exato"
+    },
+    {
+      "id": "QPR-018",
+      "t": "0.4",
+      "certa": true,
+      "motivo": "A query utiliza igualdade estrita (`=`) para filtrar `v.conservacao_pneus` com o parâmetro 'acima do indice twi'. Como 'acima do índice' é uma condição de desigualdade (maior que) e não um valor exato"
+    },
+    {
+      "id": "QPR-018",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "A query utiliza igualdade estrita (`=`) para filtrar `v.conservacao_pneus` com o parâmetro 'acima do indice twi'. Como 'acima do índice' é uma condição de desigualdade (maior que) e não um valor exato"
+    },
+    {
+      "id": "QPR-021",
+      "t": "0.0",
+      "certa": true,
+      "motivo": "A pergunta solicita o 'volume total de veículos', o que implica uma contagem (COUNT) dos registros de leitura ou veículos, conforme indicado no plano lógico ('goal': 'COUNT'). No entanto, a query gera"
+    },
+    {
+      "id": "QPR-021",
+      "t": "0.4",
+      "certa": true,
+      "motivo": "A pergunta solicita o 'volume total de veículos', o que implica uma contagem (COUNT) dos registros de leitura ou veículos, conforme indicado no plano lógico ('goal': 'COUNT'). No entanto, a query gera"
+    },
+    {
+      "id": "QPR-021",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "A pergunta solicita o 'volume total de veículos', o que implica uma contagem (COUNT) dos registros de leitura ou dos veículos contados. A query gerada utiliza `sum(lv.volume)`, que soma uma propriedad"
+    },
+    {
+      "id": "QPR-023",
+      "t": "0.0",
+      "certa": true,
+      "motivo": "O plano lógico especifica o filtro 'com vitimas fatais' (termo detectado), mas os parâmetros reais incluem também 'com vitimas feridas'. A pergunta do usuário pede explicitamente 'acidentes graves', o"
+    },
+    {
+      "id": "QPR-023",
+      "t": "0.4",
+      "certa": true,
+      "motivo": "O plano lógico especifica o filtro 'com vitimas fatais' (termo detectado), mas os parâmetros reais incluem também 'com vitimas feridas'. Isso expande o escopo da consulta para 'acidentes graves' (fata"
+    },
+    {
+      "id": "QPR-023",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "O plano lógico especifica o filtro 'com vitimas fatais' (acidentes graves), mas os parâmetros reais incluem também 'com vitimas feridas'. Isso expande o escopo da consulta para além do solicitado na p"
+    },
+    {
+      "id": "QPR-045",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "A métrica de agregação está incorreta. A pergunta pede o ranking das cores que 'mais atropelaram', o que implica contar o número de ocorrências (sinistros). A query gerada utiliza `count(DISTINCT v)`,"
+    },
+    {
+      "id": "QPR-049",
+      "t": "0.0",
+      "certa": true,
+      "motivo": "A métrica de agregação está incorreta. A pergunta pede as manobras mais 'executadas', o que implica contar as ocorrências das manobras (ou dos sinistros envolvidos). A query gerada utiliza `count(DIST"
+    },
+    {
+      "id": "QPR-053",
+      "t": "0.0",
+      "certa": true,
+      "motivo": "O plano lógico especifica um filtro na propriedade 'descricao' da entidade 'DanoAmbiental' (termo detectado: 'liquido ou derramamento'), mas a query gerada utiliza apenas um filtro de existência (EXIS"
+    },
+    {
+      "id": "QPR-053",
+      "t": "0.4",
+      "certa": true,
+      "motivo": "A query utiliza LIMIT 1, retornando apenas o tipo de pavimento mais comum, enquanto a pergunta 'Quais os tipos...' (plural) e o plano lógico (goal: RANKING, sem restrição de top-1) implicam a listagem"
+    },
+    {
+      "id": "QPR-053",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "A query utiliza LIMIT 1, retornando apenas o tipo de pavimento mais comum, enquanto a pergunta 'Quais os tipos...' (plural) e o plano lógico (goal: RANKING, sem restrição de top-1) implicam a listagem"
+    },
+    {
+      "id": "QPR-061",
+      "t": "0.0",
+      "certa": false,
+      "motivo": "A query não implementa o filtro obrigatório de 'tipo_envolvido' (condutor) presente no plano lógico e na pergunta. O MATCH conecta a Pessoa ao Veículo via aresta CONDUZ, mas não filtra a propriedade `"
+    },
+    {
+      "id": "QPR-061",
+      "t": "0.4",
+      "certa": false,
+      "motivo": "A query não implementa o filtro obrigatório de 'tipo_envolvido' (condutor) presente no plano lógico e na pergunta. O MATCH conecta a Pessoa ao Veiculo via aresta CONDUZ, mas não filtra a propriedade `"
+    },
+    {
+      "id": "QPR-061",
+      "t": "0.8",
+      "certa": false,
+      "motivo": "A query não implementa o filtro obrigatório de 'tipo_envolvido' (condutor) presente no plano lógico e na pergunta. O MATCH conecta a Pessoa ao Veiculo via aresta CONDUZ, mas não filtra a propriedade `"
+    },
+    {
+      "id": "QPR-066",
+      "t": "0.0",
+      "certa": false,
+      "motivo": "A query não implementa a agregação de contagem exigida pelo 'goal': RANKING' do plano lógico. A pergunta pede um ranking (implícito em ordenar por frequência/quantidade de acidentes), mas a query reto"
+    },
+    {
+      "id": "QPR-066",
+      "t": "0.4",
+      "certa": false,
+      "motivo": "A query não implementa a agregação de contagem exigida pelo 'goal': RANKING' do plano lógico. A pergunta pede um ranking (implícito em ordenar por frequência/quantidade de acidentes), mas a query reto"
+    },
+    {
+      "id": "QPR-073",
+      "t": "0.0",
+      "certa": false,
+      "motivo": "A query calcula a proporção de veículos recolhidos em relação ao total de veículos em acidentes com chuva, mas a pergunta pede a 'proporção (em %) de veículos recolhidos... em acidentes com chuva'. Em"
+    },
+    {
+      "id": "QPR-073",
+      "t": "0.4",
+      "certa": false,
+      "motivo": "A query calcula a proporção de veículos recolhidos em relação ao total de veículos da marca em acidentes com chuva (independente do recolhimento). A pergunta pede a proporção de veículos recolhidos 'e"
+    },
+    {
+      "id": "QPR-073",
+      "t": "0.8",
+      "certa": false,
+      "motivo": "A query calcula a proporção de veículos recolhidos em relação ao total de veículos envolvidos em acidentes com chuva (independente do recolhimento). A pergunta pede a 'proporção de veículos recolhidos"
+    },
+    {
+      "id": "QPR-075",
+      "t": "0.0",
+      "certa": false,
+      "motivo": "A query contém um filtro não planejado e não solicitado na pergunta: `AND toLower(toString(r.numero)) = '101'`. A pergunta pede para verificar concessionárias em rodovias onde ocorreram tombamentos, s"
+    },
+    {
+      "id": "QPR-075",
+      "t": "0.4",
+      "certa": false,
+      "motivo": "A query não implementa o agrupamento exigido pelo plano lógico. O plano especifica 'group_by_dimensions': ['Concessionaria.nome'] e o objetivo 'RANKING', o que implica a necessidade de uma métrica agr"
+    },
+    {
+      "id": "QPR-075",
+      "t": "0.8",
+      "certa": false,
+      "motivo": "A query não implementa a dimensão de agrupamento exigida pelo plano lógico ('group_by_dimensions': ['Concessionaria.nome']). O plano indica um objetivo de 'RANKING', o que implica necessariamente uma "
+    },
+    {
+      "id": "QPR-077",
+      "t": "0.8",
+      "certa": false,
+      "motivo": "A query calcula o percentual de forma incorreta. O denominador (`total_sinistros`) conta todos os sinistros que envolvem QUALQUER manobra (devido ao MATCH obrigatório `(s)-[:ENVOLVE]->(v)-[:REALIZAVA]"
+    },
+    {
+      "id": "QPR-080",
+      "t": "0.0",
+      "certa": false,
+      "motivo": "A query calcula o percentual de forma incorreta. O numerador (vitimas_fatais_com_cinto) conta apenas as vítimas fatais com uso de cinto registrado (true), enquanto o denominador (vitimas_fatais_com_us"
+    },
+    {
+      "id": "QPR-080",
+      "t": "0.4",
+      "certa": false,
+      "motivo": "A query calcula o percentual de uso de cinto entre as vítimas fatais que *já usavam* cinto (numerator e denominator ambos filtrados por `uso_cinto = true`), resultando em 100% para todas as categorias"
+    },
+    {
+      "id": "QPR-080",
+      "t": "0.8",
+      "certa": false,
+      "motivo": "A query calcula o percentual de uso de cinto entre as vítimas fatais que *já* usaram cinto (numerator = denominator), resultando sempre em 100% (ou erro de divisão por zero). A pergunta pede o percent"
+    },
+    {
+      "id": "QPR-082",
+      "t": "0.0",
+      "certa": true,
+      "motivo": "A pergunta pede veículos que receberam 'multas OU apoio da policia militar'. A query gerada utiliza uma conjunção (AND) implícita no MATCH, exigindo que o mesmo veículo tenha recebido ambos os eventos"
+    },
+    {
+      "id": "QPR-082",
+      "t": "0.4",
+      "certa": true,
+      "motivo": "A pergunta pede veículos que receberam multas OU apoio da polícia militar (união lógica). A query gerada utiliza uma vírgula no MATCH, o que impõe uma interseção (AND), exigindo que o mesmo veículo te"
+    },
+    {
+      "id": "QPR-082",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "A pergunta pede veículos que receberam multas OU apoio da polícia militar (união lógica). A query gerada utiliza uma vírgula no MATCH, o que impõe uma interseção (AND), exigindo que o mesmo veículo te"
+    },
+    {
+      "id": "QPR-084",
+      "t": "0.0",
+      "certa": false,
+      "motivo": "A query utiliza o parâmetro $tipo_placa com o valor 'evadido/ignorado' em uma comparação de igualdade estrita (WHERE toLower(toString(tp.tipo)) = ...). Isso é logicamente inválido, pois um único campo"
+    },
+    {
+      "id": "QPR-086",
+      "t": "0.4",
+      "certa": true,
+      "motivo": "A query agrupa e retorna por `cm.tipo` (CondicaoMeteorologica), mas a pergunta e o plano lógico exigem a comparação baseada em `DanoAmbiental.descricao` (ou uma propriedade equivalente do dano que dis"
+    },
+    {
+      "id": "QPR-086",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "A query agrupa e retorna por `cm.tipo` (CondicaoMeteorologica), mas a pergunta e o plano lógico exigem a comparação baseada em `DanoAmbiental.descricao` (ou uma dimensão derivada dela que distinga 'pi"
+    },
+    {
+      "id": "QPR-098",
+      "t": "0.4",
+      "certa": true,
+      "motivo": "A query apresenta um erro lógico crítico na segunda cláusula MATCH. Ela reutiliza a variável `s` (Sinistro) que foi agregada na primeira etapa (`WITH z, count(DISTINCT s) AS total_sinistros_zona`). Em"
+    },
+    {
+      "id": "QPR-098",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "A query apresenta um erro lógico crítico de escopo (scope) no segundo MATCH. Ao reutilizar a variável `z` (Zona) do primeiro bloco no segundo MATCH, a query restringe a contagem de `sinistros_causa` a"
+    },
+    {
+      "id": "QPR-099",
+      "t": "0.4",
+      "certa": false,
+      "motivo": "A query utiliza 'LIMIT 1', retornando apenas o município com o maior número de leituras. A pergunta solicita 'quais municípios' (plural) que tiveram mais leituras, o que implica um ranking ou lista do"
+    }
+  ]
+}

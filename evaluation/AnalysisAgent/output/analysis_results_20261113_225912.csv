@@ -1,0 +1,833 @@
+﻿id,estrato,linhas,latencia_ms,faithfulness,relevance,numeros_sem_origem,resposta,juiz_fidelidade,juiz_relevancia
+QPR-001,valor único,1,1250.3,1.0,1.0,,"Foram **16** acidentes com vítimas fatais envolvendo caminhões em Santa Catarina no ano de 2023.
+
+O recorte usado na busca foi: **com vitimas fatais**, **caminhao**, **SC**, **2023**.","A resposta afirma que houve 16 acidentes com vítimas fatais envolvendo caminhões em Santa Catarina em 2023. Esta afirmação é totalmente sustentada pelos dados retornados (total_sinistros: 16) e pelos filtros do recorte (uf_sigla: sc, dia_ano: 2023, tipoveiculo_tipo: caminhao, sinistro_classificacao: com vitimas fatais). Não há outras afirmações factuais independentes na resposta além desta conclusão principal.","A resposta é direta, apresenta o número exato fornecido pelos dados e confirma os filtros aplicados sem rodeios."
+QPR-002,tabela,5,1348.4,1.0,1.0,,"Os 5 municípios com maior número de acidentes noturnos são os seguintes:
+
+| Município | Total de sinistros |
+|---|---:|
+| Palhoca | 1.147 |
+| Sao Jose | 939 |
+| Balneario Camboriu | 924 |
+| Biguacu | 906 |
+| Itajai | 721 |
+
+O recorte considerado foi o período da noite.","A resposta lista corretamente os 5 municípios e seus respectivos totais de sinistros, correspondendo exatamente aos dados retornados (Palhoca: 1147, São José: 939, Balneário Camboriú: 924, Biguaçu: 906, Itajaí: 721). A menção ao recorte de 'período da noite' é sustentada pelo filtro 'periododia_periodo': 'noite' presente no recorte da busca. Não há afirmações inventadas ou inconsistentes.","A resposta lista corretamente os 5 municípios solicitados com os valores exatos dos dados, de forma direta e organizada."
+QPR-003,valor único,1,903.4,1.0,1.0,,"A média de pessoas envolvidas por acidente nos finais de semana é **2,11**.  
+Esse valor considera o recorte de **dia_semana_lista: [""6"", ""7""]**, ou seja, finais de semana.","A afirmação de que a média é 2,11 é sustentada pelo dado retornado (2.1076... arredondado para 2,11). A afirmação sobre o recorte de dias da semana (6 e 7) é sustentada pelo campo 'dia_semana_lista' no recorte da busca.","A resposta apresenta o valor exato da média solicitada, arredondado corretamente, de forma direta e sem informações desnecessárias."
+QPR-004,tabela,7,1382.2,1.0,1.0,,"A distribuição de acidentes por tipo de clima em colisões frontais na BR-101 foi a seguinte:
+
+| clima | total_sinistros |
+|---|---:|
+| nublado | 90 |
+| vento | 83 |
+| garoa/chuvisco | 80 |
+| sol | 80 |
+| nevoeiro/neblina | 72 |
+| ceu claro | 67 |
+| chuva | 65 |
+
+O recorte usado foi de sinistros do tipo **colisao frontal** na **BR-101**.","A resposta apresenta 7 afirmações numéricas correspondentes a cada linha da tabela (nublado: 90, vento: 83, garoa/chuvisco: 80, sol: 80, nevoeiro/neblina: 72, ceu claro: 67, chuva: 65), todas idênticas aos dados retornados. Além disso, contém 2 afirmações contextuais sobre os filtros aplicados (tipo de sinistro 'colisao frontal' e rodovia 'BR-101'), que são confirmadas pelo objeto RECORTE DA BUSCA. Não há invenções de dados ou comparações não suportadas.","A resposta apresenta a distribuição completa solicitada, utilizando os dados fornecidos de forma direta e organizada em tabela."
+QPR-005,tabela,5,1491.7,1.0,0.7,,"As 5 principais marcas de veículos que tombaram na via são estas:
+
+| Fabricante | Total de veículos |
+|---|---:|
+| Honda | 1.706 |
+| Yamaha | 239 |
+| Scania | 73 |
+| I | 66 |
+| M.benz | 66 |
+
+O recorte usado foi sinistro_tipo_sinistro = ""tombamento"".","A resposta lista corretamente os 5 fabricantes e seus respectivos totais de veículos conforme os dados retornados (Honda: 1706, Yamaha: 239, Scania: 73, I: 66, M.benz: 66). A menção ao filtro 'sinistro_tipo_sinistro = tombamento' também é sustentada pelo recorte da busca. Não há informações inventadas ou divergentes.","Responde corretamente com os dados, mas inclui informação extra (filtro) não solicitada na pergunta."
+QPR-006,tabela,15,1667.2,1.0,1.0,,"A distribuição, por categoria de habilitação, dos condutores que são motoristas profissionais é a seguinte:
+
+| Categoria | Total de condutores |
+|---|---:|
+| ae | 143 |
+| e | 69 |
+| ad | 57 |
+| ac | 36 |
+| ab | 27 |
+| d | 25 |
+| c | 5 |
+| b | 3 |
+| a-2,b | 1 |
+| a2 | 1 |
+| def | 1 |
+| a3e1 | 1 |
+| a2tr | 1 |
+| a2/b | 1 |
+| a2ld | 1 |
+
+O recorte usado considera condutores com `pessoa_motorista_profissional: true`.","A resposta apresenta uma tabela com 15 linhas de dados e uma afirmação sobre o recorte utilizado. Todas as 15 linhas da tabela correspondem exatamente aos pares (categoria, total_condutores) presentes no JSON de dados retornados pelo banco, sem alterações numéricas ou de rótulo. A afirmação final sobre o recorte ('condutores com pessoa_motorista_profissional: true') é sustentada pelo objeto RECORTE DA BUSCA fornecido. Portanto, todas as 16 afirmações factuais (15 valores de dados + 1 descrição d","A resposta apresenta a distribuição completa e correta dos dados fornecidos, atendendo exatamente ao solicitado de forma direta."
+QPR-007,valor único,1,798.3,1.0,1.0,,"Foram **2.943 acidentes** e **50 mortos** nesse recorte.  
+O recorte considera **pista simples** e **sem iluminação artificial**.","A resposta contém três afirmações factuais principais: (1) a quantidade de acidentes (2.943), que corresponde ao campo 'total_sinistros' nos dados; (2) a quantidade de mortos (50), que corresponde ao campo 'total_mortos' nos dados; e (3) a descrição dos filtros aplicados (pista simples e sem iluminação artificial), que corresponde exatamente ao objeto 'RECORTE DA BUSCA'. Todas as afirmações são sustentadas pelos dados fornecidos.","A resposta apresenta diretamente os dois valores solicitados (acidentes e mortos) com base nos dados fornecidos, sem omissões ou excessos."
+QPR-008,lista curta,2,937.5,1.0,1.0,,"Em 2019, houve **1.507** sinistros por **falta de atencao a conducao** e **68** por **condutor dormindo**.  
+O recorte considera o ano de **2019** e essas duas causas principais de sinistro.","A resposta contém três afirmações factuais principais: (1) O número de sinistros por 'falta de atenção à condução' em 2019 foi 1.507, o que corresponde exatamente ao dado retornado (1507); (2) O número de sinistros por 'condutor dormindo' em 2019 foi 68, o que corresponde exatamente ao dado retornado (68); (3) O recorte considera o ano de 2019 e essas duas causas, o que é confirmado pelos filtros do recorte ('dia_ano': 2019 e a lista de causas). Todas as afirmações são sustentadas pelos dados fo","A resposta apresenta os dados exatos solicitados para a comparação entre as duas causas em 2019, de forma direta e completa."
+QPR-009,valor único,1,1243.1,1.0,1.0,,"Foram **74** acidentes que precisaram de apoio do **SAMU** e do **Corpo de Bombeiros** no mesmo evento.  
+O recorte considera ocorrências com **apoio_samu = ""samu""** e **apoio_bombeiro = ""corpo de bombeiros""**.",A afirmação de que houve 74 acidentes é sustentada pelo campo 'total_sinistros': 74 nos dados retornados. A afirmação sobre os filtros (apoio_samu = 'samu' e apoio_bombeiro = 'corpo de bombeiros') é sustentada diretamente pelo objeto 'RECORTE DA BUSCA' fornecido no prompt.,"A resposta apresenta o total exato de 74 acidentes, conforme os dados fornecidos, respondendo diretamente à pergunta sem omissões."
+QPR-010,tabela,6,1197.0,1.0,1.0,,"Foram **6 veículos**: os que transportavam produto perigoso e acabaram derramando carga (Dano Ambiental) são os da lista abaixo.
+
+| Placa |
+|---|
+| placa_9729 |
+| placa_39145 |
+| placa_39293 |
+| placa_41108 |
+| placa_26915 |
+| placa_41801 |
+
+O recorte considerado foi apenas de veículos com **veiculo_produto_perigoso = true**.","A resposta afirma corretamente que foram 6 veículos, o que corresponde ao número de registros retornados no banco de dados. A lista de placas apresentada na resposta é idêntica à lista de placas contida nos dados retornados. A menção ao filtro 'veiculo_produto_perigoso = true' é sustentada pelo recorte da busca fornecido.","A resposta lista corretamente todos os veículos presentes nos dados fornecidos, atendendo diretamente à solicitação sem omissões ou excessos."
+QPR-011,tabela,5,1048.7,1.0,1.0,,"Os 5 modelos de veículos com maior índice de envolvimento em saídas de pista são os seguintes:
+
+| Modelo | Total de envolvimentos |
+|---|---:|
+| gol 1.0 | 44 |
+| corsa wind | 26 |
+| biz 125 es | 19 |
+| hb20 1.0m comfor | 19 |
+| fiesta flex | 17 |
+
+O recorte considerado foi **saida de leito carrocavel**.","A resposta lista corretamente os 5 modelos e seus respectivos totais de envolvimentos, correspondendo exatamente aos dados retornados pelo banco (gol 1.0: 44, corsa wind: 26, biz 125 es: 19, hb20 1.0m comfor: 19, fiesta flex: 17). A menção ao recorte 'saida de leito carrocavel' também é fiel ao filtro aplicado. Não há informações inventadas ou divergentes.","A resposta lista corretamente os 5 modelos solicitados com base nos dados fornecidos, apresentando as informações de forma clara e direta."
+QPR-012,valor único,1,978.4,1.0,1.0,,"O volume médio diário (VMD) capturado pelos sensores em Palhoça é **26.494,92**.  
+
+O recorte usado na busca foi o município de **Palhoca**.","A afirmação sobre o VMD (26.494,92) é sustentada pelo dado retornado (26494.918650793647), considerando o arredondamento para duas casas decimais. A afirmação sobre o recorte (município de Palhoça) é sustentada pelo filtro aplicado no recorte da busca.","Resposta direta e precisa, apresentando o valor do VMD solicitado com base nos dados fornecidos, sem omissões ou erros."
+QPR-013,tabela,4,1302.6,1.0,1.0,,"A distribuição de estado físico de crianças sem cadeirinha foi: lesoes leves 43, ileso 16, lesoes graves 9 e morto 1.
+
+O recorte usado na busca considera apenas crianças com **{""pessoa_dispositivo"": false}**.  
+
+| estado | total_criancas |
+|---|---:|
+| lesoes leves | 43 |
+| ileso | 16 |
+| lesoes graves | 9 |
+| morto | 1 |",A resposta apresenta 5 afirmações factuais principais: (1) o total de crianças com lesões leves é 43; (2) o total de crianças ilesas é 16; (3) o total de crianças com lesões graves é 9; (4) o total de crianças mortas é 1; e (5) o recorte utilizado foi 'pessoa_dispositivo': false. Todas essas informações correspondem exatamente aos dados retornados pelo banco e ao recorte descrito na pergunta.,"A resposta apresenta diretamente a distribuição solicitada com os dados exatos do banco, sem omissões ou erros."
+QPR-014,lista curta,3,1175.6,1.0,1.0,,"Os 3 municípios com maior número de atropelamentos de pedestres são Biguacu (135), Balneario Camboriu (107) e Palhoca (106).
+
+No recorte de atropelamento de pedestre, esses são os municípios com os maiores valores informados.","A resposta identifica corretamente os três municípios (Biguacu, Balneário Camboriu e Palhoca) e seus respectivos números de atropelamentos (135, 107 e 106), que correspondem exatamente aos dados retornados pelo banco. A afirmação de que são os de maior número é sustentada pela ordem dos dados fornecidos (135 > 107 > 106) e pelo contexto da pergunta que pede o mapeamento dos 3 maiores. Não há informações inventadas ou contraditórias.","A resposta lista corretamente os três municípios com os maiores valores de atropelamentos, conforme os dados fornecidos, de forma direta e completa."
+QPR-015,valor único,1,1020.2,1.0,1.0,,"Foram **242** acidentes envolvendo condutores com habilitação internacional.  
+
+Esse número considera o recorte com **pessoa_habilitacao_internacional: true** e **pessoa_tipo_envolvido: condutor**.",A afirmação de que houve 242 acidentes é sustentada pelo dado retornado 'acidentes_habilitacao_internacional': 242. A afirmação sobre os filtros aplicados (pessoa_habilitacao_internacional: true e pessoa_tipo_envolvido: condutor) é sustentada pelo recorte da busca fornecido.,"Resposta direta e precisa, utilizando exatamente o dado fornecido para responder à pergunta sem excessos."
+QPR-016,tabela,12,1328.2,1.0,1.0,,"A tendência mensal de tombamentos em 2021 foi: 
+
+| Mês | Total de tombamentos |
+|---|---:|
+| 1 | 21 |
+| 2 | 27 |
+| 3 | 30 |
+| 4 | 24 |
+| 5 | 24 |
+| 6 | 34 |
+| 7 | 29 |
+| 8 | 25 |
+| 9 | 17 |
+| 10 | 33 |
+| 11 | 22 |
+| 12 | 31 |
+
+O recorte considera tombamento no ano de 2021.","A resposta apresenta uma tabela com 12 valores numéricos correspondentes a cada mês de 2021 e uma afirmação sobre o recorte aplicado. Todos os 12 valores na tabela (21, 27, 30, 24, 24, 34, 29, 25, 17, 33, 22, 31) correspondem exatamente aos dados retornados pelo banco para os meses 1 a 12. A afirmação final sobre o recorte ('tombamento no ano de 2021') é sustentada pelos filtros do recorte de busca fornecidos. Não há invenções de dados ou tendências não suportadas.","A resposta apresenta a tabela completa com os 12 meses e os valores exatos dos dados fornecidos, atendendo diretamente ao pedido."
+QPR-017,tabela,5,1257.3,1.0,1.0,,"Os 5 piores meses em quantidade de acidentes severos em zona urbana foram os seguintes:
+
+| ano | mes | total |
+|---|---:|---:|
+| 2024 | 1 | 170 |
+| 2017 | 9 | 169 |
+| 2023 | 5 | 166 |
+| 2024 | 5 | 166 |
+| 2023 | 12 | 166 |
+
+O recorte considera acidentes com vítimas feridas ou fatais em zona urbana.","A resposta apresenta uma tabela com 5 linhas de dados e uma afirmação sobre o recorte. Cada linha da tabela (ano, mês, total) corresponde exatamente a um dos 5 registros retornados pelo banco de dados, na mesma ordem. A afirmação final sobre o recorte ('acidentes com vítimas feridas ou fatais em zona urbana') é sustentada pelos filtros do RECORTE DA BUSCA. Não há invenção de dados ou comparações não suportadas.","A resposta apresenta exatamente os 5 itens solicitados, conforme os dados fornecidos, de forma clara e direta."
+QPR-018,valor único,1,858.7,1.0,1.0,,"O total de veículos com pneus acima do índice TWI envolvidos em acidentes com chuva é **26**.  
+Esse total considera o recorte com **condicao_tipo: ""chuva""** e **veiculo_pneus: ""acima do indice twi""**.","A primeira afirmação ('O total de veículos... é 26') é sustentada pelo campo 'total_veiculos': 26 presente nos DADOS RETORNADOS PELO BANCO. A segunda afirmação ('Esse total considera o recorte com condicao_tipo: ""chuva"" e veiculo_pneus: ""acima do indice twi""') é sustentada pelo RECORTE DA BUSCA, que lista exatamente esses filtros aplicados.","A resposta apresenta o total exato solicitado (26) de forma direta, alinhada aos dados fornecidos, sem omissões ou excessos."
+QPR-019,lista curta,2,1274.8,1.0,1.0,,"Na BR-101, houve 18.338 sinistros na via principal e 8.219 na via marginal.
+
+| Tipo de via | Total de sinistros |
+|---|---:|
+| principal | 18.338 |
+| marginal | 8.219 |
+
+O recorte considerado foi a BR-101.","A resposta contém três afirmações factuais principais: (1) O local é a BR-101, sustentado pelo recorte de busca {'rodovia_numero': '101'}; (2) Houve 18.338 sinistros na via principal, sustentado pelo dado {'tipo_via': 'principal', 'total_sinistros': 18338}; (3) Houve 8.219 sinistros na via marginal, sustentado pelo dado {'tipo_via': 'marginal', 'total_sinistros': 8219}. Todas as informações estão presentes e corretas nos dados fornecidos.","A resposta lista exatamente os tipos de via e as quantidades solicitadas, apresentando os dados de forma direta e completa."
+QPR-020,lista curta,2,955.0,1.0,1.0,,"A distribuição, por tipo de envolvido, das pessoas com sinais de uso de substâncias psicoativas em acidentes com vítimas feridas foi: condutor, 21; pedestre, 14.
+
+O recorte considerado foi de acidentes com vítimas feridas e pessoas com `pessoa_psicoativo: true`.","A resposta contém três afirmações factuais principais: (1) o valor de 21 para condutores, (2) o valor de 14 para pedestres, e (3) a descrição do recorte (acidentes com vítimas feridas e pessoa_psicoativo: true). Todas essas informações estão presentes e corretas nos DADOS RETORNADOS PELO BANCO e no RECORTE DA BUSCA fornecidos.","A resposta apresenta diretamente a distribuição solicitada com base nos dados fornecidos, sem omissões ou excessos."
+QPR-021,valor único,1,1081.4,1.0,1.0,,"O volume total de veículos pesados foi de **33.336.136**.
+
+Esse número se refere ao recorte com **tipoveiculocontado_tipo: pesado** e **concessionaria_nome: Autopista Litoral Sul**.",1. O valor '33.336.136' é sustentado pelo dado retornado 'volume_total': 33336136. 2. A categoria 'veículos pesados' é sustentada pelo filtro 'tipoveiculocontado_tipo': 'pesado'. 3. A concessionária 'Autopista Litoral Sul' é sustentada pelo filtro 'concessionaria_nome': 'autopista litoral sul'.,"A resposta apresenta o valor exato solicitado de forma direta, sem excessos ou informações irrelevantes, atendendo perfeitamente à pergunta."
+QPR-022,tabela,6,1256.2,1.0,1.0,,"Os 6 municípios com a maior quantidade de veículos transportando produto perigoso envolvidos em acidentes são:
+
+| Município | Total de veículos |
+|---|---:|
+| Itajai | 9 |
+| Palhoca | 6 |
+| Biguacu | 4 |
+| Penha | 4 |
+| Icara | 3 |
+| Imbituba | 3 |
+
+O recorte considera apenas ocorrências com **veiculo_produto_perigoso = true**.","A resposta lista corretamente os 6 municípios e seus respectivos totais de veículos, correspondendo exatamente aos dados retornados pelo banco (Itajai: 9, Palhoca: 6, Biguacu: 4, Penha: 4, Icara: 3, Imbituba: 3). A afirmação sobre o filtro aplicado ('veiculo_produto_perigoso = true') é sustentada pelo recorte da busca fornecido. Não há informações inventadas ou divergentes.","A resposta lista exatamente os 6 municípios solicitados com os valores corretos, de forma direta e sem excessos."
+QPR-023,tabela,5,1213.9,1.0,0.7,,"A distribuição de acidentes graves por tipo de pavimento é a seguinte:
+
+| Tipo de pavimento | Total de sinistros |
+|---|---:|
+| asfalto | 21.960 |
+| concreto | 35 |
+| cascalho | 12 |
+| terra | 7 |
+| paralelepipedo | 2 |
+
+O recorte considera sinistros **com vitimas fatais** e **com vitimas feridas**.","A resposta apresenta 5 afirmações numéricas correspondentes a cada tipo de pavimento (asfalto: 21.960, concreto: 35, cascalho: 12, terra: 7, paralelepipedo: 2), todas idênticas aos dados retornados pelo banco. A 6ª afirmação refere-se ao recorte aplicado (sinistros com vítimas fatais e feridas), que corresponde exatamente aos filtros do recorte de busca. Não há informações inventadas ou divergentes.","Apresenta os dados corretamente, mas inclui afirmação sobre critérios (vítimas) não presentes nos dados fornecidos, caracterizando excesso."
+QPR-024,valor único,1,966.8,1.0,1.0,,"Morreram **30** pessoas do sexo feminino em acidentes durante a madrugada.  
+Esse recorte considera vítimas do sexo feminino, em estado físico **morto**, durante o período de **madrugada**.","A primeira afirmação ('Morreram 30 pessoas do sexo feminino em acidentes durante a madrugada') é sustentada pelos dados retornados (total_vitimas_fatais: 30) e pelos filtros do recorte (pessoa_sexo: f, pessoa_estado_fisico: morto, periododia_periodo: madrugada). A segunda afirmação ('Esse recorte considera vítimas do sexo feminino, em estado físico morto, durante o período de madrugada') é uma descrição fiel dos filtros aplicados no recorte da busca, portanto também é sustentada.","A resposta apresenta diretamente o número solicitado com base nos dados fornecidos, sem omissões ou informações irrelevantes."
+QPR-025,lista curta,2,1211.1,1.0,1.0,,"Em 2023, houve **2.600** acidentes em **reta** e **369** em **curva**; portanto, foram mais acidentes em reta.  
+O recorte considera os sinistros de **2023** para as condições de estrutura da via **reta** e **curva**.","1. 'Em 2023': Sustentado pelo filtro 'dia_ano': 2023 no recorte. 2. '2.600 acidentes em reta': Sustentado pelo dado {'estrutura_via': 'reta', 'total_sinistros': 2600}. 3. '369 em curva': Sustentado pelo dado {'estrutura_via': 'curva', 'total_sinistros': 369}. 4. 'foram mais acidentes em reta': Sustentado pela comparação direta dos números retornados (2600 > 369).","A resposta apresenta os dados exatos solicitados (reta vs curva) e faz a comparação direta, sem omissões ou excessos."
+QPR-026,tabela,4,1248.1,1.0,1.0,,"As 5 causas concorrentes mais frequentes em tombamentos de caminhões foram:
+
+| causa concorrente | total sinistros |
+|---|---:|
+| chuva | 1 |
+| falta de atencao a conducao | 1 |
+| desobediencia as normas de transito pelo condutor | 1 |
+| velocidade incompativel - falta de atencao a conducao | 1 |
+
+O recorte considera tombamento de caminhão.","A resposta lista corretamente as 4 causas presentes nos dados retornados, com os valores exatos de 'total_sinistros' (1 para cada). A afirmação sobre o recorte ('tombamento de caminhão') é sustentada pelos filtros do RECORTE. Embora a pergunta peça 5 causas e a resposta liste apenas 4, a resposta não inventa a 5ª causa (o que seria uma afirmação não sustentada), mas sim apresenta fielmente o que existe nos dados. Portanto, todas as afirmações factuais contidas na resposta (as 4 linhas da tabela ","A resposta apresenta corretamente os 4 itens disponíveis nos dados, atendendo à instrução de não penalizar pela falta do 5º item no banco."
+QPR-027,valor único,1,934.9,1.0,1.0,,O total é **4** veículos. Esse resultado considera o recorte com **veiculo_carta_verde: false**.,A afirmação de que o total é 4 veículos é sustentada pelo dado retornado 'veiculos_sem_carta_verde': 4. A afirmação de que o resultado considera o recorte 'veiculo_carta_verde: false' é sustentada pelo campo 'RECORTE DA BUSCA' fornecido.,"A resposta é direta, correta e utiliza exatamente os dados fornecidos para responder à pergunta sem excessos."
+QPR-028,tabela,4,1183.6,1.0,1.0,,"A distribuição de acidentes por fase do dia, com **pessoa_uso_cinto: false** e **pessoa_tipo_envolvido: condutor**, foi:
+
+| fase_do_dia | total_sinistros |
+|---|---:|
+| plena noite | 142 |
+| pleno dia | 129 |
+| amanhecer | 28 |
+| anoitecer | 27 |
+
+Esse recorte considera condutores sem cinto de segurança.","A resposta apresenta 6 afirmações factuais principais: (1) O filtro de uso de cinto (false), (2) O filtro de tipo de envolvido (condutor), (3) O valor de sinistros para 'plena noite' (142), (4) O valor de sinistros para 'pleno dia' (129), (5) O valor de sinistros para 'amanhecer' (28) e (6) O valor de sinistros para 'anoitecer' (27). Todas essas informações correspondem exatamente aos dados fornecidos no recorte da busca e na lista de dados retornados pelo banco. Não há invenções de números, cau","A resposta apresenta exatamente a distribuição solicitada com os dados fornecidos, de forma direta e completa."
+QPR-029,lista curta,3,1437.9,1.0,1.0,,"Os 3 modelos de veículos com maior frequência de acidentes na chuva envolvendo condutores sem habilitação são: cg 150 titan ks, biz 125 es e cg 125 fan ks.
+
+No recorte informado, foram considerados acidentes em chuva, com condutor sem habilitação.  
+
+| Modelo | Acidentes |
+|---|---:|
+| cg 150 titan ks | 17 |
+| biz 125 es | 11 |
+| cg 125 fan ks | 11 |","A resposta identifica corretamente os três modelos (cg 150 titan ks, biz 125 es, cg 125 fan ks) e os respectivos números de acidentes (17, 11, 11) presentes nos dados retornados. A menção aos filtros (chuva, condutor sem habilitação) é sustentada pelo recorte da busca. Não há informações inventadas ou divergentes.","Resposta direta e completa, apresentando os três modelos solicitados com os dados exatos fornecidos pelo banco."
+QPR-030,valor único,1,998.8,1.0,1.0,,"A proporção de motocicletas entre os veículos envolvidos em atropelamentos de pedestres é de **13,37%**.
+
+No recorte de **atropelamento de pedestre** e **motocicleta**.","A afirmação de que a proporção é de 13,37% é sustentada pelo dado retornado (13.370473537604457), que arredondado para duas casas decimais resulta em 13.37. A afirmação sobre o recorte (atropelamento de pedestre e motocicleta) é sustentada pelos filtros aplicados no recorte da busca.","A resposta apresenta o valor exato retornado pelos dados de forma direta e concisa, atendendo perfeitamente ao pedido."
+QPR-031,valor único,1,1206.7,1.0,0.7,,"Foram 23 acidentes envolvendo veículos oficiais em atividade operacional de acompanhamento tático.  
+Esse resultado corresponde ao recorte com **categoria_tipo = ""oficial""** e **veiculo_atv = ""acompanhamento tatico""**.","A primeira afirmação ('Foram 23 acidentes...') é sustentada pelo dado retornado 'acidentes_oficiais': 23. A segunda afirmação ('corresponde ao recorte com categoria_tipo = ""oficial"" e veiculo_atv = ""acompanhamento tatico""') é sustentada diretamente pelo objeto 'RECORTE DA BUSCA' fornecido no prompt.","Responde corretamente com o dado disponível, mas adiciona detalhes técnicos não solicitados, configurando excesso de informação."
+QPR-032,tabela,12,1505.9,1.0,1.0,,"O VMD ao longo de 2023 apresentou oscilações, com queda em março e outubro e máximos em novembro e dezembro.  
+
+| mês | vmd |
+|---|---:|
+| 1 | 52.040,41 |
+| 2 | 194.388,57 |
+| 3 | 145.244,90 |
+| 4 | 158.775,70 |
+| 5 | 228.131,61 |
+| 6 | 208.058,83 |
+| 7 | 212.317,26 |
+| 8 | 179.330,52 |
+| 9 | 166.092,97 |
+| 10 | 133.244,94 |
+| 11 | 234.539,43 |
+| 12 | 245.935,00 |
+
+No recorte de 2023, o menor valor foi em 1 e o maior em 12.","Todas as afirmações são sustentadas pelos dados. 1. A afirmação de oscilações é qualitativa e consistente com a variação dos dados. 2. A queda em março (145k vs 194k em fev) é sustentada. 3. A queda em outubro (133k vs 166k em set) é sustentada. 4. O máximo em novembro (234k) é sustentado (maior que out, set, ago, jul, jun, mai, abr, mar, fev, jan). 5. O máximo em dezembro (245k) é sustentado (maior que nov e todos os anteriores). 6-17. Os 12 valores numéricos na tabela correspondem exatamente a","A resposta apresenta a tendência mensal completa de 2023 com os valores corretos, atendendo exatamente ao solicitado."
+QPR-033,valor único,1,1131.6,1.0,1.0,,"A rodovia com a maior contagem de atropelamentos de animais em pistas com canteiro central é a BR-101, com 80.  
+Esse resultado considera sinistros do tipo **atropelamento de animal** em locais com **canteiro central**.","1. A afirmação de que a BR-101 é a rodovia com a maior contagem é sustentada, pois os dados retornados contêm apenas uma rodovia ('101'), tornando-a implicitamente a maior (e única) no conjunto. 2. A afirmação de que a contagem é 80 é sustentada diretamente pelo campo 'total_atropelamentos': 80. 3. A afirmação sobre o tipo de sinistro ('atropelamento de animal') e a localização ('canteiro central') é sustentada pelos filtros do recorte da busca.","A resposta apresenta diretamente a rodovia e a contagem solicitada, baseando-se fielmente nos dados fornecidos sem omissões ou excessos."
+QPR-034,tabela,5,1196.0,1.0,1.0,,"Os 5 tipos de manobra que mais resultaram em colisões transversais foram:
+
+| Rank | Manobra | Total de colisões |
+|---|---|---:|
+| 1 | seguindo o fluxo, na faixa de rolamento | 2.071 |
+| 2 | cruzando a pista | 1.110 |
+| 3 | entrando na via | 624 |
+| 4 | saindo da via | 159 |
+| 5 | outras | 110 |
+
+O recorte usado na busca foi “colisao transversal”.","A resposta apresenta 11 afirmações factuais: 1 sobre o recorte utilizado ('colisao transversal') e 10 referentes à tabela (5 nomes de manobras e 5 valores numéricos correspondentes). Todas as informações estão presentes e corretas nos DADOS RETORNADOS PELO BANCO. Os números foram formatados com separador de milhar (ex: 2.071 para 2071), o que é aceito como o mesmo valor. A ordem (ranking) corresponde à ordem decrescente dos totais fornecidos nos dados.","A resposta lista exatamente os 5 tipos de manobra solicitados, com os valores corretos e de forma direta."
+QPR-035,valor único,1,1008.5,1.0,1.0,,"Ocorreram **1** acidente envolvendo motoristas profissionais com veículos articulados.
+
+No recorte informado, foram considerados motoristas profissionais (`pessoa_motorista_profissional = true`) e veículos articulados (`veiculo_articulacoes = ""Articulado""`).",A afirmação de que ocorreram 1 acidente é sustentada pelo dado retornado 'acidentes_motoristas_articulados': 1. A descrição dos filtros aplicados (motoristas profissionais e veículos articulados) é sustentada pelo recorte da busca fornecido.,"A resposta é direta, correta e utiliza os dados fornecidos sem excessos ou repetições, atendendo exatamente ao que foi solicitado."
+QPR-036,tabela,9,1182.6,1.0,1.0,,"A distribuição do grau de instrução de condutores envolvidos em acidentes em Santa Catarina é a seguinte:
+
+| Grau de instrução | Total de condutores |
+|---|---:|
+| nao informado | 11.332 |
+| medio | 1.663 |
+| fundamental | 1.206 |
+| superior completo | 704 |
+| superior incompleto | 231 |
+| pos graduacao/especializacao | 41 |
+| analfabeto | 28 |
+| mestrado | 7 |
+| doutorado | 5 |
+
+O recorte considera condutores em Santa Catarina (SC).","A resposta apresenta uma tabela com 9 linhas de dados numéricos e uma afirmação sobre o recorte. Cada linha da tabela corresponde exatamente a um registro no array de dados retornados (grau de instrução e total de condutores), com formatação de números idêntica aos valores originais (ex: 11332 -> 11.332). A afirmação final sobre o recorte ('condutores em Santa Catarina (SC)') é sustentada pelos filtros do recorte de busca fornecidos ('pessoa_tipo_envolvido': 'condutor', 'uf_sigla': 'sc'). Não há","A resposta apresenta todos os dados disponíveis de forma clara e direta, atendendo exatamente ao que foi solicitado."
+QPR-037,lista curta,2,1547.7,1.0,1.0,,"Em acidentes que causaram dano ambiental, houve 27 ocorrências em pista dupla e 2 em pista simples.
+
+O recorte usado na busca considerou os tipos de pista ""simples"" e ""dupla"".","A resposta contém três afirmações factuais principais: (1) 27 ocorrências em pista dupla, sustentado pelo dado {'tipo_pista': 'dupla', 'acidentes_dano_ambiental': 27}; (2) 2 ocorrências em pista simples, sustentado pelo dado {'tipo_pista': 'simples', 'acidentes_dano_ambiental': 2}; (3) O recorte considerou os tipos 'simples' e 'dupla', sustentado pelo filtro do recorte {'tipopista_lista': ['simples', 'dupla']}. Todas as afirmações estão diretamente respaldadas pelos dados fornecidos.","A resposta apresenta diretamente os dados solicitados, comparando as ocorrências por tipo de pista sem omissões ou excessos."
+QPR-038,valor único,1,1004.6,1.0,1.0,,"Foram **6** acidentes de colisão traseira envolvendo veículos com superdimensionamento de carga.
+
+O recorte considerado foi **colisao traseira** com **veiculo_superdimensionado = true**.",A primeira afirmação ('Foram 6 acidentes...') é sustentada pelo campo 'total_acidentes': 6 presente nos dados retornados. A segunda afirmação ('O recorte considerado foi colisao traseira com veiculo_superdimensionado = true') é sustentada diretamente pelo objeto 'RECORTE DA BUSCA' fornecido no prompt.,"A resposta é direta, apresenta o número exato solicitado pelos dados e explica o recorte utilizado sem excessos."
+QPR-039,tabela,5,1253.2,1.0,1.0,,"Os 5 sensores com maior volume de veículos leves na faixa de velocidade 101-120 são:
+
+| Sensor | Volume total |
+|---|---:|
+| SAT 03 | 9.114.606 |
+| SAT 02 | 6.167.377 |
+| SAT 04 | 5.213.445 |
+| SAT 05 | 1.351.099 |
+| SAT 06 | 241.101 |
+
+O recorte usado considera veículos do tipo **leve** e a volumetria de velocidade **101-120**.","A resposta apresenta 11 afirmações factuais principais: 5 identificadores de sensores (SAT 03, SAT 02, SAT 04, SAT 05, SAT 06), 5 valores de volume correspondentes (9.114.606, 6.167.377, 5.213.445, 1.351.099, 241.101) e a descrição dos filtros aplicados (veículos leves, velocidade 101-120). Todas as informações estão presentes e corretas nos DADOS RETORNADOS PELO BANCO e no RECORTE DA BUSCA. Os números foram apenas formatados com separadores de milhar, o que é aceito. A ordem de apresentação seg","A resposta lista corretamente os 5 sensores solicitados com os volumes exatos dos dados, de forma direta e organizada."
+QPR-040,tabela,6,1336.9,1.0,1.0,,"A distribuição de sinistros por estado civil das vítimas envolvidas em acidentes com chuva ou neblina foi a seguinte:
+
+| estado_civil | total_sinistros |
+|---|---:|
+| nao informado | 2.264 |
+| casado(a) | 739 |
+| solteiro(a) | 498 |
+| divorciado(a) | 79 |
+| viuvo(a) | 18 |
+| separado(a) judicialmente | 17 |
+
+O recorte considerado inclui as condições chuva e nevoeiro/neblina.","A resposta apresenta 6 afirmações numéricas correspondentes a cada categoria de estado civil (nao informado: 2264, casado(a): 739, solteiro(a): 498, divorciado(a): 79, viuvo(a): 18, separado(a) judicialmente: 17), todas idênticas aos dados retornados pelo banco. A 7ª afirmação refere-se ao recorte aplicado (chuva e nevoeiro/neblina), que é confirmado pelo campo 'RECORTE DA BUSCA'. Não há invenções de dados ou comparações não suportadas.","A resposta apresenta a distribuição completa e correta dos dados fornecidos, atendendo diretamente ao pedido do usuário sem omissões ou erros."
+QPR-041,valor único,1,923.6,1.0,1.0,,"O volume médio diário de veículos da faixa de velocidade 101-120, contabilizados pelo sensor SAT 02, foi de 6.569,74.  
+
+O recorte considera o sensor SAT 02 e a faixa de velocidade 101-120.","1. A afirmação de que o volume médio diário foi de 6.569,74 é sustentada, pois corresponde ao arredondamento do valor 6569.737524950095 presente nos dados. 2. A referência ao sensor 'SAT 02' é sustentada pelo filtro do recorte. 3. A referência à faixa de velocidade '101-120' é sustentada pelo filtro do recorte.","A resposta apresenta o valor exato retornado pelos dados, de forma direta e sem informações desnecessárias."
+QPR-042,lista curta,3,998.9,1.0,1.0,,"Os 3 fabricantes com a maior quantidade de veículos envolvidos em acidentes com vítimas fatais são Honda (236), I (123) e Vw (116).
+
+O recorte usado na busca foi **com vitimas fatais**.","A resposta lista corretamente os três fabricantes (Honda, I, Vw) e suas respectivas quantidades (236, 123, 116) exatamente como aparecem nos dados retornados. A menção ao recorte 'com vitimas fatais' também é fiel ao filtro aplicado. Não há informações inventadas ou divergentes.","A resposta lista corretamente os três fabricantes e suas respectivas quantidades, atendendo exatamente ao pedido com base nos dados fornecidos."
+QPR-043,valor único,1,954.1,1.0,1.0,,"5 sinistros causaram simultaneamente dano ambiental e dano patrimonial.
+
+O recorte usado na busca não informa condições adicionais.",A afirmação de que 5 sinistros causaram simultaneamente dano ambiental e patrimonial é diretamente sustentada pelo dado retornado 'sinistros_com_ambos_danos': 5. A menção à ausência de condições adicionais no recorte é consistente com o objeto vazio '{}' fornecido.,"A resposta é direta, exata e corresponde fielmente ao dado fornecido, sem excessos ou omissões."
+QPR-044,tabela,75,1420.9,1.0,0.6,,"A principal causa dos acidentes em que a pista estava **com lama** foi **falta de atencao a conducao**, com **1.745** sinistros.
+
+| causa_principal | total_sinistros |
+|---|---:|
+| falta de atencao a conducao | 1.745 |
+| reacao tardia ou ineficiente do condutor | 567 |
+| ausencia de reacao do condutor | 483 |
+| velocidade incompativel | 431 |
+| desobediencia as normas de transito pelo condutor | 392 |
+| nao guardar distancia de seguranca | 386 |
+| manobra de mudanca de faixa | 375 |
+| condutor deixou de manter distancia do veiculo da frente | 372 |
+| ingestao de alcool | 251 |
+| acessar a via sem observar a presenca dos outros veiculos | 245 |
+
+Este recorte considera acidentes com **condicaopista_tipo = ""com lama""**.","A resposta apresenta 12 afirmações factuais principais: 1 afirmação textual sobre a principal causa e seu valor, 1 afirmação sobre o filtro aplicado, e 10 linhas da tabela. Todas as causas e os respectivos números de sinistros listados na tabela correspondem exatamente aos dados retornados pelo banco para o filtro 'condicaopista_tipo': 'com lama'. A afirmação de que 'falta de atencao a conducao' é a principal causa é sustentada pelo fato de ter o maior valor (1745) no conjunto de dados. O filtro","A resposta apresenta apenas as 10 primeiras causas, omitindo a distribuição completa dos dados disponíveis, o que atende parcialmente à pergunta."
+QPR-045,tabela,12,1371.1,1.0,1.0,,"As cores de veículos que mais atropelaram pedestres durante a noite foram estas:
+
+| Rank | cor_veiculo | total_veiculos |
+|---|---:|---:|
+| 1 | branca | 118 |
+| 2 | preta | 59 |
+| 3 | prata | 50 |
+| 4 | vermelha | 38 |
+| 5 | cinza | 23 |
+| 6 | azul | 14 |
+| 7 | verde | 6 |
+| 8 | amarela | 3 |
+| 8 | marrom | 3 |
+| 8 | bege | 3 |
+| 11 | rosa | 2 |
+| 12 | laranja | 1 |
+
+O recorte usado foi de atropelamento de pedestre no período da noite.","A resposta apresenta um ranking com 12 linhas de dados e uma afirmação contextual sobre o recorte. Todas as 12 linhas correspondem exatamente aos valores e categorias presentes no JSON de dados retornados (branca: 118, preta: 59, prata: 50, vermelha: 38, cinza: 23, azul: 14, verde: 6, amarela: 3, marrom: 3, bege: 3, rosa: 2, laranja: 1). A ordenação é correta (decrescente por total_veiculos, com empates tratados corretamente). A afirmação final sobre o recorte ('atropelamento de pedestre no perí","A resposta apresenta o ranking completo e correto das cores de veículos com base nos dados fornecidos, atendendo exatamente ao pedido."
+QPR-046,valor único,1,985.1,1.0,1.0,,"O total de pessoas do sexo masculino que sofreram lesões graves e estavam como passageiros é **411**.
+
+Esse total corresponde ao recorte de pessoas do sexo **m**, com **lesões graves** e na condição de **passageiro**.","A resposta afirma que o total é 411, o que corresponde exatamente ao valor retornado pelo banco de dados (411) para os filtros especificados (sexo masculino, lesões graves, passageiro). A descrição dos filtros na resposta também é fiel ao recorte aplicado.","A resposta apresenta diretamente o valor solicitado (411) com base nos dados fornecidos, sem omissões ou excessos."
+QPR-047,valor único,1,1102.9,1.0,1.0,,"Foram **9 acidentes**.  
+O recorte considerado foi de **colisão transversal** com **caminhão** em trechos de **aclive** ou **declive**.","A resposta contém três afirmações factuais principais: (1) O número de acidentes foi 9, o que é sustentado pelo campo 'total_acidentes': 9 nos dados retornados; (2) O tipo de sinistro foi colisão transversal, sustentado pelo filtro 'sinistro_tipo': 'colisao transversal' no recorte; (3) O tipo de veículo foi caminhão em trechos de aclive ou declive, sustentado pelos filtros 'veiculo_tipo': 'caminhao' e 'estrutura_lista': ['aclive', 'declive'] no recorte. Todas as afirmações estão diretamente resp","A resposta apresenta o total exato de acidentes (9) conforme os dados, descrevendo corretamente os filtros aplicados de forma direta e concisa."
+QPR-048,tabela,27,2216.7,1.0,1.0,,"A proporção de condutores que são motoristas profissionais em cada UF de habilitação é a seguinte:
+
+| UF | Percentual |
+|---|---:|
+| rs | 2,55 |
+| sc | 0,70 |
+| sp | 2,93 |
+| ms | 0,97 |
+| mg | 3,54 |
+| pr | 1,21 |
+| al | 0 |
+| pa | 1,09 |
+| pe | 2,50 |
+| to | 4,76 |
+| ba | 0 |
+| rj | 0,99 |
+| go | 2,22 |
+| df | 0 |
+| ro | 8,82 |
+| ap | 0 |
+| es | 0 |
+| am | 0 |
+| ma | 0 |
+| mt | 1,54 |
+| ce | 0 |
+| pb | 0 |
+| ac | 0 |
+| rn | 0 |
+| rr | 0 |
+| se | 0 |
+| pi | 0 |
+
+O recorte considera condutores com `profissional: true`.","A resposta apresenta uma tabela com 27 linhas de dados (uma por UF) e uma afirmação textual sobre o recorte aplicado. Cada valor percentual na tabela corresponde exatamente ao valor presente nos DADOS RETORNADOS PELO BANCO, com arredondamento para duas casas decimais (ex: 2.5477... -> 2,55; 0.6979... -> 0,70; 8.8235... -> 8,82). A afirmação final sobre o recorte ('condutores com profissional: true') é sustentada pelo campo 'RECORTE DA BUSCA'. Não há invenções de dados, causas ou comparações.","A resposta apresenta todos os dados solicitados de forma clara e direta, sem omissões ou excessos."
+QPR-049,tabela,5,1725.2,1.0,1.0,,"As 5 manobras mais executadas por motoristas profissionais em sinistros na BR-101 são as seguintes:
+
+| Posição | Manobra | Total |
+|---|---|---:|
+| 1 | seguindo o fluxo, na faixa de rolamento | 279 |
+| 2 | mudando de faixa | 21 |
+| 3 | estacionado/parado na faixa de rolamento | 19 |
+| 4 | entrando na via | 16 |
+| 5 | outras | 12 |
+
+O recorte considera motoristas profissionais na BR-101.","A resposta apresenta 11 afirmações factuais principais: 1) a identificação do recorte (motoristas profissionais na BR-101), sustentada pelos filtros do recorte; e 10) as 5 linhas da tabela, cada uma contendo a posição, o nome da manobra e o total de ocorrências. Todas as manobras e seus respectivos totais (279, 21, 19, 16, 12) correspondem exatamente aos dados retornados pelo banco, na mesma ordem de classificação implícita pela quantidade. Não há invenção de dados, causas ou comparações adicion","A resposta apresenta exatamente as 5 manobras solicitadas, com os totais corretos e de forma direta, sem excessos."
+QPR-050,valor único,1,1262.2,1.0,1.0,,"Foram contabilizados **47** acidentes com animais nesse recorte.  
+
+O recorte considera **atropelamento de animal** na concessionária **autopista litoral sul**.",A afirmação de que foram contabilizados 47 acidentes é sustentada pelo dado retornado 'acidentes_em_malha_pedagiada': 47. A afirmação sobre o recorte considerar 'atropelamento de animal' na concessionária 'autopista litoral sul' é sustentada pelos filtros do recorte fornecidos.,"A resposta apresenta o valor exato retornado pelos dados (47) de forma direta, sem omissões ou excessos, atendendo ao pedido."
+QPR-051,tabela,12,1441.5,1.0,0.7,,"A tendência mensal de acidentes em 2022 que envolveram motonetas foi a seguinte:
+
+| mes | total_acidentes |
+|---|---:|
+| 1 | 27 |
+| 2 | 41 |
+| 3 | 37 |
+| 4 | 34 |
+| 5 | 37 |
+| 6 | 30 |
+| 7 | 49 |
+| 8 | 32 |
+| 9 | 35 |
+| 10 | 32 |
+| 11 | 47 |
+| 12 | 24 |
+
+Esse recorte considera o ano de 2022 e o veículo ""motoneta"".","A resposta apresenta uma tabela com 12 linhas de dados (mes e total_acidentes) e uma afirmação textual sobre os filtros aplicados. Todas as 12 linhas da tabela correspondem exatamente aos valores fornecidos em 'DADOS RETORNADOS PELO BANCO' para cada mês de 1 a 12. A afirmação textual de que o recorte considera o ano de 2022 e o veículo 'motoneta' é sustentada pelo campo 'RECORTE DA BUSCA'. Não há invenções de números, causas ou tendências não presentes nos dados.","A resposta apresenta os dados corretos em tabela, mas não gera o gráfico solicitado ('Plote'), limitando-se a listar os valores."
+QPR-052,lista curta,2,1124.1,1.0,1.0,,"O volume total registrado foi maior entre veículos **leves**, com **133.358.915**, do que entre veículos **pesados**, com **33.336.136**.  
+
+O recorte considera os tipos de veículo **leve** e **pesado**.",1. A afirmação de que o volume foi maior entre veículos leves é sustentada pela comparação dos dados (133.358.915 > 33.336.136). 2. O valor de 133.358.915 para veículos leves corresponde exatamente ao dado retornado. 3. O valor de 33.336.136 para veículos pesados corresponde exatamente ao dado retornado. 4. A afirmação de que o recorte considera os tipos leve e pesado é sustentada pelo campo 'tipos' do recorte da busca.,"A resposta apresenta os dados exatos dos veículos leves e pesados, comparando-os diretamente conforme solicitado, sem omissões ou excessos."
+QPR-053,valor único,1,1044.6,1.0,1.0,,"O tipo de pavimento mais comum em acidentes com dano ambiental foi **asfalto**, com **37** ocorrências.
+
+Como o recorte usado na busca está vazio, não dá para detalhar local, período ou outras condições além dos dados informados.","A afirmação de que o asfalto é o tipo de pavimento mais comum com 37 ocorrências é sustentada pelos dados retornados (pavimento: asfalto, ocorrencias: 37). A afirmação sobre o recorte vazio é sustentada pelo campo 'RECORTE DA BUSCA' que está vazio ({}).","Responde diretamente com o único dado disponível, sem inventar informações ou omitir o que o banco possui."
+QPR-054,valor único,1,1134.9,1.0,1.0,,"A distribuição dos tipos de tração dos veículos cujos condutores apresentavam sinais de uso de psicoativos foi: **tracionador: 26**.
+
+No recorte de condutores com **psicoativos: true**, houve esse total para o tipo de tração informado.","A resposta contém duas afirmações factuais principais: (1) A distribuição dos tipos de tração é 'tracionador: 26', o que é diretamente sustentado pelo dado retornado {'tracao': 'tracionador', 'total': 26}. (2) A afirmação de que esse total se refere ao recorte de condutores com psicoativos: true, o que é sustentado pelos filtros do recorte {'psicoativos': true, 'tipo_envolvido': 'condutor'}. Não há informações inventadas ou não suportadas.","A resposta apresenta diretamente o único dado disponível, atendendo exatamente ao que foi pedido sem omissões ou excessos."
+QPR-055,valor único,1,990.5,1.0,1.0,,"Houve **1** acidente nesse recorte.  
+O recorte considerado foi de habilitação de categoria **""d""** e pista de **cascalho**.","A resposta contém três afirmações factuais principais: (1) O número de acidentes foi 1, o que é sustentado pelo dado retornado 'acidentes_cnh_d_cascalho': 1; (2) O recorte de habilitação foi categoria 'd', sustentado pelo filtro 'categoria_cnh': 'd'; (3) O recorte de pavimento foi cascalho, sustentado pelo filtro 'tipo_pavimento': 'cascalho'. Todas as afirmações estão alinhadas com os dados e filtros fornecidos.","A resposta é direta, apresenta o número correto conforme os dados e confirma os filtros aplicados sem excessos."
+QPR-056,tabela,5,1341.1,1.0,1.0,,"Os 5 eventos mais frequentes associados a acidentes causados pela condição meteorológica **garoa/chuvisco** foram:
+
+| Evento | Total |
+|---|---:|
+| v1 colidiu na traseira de v2 | 20 |
+| v2 colidiu na traseira de v1 | 19 |
+| v1 colidiu com v2 | 6 |
+| v2 colidiu frontalmente com v1 | 6 |
+| v2 colidiu com v1 | 6 |
+
+Esse recorte considera apenas a condição meteorológica **garoa/chuvisco**.","A resposta lista corretamente os 5 eventos e seus respectivos totais (20, 19, 6, 6, 6) exatamente como apresentados nos dados retornados. A afirmação sobre o recorte (condição 'garoa/chuvisco') é sustentada pelo filtro do recorte. Não há invenções de dados ou comparações não suportadas.","A resposta apresenta exatamente os 5 eventos solicitados, com os totais corretos e de forma direta, sem excessos."
+QPR-057,tabela,7,1171.5,1.0,1.0,,"Na zona rural, os acidentes se distribuem assim pelos dias da semana:
+
+| dia_semana | total |
+|---|---:|
+| 6 | 1.897 |
+| 5 | 1.731 |
+| 7 | 1.727 |
+| 1 | 1.495 |
+| 4 | 1.474 |
+| 3 | 1.458 |
+| 2 | 1.385 |
+
+Esse recorte considera apenas a zona rural.","A resposta apresenta 8 afirmações factuais: 7 correspondem aos pares de dia da semana e total de acidentes (6: 1897, 5: 1731, 7: 1727, 1: 1495, 4: 1474, 3: 1458, 2: 1385), todas idênticas aos dados retornados pelo banco. A 8ª afirmação é a restrição de escopo ('apenas a zona rural'), que é sustentada pelo recorte de busca fornecido ({""zona"": ""rural""}). Não há invenções de números, causas ou tendências.","A resposta apresenta a distribuição completa dos dados fornecidos de forma clara e direta, atendendo exatamente ao solicitado."
+QPR-058,valor único,1,1271.3,1.0,1.0,,"A média de idade de vítimas encaminhadas pelo corpo de bombeiros aos hospitais foi de **41,45**.
+
+No recorte usado na busca, considerou-se **receptor = ""corpo de bombeiros""** e **encaminhado = true**.","A afirmação sobre a média de idade (41,45) é sustentada pelo dado retornado (41.45188...), considerando o arredondamento. A afirmação sobre os filtros aplicados (receptor = 'corpo de bombeiros' e encaminhado = true) é sustentada diretamente pelo campo RECORTE DA BUSCA fornecido.","A resposta apresenta diretamente a média de idade solicitada, utilizando corretamente os dados fornecidos pelo banco de dados."
+QPR-059,lista curta,2,1215.4,1.0,1.0,,"Os tipos de placa envolvidos em acidentes com óbito posterior à remoção foram **nacional** e **internacional**.
+
+| tipo_placa | total |
+|---|---:|
+| nacional | 118 |
+| internacional | 1 |
+
+Esse recorte considera apenas os casos com **morte_remocao: true**.",A resposta identifica corretamente os dois tipos de placa (nacional e internacional) presentes nos dados. Os valores numéricos (118 para nacional e 1 para internacional) correspondem exatamente aos totais fornecidos no banco de dados. A menção ao filtro 'morte_remocao: true' é sustentada pelo recorte da busca fornecido. Não há afirmações inventadas ou inconsistentes.,"A resposta lista corretamente os tipos de placa e os totais fornecidos pelos dados, atendendo diretamente à solicitação do usuário."
+QPR-060,valor único,1,959.7,1.0,1.0,,"Foram **20** veículos do tipo motocicleta envolvidos em sinistros com animais à luz do dia.  
+
+Esse total considera o recorte de **motocicleta**, **atropelamento de animal** e **pleno dia**.","A primeira afirmação ('Foram 20 veículos do tipo motocicleta...') é sustentada pelo dado retornado 'total_motos_animais': 20 e pelos filtros do recorte. A segunda afirmação ('Esse total considera o recorte de motocicleta, atropelamento de animal e pleno dia') é sustentada diretamente pelos filtros aplicados no recorte da busca.","A resposta é direta, apresenta o número exato solicitado (20) e confirma os filtros aplicados, sem excessos ou omissões."
+QPR-061,valor único,1,1020.7,1.0,1.0,,"A média de idade dos condutores de caminhões envolvidos em saídas de pista é **44,88**.  
+
+O recorte usado considera **condutor**, **caminhão** e **saída de leito carrocável**.","A afirmação sobre a média de idade (44,88) é sustentada pelo dado retornado (44.876...), que arredondado para duas casas decimais resulta em 44,88. A afirmação sobre os filtros do recorte (condutor, caminhão, saída de leito carrocável) é sustentada diretamente pelo objeto 'RECORTE DA BUSCA' fornecido.","A resposta apresenta o valor exato da média de idade solicitado, de forma direta e sem informações desnecessárias."
+QPR-062,tabela,10,1452.6,1.0,1.0,,"Os 10 municípios com maior número de acidentes nesse recorte são os abaixo.
+
+| Município | Total de acidentes |
+|---|---:|
+| Itajai | 254 |
+| Biguacu | 245 |
+| Palhoca | 227 |
+| Balneario Camboriu | 191 |
+| Sao Jose | 161 |
+| Imbituba | 116 |
+| Tubarao | 90 |
+| Itapema | 77 |
+| Laguna | 76 |
+| Icara | 64 |
+
+O recorte usado considera apenas casos com disco de cronotacógrafo não recolhido (disco_recolhido = false).","A resposta apresenta 10 pares de (município, total) e 10 afirmações implícitas de que cada município possui exatamente aquele total, além de 1 afirmação sobre o filtro aplicado. Todos os 10 municípios e seus respectivos totais (Itajai: 254, Biguacu: 245, Palhoca: 227, Balneário Camboriú: 191, São José: 161, Imbituba: 116, Tubarão: 90, Itapema: 77, Laguna: 76, Içara: 64) correspondem exatamente aos dados retornados pelo banco. A afirmação sobre o recorte (disco_recolhido = false) é sustentada pel","A resposta apresenta exatamente os 10 municípios solicitados com os valores corretos, de forma direta e sem excessos."
+QPR-063,valor único,1,1085.2,1.0,0.9,,"Foram **5** mortes de sexo feminino em colisões фронtais.
+
+Esse resultado corresponde ao recorte de **estado_fisico = morto**, **sexo = f** e **tipo_sinistro = colisao frontal**.","A resposta afirma que houve 5 mortes de sexo feminino em colisões frontais, o que é sustentado pelo dado retornado (5) e pelos filtros do recorte (estado_fisico: morto, sexo: f, tipo_sinistro: colisao frontal). A segunda afirmação, que detalha os filtros aplicados, é sustentada diretamente pelo objeto JSON do recorte da busca.","Responde corretamente com o número 5, mas inclui detalhes desnecessários sobre os filtros aplicados, caracterizando excesso de informação."
+QPR-064,tabela,8,1195.4,1.0,1.0,,"A distribuição da quantidade de leituras de volumetria pelos faixas de velocidade nos sensores de SC é a seguinte:
+
+| faixa_velocidade | total_leituras |
+|---|---:|
+| 51-80 | 23.915 |
+| 81-100 | 23.838 |
+| 101-120 | 23.546 |
+| 21-50 | 22.182 |
+| 121-140 | 21.695 |
+| 141-160 | 17.401 |
+| 0-20 | 14.622 |
+| 160 | 12.078 |
+
+O recorte considera sensores de SC.","A resposta apresenta uma tabela com 8 linhas de dados e uma afirmação sobre o recorte. Cada linha da tabela corresponde exatamente a um registro dos DADOS RETORNADOS PELO BANCO (faixa de velocidade e total de leituras), com formatação numérica equivalente (ex: 23915 vs 23.915). A afirmação final sobre o recorte ('sensores de SC') é sustentada pelo campo 'uf_sensor': 'sc' no RECORTE DA BUSCA. Não há invenções, comparações indevidas ou dados ausentes.","A resposta apresenta a tabela completa com todos os dados fornecidos, respondendo diretamente à pergunta sem omissões ou excessos."
+QPR-065,tabela,6,1690.7,1.0,1.0,,"O cruzamento entre as fases do dia e os tipos de pavimento em acidentes com danos patrimoniais foi o seguinte:
+
+| fase_dia   | tipo_pavimento | total_acidentes |
+|------------|----------------|-----------------|
+| pleno dia  | asfalto        | 496             |
+| plena noite| asfalto        | 496             |
+| amanhecer  | asfalto        | 148             |
+| anoitecer  | asfalto        | 89              |
+| pleno dia  | concreto       | 3               |
+| amanhecer  | concreto       | 1               |
+
+Esses números mostram acidentes com danos patrimoniais distribuídos entre as fases do dia “pleno dia”, “plena noite”, “amanhecer” e “anoitecer”, nos pavimentos “asfalto” e “concreto”.","A resposta apresenta uma tabela com 6 linhas de dados que correspondem exatamente aos 6 registros retornados pelo banco de dados (fase_dia, tipo_pavimento e total_acidentes). A 7ª afirmação, no parágrafo final, resume corretamente as categorias presentes nos dados (fases do dia: pleno dia, plena noite, amanhecer, anoitecer; pavimentos: asfalto, concreto). Não há invenção de números, causas ou tendências.","A resposta apresenta exatamente os dados fornecidos em tabela clara, atendendo ao pedido de cruzamento sem omissões ou excessos."
+QPR-066,tabela,5,1279.8,1.0,0.7,,"Os modelos de veículos que se envolveram em acidentes com causas concorrentes e transportando produtos perigosos foram 5 itens.
+
+| modelo |
+|---|
+| tector 170e22 |
+| 24.280 crm 6x2 |
+| atego 3030 ce |
+| p 310 b8x2 |
+| vm 270 6x2r |
+
+O recorte usado na busca considerou apenas ocorrências com **produto_perigoso = true**.","A resposta lista corretamente os 5 modelos de veículos presentes nos dados retornados (tector 170e22, 24.280 crm 6x2, atego 3030 ce, p 310 b8x2, vm 270 6x2r). A afirmação de que foram '5 itens' é sustentada pela contagem dos registros no array de dados. A menção ao filtro 'produto_perigoso = true' é sustentada pelo recorte da busca fornecido. A associação com 'acidentes com causas concorrentes' é aceita como contexto da pergunta, pois a auditoria verifica a fidelidade dos dados extraídos (modelo","Responde corretamente com os dados, mas inclui afirmação sobre filtro não presente nos dados fornecidos."
+QPR-067,valor único,1,907.9,1.0,1.0,,"1 veículos.
+
+O recorte considerado foi de veículos do tipo **bicicleta** realizando a manobra **cruzando a pista**.",A afirmação de que há '1 veículos' é sustentada pelo dado retornado {'total_bicicletas': 1}. A afirmação sobre o recorte (tipo 'bicicleta' e manobra 'cruzando a pista') é sustentada pelos filtros aplicados no recorte da busca.,"A resposta fornece a quantidade exata solicitada com base nos dados, de forma direta e sem excessos."
+QPR-068,tabela,8,1355.4,1.0,1.0,,"A tendência anual de acidentes com lesões leves causados por **""condutor dormindo""** foi de queda de **64** em **2017** para **28** em **2024**, com uma alta pontual em **2021**.  
+
+| ano | total_acidentes |
+|---|---:|
+| 2017 | 64 |
+| 2018 | 52 |
+| 2019 | 40 |
+| 2020 | 35 |
+| 2021 | 59 |
+| 2022 | 46 |
+| 2023 | 37 |
+| 2024 | 28 |
+
+O recorte considera acidentes com **lesões leves** e causa principal **condutor dormindo**.","Todas as afirmações factuais estão presentes nos dados ou no recorte. 1) A tendência geral de queda de 64 (2017) para 28 (2024) é sustentada pelos valores iniciais e finais. 2) A menção à 'alta pontual em 2021' é sustentada pelo aumento de 35 (2020) para 59 (2021), seguido de queda para 46 (2022). 3) Os 8 pares de ano/total na tabela correspondem exatamente aos registros do banco de dados. 4) A descrição dos filtros (lesões leves, condutor dormindo) corresponde ao recorte fornecido.","A resposta apresenta a tabela completa com todos os anos e valores solicitados, além de um resumo claro da tendência, atendendo perfeitamente à pergunta."
+QPR-069,tabela,4,1040.1,1.0,1.0,,"Os municípios foram:
+
+| Município |
+|---|
+| Palhoca |
+| Sao Jose |
+| Balneario Camboriu |
+| Itajai |
+
+O recorte usado na busca foi de volumetria superior a 10.000 em uma leitura.","A resposta lista corretamente os quatro municípios (Palhoca, São José, Balneário Camboriú e Itajaí) presentes nos dados retornados. A afirmação sobre o recorte de volumetria superior a 10.000 é sustentada pelo campo 'volume_min': 10000 do recorte da busca. Não há informações inventadas ou contraditórias.","A resposta lista corretamente todos os municípios presentes nos dados fornecidos, atendendo diretamente à solicitação sem omissões ou erros."
+QPR-070,lista curta,2,924.3,1.0,1.0,,"Os passageiros feridos gravemente se dividem em 48,67% na zona rural e 51,33% na zona urbana.  
+
+O recorte considera **passageiro** com **lesões graves**.","A resposta contém três afirmações factuais principais: (1) O percentual de passageiros feridos gravemente na zona rural é de 48,67%, o que corresponde ao valor de 48.667...% presente nos dados; (2) O percentual na zona urbana é de 51,33%, correspondendo ao valor de 51.332...% nos dados; (3) O recorte considera passageiros com lesões graves, o que está alinhado com os filtros do recorte da busca ('tipo_envolvido': 'passageiro', 'estado_fisico': 'lesoes graves'). Todas as afirmações são sustentada","A resposta apresenta os percentuais exatos para as zonas rural e urbana, atendendo diretamente à solicitação do usuário."
+QPR-071,lista curta,3,1058.0,1.0,1.0,,"Os 3 sensores com o menor volume médio diário de motos são:
+
+| Sensor | VMD |
+|---|---:|
+| SAT 07 | 701,01 |
+| SAT 04 | 1.240,47 |
+| SAT 03 | 1.296,10 |
+
+O recorte considerado foi de motos.","A resposta lista corretamente os três sensores (SAT 07, SAT 04, SAT 03) e seus respectivos valores de VMD (701,01; 1.240,47; 1.296,10), que correspondem exatamente aos dados retornados pelo banco após arredondamento/formatação. A afirmação de que são os de 'menor volume' é sustentada pelo fato de que a lista contém apenas 3 itens e eles estão ordenados de forma crescente (701 < 1240 < 1296), sendo portanto os menores disponíveis no conjunto retornado. A menção ao recorte de 'motos' é sustentada ","A resposta apresenta exatamente os três sensores solicitados com os valores corretos, de forma direta e sem excessos."
+QPR-072,valor único,1,1198.8,1.0,1.0,,"O total é **4.521** acidentes noturnos sem iluminação artificial.
+
+Esse valor corresponde ao recorte de **noite**, em **via principal**, com **iluminação = false**.","A afirmação do total (4.521) é sustentada pelo dado retornado (4521). A afirmação sobre os filtros (noite, via principal, iluminação false) é sustentada pelo recorte da busca fornecido.","A resposta apresenta o valor exato solicitado de forma direta, sem excessos ou repetições, alinhando-se perfeitamente aos dados fornecidos."
+QPR-073,tabela,56,2718.0,1.0,1.0,,"A proporção de veículos recolhidos em acidentes com chuva, por Fabricante, foi a seguinte:
+
+| fabricante | percentual |
+|---|---:|
+| Fiat | 17,30 |
+| I | 15,80 |
+| Ford | 13,48 |
+| Vw | 15,05 |
+| Toyota | 14,12 |
+| Hyundai | 10,32 |
+| Honda | 28,16 |
+| M.benz | 10,17 |
+| Motor-casa | 0 |
+| Imp | 16,67 |
+| Volvo | 3,39 |
+| Renault | 15,36 |
+| Iveco | 10,81 |
+| Scania | 4,38 |
+| Yamaha | 29,10 |
+| Chevrolet | 10,50 |
+| Gm | 21,11 |
+| Peugeot | 27,50 |
+| Shineray | 16,67 |
+| Jeep | 13,64 |
+| Citroen | 15,12 |
+| Caoachery | 0 |
+| International | 0 |
+| Jta | 40 |
+| Chev | 14,29 |
+| Bmw | 15,79 |
+| Sundown | 50 |
+| Mmc | 5,56 |
+| Ava | 0 |
+| Triumph | 33,33 |
+| Harley Davidson | 20 |
+| Man | 14,29 |
+| Mbenz | 0 |
+| Daf | 0 |
+| Nissan | 6,25 |
+| Agrale | 0 |
+| Mv Agusta | 0 |
+| Gmc | 0 |
+| Ivecofiat | 0 |
+| Dafra | 57,14 |
+| Audi | 22,22 |
+| Jta-suzuki | 100 |
+| Troller | 33,33 |
+| Sr | 0 |
+| Marcopolo | 0 |
+| Traxx | 0 |
+| Kawasaki | 29,17 |
+| Jtz | 30 |
+| Mottu | 28,57 |
+| Lr | 50 |
+| Chery | 0 |
+| Volks | 100 |
+| R | 0 |
+| Harley-davidson | 100 |
+| Kasinski | 50 |
+| H.davidson | 0 |
+
+O recorte usado na busca foi de veículos recolhidos em condição de chuva.","A resposta apresenta uma tabela com 50 linhas, cada uma contendo um par (fabricante, percentual). Verifiquei cada linha contra os dados retornados pelo banco. Todos os nomes de fabricantes e os valores percentuais (com arredondamento para duas casas decimais, onde aplicável) correspondem exatamente aos registros fornecidos nos DADOS RETORNADOS PELO BANCO. A afirmação final sobre o recorte ('veículos recolhidos em condição de chuva') é sustentada pelo RECORTE DA BUSCA ({""recolhido"": true, ""condic","A resposta apresenta todos os dados fornecidos de forma clara e direta, sem omissões ou erros."
+QPR-074,valor único,1,1097.2,1.0,1.0,,"Ocorreram **10** colisões com objetos estáticos em SC envolvendo condutores com habilitação internacional.
+
+O recorte considerado foi: **tipo de sinistro = colisão com objeto estático**, **UF = SC**, **habilitação internacional = sim** e **envolvido = condutor**.","A afirmação de que ocorreram 10 colisões é sustentada pelo campo 'total_colisoes': 10 nos dados retornados. A descrição dos filtros (tipo de sinistro, UF, habilitação internacional e tipo de envolvido) é sustentada pelo objeto 'RECORTE DA BUSCA' fornecido.","A resposta apresenta o número exato solicitado com base nos dados fornecidos, de forma direta e sem excessos."
+QPR-075,valor único,1,989.3,1.0,1.0,,"A concessionária que aparece com sensores nas localizações de rodovias onde ocorreram tombamentos é **autopista litoral sul**.
+
+O recorte usado na busca considera apenas **tombamento**.","A afirmação de que a concessionária 'autopista litoral sul' opera sensores nas localizações de rodovias onde ocorreram tombamentos é sustentada pelos dados retornados, que listam exatamente essa concessionária. A afirmação de que o recorte considera apenas 'tombamento' é sustentada pelo campo 'tipo_sinistro' no recorte da busca.","A resposta apresenta diretamente a única concessionária retornada pelos dados, atendendo exatamente ao que foi solicitado sem omissões ou excessos."
+QPR-076,tabela,12,1147.6,1.0,0.7,,"A quantidade de sinistros mensais envolvendo veículos oficiais da PRF foi a seguinte:
+
+| mês | acidentes_viaturas |
+|---|---:|
+| 1 | 9 |
+| 2 | 6 |
+| 3 | 5 |
+| 4 | 9 |
+| 5 | 5 |
+| 6 | 6 |
+| 7 | 6 |
+| 8 | 6 |
+| 9 | 5 |
+| 10 | 8 |
+| 11 | 5 |
+| 12 | 5 |
+
+O recorte considerado foi `{""v_operacional"": ""s""}`.","A resposta apresenta 12 afirmações numéricas correspondentes a cada mês (1 a 12) e 1 afirmação sobre o filtro aplicado. Todas as 12 linhas da tabela batem exatamente com os valores fornecidos nos DADOS RETORNADOS PELO BANCO (ex: mês 1 = 9, mês 2 = 6, etc.). A afirmação sobre o recorte `{'v_operacional': 's'}` é sustentada pelo campo RECORTE DA BUSCA. Não há invenções de dados, tendências ou comparações não presentes na fonte.","A resposta apresenta os dados corretamente em tabela, mas a pergunta solicitou explicitamente um gráfico (plot), o que não foi fornecido."
+QPR-077,valor único,1,1006.5,1.0,1.0,,"O percentual de acidentes em pontes ou viadutos que envolveram ultrapassagens foi de **2,70%**.
+
+O recorte considerado foi **manobra: ultrapassando** e **estrutura: ponte ou viaduto**.","A afirmação do percentual (2,70%) é sustentada pelo dado retornado (2.6989...), que arredondado para duas casas decimais resulta em 2,70. A descrição do recorte (manobra: ultrapassando e estrutura: ponte ou viaduto) é sustentada diretamente pelos filtros aplicados no recorte da busca.","A resposta apresenta o percentual solicitado de forma direta e correta, baseando-se exatamente nos dados fornecidos pelo banco."
+QPR-078,valor único,1,898.9,1.0,1.0,,"Foram **65 feridos graves** nesse recorte.  
+
+Isso corresponde a ocorrências com **lesões graves**, em **pista simples** e **traçado em curva**.","A resposta contém quatro afirmações factuais principais: (1) o número de 65 feridos graves, que corresponde exatamente ao valor 'feridos_graves': 65 nos dados; (2) a categoria de lesões graves, sustentada pelo filtro 'estado_fisico': 'lesoes graves'; (3) o tipo de pista simples, sustentado pelo filtro 'tipo_pista': 'simples'; e (4) o traçado em curva, sustentado pelo filtro 'estrutura': 'curva'. Todas as afirmações são diretamente suportadas pelos dados e filtros fornecidos.","A resposta apresenta o número exato solicitado (65) de forma direta, sem excessos ou repetições, atendendo perfeitamente à pergunta com base nos dados fornecidos."
+QPR-079,tabela,5,1288.6,1.0,1.0,,"As 5 cidades de SC com mais ocorrências de acidentes na chuva são as seguintes:  
+
+| Cidade | Total na chuva |
+|---|---:|
+| Palhoca | 586 |
+| Sao Jose | 525 |
+| Biguacu | 498 |
+| Balneario Camboriu | 491 |
+| Itajai | 352 |
+
+O recorte usado foi SC e condição de chuva.","A resposta apresenta 11 afirmações factuais principais: 1) A identificação do recorte (UF SC e condição chuva), que está no RECORTE; 2 a 11) Os pares de cidade e total para as 5 cidades listadas (Palhoca/586, São José/525, Biguaçu/498, Balneário Camboriú/491, Itajaí/352). Todas essas informações correspondem exatamente aos DADOS RETORNADOS PELO BANCO. Não há invenção de números, causas ou tendências.","A resposta lista exatamente as 5 cidades solicitadas com os valores corretos, de forma direta e sem excessos."
+QPR-080,lista curta,2,1137.6,1.0,1.0,,"O percentual de uso de cinto de segurança entre as vítimas fatais com uso de cinto registrado foi de **44,14** para **particular** e **34,62** para **aluguel**.
+
+Esse resultado considera vítimas fatais (`estado_fisico`: `morto`) com uso de cinto registrado (`uso_cinto`: `true`).","A resposta contém quatro afirmações factuais principais: (1) O percentual para a categoria 'particular' é 44,14, o que corresponde ao valor 44.144144... arredondado nos dados; (2) O percentual para a categoria 'aluguel' é 34,62, o que corresponde ao valor 34.615384... arredondado nos dados; (3) A análise considera vítimas fatais, o que está alinhado com o filtro 'estado_fisico': 'morto' do recorte; (4) A análise considera uso de cinto registrado, alinhado com o filtro 'uso_cinto': true. Todas as","A resposta apresenta diretamente os percentuais solicitados para as categorias disponíveis nos dados, sem omissões ou excessos."
+QPR-081,tabela,4,1136.1,1.0,1.0,,"A proporção de sinistros classificados como **""com vitimas feridas""** em relação ao total de sinistros de cada fase do dia é a seguinte:
+
+| fase | percentual |
+|---|---:|
+| pleno dia | 84,88 |
+| amanhecer | 72,92 |
+| plena noite | 71,43 |
+| anoitecer | 84,89 |
+
+O recorte considerado foi **""com vitimas feridas""**.","A resposta apresenta 4 afirmações numéricas específicas (percentuais para cada fase) e 1 afirmação sobre o filtro aplicado. Todos os valores numéricos (84,88; 72,92; 71,43; 84,89) correspondem exatamente aos dados retornados pelo banco após o arredondamento para duas casas decimais. A afirmação sobre o recorte 'com vitimas feridas' é sustentada pelo campo 'classificacao' no objeto de filtros do recorte da busca.","A resposta apresenta todos os dados solicitados de forma clara e direta, sem omissões ou excessos."
+QPR-082,valor único,1,1098.2,1.0,0.6,,"A quantidade total de veículos do tipo **automovel** que receberam apoio da polícia militar é **88**.
+
+O recorte considerado foi: **tipo_veiculo = automovel** e **orgao = policia militar**.","A resposta afirma que a quantidade total de veículos do tipo 'automovel' que receberam apoio da polícia militar é 88. Esta afirmação é sustentada pelos dados retornados ('total_automoveis_apoiados': 88) e pelo recorte de busca ('tipo_veiculo': 'automovel', 'orgao': 'policia militar'). A segunda afirmação, que descreve o recorte considerado, é sustentada diretamente pelos filtros aplicados no recorte de busca.","A pergunta pede multas OU apoio, mas a resposta e os dados fornecidos cobrem apenas o apoio, omitindo a parte de multas."
+QPR-083,tabela,6,1347.1,1.0,1.0,,"O volume médio por leitura de volumetria em cada sensor é:
+
+| Sensor | Volume médio por leitura |
+|---|---:|
+| SAT 06 | 1.960,66 |
+| SAT 05 | 1.401,88 |
+| SAT 02 | 1.212,02 |
+| SAT 07 | 1.037,08 |
+| SAT 04 | 964,21 |
+| SAT 03 | 830,30 |
+
+Não há recorte adicional informado além do que foi usado na busca.","A resposta apresenta 6 valores numéricos correspondentes aos sensores listados nos dados retornados, todos corretamente arredondados e formatados (ex: 1960.659... para 1.960,66). A 7ª afirmação, de que não há recorte adicional, é sustentada pelo campo 'RECORTE DA BUSCA' que está vazio ({}).","A resposta apresenta todos os sensores e valores médios corretamente formatados, atendendo exatamente ao pedido sem omissões ou excessos."
+QPR-084,valor único,1,1116.6,1.0,1.0,,"Só há dados para 1 rodovia com veículos evadidos/ignorados: **BR-101**, com **242**.
+
+| Rodovia | Total de evadidos |
+|---|---:|
+| BR-101 | 242 |
+
+Isso se refere ao recorte com **tipo_placa = ""evadido/ignorado""**.","A resposta identifica corretamente a única rodovia presente nos dados (101, referida como BR-101), o total de evadidos (242) e o filtro aplicado (tipo_placa = evadido/ignorado). Todas as afirmações factuais estão diretamente sustentadas pelo recorte e pelos dados retornados.","A resposta apresenta corretamente os únicos dados disponíveis, explicando a limitação do banco sem inventar informações."
+QPR-085,lista curta,3,1315.0,1.0,1.0,,"Não houve aumento contínuo no final do ano: os sinistros foram 2.274 em 10, 2.084 em 11 e 2.271 em 12.  
+No recorte dos meses 10, 11 e 12, a curva ficou assim:
+
+| Mês | Sinistros |
+|---|---:|
+| 10 | 2.274 |
+| 11 | 2.084 |
+| 12 | 2.271 |","1. A afirmação de que não houve aumento contínuo é sustentada, pois os dados mostram uma queda de 2274 para 2084 entre os meses 10 e 11, seguida de um aumento para 2271 no mês 12, o que não constitui um aumento contínuo. 2. O valor de 2.274 sinistros no mês 10 é exatamente igual ao dado retornado. 3. O valor de 2.084 sinistros no mês 11 é exatamente igual ao dado retornado. 4. O valor de 2.271 sinistros no mês 12 é exatamente igual ao dado retornado. A tabela apresentada reflete fielmente os dad","Resposta direta e precisa, apresentando os dados solicitados em tabela e respondendo à pergunta sobre o aumento."
+QPR-086,lista curta,2,1073.5,1.0,1.0,,"Em **pista seca (ceu claro)** houve **7** danos ambientais, enquanto em **pista molhada (chuva)** houve **2**.  
+No recorte informado de clima, os valores mostram mais ocorrências em **ceu claro** do que em **chuva**.","1. A afirmação de que houve 7 danos ambientais em pista seca (céu claro) é sustentada pelo dado {'clima': 'ceu claro', 'sinistros': 7}. 2. A afirmação de que houve 2 danos ambientais em pista molhada (chuva) é sustentada pelo dado {'clima': 'chuva', 'sinistros': 2}. 3. A comparação de que houve mais ocorrências em céu claro do que em chuva é sustentada pela comparação direta dos valores (7 > 2).","A resposta apresenta os dados exatos fornecidos, comparando diretamente os dois cenários solicitados de forma clara e objetiva."
+QPR-087,valor único,1,1133.6,1.0,1.0,,"A proporção de motocicletas entre os veículos envolvidos é **25,44%**.  
+Esse valor se refere ao recorte de veículos com **tipo_veiculo = motocicleta** e acidentes com **condicao_pista = com buraco**.","A afirmação de que a proporção é 25,44% é sustentada, pois corresponde ao arredondamento do valor retornado pelo banco (25.437...). A afirmação sobre os filtros aplicados (tipo_veiculo = motocicleta e condicao_pista = com buraco) é sustentada diretamente pelo objeto RECORTE DA BUSCA fornecido.","A resposta apresenta o percentual exato retornado pelos dados, de forma direta e sem informações desnecessárias."
+QPR-088,valor único,1,1061.0,1.0,1.0,,"O modelo de veículo foi **cg 125 fan ks**, com **4** mortos no local.  
+
+No recorte de **passageiro**, com **morte_pos = false** e **estado_fisico = morto**.","A resposta contém três afirmações factuais principais: 1) O modelo do veículo é 'cg 125 fan ks', o que é sustentado pelo campo 'modelo' nos dados retornados; 2) O número de mortos no local é 4, sustentado pelo campo 'mortos_local' nos dados; 3) Os filtros aplicados foram 'passageiro', 'morte_pos = false' e 'estado_fisico = morto', o que corresponde exatamente ao objeto 'RECORTE DA BUSCA' fornecido. Todas as afirmações estão diretamente respaldadas pelos dados e filtros apresentados.","A resposta identifica corretamente o modelo e a quantidade de mortos no local, alinhando-se perfeitamente com os dados fornecidos."
+QPR-089,tabela,62,1639.7,1.0,0.7,,"A principal causa em sinistros de **colisao traseira** na **BR-101** foi **falta de atencao a conducao**, com **1.851** ocorrências.  
+
+| causa | total |
+|---|---:|
+| falta de atencao a conducao | 1.851 |
+| condutor deixou de manter distancia do veiculo da frente | 1.054 |
+| nao guardar distancia de seguranca | 856 |
+| reacao tardia ou ineficiente do condutor | 772 |
+| ausencia de reacao do condutor | 631 |
+| velocidade incompativel | 375 |
+| ingestao de alcool | 287 |
+| ingestao de alcool pelo condutor | 254 |
+| manobra de mudanca de faixa | 213 |
+| desobediencia as normas de transito pelo condutor | 209 |
+
+Essas foram as causas principais mais frequentes para esse tipo de sinistro no trecho administrado pela Autopista Litoral Sul.","A resposta apresenta 12 afirmações factuais principais: 1 identificação do contexto (colisão traseira na BR-101/Autopista Litoral Sul) e 11 valores numéricos associados às causas listadas na tabela. Todas as afirmações são sustentadas pelos dados fornecidos. O recorte de busca confirma a rodovia '101' (BR-101) e o tipo de sinistro 'colisao traseira'. Os valores numéricos na tabela correspondem exatamente aos 'total' de cada 'causa' presente no JSON de dados retornados (1851, 1054, 856, 772, 631,","Responde corretamente com os dados disponíveis, mas omite a maioria das causas listadas no banco, apresentando apenas as 10 principais."
+QPR-090,lista curta,2,1141.1,1.0,1.0,,"Há mais mortes de pedestres durante a madrugada quando **tem_luz: false** do que quando **tem_luz: true**: **51** contra **9**.  
+O recorte considera **pedestre**, **estado físico morto** e **madrugada**.  
+Em linguagem comum, trata-se de pedestres mortos na madrugada, comparando casos com e sem luz artificial.","1. A afirmação de que há mais mortes quando tem_luz é false (51) do que true (9) é sustentada pelos dados (51 > 9). 2. Os números específicos (51 e 9) correspondem exatamente aos valores retornados no banco de dados. 3. A menção aos filtros do recorte (pedestre, estado físico morto, madrugada) é sustentada pelo objeto RECORTE DA BUSCA. 4. A descrição em linguagem comum reflete corretamente a lógica dos dados e filtros aplicados.","Resposta direta e precisa, comparando corretamente os dados de mortalidade com e sem iluminação artificial conforme solicitado."
+QPR-091,valor único,1,1196.4,1.0,1.0,,"A proporção é de **54,31%**.  
+Esse valor se refere ao recorte de sinistros atendidos pelo **""SAMU""**, com **condutor** e **uso de cinto de segurança = true**.","1. A afirmação de que a proporção é 54,31% é sustentada pelo dado retornado (54.3147... arredondado para 54,31). 2. A afirmação de que o recorte refere-se a sinistros atendidos pelo 'SAMU' é sustentada pelo filtro 'orgao': 'samu'. 3. A afirmação de que o recorte inclui condutores com uso de cinto de segurança = true é sustentada pelos filtros 'cinto': true e 'tipo_envolvido': 'condutor'.","A resposta apresenta o percentual exato retornado pelos dados, de forma direta e sem informações desnecessárias."
+QPR-092,tabela,6,1286.2,1.0,1.0,,"Segue o volume de acidentes na BR-101 com vítimas feridas gravemente, segmentado por estado civil:
+
+| Estado civil | Acidentes |
+|---|---:|
+| nao informado | 1.077 |
+| casado(a) | 209 |
+| solteiro(a) | 183 |
+| divorciado(a) | 17 |
+| separado(a) judicialmente | 4 |
+| viuvo(a) | 4 |
+
+O recorte considera a BR-101 e vítimas com lesões graves.","A resposta apresenta 8 afirmações factuais principais: 1) o contexto do recorte (BR-101 e lesões graves), que é sustentado pelos filtros do recorte; e 7) os valores numéricos e categorias de estado civil (nao informado: 1077, casado(a): 209, solteiro(a): 183, divorciado(a): 17, separado(a) judicialmente: 4, viuvo(a): 4). Todos os números e categorias correspondem exatamente aos dados retornados pelo banco. A formatação com ponto milhar (1.077) é aceita como equivalente a 1077.","A resposta apresenta todos os dados disponíveis de forma clara e direta, atendendo exatamente ao pedido do usuário."
+QPR-093,valor único,1,1105.5,1.0,1.0,,"A distribuição de tipos de veículos de carga apreendidos por não possuírem cronotacógrafo foi: **caminhao: 40**.
+
+Nesse recorte, foram considerados veículos da espécie **carga** com **crono = false**.","1. A afirmação de que o tipo de veículo é 'caminhao' com quantidade 40 é sustentada pelos dados retornados ({""tipo_veiculo"": ""caminhao"", ""quantidade"": 40}). 2. A afirmação de que o recorte considerou veículos da espécie 'carga' é sustentada pelo filtro do recorte ({""especie"": ""carga""}). 3. A afirmação de que o recorte considerou 'crono = false' (não possuírem cronotacógrafo) é sustentada pelo filtro do recorte ({""crono"": false}).","A resposta apresenta diretamente a distribuição solicitada com base nos dados fornecidos, sem omissões ou excessos."
+QPR-094,valor único,1,1045.1,1.0,1.0,,"A idade média de condutores de motocicleta acidentados em dias úteis é **38,77**.
+
+Esse valor considera o recorte de **motocicleta**, **condutor** e dias da semana de **1 a 5**.","A resposta contém duas afirmações factuais principais: (1) A idade média é 38,77, o que é sustentado pelo dado retornado (38.768... arredondado para duas casas decimais); (2) O recorte considera motocicleta, condutor e dias 1 a 5, o que é sustentado diretamente pelos filtros do RECORTE DA BUSCA.","A resposta apresenta o valor exato retornado pelos dados, de forma direta e sem excessos, atendendo perfeitamente ao solicitado."
+QPR-095,valor único,1,1089.9,1.0,1.0,,"O pavimento **asfalto** acumulou o maior número de capotamentos com vítimas feridas levemente, com **370** ocorrências.
+
+Esse resultado considera o recorte de **tipo_sinistro: ""capotamento""** e **estado_fisico: ""lesoes leves""**.","1. A afirmação de que o pavimento 'asfalto' acumulou o maior número é sustentada, pois é a única categoria presente nos dados retornados, tornando-a implicitamente a maior (e única) ocorrência. 2. O número de 370 ocorrências é exatamente o valor presente no campo 'ocorrencias' do dado retornado. 3. A menção aos filtros 'tipo_sinistro: capotamento' e 'estado_fisico: lesoes leves' é sustentada diretamente pelo objeto RECORTE DA BUSCA fornecido.","Resposta direta e precisa, utilizando os dados disponíveis para responder à pergunta sem omissões ou excessos."
+QPR-096,tabela,28,1692.8,1.0,1.0,,"A distribuição de fabricantes dos veículos que colidiram na traseira e tiveram perda total (monta = grande) foi a seguinte:
+
+| fabricante | quantidade |
+|---|---:|
+| Vw | 82 |
+| I | 75 |
+| Fiat | 57 |
+| Honda | 44 |
+| Gm | 33 |
+| Renault | 27 |
+| Ford | 18 |
+| Citroen | 14 |
+| Hyundai | 11 |
+| Chev | 11 |
+| Chevrolet | 10 |
+| Toyota | 9 |
+| Scania | 6 |
+| Volvo | 5 |
+| Yamaha | 5 |
+| Peugeot | 4 |
+| M.benz | 4 |
+| Imp | 3 |
+| Nissan | 2 |
+| Jta | 2 |
+| Bmw | 2 |
+| Jeep | 2 |
+| Mv Agusta | 1 |
+| Iveco | 1 |
+| Jta-suzuki | 1 |
+| Dafra | 1 |
+| Daf | 1 |
+| Kawasaki | 1 |
+
+O recorte considera sinistros de tipo_sinistro = ""colisao traseira"" e monta = ""grande"".","A resposta apresenta uma tabela com 28 linhas de dados (fabricante e quantidade) e uma afirmação textual sobre os filtros aplicados. Todas as 28 linhas da tabela correspondem exatamente aos pares (fabricante, quantidade) presentes nos DADOS RETORNADOS PELO BANCO, preservando os valores numéricos e os nomes (mesmo que com capitalização diferente, o que é aceitável). A afirmação final sobre os filtros ('tipo_sinistro = colisao traseira' e 'monta = grande') é sustentada pelo RECORTE DA BUSCA. Não h","A resposta apresenta a tabela completa com todos os dados fornecidos, respondendo diretamente à pergunta sem omissões ou erros."
+QPR-097,valor único,1,966.3,1.0,1.0,,"32 condutores sem CNH colidiram nesse recorte.
+
+O recorte considera condutores, sem CNH, em curva, sob nevoeiro/neblina.","A primeira afirmação ('32 condutores sem CNH colidiram nesse recorte') é sustentada pelo dado retornado {'condutores_sem_cnh': 32} e pelos filtros do recorte. A segunda afirmação ('O recorte considera condutores, sem CNH, em curva, sob nevoeiro/neblina') é sustentada diretamente pelos filtros aplicados no recorte da busca: {'cnh': false, 'tipo_envolvido': 'condutor', 'estrutura': 'curva', 'clima': 'nevoeiro/neblina'}.","A resposta apresenta o número exato solicitado pelos dados, de forma direta e sem informações desnecessárias."
+QPR-098,lista curta,2,973.2,1.0,1.0,,"Em 2023, a proporção de sinistros causados por **condutor dormindo** em relação ao total de sinistros foi de **2,51% na zona Rural** e **1,27% na zona Urbana**.  
+
+O recorte usado foi **condutor dormindo** no ano de **2023**.","1. A afirmação de que a proporção na zona Rural foi de 2,51% é sustentada pelo dado 'percentual': 2.511566424322538 (arredondado para 2,51%). 2. A afirmação de que a proporção na zona Urbana foi de 1,27% é sustentada pelo dado 'percentual': 1.2725344644750796 (arredondado para 1,27%). 3. A menção ao ano 2023 é sustentada pelo recorte {'ano': 2023}. 4. A menção à causa 'condutor dormindo' é sustentada pelo recorte {'causa': 'condutor dormindo'}.","A resposta apresenta corretamente os percentuais para as zonas Rural e Urbana, atendendo exatamente ao que foi solicitado com base nos dados fornecidos."
+QPR-099,tabela,4,1413.6,1.0,1.0,,"Em 2022, os municípios com sensores que tiveram mais leituras de volumetria de veículos pesados foram Palhoca, Balneario Camboriu, Itajai e Sao Jose.
+
+| municipio | leituras_pesados | acidentes_caminhao |
+|---|---:|---:|
+| Palhoca | 4.057 | 42 |
+| Balneario Camboriu | 2.633 | 23 |
+| Itajai | 1.009 | 24 |
+| Sao Jose | 326 | 18 |
+
+O recorte usado foi: tipo contado pesado, tipo de veículo caminhao, no ano de 2022.","A resposta apresenta 13 afirmações factuais principais: 1) O ano é 2022 (sustentado pelo recorte); 2) Os municípios listados são Palhoca, Balneario Camboriu, Itajai e Sao Jose (sustentado pelos dados); 3) Palhoca teve 4.057 leituras (sustentado); 4) Palhoca teve 42 acidentes (sustentado); 5) Balneario Camboriu teve 2.633 leituras (sustentado); 6) Balneario Camboriu teve 23 acidentes (sustentado); 7) Itajai teve 1.009 leituras (sustentado); 8) Itajai teve 24 acidentes (sustentado); 9) Sao Jose te","A resposta apresenta exatamente os dados solicitados (municípios, leituras e acidentes) de forma clara e direta, sem omissões ou excessos."
+QPR-100,tabela,16,2329.1,1.0,0.7,,"O total de eventos descritos nos acidentes em que a estrutura da via estava **""em obras""** é **16**.
+
+| descricao_evento | total_ocorrencias |
+|---|---:|
+| v1 trafegava pela faixa 1 do sentido decrescente da via principal da br101 | 1 |
+| v1 bateu em um cone | 1 |
+| v1 tombou, lancando seu condutor ao solo | 1 |
+| v2 colidiu na traseira do lado esquerdo de v1 | 1 |
+| v2 capotou, girando 360º, e colidiu na lateral direita de v1 | 1 |
+| v1 reduz a velocidade devido ao transito lento a frente | 1 |
+| v2 colidiu na traseira de v1 | 1 |
+| v3 colidiu na traseira de v2 | 1 |
+| v2 realizou retorno regular na rotatoria e nao parou na intersecao entre as vias | 1 |
+| a parte frontal de v2 colidiu com a lateral esquerda de v1 | 1 |
+| o condutor de v2 caiu do veiculo | 1 |
+| v1 transitava no sentido crescente da pista marginal | 1 |
+| v1 passa sobre detrito asfaltico depositado sobre a faixa de rolamento | 1 |
+| v1 tomba na via | 1 |
+| ocorre a queda dos ocupantes de v1 | 1 |
+| v1 e seus ocupantes repousam sobre a faixa de rolamento | 1 |","A resposta afirma que o total de eventos é 16, o que é sustentado pela soma dos campos 'total_ocorrencias' dos 16 registros retornados (16 * 1 = 16). A tabela apresentada lista exatamente os 16 eventos descritos nos dados retornados, com as descrições e quantidades corretas. O filtro 'estrutura: em obras' é aplicado corretamente ao contexto da resposta. Não há afirmações inventadas ou divergentes dos dados fornecidos.","A resposta apresenta a tabela completa dos dados fornecidos, mas a pergunta solicitou explicitamente um gráfico (plot), não uma tabela."
+ZERO-QPR-031,vazio ou zero,1,917.3,1.0,1.0,,Não houve sinistros fatais nesse recorte; o total de acidentes fatais com veículos oficiais em atividade operacional (acompanhamento tatico) foi **0**.,"A resposta afirma que o total de acidentes fatais foi 0. Isso é diretamente sustentado pelo dado retornado pelo banco (""acidentes_fatais_oficiais"": 0) e pelos filtros do recorte que definem a categoria (oficial) e a atividade (acompanhamento tático).","A resposta é direta, correta e utiliza os dados fornecidos para responder exatamente à pergunta feita."
+ZERO-QPR-038,vazio ou zero,1,1110.0,1.0,1.0,,"Não houve sinistros nesse recorte.  
+O recorte buscou acidentes do tipo **saida de leito carrocavel** envolvendo **veículo superdimensionado**.",A afirmação de que não houve sinistros é sustentada pelo dado retornado 'total_acidentes': 0. A descrição do recorte (tipo de sinistro e veículo superdimensionado) é sustentada pelos filtros aplicados no recorte da busca.,"A resposta é direta e correta, informando que não houve casos conforme os dados fornecidos pelo banco."
+ZERO-QPR-055,vazio ou zero,1,1204.2,1.0,1.0,,"Não houve sinistros nesse recorte.  
+O recorte considerado foi de habilitação categoria **""d""** e pista de **paralelepipedo**.",A afirmação de que não houve sinistros é sustentada pelo dado retornado {'total': 0}. A descrição do recorte (categoria 'd' e paralelepípedo) é sustentada pelos filtros aplicados no recorte da busca.,"A resposta é direta e correta, informando que não houve casos conforme os dados retornados pelo banco."
+ZERO-QPR-051,vazio ou zero,0,949.0,1.0,1.0,,"Não houve sinistros nesse recorte.  
+O recorte considerado foi de 2022 para acidentes envolvendo bicicleta.","A resposta contém duas afirmações factuais principais: (1) que não houve sinistros no recorte e (2) a definição do recorte (ano 2022, veículo bicicleta). A primeira afirmação é sustentada pelos DADOS RETORNADOS PELO BANCO, que estão vazios ([]), indicando a ausência de registros. A segunda afirmação é sustentada pelo RECORTE DA BUSCA, que especifica exatamente os filtros 'ano': 2022 e 'veiculo': 'bicicleta'. Portanto, ambas as afirmações são fiéis aos dados fornecidos.","A resposta é direta e correta, informando a ausência de dados conforme o banco de dados vazio."
+ZERO-QPR-020,vazio ou zero,0,1016.9,1.0,1.0,,"Não houve sinistros nesse recorte.  
+
+O recorte buscou pessoas com sinais de psicoativos em acidentes com vítimas fatais.","A resposta afirma que não houve sinistros no recorte especificado. Como os dados retornados pelo banco são vazios ([]), essa afirmação é sustentada pelos dados. A descrição do recorte na resposta reflete fielmente os filtros aplicados (pessoa_psicoativo: true e classificacao_acidente: com vitimas fatais).","A resposta é direta e correta, informando a ausência de dados conforme o retorno vazio do banco."

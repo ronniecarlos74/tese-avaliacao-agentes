@@ -1,0 +1,55 @@
+﻿id,pergunta,objetivo,CVR,SAR,DA,PSJS,linhas_geradas,linhas_gabarito,fora_do_esquema,consulta,erro
+80,"Em quais combinações de município, período do dia e condição de pista ocorreram pelo menos dois sinistros com pessoa morta? Devolva município, período, condição e o número desses sinistros, do maior para o menor.",ISOMORPHIC_PATTERN,True,True,True,1.0,345,345,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio),
+      (s)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia),
+      (s)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista),
+      (s)-[:ENVOLVE]->(p:Pessoa)
+WHERE toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+WITH m.nome AS municipio, pd.periodo AS periodo, cp.tipo AS condicao, count(DISTINCT s) AS numero_sinistros
+WHERE numero_sinistros >= 2
+RETURN municipio, periodo, condicao, numero_sinistros
+ORDER BY numero_sinistros DESC",
+82,"Em quantos municípios distintos cada tipo de veículo se envolveu em sinistros com pista escorregadia? Devolva o tipo de veículo e o número de municípios, do maior para o menor.",BRIDGE_DETECTION,True,True,True,1.0,17,17,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo), (s)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista)
+WHERE toLower(toString(cp.tipo)) = toLower(toString($condicao))
+RETURN tv.tipo AS tipo_veiculo, count(DISTINCT m.nome) AS municipios_distintos
+ORDER BY municipios_distintos DESC",
+84,"Para cada fabricante, em quantas combinações distintas de condição de pista e período do dia seus veículos se envolveram em sinistros com pessoa morta? Devolva o fabricante e esse número, do maior para o menor.",DEGREE_CENTRALITY,True,True,True,1.0,35,35,[],"MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(mo:Modelo)-[:FABRICADO_POR]->(f:Fabricante), (s)-[:ENVOLVE]->(p:Pessoa), (s)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia), (s)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista)
+WHERE toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+WITH f.nome AS fabricante, collect(DISTINCT cp.tipo + '|' + pd.periodo) AS combinacoes
+RETURN fabricante, size(combinacoes) AS grau_centralidade
+ORDER BY grau_centralidade DESC",
+89,"Em quais municípios os sinistros com pessoas mortas ou com lesões graves envolveram pelo menos três tipos de veículos distintos? Devolva o município e o número de tipos de veículos, do maior para o menor.",TOPOLOGICAL_SINK,True,True,True,1.0,32,32,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio),
+      (s)-[:ENVOLVE]->(p:Pessoa),
+      (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo)
+WHERE toLower(toString(p.estado_fisico)) IN [x IN $estados | toLower(toString(x))]
+WITH m.nome AS municipio, collect(DISTINCT tv.tipo) AS tipos_veiculo
+WHERE size(tipos_veiculo) >= 3
+RETURN municipio, size(tipos_veiculo) AS diversidade_veiculos
+ORDER BY diversidade_veiculos DESC",
+91,"Para cada fabricante e município, quantos modelos distintos desse fabricante se envolveram em sinistros noturnos no município? Devolva fabricante, município e o número de modelos, só quando houver mais de um modelo.",REDUNDANCY_TRIANGLES,True,True,True,0.0,513,513,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(mo:Modelo)-[:FABRICADO_POR]->(f:Fabricante)
+WHERE toLower(toString(pd.periodo)) = toLower(toString($periodo))
+WITH f.nome AS fabricante, m.nome AS municipio, collect(DISTINCT mo.nome) AS modelos
+WHERE size(modelos) > 1
+RETURN fabricante, municipio, modelos, size(modelos) AS numero_modelos
+ORDER BY fabricante, municipio",
+94,"Para cada modelo de motocicleta da marca 'honda', quantos sinistros em pista com material granulado o envolveram? Devolva o modelo e o número de sinistros, do maior para o menor.",STRUCTURAL_HOMOPHILY,True,True,True,1.0,103,103,[],"MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo),
+      (s)-[:OCORREU_EM]->(l:Localizacao),
+      (s)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista),
+      (v)-[:É_UM]->(mo:Modelo)-[:FABRICADO_POR]->(f:Fabricante)
+WHERE toLower(toString(f.nome)) = toLower(toString($fabricante))
+  AND toLower(toString(cp.tipo)) = toLower(toString($condicao))
+  AND toLower(toString(tv.tipo)) = toLower(toString($tipo_veiculo))
+  AND mo.nome IS NOT NULL
+WITH mo.nome AS modelo, count(DISTINCT s) AS numero_sinistros
+RETURN modelo, numero_sinistros
+ORDER BY numero_sinistros DESC",
+98,"Para cada condição de pista, quantos sinistros ocorreram de madrugada? Devolva a condição e o número de sinistros, do maior para o menor.",TOPOLOGICAL_COUPLING,True,True,True,1.0,7,7,[],"MATCH (s:Sinistro)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista), (s)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia)
+WHERE toLower(toString(pd.periodo)) = toLower(toString($periodo))
+WITH cp.tipo AS condicao_pista, count(DISTINCT s) AS forca_acoplamento
+RETURN condicao_pista, forca_acoplamento
+ORDER BY forca_acoplamento DESC",
+100,"Para cada rodovia e período do dia, em quantos sinistros com pessoa morta houve um veículo da marca 'yamaha'? Devolva rodovia, período e o número de sinistros, do maior para o menor.",3RD_LEVEL_NEIGHBORHOOD,True,True,True,1.0,4,4,[],"MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(mo:Modelo)-[:FABRICADO_POR]->(f:Fabricante), (s)-[:ENVOLVE]->(p:Pessoa), (s)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (s)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia)
+WHERE toLower(toString(f.nome)) = toLower(toString($fabricante))
+  AND toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+WITH r.numero AS rodovia, pd.periodo AS periodo, count(DISTINCT s) AS numero_sinistros
+RETURN rodovia, periodo, numero_sinistros
+ORDER BY numero_sinistros DESC",

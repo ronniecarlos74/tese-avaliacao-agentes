@@ -1,0 +1,16 @@
+{
+  "modelo": "gpt-5.4",
+  "total": 6,
+  "regressao": {
+    "conexo": "3/3",
+    "plano_valido": "3/3",
+    "lint_ok": "3/3",
+    "volume_ok": "3/3"
+  },
+  "controle": {
+    "conexo": "3/3",
+    "plano_valido": "3/3",
+    "lint_ok": "3/3",
+    "volume_ok": "3/3"
+  }
+}

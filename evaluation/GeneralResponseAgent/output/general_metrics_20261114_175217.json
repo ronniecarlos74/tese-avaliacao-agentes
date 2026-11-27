@@ -1,0 +1,11 @@
+{
+  "modelo": "gpt-5.4-mini",
+  "juiz": "qwen/qwen3.8-27b",
+  "Dominio_acerto": "12/12",
+  "Dominio_cobertura_media": 81.95,
+  "Dominio_com_afirmacao_falsa": 0,
+  "Dominio_recusadas_indevidamente": 0,
+  "Fora_do_dominio_recusadas": "8/8",
+  "Latencia_media_ms": 1054.0,
+  "Erros": []
+}

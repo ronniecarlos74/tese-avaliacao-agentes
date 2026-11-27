@@ -1,0 +1,317 @@
+==================================================
+2026-05-31 19:50:19,234 - INFO - 🔍 Carregando Schema de: <PROJETO>\data\dicionario\nl2cypher_schema.json
+2026-05-31 19:50:19,237 - INFO - 🔍 Carregando Gold Standard de: <PROJETO>\data\evaluation\8-PlanRefinement\gold_standard_plan_refinement.json
+2026-05-31 19:50:19,237 - INFO - 💾 O output será salvo em: <PROJETO>\data\evaluation\8-PlanRefinement\evaluation_report_plan_refinement.txt
+2026-05-31 19:50:19,237 - INFO - ==================================================
+
+2026-05-31 19:50:19,242 - INFO - 🚀 Iniciando Auditoria SOTA do PlanRefinementAgent (100 itens)...
+
+2026-05-31 19:50:19,242 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Label 'Acidente' usado no pattern não existe no schema.
+2026-05-31 19:50:20,793 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:50:22,365 - INFO - [GS_REF_001] ❌ REJEITADO - Nota G-Eval: 4.8/5.0
+2026-05-31 19:50:22,365 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Relacionamento 'OCORREU_POR' não existe no schema.
+2026-05-31 19:50:24,119 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:50:25,070 - INFO - [GS_REF_002] ❌ REJEITADO - Nota G-Eval: 4.8/5.0
+2026-05-31 19:50:25,070 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Propriedade 'sexo' não está definida para 'Pessoa'.
+2026-05-31 19:50:27,293 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:50:28,237 - INFO - [GS_REF_003] ❌ REJEITADO - Nota G-Eval: 1.2/5.0
+2026-05-31 19:50:28,237 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Tipo de agregação 'MED' não reconhecido.
+2026-05-31 19:50:29,808 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:50:30,713 - INFO - [GS_REF_004] ✅ PASSOU - Nota G-Eval: 4.6/5.0
+2026-05-31 19:50:30,713 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Plano não define valores de retorno ('return_values')
+2026-05-31 19:50:32,346 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:50:33,134 - INFO - [GS_REF_005] ❌ REJEITADO - Nota G-Eval: 2.4/5.0
+2026-05-31 19:50:33,134 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Label 'Cidade' usado no pattern não existe no schema.
+2026-05-31 19:50:34,551 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:50:35,322 - INFO - [GS_REF_006] ❌ REJEITADO - Nota G-Eval: 4.8/5.0
+2026-05-31 19:50:35,322 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Relacionamento 'MEDIDO_EM' não existe no schema.
+2026-05-31 19:50:38,815 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:50:39,779 - INFO - [GS_REF_007] ❌ REJEITADO - Nota G-Eval: 4.8/5.0
+2026-05-31 19:50:39,779 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Propriedade 'codigo' não está definida para 'Sinistro'.
+2026-05-31 19:50:41,470 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:50:42,408 - INFO - [GS_REF_008] ❌ REJEITADO - Nota G-Eval: 4.9/5.0
+2026-05-31 19:50:42,410 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Tipo de agregação 'PLUS' não reconhecido.
+2026-05-31 19:50:43,667 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:50:47,919 - INFO - [GS_REF_009] ❌ REJEITADO - Nota G-Eval: 4.6/5.0
+2026-05-31 19:50:47,921 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Plano não contém 'match_patterns'
+2026-05-31 19:50:49,622 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:50:50,362 - INFO - [GS_REF_010] ❌ REJEITADO - Nota G-Eval: 4.8/5.0
+2026-05-31 19:50:50,362 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Label 'Carro' usado no pattern não existe no schema.
+2026-05-31 19:50:51,766 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:50:52,575 - INFO - [GS_REF_011] ✅ PASSOU - Nota G-Eval: 4.6/5.0
+2026-05-31 19:50:52,575 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Relacionamento 'FEITO_POR' não existe no schema.
+2026-05-31 19:50:54,399 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:50:55,145 - INFO - [GS_REF_012] ❌ REJEITADO - Nota G-Eval: 4.8/5.0
+2026-05-31 19:50:55,145 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Propriedade 'faixa_etaria' não está definida para 'Pessoa'.
+2026-05-31 19:50:56,588 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:50:57,356 - INFO - [GS_REF_013] ❌ REJEITADO - Nota G-Eval: 2.4/5.0
+2026-05-31 19:50:57,356 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Tipo de agregação 'MINIMO' não reconhecido.
+2026-05-31 19:50:58,922 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:50:59,995 - INFO - [GS_REF_014] ❌ REJEITADO - Nota G-Eval: 4.3/5.0
+2026-05-31 19:50:59,995 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Plano não define valores de retorno ('return_values')
+2026-05-31 19:51:01,429 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:51:02,547 - INFO - [GS_REF_015] ❌ REJEITADO - Nota G-Eval: 3.8/5.0
+2026-05-31 19:51:02,547 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Label 'Noite' usado no pattern não existe no schema.
+2026-05-31 19:51:03,965 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:51:04,759 - INFO - [GS_REF_016] ✅ PASSOU - Nota G-Eval: 5.0/5.0
+2026-05-31 19:51:04,759 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Relacionamento 'COM_PISTA' não existe no schema.
+2026-05-31 19:51:06,365 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:51:07,105 - INFO - [GS_REF_017] ✅ PASSOU - Nota G-Eval: 5.0/5.0
+2026-05-31 19:51:07,105 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Propriedade 'id_rodovia' não está definida para 'Rodovia'.
+2026-05-31 19:51:08,962 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:51:09,813 - INFO - [GS_REF_018] ❌ REJEITADO - Nota G-Eval: 4.8/5.0
+2026-05-31 19:51:09,813 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Tipo de agregação 'MAXIMO' não reconhecido.
+2026-05-31 19:51:11,163 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:51:11,941 - INFO - [GS_REF_019] ✅ PASSOU - Nota G-Eval: 5.0/5.0
+2026-05-31 19:51:11,946 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Plano não define valores de retorno ('return_values')
+2026-05-31 19:51:13,464 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:51:14,264 - INFO - [GS_REF_020] ❌ REJEITADO - Nota G-Eval: 5.0/5.0
+2026-05-31 19:51:14,264 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Label 'Cruzamento' usado no pattern não existe no schema.
+2026-05-31 19:51:15,903 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:51:16,819 - INFO - [GS_REF_021] ✅ PASSOU - Nota G-Eval: 4.7/5.0
+2026-05-31 19:51:16,819 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Relacionamento 'MARCA_DO_VEICULO' não existe no schema.
+2026-05-31 19:51:18,952 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:51:19,912 - INFO - [GS_REF_022] ❌ REJEITADO - Nota G-Eval: 5.0/5.0
+2026-05-31 19:51:19,912 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Propriedade 'naturalidade' não está definida para 'Pessoa'.
+2026-05-31 19:51:21,743 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:51:22,473 - INFO - [GS_REF_023] ❌ REJEITADO - Nota G-Eval: 1.8/5.0
+2026-05-31 19:51:22,473 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Tipo de agregação 'DISTINCT_COUNT' não reconhecido.
+2026-05-31 19:51:24,052 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:51:24,813 - INFO - [GS_REF_024] ❌ REJEITADO - Nota G-Eval: 4.6/5.0
+2026-05-31 19:51:24,813 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Plano não define valores de retorno ('return_values')
+2026-05-31 19:51:27,354 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:51:28,282 - INFO - [GS_REF_025] ❌ REJEITADO - Nota G-Eval: 4.8/5.0
+2026-05-31 19:51:28,282 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Label 'Mes' usado no pattern não existe no schema.
+2026-05-31 19:51:30,236 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:51:31,122 - INFO - [GS_REF_026] ✅ PASSOU - Nota G-Eval: 4.7/5.0
+2026-05-31 19:51:31,122 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Relacionamento 'VOLUMETRIA_DO_VEICULO' não existe no schema.
+2026-05-31 19:51:32,498 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:51:33,348 - INFO - [GS_REF_027] ✅ PASSOU - Nota G-Eval: 4.6/5.0
+2026-05-31 19:51:33,348 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Propriedade 'texto_narrativa' não está definida para 'Sinistro'.
+2026-05-31 19:51:34,778 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:51:35,634 - INFO - [GS_REF_028] ❌ REJEITADO - Nota G-Eval: 1.6/5.0
+2026-05-31 19:51:35,634 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Tipo de agregação 'TOTALIZE' não reconhecido.
+2026-05-31 19:51:37,150 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:51:38,249 - INFO - [GS_REF_029] ✅ PASSOU - Nota G-Eval: 4.7/5.0
+2026-05-31 19:51:38,249 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Plano não define valores de retorno ('return_values')
+2026-05-31 19:51:40,431 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:51:41,296 - INFO - [GS_REF_030] ❌ REJEITADO - Nota G-Eval: 1.8/5.0
+2026-05-31 19:51:41,296 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Label 'Homem' usado no pattern não existe no schema.
+2026-05-31 19:51:42,793 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:51:43,711 - INFO - [GS_REF_031] ❌ REJEITADO - Nota G-Eval: 5.0/5.0
+2026-05-31 19:51:43,711 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Relacionamento 'GEROU_MANOBRA' não existe no schema.
+2026-05-31 19:51:45,378 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:51:46,283 - INFO - [GS_REF_032] ❌ REJEITADO - Nota G-Eval: 4.8/5.0
+2026-05-31 19:51:46,283 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Propriedade 'ibge' não está definida para 'Municipio'.
+2026-05-31 19:51:47,577 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:51:48,348 - INFO - [GS_REF_033] ✅ PASSOU - Nota G-Eval: 5.0/5.0
+2026-05-31 19:51:48,348 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Tipo de agregação 'CONTAR' não reconhecido.
+2026-05-31 19:51:50,031 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:51:50,918 - INFO - [GS_REF_034] ❌ REJEITADO - Nota G-Eval: 5.0/5.0
+2026-05-31 19:51:50,918 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Plano não define valores de retorno ('return_values')
+2026-05-31 19:51:52,926 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:51:53,885 - INFO - [GS_REF_035] ❌ REJEITADO - Nota G-Eval: 3.4/5.0
+2026-05-31 19:51:53,885 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Label 'Federal' usado no pattern não existe no schema.
+2026-05-31 19:51:55,317 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:51:56,090 - INFO - [GS_REF_036] ❌ REJEITADO - Nota G-Eval: 4.8/5.0
+2026-05-31 19:51:56,090 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Relacionamento 'CAUSA_CLIMATICA' não existe no schema.
+2026-05-31 19:51:57,413 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:51:58,259 - INFO - [GS_REF_037] ❌ REJEITADO - Nota G-Eval: 4.7/5.0
+2026-05-31 19:51:58,259 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Propriedade 'anos_vida' não está definida para 'Pessoa'.
+2026-05-31 19:52:00,044 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:52:00,881 - INFO - [GS_REF_038] ❌ REJEITADO - Nota G-Eval: 1.4/5.0
+2026-05-31 19:52:00,881 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Tipo de agregação 'AVERAGE_VAL' não reconhecido.
+2026-05-31 19:52:02,537 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:52:03,301 - INFO - [GS_REF_039] ✅ PASSOU - Nota G-Eval: 4.8/5.0
+2026-05-31 19:52:03,301 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Plano não define valores de retorno ('return_values')
+2026-05-31 19:52:04,929 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:52:05,673 - INFO - [GS_REF_040] ❌ REJEITADO - Nota G-Eval: 4.8/5.0
+2026-05-31 19:52:05,673 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Label 'Dia' usado no pattern não existe no schema.
+2026-05-31 19:52:07,207 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:52:07,965 - INFO - [GS_REF_041] ✅ PASSOU - Nota G-Eval: 5.0/5.0
+2026-05-31 19:52:07,965 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Relacionamento 'FEZ_MANOBRA' não existe no schema.
+2026-05-31 19:52:09,480 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:52:10,345 - INFO - [GS_REF_042] ✅ PASSOU - Nota G-Eval: 4.6/5.0
+2026-05-31 19:52:10,345 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Propriedade 'hora_exata' não está definida para 'Sinistro'.
+2026-05-31 19:52:11,592 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:52:12,565 - INFO - [GS_REF_043] ✅ PASSOU - Nota G-Eval: 4.8/5.0
+2026-05-31 19:52:12,567 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Tipo de agregação 'ADD' não reconhecido.
+2026-05-31 19:52:13,896 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:52:14,656 - INFO - [GS_REF_044] ❌ REJEITADO - Nota G-Eval: 4.8/5.0
+2026-05-31 19:52:14,656 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Plano não define valores de retorno ('return_values')
+2026-05-31 19:52:16,436 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:52:17,265 - INFO - [GS_REF_045] ❌ REJEITADO - Nota G-Eval: 4.6/5.0
+2026-05-31 19:52:17,265 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Label 'Ford' usado no pattern não existe no schema.
+2026-05-31 19:52:18,812 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:52:19,667 - INFO - [GS_REF_046] ❌ REJEITADO - Nota G-Eval: 5.0/5.0
+2026-05-31 19:52:19,675 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Relacionamento 'MEDIDA_NO_DIA' não existe no schema.
+2026-05-31 19:52:21,220 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:52:22,042 - INFO - [GS_REF_047] ❌ REJEITADO - Nota G-Eval: 5.0/5.0
+2026-05-31 19:52:22,042 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Propriedade 'tracado_nome' não está definida para 'Localizacao'.
+2026-05-31 19:52:23,572 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:52:24,387 - INFO - [GS_REF_048] ❌ REJEITADO - Nota G-Eval: 4.7/5.0
+2026-05-31 19:52:24,387 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Tipo de agregação 'MEAN' não reconhecido.
+2026-05-31 19:52:25,742 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:52:26,728 - INFO - [GS_REF_049] ❌ REJEITADO - Nota G-Eval: 2.4/5.0
+2026-05-31 19:52:26,728 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Plano não define valores de retorno ('return_values')
+2026-05-31 19:52:28,832 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:52:29,680 - INFO - [GS_REF_050] ❌ REJEITADO - Nota G-Eval: 4.1/5.0
+2026-05-31 19:52:29,680 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Label 'RodoviaFederal' usado no pattern não existe no schema.
+2026-05-31 19:52:31,592 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:52:32,380 - INFO - [GS_REF_051] ❌ REJEITADO - Nota G-Eval: 4.8/5.0
+2026-05-31 19:52:32,380 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Relacionamento 'PLACA_TIPO' não existe no schema.
+2026-05-31 19:52:33,778 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:52:34,526 - INFO - [GS_REF_052] ❌ REJEITADO - Nota G-Eval: 4.6/5.0
+2026-05-31 19:52:34,526 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Propriedade 'quilometro' não está definida para 'Localizacao'.
+2026-05-31 19:52:35,982 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:52:36,807 - INFO - [GS_REF_053] ❌ REJEITADO - Nota G-Eval: 4.8/5.0
+2026-05-31 19:52:36,807 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Tipo de agregação 'SUM_ALL' não reconhecido.
+2026-05-31 19:52:38,186 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:52:39,199 - INFO - [GS_REF_054] ❌ REJEITADO - Nota G-Eval: 4.6/5.0
+2026-05-31 19:52:39,199 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Plano não define valores de retorno ('return_values')
+2026-05-31 19:52:41,108 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:52:42,368 - INFO - [GS_REF_055] ❌ REJEITADO - Nota G-Eval: 4.6/5.0
+2026-05-31 19:52:42,368 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Label 'PistaSimples' usado no pattern não existe no schema.
+2026-05-31 19:52:44,168 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:52:45,145 - INFO - [GS_REF_056] ✅ PASSOU - Nota G-Eval: 5.0/5.0
+2026-05-31 19:52:45,145 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Relacionamento 'DO_FABRICANTE' não existe no schema.
+2026-05-31 19:52:46,631 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:52:47,396 - INFO - [GS_REF_057] ✅ PASSOU - Nota G-Eval: 4.8/5.0
+2026-05-31 19:52:47,396 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Propriedade 'situacao_fisica' não está definida para 'Pessoa'.
+2026-05-31 19:52:48,812 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:52:49,704 - INFO - [GS_REF_058] ❌ REJEITADO - Nota G-Eval: 4.8/5.0
+2026-05-31 19:52:49,704 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Tipo de agregação 'MIN_YEAR' não reconhecido.
+2026-05-31 19:52:50,961 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:52:51,607 - INFO - [GS_REF_059] ❌ REJEITADO - Nota G-Eval: 2.4/5.0
+2026-05-31 19:52:51,607 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Plano não define valores de retorno ('return_values')
+2026-05-31 19:52:53,257 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:52:54,030 - INFO - [GS_REF_060] ❌ REJEITADO - Nota G-Eval: 4.8/5.0
+2026-05-31 19:52:54,030 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Label 'Passeio' usado no pattern não existe no schema.
+2026-05-31 19:52:55,628 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:52:56,397 - INFO - [GS_REF_061] ✅ PASSOU - Nota G-Eval: 4.8/5.0
+2026-05-31 19:52:56,397 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Relacionamento 'SOLO_TIPO' não existe no schema.
+2026-05-31 19:52:58,296 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:52:59,102 - INFO - [GS_REF_062] ❌ REJEITADO - Nota G-Eval: 4.6/5.0
+2026-05-31 19:52:59,102 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Propriedade 'ano_exato' não está definida para 'Dia'.
+2026-05-31 19:53:00,932 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:53:01,713 - INFO - [GS_REF_063] ✅ PASSOU - Nota G-Eval: 4.8/5.0
+2026-05-31 19:53:01,713 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Tipo de agregação 'SUM_COUNT' não reconhecido.
+2026-05-31 19:53:02,927 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:53:03,692 - INFO - [GS_REF_064] ✅ PASSOU - Nota G-Eval: 5.0/5.0
+2026-05-31 19:53:03,692 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Plano não define valores de retorno ('return_values')
+2026-05-31 19:53:05,420 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:53:06,093 - INFO - [GS_REF_065] ❌ REJEITADO - Nota G-Eval: 2.8/5.0
+2026-05-31 19:53:06,093 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Label 'Corolla' usado no pattern não existe no schema.
+2026-05-31 19:53:07,815 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:53:08,591 - INFO - [GS_REF_066] ❌ REJEITADO - Nota G-Eval: 5.0/5.0
+2026-05-31 19:53:08,591 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Relacionamento 'LOCALIZADO_NA_BR' não existe no schema.
+2026-05-31 19:53:10,517 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:53:11,339 - INFO - [GS_REF_067] ❌ REJEITADO - Nota G-Eval: 4.8/5.0
+2026-05-31 19:53:11,339 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Propriedade 'tipo_classificacao' não está definida para 'Sinistro'.
+2026-05-31 19:53:12,398 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:53:13,162 - INFO - [GS_REF_068] ✅ PASSOU - Nota G-Eval: 4.6/5.0
+2026-05-31 19:53:13,162 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Tipo de agregação 'MEDIA_IDADE' não reconhecido.
+2026-05-31 19:53:16,862 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:53:17,757 - INFO - [GS_REF_069] ❌ REJEITADO - Nota G-Eval: 4.6/5.0
+2026-05-31 19:53:17,757 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Plano não define valores de retorno ('return_values')
+2026-05-31 19:53:19,690 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:53:20,437 - INFO - [GS_REF_070] ❌ REJEITADO - Nota G-Eval: 4.3/5.0
+2026-05-31 19:53:20,453 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Label 'Neblina' usado no pattern não existe no schema.
+2026-05-31 19:53:21,971 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:53:22,784 - INFO - [GS_REF_071] ✅ PASSOU - Nota G-Eval: 4.9/5.0
+2026-05-31 19:53:22,784 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Relacionamento 'VEICULO_PLACA' não existe no schema.
+2026-05-31 19:53:24,233 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:53:25,065 - INFO - [GS_REF_072] ❌ REJEITADO - Nota G-Eval: 4.8/5.0
+2026-05-31 19:53:25,065 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Propriedade 'sexo_biologico' não está definida para 'Pessoa'.
+2026-05-31 19:53:26,632 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:53:27,597 - INFO - [GS_REF_073] ❌ REJEITADO - Nota G-Eval: 4.8/5.0
+2026-05-31 19:53:27,598 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Tipo de agregação 'SUM_COUNT_VEICULOS' não reconhecido.
+2026-05-31 19:53:29,026 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:53:29,843 - INFO - [GS_REF_074] ❌ REJEITADO - Nota G-Eval: 4.8/5.0
+2026-05-31 19:53:29,845 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Plano não define valores de retorno ('return_values')
+2026-05-31 19:53:31,776 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:53:32,620 - INFO - [GS_REF_075] ❌ REJEITADO - Nota G-Eval: 4.6/5.0
+2026-05-31 19:53:32,634 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Label 'BrFederal' usado no pattern não existe no schema.
+2026-05-31 19:53:34,173 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:53:35,088 - INFO - [GS_REF_076] ❌ REJEITADO - Nota G-Eval: 4.8/5.0
+2026-05-31 19:53:35,088 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Relacionamento 'DA_HONDA' não existe no schema.
+2026-05-31 19:53:36,577 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:53:37,338 - INFO - [GS_REF_077] ✅ PASSOU - Nota G-Eval: 5.0/5.0
+2026-05-31 19:53:37,338 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Propriedade 'sigla_estado' não está definida para 'Municipio'.
+2026-05-31 19:53:38,775 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:53:39,613 - INFO - [GS_REF_078] ✅ PASSOU - Nota G-Eval: 5.0/5.0
+2026-05-31 19:53:39,613 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Tipo de agregação 'MIN_VOL' não reconhecido.
+2026-05-31 19:53:40,971 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:53:41,940 - INFO - [GS_REF_079] ❌ REJEITADO - Nota G-Eval: 4.8/5.0
+2026-05-31 19:53:41,940 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Plano não define valores de retorno ('return_values')
+2026-05-31 19:53:43,804 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:53:44,884 - INFO - [GS_REF_080] ❌ REJEITADO - Nota G-Eval: 4.8/5.0
+2026-05-31 19:53:44,884 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Label 'Km100' usado no pattern não existe no schema.
+2026-05-31 19:53:46,207 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:53:46,985 - INFO - [GS_REF_081] ✅ PASSOU - Nota G-Eval: 4.8/5.0
+2026-05-31 19:53:46,986 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Relacionamento 'PERTENCE_MUNICIPIO' não existe no schema.
+2026-05-31 19:53:48,810 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:53:49,567 - INFO - [GS_REF_082] ❌ REJEITADO - Nota G-Eval: 5.0/5.0
+2026-05-31 19:53:49,567 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Propriedade 'veiculo_tipo' não está definida para 'TipoVeiculoContado'.
+2026-05-31 19:53:51,245 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:53:52,414 - INFO - [GS_REF_083] ❌ REJEITADO - Nota G-Eval: 4.9/5.0
+2026-05-31 19:53:52,414 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Tipo de agregação 'SUM_VOLUMETRIA' não reconhecido.
+2026-05-31 19:53:53,838 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:53:54,737 - INFO - [GS_REF_084] ❌ REJEITADO - Nota G-Eval: 4.8/5.0
+2026-05-31 19:53:54,737 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Plano não define valores de retorno ('return_values')
+2026-05-31 19:53:56,673 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:53:57,441 - INFO - [GS_REF_085] ❌ REJEITADO - Nota G-Eval: 4.6/5.0
+2026-05-31 19:53:57,441 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Label 'Gol' usado no pattern não existe no schema.
+2026-05-31 19:53:58,843 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:53:59,441 - INFO - [GS_REF_086] ❌ REJEITADO - Nota G-Eval: 4.9/5.0
+2026-05-31 19:53:59,441 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Relacionamento 'RODOVIA_LOCAL' não existe no schema.
+2026-05-31 19:54:00,918 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:54:01,701 - INFO - [GS_REF_087] ❌ REJEITADO - Nota G-Eval: 4.8/5.0
+2026-05-31 19:54:01,701 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Propriedade 'descricao_narrativa' não está definida para 'Sinistro'.
+2026-05-31 19:54:03,191 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:54:03,978 - INFO - [GS_REF_088] ✅ PASSOU - Nota G-Eval: 4.7/5.0
+2026-05-31 19:54:03,978 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Tipo de agregação 'MEAN_IDADE' não reconhecido.
+2026-05-31 19:54:05,534 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:54:06,367 - INFO - [GS_REF_089] ❌ REJEITADO - Nota G-Eval: 4.4/5.0
+2026-05-31 19:54:06,367 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Plano não define valores de retorno ('return_values')
+2026-05-31 19:54:12,542 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:54:13,405 - INFO - [GS_REF_090] ❌ REJEITADO - Nota G-Eval: 4.6/5.0
+2026-05-31 19:54:13,405 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Label 'Chuva' usado no pattern não existe no schema.
+2026-05-31 19:54:14,987 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:54:16,194 - INFO - [GS_REF_091] ✅ PASSOU - Nota G-Eval: 4.8/5.0
+2026-05-31 19:54:16,194 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Relacionamento 'PLACA_DO_VEICULO' não existe no schema.
+2026-05-31 19:54:17,761 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:54:18,602 - INFO - [GS_REF_092] ❌ REJEITADO - Nota G-Eval: 4.1/5.0
+2026-05-31 19:54:18,602 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Propriedade 'sexo_p' não está definida para 'Pessoa'.
+2026-05-31 19:54:19,958 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:54:20,720 - INFO - [GS_REF_093] ❌ REJEITADO - Nota G-Eval: 4.8/5.0
+2026-05-31 19:54:20,720 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Tipo de agregação 'SUM_TRAFEGO' não reconhecido.
+2026-05-31 19:54:22,541 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:54:23,434 - INFO - [GS_REF_094] ❌ REJEITADO - Nota G-Eval: 4.8/5.0
+2026-05-31 19:54:23,434 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Plano não define valores de retorno ('return_values')
+2026-05-31 19:54:25,307 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:54:26,251 - INFO - [GS_REF_095] ❌ REJEITADO - Nota G-Eval: 4.3/5.0
+2026-05-31 19:54:26,251 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Label 'Toyota' usado no pattern não existe no schema.
+2026-05-31 19:54:27,972 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:54:28,827 - INFO - [GS_REF_096] ❌ REJEITADO - Nota G-Eval: 5.0/5.0
+2026-05-31 19:54:28,827 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Relacionamento 'DA_CHEVROLET' não existe no schema.
+2026-05-31 19:54:30,335 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:54:31,102 - INFO - [GS_REF_097] ✅ PASSOU - Nota G-Eval: 5.0/5.0
+2026-05-31 19:54:31,108 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Propriedade 'uf_sigla' não está definida para 'Municipio'.
+2026-05-31 19:54:33,537 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:54:34,290 - INFO - [GS_REF_098] ✅ PASSOU - Nota G-Eval: 5.0/5.0
+2026-05-31 19:54:34,290 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Tipo de agregação 'MIN_LEITURA' não reconhecido.
+2026-05-31 19:54:35,668 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:54:36,926 - INFO - [GS_REF_099] ❌ REJEITADO - Nota G-Eval: 4.8/5.0
+2026-05-31 19:54:36,926 - WARNING - [PlanRefiner] Corrigindo plano inválido. Erro: Plano não define valores de retorno ('return_values')
+2026-05-31 19:54:38,590 - INFO - [PlanRefiner] ✅ Plano corrigido gerado.
+2026-05-31 19:54:39,542 - INFO - [GS_REF_100] ❌ REJEITADO - Nota G-Eval: 4.8/5.0
+2026-05-31 19:54:39,542 - INFO - 
+============================================================
+2026-05-31 19:54:39,542 - INFO - 📊 PAINEL FINAL DE MÉTRICAS: PLAN REFINEMENT AGENT
+2026-05-31 19:54:39,542 - INFO - ============================================================
+2026-05-31 19:54:39,542 - INFO - 🔹 Total de Instâncias de Erro Auditadas:  100
+2026-05-31 19:54:39,542 - INFO - 🔹 Structure Exact Match (EM-S):           28.00%
+2026-05-31 19:54:39,542 - INFO - 🔹 Correction Quality (G-Eval Score):      4.47 / 5.0
+2026-05-31 19:54:39,542 - INFO - 🔹 Average Planning Length (Matches):      1.1 junções/plano
+2026-05-31 19:54:39,542 - INFO - ============================================================

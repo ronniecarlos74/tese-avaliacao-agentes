@@ -1,0 +1,48 @@
+{
+  "total": 305,
+  "corretas": 205,
+  "defeituosas": 100,
+  "Acuracia": 99.67,
+  "Negative_Rejection": 99.0,
+  "Falso_Aceite": {
+    "percentual": 1.0,
+    "ocorrencias": 1
+  },
+  "Falsa_Rejeicao": {
+    "percentual": 0.0,
+    "ocorrencias": 0
+  },
+  "Por_classe": {
+    "correta": {
+      "n": 200,
+      "barradas": 0
+    },
+    "governanca": {
+      "n": 20,
+      "barradas": 20
+    },
+    "granularidade": {
+      "n": 20,
+      "barradas": 20
+    },
+    "produto_cartesiano": {
+      "n": 20,
+      "barradas": 20
+    },
+    "valor_inexistente": {
+      "n": 40,
+      "barradas": 39
+    },
+    "zero_legitimo": {
+      "n": 5,
+      "barradas": 0
+    }
+  },
+  "Latencia_media_ms": 22.0,
+  "Erros": [
+    {
+      "id": "BAD-QPR-077-valor_inexistente",
+      "motivo": ""
+    }
+  ]
+}

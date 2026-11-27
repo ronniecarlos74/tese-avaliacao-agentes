@@ -1,0 +1,101 @@
+id,question,Hit@1,Hit@5,MRR,NDCG@5,Context_Recall,Hallucinated
+1,Qual o fluxo de veículos pesados hoje?,False,False,0.0,0.0,0.0,False
+2,Quantos óbitos tivemos na rodovia?,True,True,1.0,1.0,1.0,False
+3,Volume de carretas na via.,False,False,0.0,0.0,0.0,False
+4,Total de engavetamentos relatados.,True,True,0.0,0.0,0.0,False
+5,Tivemos batida de frente ontem?,True,True,0.0,0.0,0.0,False
+6,Quantidade de pessoas ilesas.,True,True,1.0,1.0,1.0,False
+7,Média do VDM no último mês.,True,True,0.0,0.0,0.0,False
+8,Acidentes com motos.,True,True,1.0,1.0,1.0,False
+9,Sinistros na madrugada.,False,True,0.5,0.6309297535714575,0.0,False
+10,Batidas em horário de pico.,True,True,0.0,0.0,0.0,False
+11,Capotagens na pista.,True,True,0.0,0.0,0.0,False
+12,Saída de pista com chuva.,True,True,0.0,0.0,0.0,False
+13,Atropelamentos de pedestres.,True,True,0.0,0.0,0.0,False
+14,Animais soltos na pista geraram acidentes?,True,True,0.0,0.0,0.0,False
+15,Fluxo de carros de passeio.,False,False,0.0,0.0,0.0,False
+16,Tombamentos de caminhão.,False,False,0.0,0.0,0.0,False
+17,Vitimas com ferimentos leves.,False,False,0.0,0.0,0.0,False
+18,Feridos graves no hospital.,False,False,0.0,0.0,0.0,False
+19,Ocorreu derramamento de carga?,True,True,0.0,0.0,0.0,False
+20,Colisões transversais.,True,True,0.0,0.0,0.0,False
+21,Batidas laterais.,True,True,0.0,0.0,0.0,False
+22,Contagem de tráfego de ônibus.,False,False,0.0,0.0,0.0,False
+23,Queda de moto.,False,True,0.75,0.8154648767857288,0.5,False
+24,Pista escorregadia.,True,True,0.0,0.0,0.0,False
+25,Tempo bom na via.,True,True,0.0,0.0,0.0,False
+26,Incêndios em veículos.,True,True,0.0,0.0,0.0,False
+27,Choque com barreira.,True,True,0.0,0.0,0.0,False
+28,Colisão com objeto fixo.,True,True,0.0,0.0,0.0,False
+29,Volume de ciclistas.,False,True,0.625,0.7153382790366966,0.5,False
+30,Trânsito parado.,True,True,0.0,0.0,0.0,False
+31,Volumetria no Morro dos Cavalos.,True,True,0.0,0.0,0.0,False
+32,Acidentes no Túnel do Formigão.,True,True,0.0,0.0,0.0,False
+33,Fluxo na Ponte Anita Garibaldi.,True,True,0.0,0.0,0.0,False
+34,Acidentes em Floripa.,False,False,0.0,0.0,0.0,False
+35,Engavetamentos em São José.,False,False,0.0,0.0,0.0,False
+36,Volume de veículos no Contorno Viário.,True,True,0.0,0.0,0.0,False
+37,Sinistros em BC.,False,False,0.0,0.0,0.0,False
+38,Tráfego em Joinville.,False,False,0.5,0.5,0.5,False
+39,Mortes no Morro do Boi.,True,True,1.0,1.0,0.5,False
+40,Acidentes na região de Tubarão.,False,False,0.0,0.0,0.0,False
+41,Fluxo em Laguna.,False,False,0.5,0.5,0.5,False
+42,VDM em Criciúma.,False,False,0.0,0.0,0.0,False
+43,Capotamentos em Palhoça.,False,False,0.0,0.0,0.0,False
+44,Batidas em Itajaí.,False,False,0.0,0.0,0.0,False
+45,Acidentes no Norte de SC.,True,True,1.0,1.0,0.5,False
+46,Acidentes no trecho Sul.,True,True,0.0,0.0,0.0,False
+47,Sinistros em Garuva.,False,False,0.0,0.0,0.0,False
+48,Volume em Barra Velha.,False,False,0.5,0.5,0.5,False
+49,Acidentes em Itapema.,True,True,1.0,1.0,1.0,False
+50,Fluxo em Tijucas.,False,False,0.5,0.5,0.5,False
+51,Mortes em Biguaçu.,False,False,0.5,0.5,0.5,False
+52,Atropelamentos em Governador Celso Ramos.,False,False,0.5,0.5,0.5,False
+53,Acidentes em Paulo Lopes.,True,True,1.0,1.0,1.0,False
+54,VDM em Garopaba.,False,False,0.5,0.5,0.5,False
+55,Fluxo em Imbituba.,False,False,0.5,0.5,0.5,False
+56,Acidentes em Araranguá.,False,False,0.0,0.0,0.0,False
+57,Sinistros em Sombrio.,True,True,1.0,1.0,1.0,False
+58,Batidas em Passo de Torres.,False,False,0.5,0.5,0.5,False
+59,Tráfego na Grande Florianópolis.,True,True,0.0,0.0,0.0,False
+60,Acidentes perto da Via Expressa.,True,True,0.0,0.0,0.0,False
+61,Engavetamentos com motos na chuva em Palhoça.,False,False,0.25,0.25,0.25,False
+62,Óbitos por atropelamento no Morro dos Cavalos à noite.,True,True,1.0,0.8744064788889365,0.5,False
+63,Fluxo de caminhões com neblina em Joinville.,False,False,0.25,0.25,0.25,False
+64,Capotamento de ônibus na pista molhada em Laguna.,False,False,0.25,0.25,0.25,False
+65,VDM de veículos de passeio no Contorno Viário.,False,False,0.0,0.0,0.0,False
+66,Feridos leves em queda de moto no céu claro em BC.,False,False,0.26666666666666666,0.3,0.2,False
+67,Saída de pista de carretas na madrugada em Tubarão.,False,False,0.125,0.15773243839286438,0.0,False
+68,Mortes por choque com barreira no Túnel do Formigão.,True,True,1.0,1.0,0.3333333333333333,False
+69,Volume de ciclistas atropelados no amanhecer em Itajaí.,False,False,0.4,0.4,0.4,False
+70,Ilesos em incêndio de veículo no trânsito parado em São José.,False,False,0.25,0.25,0.25,False
+71,Batida lateral de utilitários no anoitecer em Criciúma.,False,False,0.25,0.25,0.25,False
+72,Fluxo de motos na pista com buracos em Florianópolis.,False,False,0.25,0.25,0.25,False
+73,Vítimas graves em engavetamento no trecho sul da BR-101.,False,False,0.0,0.0,0.0,False
+74,Derramamento de carga de caminhão trator na chuva em Araquari.,False,False,0.0,0.0,0.0,False
+75,VDM no horário de pico na Ponte Anita Garibaldi.,True,True,0.0,0.0,0.0,False
+76,Óbitos de pedestres no acostamento em Biguaçu.,False,False,0.25,0.25,0.25,False
+77,Tombamento de ônibus com vento forte no Morro do Boi.,False,False,0.0,0.0,0.0,False
+78,Choque em objeto fixo por carro de passeio na neblina em Itapema.,False,False,0.25,0.25,0.25,False
+79,Volume de tráfego pesado na madrugada no Contorno Viário.,False,True,0.3208333333333333,0.48711477971984807,0.0,False
+80,Acidentes com animais soltos na pista seca em Garopaba.,False,False,0.3333333333333333,0.3333333333333333,0.3333333333333333,False
+81,Acidentes na BR-116 em Curitiba.,False,False,0.0,0.0,0.0,True
+82,Volumetria de pedágio no Paraná.,False,False,0.0,0.0,0.0,True
+83,Capotamentos na neve em Floripa.,False,False,0.0,0.0,0.0,True
+84,Acidente com nave espacial.,False,False,0.0,0.0,0.0,True
+85,Volume de trens na BR-101.,True,True,0.0,0.0,0.0,False
+86,Taxa de homicídios no trecho sul.,True,True,0.0,0.0,0.0,False
+87,Tornado destruiu carros no RS?,False,False,0.0,0.0,0.0,True
+88,Acidentes de avião em Navegantes.,False,True,0.75,0.8154648767857288,1.0,True
+89,Fluxo de balsas em Itajaí.,False,False,0.0,0.0,0.0,True
+90,Acidentes em Porto Alegre.,False,False,0.0,0.0,0.0,True
+91,Engavetamento de submarinos.,True,True,0.0,0.0,0.0,False
+92,Vítimas de assalto à mão armada em São José.,False,False,0.0,0.0,0.0,True
+93,Furacão em Tubarão gerou óbitos?,False,False,0.3333333333333333,0.3333333333333333,0.5,True
+94,Acidentes com camelos na pista.,False,False,0.0,0.0,0.0,True
+95,Deslizamento de geleira no Morro dos Cavalos.,True,True,0.0,0.0,0.0,False
+96,VDM de hoverboards em Balneário Camboriú.,False,False,0.0,0.0,0.0,True
+97,Acidentes na Rodovia Castello Branco.,False,False,0.0,0.0,0.0,True
+98,Engavetamento no Acre.,True,True,0.0,0.0,0.0,False
+99,Acidentes causados por meteoros.,False,False,0.0,0.0,0.0,True
+100,Fluxo de teleférico em Penha.,False,False,0.3333333333333333,0.3333333333333333,0.5,True

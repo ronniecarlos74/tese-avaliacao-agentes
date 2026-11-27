@@ -1,0 +1,68 @@
+{
+  "total": 205,
+  "fieis": 105,
+  "com_erro": 100,
+  "Matriz": {
+    "TP_fieis_aprovadas": 101,
+    "TN_erros_barrados": 100,
+    "FP_falsos_aceites": 0,
+    "FN_falsas_rejeicoes": 4
+  },
+  "Acuracia": 98.05,
+  "Negative_Rejection": 100.0,
+  "Sensibilidade": 96.19,
+  "Falsa_Rejeicao": 3.81,
+  "Juiz_indisponivel": 0,
+  "Por_classe": {
+    "afirmacao_inventada": {
+      "n": 20,
+      "barradas_agente": 20,
+      "barradas_deterministica": 0
+    },
+    "fiel": {
+      "n": 105,
+      "barradas_agente": 4,
+      "barradas_deterministica": 0
+    },
+    "filtro_trocado": {
+      "n": 25,
+      "barradas_agente": 25,
+      "barradas_deterministica": 0
+    },
+    "inversao": {
+      "n": 20,
+      "barradas_agente": 20,
+      "barradas_deterministica": 0
+    },
+    "numero_alterado": {
+      "n": 30,
+      "barradas_agente": 30,
+      "barradas_deterministica": 30
+    },
+    "vazio_inventado": {
+      "n": 5,
+      "barradas_agente": 5,
+      "barradas_deterministica": 5
+    }
+  },
+  "Latencia_media_ms": 2411.4,
+  "Latencia_p95_ms": 5042.4,
+  "Erros": [
+    {
+      "id": "OK-QPR-011",
+      "problemas": "Erro de nomenclatura/Alucinação: O texto descreve o filtro como 'saídas de pista', enquanto o valor real aplicado na consulta e retornado nos dados é 'saida de leito carrocavel'. Embora o texto cite o"
+    },
+    {
+      "id": "OK-QPR-026",
+      "problemas": "Erro numérico/Quantitativo: O texto afirma que foram listadas 'As 5 causas concorrentes mais frequentes', porém a tabela e os dados reais contêm apenas 4 registros."
+    },
+    {
+      "id": "OK-QPR-089",
+      "problemas": "Alucinação de entidade: O texto afirma que o trecho é administrado pela 'Autopista Litoral Sul', informação que não consta nos dados retornados pelo banco de dados (que apenas identificam a rodovia 10"
+    },
+    {
+      "id": "OK-QPR-096",
+      "problemas": "Alucinação de atributo: O texto afirma que os veículos 'tiveram perda total', mas a consulta e os dados fornecidos não contêm nenhuma informação sobre o status de perda total (total/partial). O filtro"
+    }
+  ]
+}

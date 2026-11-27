@@ -1,0 +1,19 @@
+===========================================================================
+RELATÓRIO DE AVALIAÇÃO - SANITY CHECK AGENT (INSPEÇÃO DINÂMICA)
+Data/Hora da Execução: 12/07/2026 10:09:51
+===========================================================================
+
+ -> Total de Cenários Auditados: 20
+ -> Latência Média por Consulta:  41.4ms
+
+2. APURAÇÃO DE MÉTRICAS (CONFORME QUADRO 24):
+ -> Acurácia de Validação:     80.0%
+ -> Negative Rejection:        100.0%
+ -> Falso Aceite (Vazamento):  0.0%
+ -> Falsa Rejeição (Bloqueio): 44.44%
+
+3. MATRIZ DE CONFUSÃO:
+ [VP] Anomalias Barradas:         11
+ [VN] Legítimas Aprovadas:        5
+ [FP] Falsa Rejeição (Tipo II):   4
+ [FN] Falso Aceite (Tipo I):      0

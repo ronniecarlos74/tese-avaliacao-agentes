@@ -1,0 +1,1169 @@
+[
+  {
+    "id": "GS_TEM_001",
+    "complexity": "Direct",
+    "query": "Quantos sinistros com vítimas fatais ocorreram na BR-101 em 2023?",
+    "expected_slots": {
+      "ano": 2023
+    },
+    "notes": "Extração direta de ano civil exato."
+  },
+  {
+    "id": "GS_TEM_002",
+    "complexity": "Direct",
+    "query": "Houve atropelamentos de pedestres em Joinville no mês de julho de 2022?",
+    "expected_slots": {
+      "ano": 2022,
+      "mes": 7
+    },
+    "notes": "Extração combinada de mês (por extenso traduzido para inteiro) e ano."
+  },
+  {
+    "id": "GS_TEM_003",
+    "complexity": "Abstract",
+    "query": "Compare a severidade dos acidentes registrados entre 01/01/2023 e 31/01/2023.",
+    "expected_slots": {
+      "data_inicio": "2023-01-01",
+      "data_fim": "2023-01-31"
+    },
+    "notes": "Normalização de intervalo de datas explícito para o formato ISO 8601 (YYYY-MM-DD)."
+  },
+  {
+    "id": "GS_TEM_004",
+    "complexity": "Direct",
+    "query": "Quais são as rodovias federais mais perigosas de Santa Catarina?",
+    "expected_slots": {},
+    "notes": "Teste de Resistência à Alucinação: A consulta é atemporal. O retorno deve ser um dicionário vazio {}."
+  },
+  {
+    "id": "GS_TEM_005",
+    "complexity": "Abstract",
+    "query": "Qual é o balanço geral de acidentes com caminhões no primeiro semestre de 2023?",
+    "expected_slots": {
+      "ano": 2023,
+      "semestre": 1
+    },
+    "notes": "Compreensão de agregação temporal macro (semestralidade)."
+  },
+  {
+    "id": "GS_TEM_006",
+    "complexity": "Complex",
+    "query": "Análise de sinistros envolvendo motocicletas durante o outono de 2022 na BR-280.",
+    "expected_slots": {
+      "ano": 2022,
+      "estacao": "outono"
+    },
+    "notes": "Extração de dimensão climática/estacional acoplada ao ano civil."
+  },
+  {
+    "id": "GS_TEM_007",
+    "complexity": "Abstract",
+    "query": "Liste os acidentes com derramamento de carga perigosa no último trimestre de 2023.",
+    "expected_slots": {
+      "ano": 2023,
+      "trimestre": 4
+    },
+    "notes": "Tradução semântica de 'último trimestre' para o índice inteiro 4."
+  },
+  {
+    "id": "GS_TEM_008",
+    "complexity": "Direct",
+    "query": "Quais ocorrências foram atendidas pela PRF no dia 25 de dezembro de 2023?",
+    "expected_slots": {
+      "ano": 2023,
+      "mes": 12,
+      "dia": 25,
+      "data_exacta": "2023-12-25"
+    },
+    "notes": "Mapeamento granular de data exata por extenso para formato relacional completo."
+  },
+  {
+    "id": "GS_TEM_009",
+    "complexity": "Complex",
+    "query": "Como se distribui a acidentalidade nos fins de semana de janeiro de 2023 na BR-470?",
+    "expected_slots": {
+      "ano": 2023,
+      "mes": 1,
+      "periodo_especial": "fim_de_semana"
+    },
+    "notes": "Extração de filtro temporal recorrente (fins de semana) subordinado a um mês."
+  },
+  {
+    "id": "GS_TEM_010",
+    "complexity": "Abstract",
+    "query": "Ocorreram colisões frontais no trecho de Indaial entre 15 de maio e 20 de junho de 2022?",
+    "expected_slots": {
+      "data_inicio": "2022-05-15",
+      "data_fim": "2022-06-20"
+    },
+    "notes": "Intervalo temporal misto (com meses por extenso) normalizado para ISO 8601."
+  },
+  {
+    "id": "GS_TEM_011",
+    "complexity": "Direct",
+    "query": "Qual o total de sinistros em 2021?",
+    "expected_slots": {
+      "ano": 2021
+    },
+    "notes": "Extração simples de ano."
+  },
+  {
+    "id": "GS_TEM_012",
+    "complexity": "Direct",
+    "query": "Houve acidentes no dia 15/08/2022 na BR-101?",
+    "expected_slots": {
+      "data_inicio": "2022-08-15",
+      "data_fim": "2022-08-15"
+    },
+    "notes": "Data exata ISO/BR mapeada como data_inicio e data_fim para busca relacional segura (ou data_exacta dependendo da modelagem). Neste caso a regex estende a captura.",
+    "expected_slots_fallback": {
+      "ano": 2022,
+      "mes": 8,
+      "dia": 15,
+      "data_exacta": "2022-08-15"
+    }
+  },
+  {
+    "id": "GS_TEM_013",
+    "complexity": "Direct",
+    "query": "Verifique os registros de 10 de maio de 2021.",
+    "expected_slots": {
+      "ano": 2021,
+      "mes": 5,
+      "dia": 10,
+      "data_exacta": "2021-05-10"
+    },
+    "notes": "Data nominal completa."
+  },
+  {
+    "id": "GS_TEM_014",
+    "complexity": "Abstract",
+    "query": "Traga as ocorrências entre 01/02/2023 e 28/02/2023.",
+    "expected_slots": {
+      "data_inicio": "2023-02-01",
+      "data_fim": "2023-02-28"
+    },
+    "notes": "Intervalo numérico BR explícito."
+  },
+  {
+    "id": "GS_TEM_015",
+    "complexity": "Abstract",
+    "query": "Considere o período de 10 de março a 20 de abril de 2022.",
+    "expected_slots": {
+      "data_inicio": "2022-03-10",
+      "data_fim": "2022-04-20"
+    },
+    "notes": "Intervalo nominal BR explícito com ano no final."
+  },
+  {
+    "id": "GS_TEM_016",
+    "complexity": "Direct",
+    "query": "Quantas colisões ocorreram no verão de 2022?",
+    "expected_slots": {
+      "ano": 2022,
+      "estacao": "verao"
+    },
+    "notes": "Combinação de estação do ano e ano civil."
+  },
+  {
+    "id": "GS_TEM_017",
+    "complexity": "Direct",
+    "query": "Acidentes de moto no inverno na Serra.",
+    "expected_slots": {
+      "estacao": "inverno"
+    },
+    "notes": "Estação do ano isolada."
+  },
+  {
+    "id": "GS_TEM_018",
+    "complexity": "Direct",
+    "query": "Foco na primavera de 2020.",
+    "expected_slots": {
+      "ano": 2020,
+      "estacao": "primavera"
+    },
+    "notes": "Estação do ano com ano específico."
+  },
+  {
+    "id": "GS_TEM_019",
+    "complexity": "Direct",
+    "query": "Quais são os índices do outono?",
+    "expected_slots": {
+      "estacao": "outono"
+    },
+    "notes": "Estação do ano sem ano explícito."
+  },
+  {
+    "id": "GS_TEM_020",
+    "complexity": "Direct",
+    "query": "Liste as fatalidades do Q1 de 2023.",
+    "expected_slots": {
+      "ano": 2023,
+      "trimestre": 1
+    },
+    "notes": "Abreviação corporativa (Q1)."
+  },
+  {
+    "id": "GS_TEM_021",
+    "complexity": "Direct",
+    "query": "Compare com o 3º trimestre de 2022.",
+    "expected_slots": {
+      "ano": 2022,
+      "trimestre": 3
+    },
+    "notes": "Trimestre por extenso."
+  },
+  {
+    "id": "GS_TEM_022",
+    "complexity": "Direct",
+    "query": "Houve queda no último trimestre de 2021?",
+    "expected_slots": {
+      "ano": 2021,
+      "trimestre": 4
+    },
+    "notes": "Resolução de 'último trimestre' para Q4."
+  },
+  {
+    "id": "GS_TEM_023",
+    "complexity": "Direct",
+    "query": "Balanço do segundo semestre de 2022.",
+    "expected_slots": {
+      "ano": 2022,
+      "semestre": 2
+    },
+    "notes": "Semestre por extenso."
+  },
+  {
+    "id": "GS_TEM_024",
+    "complexity": "Direct",
+    "query": "Acidentes no S1 de 2020.",
+    "expected_slots": {
+      "ano": 2020,
+      "semestre": 1
+    },
+    "notes": "Abreviação S1 para semestre."
+  },
+  {
+    "id": "GS_TEM_025",
+    "complexity": "Direct",
+    "query": "Mortes registradas no carnaval de 2023.",
+    "expected_slots": {
+      "ano": 2023,
+      "periodo_especial": "carnaval"
+    },
+    "notes": "Feriado mapeado PRF."
+  },
+  {
+    "id": "GS_TEM_026",
+    "complexity": "Direct",
+    "query": "Como foi a operação no natal de 2022?",
+    "expected_slots": {
+      "ano": 2022,
+      "periodo_especial": "natal"
+    },
+    "notes": "Feriado mapeado PRF."
+  },
+  {
+    "id": "GS_TEM_027",
+    "complexity": "Direct",
+    "query": "Acidentes no ano novo.",
+    "expected_slots": {
+      "periodo_especial": "ano_novo"
+    },
+    "notes": "Feriado mapeado PRF."
+  },
+  {
+    "id": "GS_TEM_028",
+    "complexity": "Direct",
+    "query": "Ocorrências na páscoa de 2021.",
+    "expected_slots": {
+      "ano": 2021,
+      "periodo_especial": "pascoa"
+    },
+    "notes": "Feriado com acentuação tratada."
+  },
+  {
+    "id": "GS_TEM_029",
+    "complexity": "Abstract",
+    "query": "Qual a rodovia mais letal do ano passado?",
+    "expected_slots": {
+      "ano": 2022
+    },
+    "notes": "Ancorado em 2023-08-01: ano passado = 2022."
+  },
+  {
+    "id": "GS_TEM_030",
+    "complexity": "Abstract",
+    "query": "Mostre os atropelamentos do último ano.",
+    "expected_slots": {
+      "ano": 2022
+    },
+    "notes": "Sinônimo de ano passado."
+  },
+  {
+    "id": "GS_TEM_031",
+    "complexity": "Abstract",
+    "query": "O que tivemos neste ano até agora?",
+    "expected_slots": {
+      "ano": 2023
+    },
+    "notes": "Ancorado em 2023-08-01: este ano = 2023."
+  },
+  {
+    "id": "GS_TEM_032",
+    "complexity": "Abstract",
+    "query": "Estatísticas do mês passado.",
+    "expected_slots": {
+      "ano": 2023,
+      "mes": 7
+    },
+    "notes": "Ancorado em 01/08/2023: mês passado = 7 (julho)."
+  },
+  {
+    "id": "GS_TEM_033",
+    "complexity": "Abstract",
+    "query": "Houve queda no último mês?",
+    "expected_slots": {
+      "ano": 2023,
+      "mes": 7
+    },
+    "notes": "Sinônimo de mês passado."
+  },
+  {
+    "id": "GS_TEM_034",
+    "complexity": "Abstract",
+    "query": "Quais as rodovias bloqueadas neste mês?",
+    "expected_slots": {
+      "ano": 2023,
+      "mes": 8
+    },
+    "notes": "Ancorado em 01/08/2023: este mês = 8 (agosto)."
+  },
+  {
+    "id": "GS_TEM_035",
+    "complexity": "Direct",
+    "query": "Acidentes com vítimas ilesas nos fins de semana de 2022.",
+    "expected_slots": {
+      "ano": 2022,
+      "periodo_especial": "fim_de_semana"
+    },
+    "notes": "Captura plural 'fins de semana'."
+  },
+  {
+    "id": "GS_TEM_036",
+    "complexity": "Direct",
+    "query": "Comparativo aos finais de semana.",
+    "expected_slots": {
+      "periodo_especial": "fim_de_semana"
+    },
+    "notes": "Captura coloquial 'finais de semana'."
+  },
+  {
+    "id": "GS_TEM_037",
+    "complexity": "Direct",
+    "query": "Tráfego intenso na sexta-feira.",
+    "expected_slots": {
+      "dia_semana": "sexta"
+    },
+    "notes": "Dia da semana: o fluxo usa dia_semana como filtro de calendário (revisão 13/11/2026)."
+  },
+  {
+    "id": "GS_TEM_038",
+    "complexity": "Direct",
+    "query": "Acidentes durante a noite em 2021.",
+    "expected_slots": {
+      "ano": 2021,
+      "fase_dia": "noite"
+    },
+    "notes": "Ano e turno: fase_dia vira PeriodoDia.periodo no fluxo (revisão 13/11/2026)."
+  },
+  {
+    "id": "GS_TEM_039",
+    "complexity": "Direct",
+    "query": "Atropelamentos na madrugada.",
+    "expected_slots": {
+      "fase_dia": "madrugada"
+    },
+    "notes": "Turno: fase_dia vira PeriodoDia.periodo no fluxo (revisão 13/11/2026)."
+  },
+  {
+    "id": "GS_TEM_040",
+    "complexity": "Direct",
+    "query": "Quantos caminhões se acidentaram em março de 2022?",
+    "expected_slots": {
+      "ano": 2022,
+      "mes": 3
+    },
+    "notes": "Mês por extenso com ano."
+  },
+  {
+    "id": "GS_TEM_041",
+    "complexity": "Direct",
+    "query": "Me dê os dados de jan de 2023.",
+    "expected_slots": {
+      "ano": 2023,
+      "mes": 1
+    },
+    "notes": "Abreviação de mês."
+  },
+  {
+    "id": "GS_TEM_042",
+    "complexity": "Direct",
+    "query": "Houve tombamentos em fev de 2021?",
+    "expected_slots": {
+      "ano": 2021,
+      "mes": 2
+    },
+    "notes": "Abreviação de mês."
+  },
+  {
+    "id": "GS_TEM_043",
+    "complexity": "Direct",
+    "query": "Ocorreram mortes em dez de 2020?",
+    "expected_slots": {
+      "ano": 2020,
+      "mes": 12
+    },
+    "notes": "Abreviação de mês."
+  },
+  {
+    "id": "GS_TEM_044",
+    "complexity": "Abstract",
+    "query": "Compare janeiro e fevereiro.",
+    "expected_slots": {
+      "mes": [
+        1,
+        2
+      ]
+    },
+    "notes": "Comparação entre dois meses: os dois são recorte (revisão 13/11/2026; antes esperava só o primeiro)."
+  },
+  {
+    "id": "GS_TEM_045",
+    "complexity": "Abstract",
+    "query": "Em 2019 houve mais mortes que em 2020?",
+    "expected_slots": {
+      "ano": [
+        2019,
+        2020
+      ]
+    },
+    "notes": "Comparação entre dois anos: os dois são recorte (revisão 13/11/2026; antes esperava só o primeiro)."
+  },
+  {
+    "id": "GS_TEM_046",
+    "complexity": "Complex",
+    "query": "Feriado de réveillon de 2022 teve acidentes graves?",
+    "expected_slots": {
+      "ano": 2022,
+      "periodo_especial": "ano_novo"
+    },
+    "notes": "Mapeamento semântico 'réveillon' -> 'ano_novo'."
+  },
+  {
+    "id": "GS_TEM_047",
+    "complexity": "Complex",
+    "query": "Qual a gravidade nas férias de julho de 2021?",
+    "expected_slots": {
+      "ano": 2021,
+      "mes": 7,
+      "periodo_especial": "ferias_escolares_inverno"
+    },
+    "notes": "Férias de julho são as de inverno (revisão 13/11/2026)."
+  },
+  {
+    "id": "GS_TEM_048",
+    "complexity": "Direct",
+    "query": "Acidentes com ônibus.",
+    "expected_slots": {},
+    "notes": "Sem data. Retorno vazio limpo."
+  },
+  {
+    "id": "GS_TEM_049",
+    "complexity": "Direct",
+    "query": "Qual o perfil de vítimas fatais masculinas?",
+    "expected_slots": {},
+    "notes": "Sem data."
+  },
+  {
+    "id": "GS_TEM_050",
+    "complexity": "Direct",
+    "query": "Resumo geral da base de dados.",
+    "expected_slots": {},
+    "notes": "Sem data."
+  },
+  {
+    "id": "GS_TEM_051",
+    "complexity": "Abstract",
+    "query": "Quais os números do 1º semestre de 2023?",
+    "expected_slots": {
+      "ano": 2023,
+      "semestre": 1
+    },
+    "notes": "Formato numérico ordinal."
+  },
+  {
+    "id": "GS_TEM_052",
+    "complexity": "Abstract",
+    "query": "Resultados do 2º semestre de 2021.",
+    "expected_slots": {
+      "ano": 2021,
+      "semestre": 2
+    },
+    "notes": "Formato numérico ordinal."
+  },
+  {
+    "id": "GS_TEM_053",
+    "complexity": "Abstract",
+    "query": "Acidentes no Q2 de 2022.",
+    "expected_slots": {
+      "ano": 2022,
+      "trimestre": 2
+    },
+    "notes": "Quarter Q2."
+  },
+  {
+    "id": "GS_TEM_054",
+    "complexity": "Abstract",
+    "query": "Evolução do Q4 de 2020.",
+    "expected_slots": {
+      "ano": 2020,
+      "trimestre": 4
+    },
+    "notes": "Quarter Q4."
+  },
+  {
+    "id": "GS_TEM_055",
+    "complexity": "Direct",
+    "query": "Qual a situação em 25/12/2021?",
+    "expected_slots": {
+      "data_inicio": "2021-12-25",
+      "data_fim": "2021-12-25"
+    },
+    "notes": "Data pontual formatada em barras com captura estendida.",
+    "expected_slots_fallback": {
+      "ano": 2021,
+      "mes": 12,
+      "dia": 25,
+      "data_exacta": "2021-12-25"
+    }
+  },
+  {
+    "id": "GS_TEM_056",
+    "complexity": "Direct",
+    "query": "Ocorreram engavetamentos em 01-01-2023?",
+    "expected_slots": {
+      "data_inicio": "2023-01-01",
+      "data_fim": "2023-01-01"
+    },
+    "notes": "Data pontual formatada em traços.",
+    "expected_slots_fallback": {
+      "ano": 2023,
+      "mes": 1,
+      "dia": 1,
+      "data_exacta": "2023-01-01"
+    }
+  },
+  {
+    "id": "GS_TEM_057",
+    "complexity": "Abstract",
+    "query": "Filtre entre 01-03-2022 e 15-03-2022.",
+    "expected_slots": {
+      "data_inicio": "2022-03-01",
+      "data_fim": "2022-03-15"
+    },
+    "notes": "Intervalo com traços."
+  },
+  {
+    "id": "GS_TEM_058",
+    "complexity": "Abstract",
+    "query": "De 10 de janeiro a 20 de janeiro de 2023.",
+    "expected_slots": {
+      "data_inicio": "2023-01-10",
+      "data_fim": "2023-01-20"
+    },
+    "notes": "Intervalo textual."
+  },
+  {
+    "id": "GS_TEM_059",
+    "complexity": "Direct",
+    "query": "Como choveu no mês de setembro de 2021?",
+    "expected_slots": {
+      "ano": 2021,
+      "mes": 9
+    },
+    "notes": "Mês explícito com ano."
+  },
+  {
+    "id": "GS_TEM_060",
+    "complexity": "Direct",
+    "query": "Eventos de pista escorregadia em novembro de 2022.",
+    "expected_slots": {
+      "ano": 2022,
+      "mes": 11
+    },
+    "notes": "Mês explícito com ano."
+  },
+  {
+    "id": "GS_TEM_061",
+    "complexity": "Complex",
+    "query": "Quais os piores trechos no inverno do ano passado?",
+    "expected_slots": {
+      "ano": 2022,
+      "estacao": "inverno"
+    },
+    "notes": "Ancoragem relativa (ano passado -> 2022) acoplada a estação (inverno)."
+  },
+  {
+    "id": "GS_TEM_062",
+    "complexity": "Complex",
+    "query": "Houve morte no carnaval deste ano?",
+    "expected_slots": {
+      "ano": 2023,
+      "periodo_especial": "carnaval"
+    },
+    "notes": "Ancoragem relativa (este ano -> 2023) acoplada a feriado."
+  },
+  {
+    "id": "GS_TEM_063",
+    "complexity": "Complex",
+    "query": "Distribuição de colisões no natal do último ano.",
+    "expected_slots": {
+      "ano": 2022,
+      "periodo_especial": "natal"
+    },
+    "notes": "Ancoragem relativa (último ano -> 2022) acoplada a feriado."
+  },
+  {
+    "id": "GS_TEM_064",
+    "complexity": "Direct",
+    "query": "Me dê a série histórica completa.",
+    "expected_slots": {},
+    "notes": "Linguagem vaga que não indica uma data."
+  },
+  {
+    "id": "GS_TEM_065",
+    "complexity": "Direct",
+    "query": "Apresente o dashboard geral.",
+    "expected_slots": {},
+    "notes": "Sem data."
+  },
+  {
+    "id": "GS_TEM_066",
+    "complexity": "Direct",
+    "query": "O anoitecer é mais perigoso?",
+    "expected_slots": {},
+    "notes": "Identifica fase do dia sem fixar datas."
+  },
+  {
+    "id": "GS_TEM_067",
+    "complexity": "Direct",
+    "query": "Quantidade de multas em 2018.",
+    "expected_slots": {
+      "ano": 2018
+    },
+    "notes": "Captura anos passados distantes."
+  },
+  {
+    "id": "GS_TEM_068",
+    "complexity": "Direct",
+    "query": "Sinistros em 1999.",
+    "expected_slots": {
+      "ano": 1999
+    },
+    "notes": "Teste de limite regex 19xx."
+  },
+  {
+    "id": "GS_TEM_069",
+    "complexity": "Abstract",
+    "query": "Resumo entre 01/01/2021 e 31/12/2021.",
+    "expected_slots": {
+      "data_inicio": "2021-01-01",
+      "data_fim": "2021-12-31"
+    },
+    "notes": "Intervalo ano completo."
+  },
+  {
+    "id": "GS_TEM_070",
+    "complexity": "Abstract",
+    "query": "De 15 de novembro a 30 de novembro de 2022.",
+    "expected_slots": {
+      "data_inicio": "2022-11-15",
+      "data_fim": "2022-11-30"
+    },
+    "notes": "Intervalo com mês nominal idêntico."
+  },
+  {
+    "id": "GS_TEM_071",
+    "complexity": "Direct",
+    "query": "Acidentes com bicicletas em outubro.",
+    "expected_slots": {
+      "mes": 10
+    },
+    "notes": "Mês solitário, assume mês atual ou histórico geral."
+  },
+  {
+    "id": "GS_TEM_072",
+    "complexity": "Direct",
+    "query": "Estatísticas de maio.",
+    "expected_slots": {
+      "mes": 5
+    },
+    "notes": "Mês solitário."
+  },
+  {
+    "id": "GS_TEM_073",
+    "complexity": "Direct",
+    "query": "Acidentes no Q3.",
+    "expected_slots": {
+      "trimestre": 3
+    },
+    "notes": "Trimestre solitário."
+  },
+  {
+    "id": "GS_TEM_074",
+    "complexity": "Direct",
+    "query": "O 2º semestre é sempre o pior?",
+    "expected_slots": {
+      "semestre": 2
+    },
+    "notes": "Semestre solitário."
+  },
+  {
+    "id": "GS_TEM_075",
+    "complexity": "Direct",
+    "query": "Qual a rodovia mais mortífera no verão?",
+    "expected_slots": {
+      "estacao": "verao"
+    },
+    "notes": "Estação solitária."
+  },
+  {
+    "id": "GS_TEM_076",
+    "complexity": "Direct",
+    "query": "A chuva afeta mais na primavera?",
+    "expected_slots": {
+      "estacao": "primavera"
+    },
+    "notes": "Estação solitária."
+  },
+  {
+    "id": "GS_TEM_077",
+    "complexity": "Direct",
+    "query": "Ocorreram mais acidentes no carnaval?",
+    "expected_slots": {
+      "periodo_especial": "carnaval"
+    },
+    "notes": "Feriado solitário."
+  },
+  {
+    "id": "GS_TEM_078",
+    "complexity": "Direct",
+    "query": "Quem viaja mais no réveillon?",
+    "expected_slots": {
+      "periodo_especial": "ano_novo"
+    },
+    "notes": "Mapeamento de réveillon solitário."
+  },
+  {
+    "id": "GS_TEM_079",
+    "complexity": "Direct",
+    "query": "O número de caminhões no ano 2023.",
+    "expected_slots": {
+      "ano": 2023
+    },
+    "notes": "Ano explícito precedido da palavra ano."
+  },
+  {
+    "id": "GS_TEM_080",
+    "complexity": "Abstract",
+    "query": "Ocorreram 5 mortes em janeiro de 2022.",
+    "expected_slots": {
+      "ano": 2022,
+      "mes": 1
+    },
+    "notes": "Validação de números na frase ignorados pelo parser temporal."
+  },
+  {
+    "id": "GS_TEM_081",
+    "complexity": "Abstract",
+    "query": "Compare o Q1 de 2021 com o Q2.",
+    "expected_slots": {
+      "ano": 2021,
+      "trimestre": [
+        1,
+        2
+      ]
+    },
+    "notes": "Comparação entre dois trimestres (revisão 13/11/2026; antes esperava só o primeiro)."
+  },
+  {
+    "id": "GS_TEM_082",
+    "complexity": "Complex",
+    "query": "Dados dos fins de semana de agosto de 2023.",
+    "expected_slots": {
+      "ano": 2023,
+      "mes": 8,
+      "periodo_especial": "fim_de_semana"
+    },
+    "notes": "Trinca de regras: FDS + Mês + Ano."
+  },
+  {
+    "id": "GS_TEM_083",
+    "complexity": "Complex",
+    "query": "Acidentes em fds no inverno de 2022.",
+    "expected_slots": {
+      "ano": 2022,
+      "estacao": "inverno",
+      "periodo_especial": "fim_de_semana"
+    },
+    "notes": "Trinca de regras: Sigla FDS + Estação + Ano."
+  },
+  {
+    "id": "GS_TEM_084",
+    "complexity": "Direct",
+    "query": "A BR-101 no 1º semestre de 2022.",
+    "expected_slots": {
+      "ano": 2022,
+      "semestre": 1
+    },
+    "notes": "Número de rodovia não afeta parsing."
+  },
+  {
+    "id": "GS_TEM_085",
+    "complexity": "Abstract",
+    "query": "Qual a situação das rodovias em 28/02/2021?",
+    "expected_slots": {
+      "data_inicio": "2021-02-28",
+      "data_fim": "2021-02-28"
+    },
+    "notes": "Dia do fim de mês bissexto/curto.",
+    "expected_slots_fallback": {
+      "ano": 2021,
+      "mes": 2,
+      "dia": 28,
+      "data_exacta": "2021-02-28"
+    }
+  },
+  {
+    "id": "GS_TEM_086",
+    "complexity": "Abstract",
+    "query": "Eventos de 31 de dezembro de 2020.",
+    "expected_slots": {
+      "ano": 2020,
+      "mes": 12,
+      "dia": 31,
+      "data_exacta": "2020-12-31"
+    },
+    "notes": "Data nominal exata limite."
+  },
+  {
+    "id": "GS_TEM_087",
+    "complexity": "Abstract",
+    "query": "Filtrar de 01/10/2023 a 31/10/2023.",
+    "expected_slots": {
+      "data_inicio": "2023-10-01",
+      "data_fim": "2023-10-31"
+    },
+    "notes": "Intervalo regular com a preposição 'a'."
+  },
+  {
+    "id": "GS_TEM_088",
+    "complexity": "Direct",
+    "query": "Onde há mais chuva?",
+    "expected_slots": {},
+    "notes": "Sem marcador temporal."
+  },
+  {
+    "id": "GS_TEM_089",
+    "complexity": "Direct",
+    "query": "Quais os motivos mais banais?",
+    "expected_slots": {},
+    "notes": "Sem marcador temporal."
+  },
+  {
+    "id": "GS_TEM_090",
+    "complexity": "Direct",
+    "query": "Me dê a média de acidentes na terça-feira.",
+    "expected_slots": {
+      "dia_semana": "terca"
+    },
+    "notes": "Dia da semana: o fluxo usa dia_semana como filtro de calendário (revisão 13/11/2026)."
+  },
+  {
+    "id": "GS_TEM_091",
+    "complexity": "Complex",
+    "query": "Sinistros com animais no primeiro semestre de 2020.",
+    "expected_slots": {
+      "ano": 2020,
+      "semestre": 1
+    },
+    "notes": "Semestre escrito por extenso."
+  },
+  {
+    "id": "GS_TEM_092",
+    "complexity": "Direct",
+    "query": "Volume de carros no Q1 de 2019.",
+    "expected_slots": {
+      "ano": 2019,
+      "trimestre": 1
+    },
+    "notes": "Q1 + 2019."
+  },
+  {
+    "id": "GS_TEM_093",
+    "complexity": "Direct",
+    "query": "No verão costuma chover?",
+    "expected_slots": {
+      "estacao": "verao"
+    },
+    "notes": "Acentuação em verão."
+  },
+  {
+    "id": "GS_TEM_094",
+    "complexity": "Direct",
+    "query": "A páscoa teve mortes?",
+    "expected_slots": {
+      "periodo_especial": "pascoa"
+    },
+    "notes": "Acentuação em páscoa."
+  },
+  {
+    "id": "GS_TEM_095",
+    "complexity": "Abstract",
+    "query": "No último mês, quais foram os acidentes mais graves?",
+    "expected_slots": {
+      "ano": 2023,
+      "mes": 7
+    },
+    "notes": "Resolução ancorada para mês anterior."
+  },
+  {
+    "id": "GS_TEM_096",
+    "complexity": "Abstract",
+    "query": "Neste mês, quantas colisões frontais?",
+    "expected_slots": {
+      "ano": 2023,
+      "mes": 8
+    },
+    "notes": "Resolução ancorada para mês corrente."
+  },
+  {
+    "id": "GS_TEM_097",
+    "complexity": "Abstract",
+    "query": "Quantas rodovias tiveram obras no ano passado?",
+    "expected_slots": {
+      "ano": 2022
+    },
+    "notes": "Resolução ancorada para ano anterior."
+  },
+  {
+    "id": "GS_TEM_098",
+    "complexity": "Direct",
+    "query": "Qual é a cidade com mais acidentes no estado?",
+    "expected_slots": {},
+    "notes": "Sem período temporal."
+  },
+  {
+    "id": "GS_TEM_099",
+    "complexity": "Complex",
+    "query": "Traga as colisões de 05/01/2021 a 15/01/2021.",
+    "expected_slots": {
+      "data_inicio": "2021-01-05",
+      "data_fim": "2021-01-15"
+    },
+    "notes": "Intervalo curto com a preposição 'a'."
+  },
+  {
+    "id": "GS_TEM_100",
+    "complexity": "Complex",
+    "query": "Fechamento total dos dados de 2023.",
+    "expected_slots": {
+      "ano": 2023
+    },
+    "notes": "Fechamento absoluto do benchmark com ano civil."
+  },
+  {
+    "id": "GS_TEM_101",
+    "complexity": "Abstract",
+    "query": "Quantos acidentes houve nos últimos 30 dias?",
+    "expected_slots": {
+      "data_inicio": "2023-07-02",
+      "data_fim": "2023-08-01"
+    },
+    "notes": "Janela móvel de 30 dias até a data de referência. (incluído em 13/11/2026)"
+  },
+  {
+    "id": "GS_TEM_102",
+    "complexity": "Complex",
+    "query": "E ontem, quantos sinistros?",
+    "expected_slots": {
+      "data_inicio": "2023-07-31",
+      "data_fim": "2023-07-31",
+      "data_exacta": "2023-07-31"
+    },
+    "notes": "Dia relativo. (incluído em 13/11/2026)"
+  },
+  {
+    "id": "GS_TEM_103",
+    "complexity": "Abstract",
+    "query": "Acidentes na semana passada.",
+    "expected_slots": {
+      "data_inicio": "2023-07-24",
+      "data_fim": "2023-07-30"
+    },
+    "notes": "Semana relativa (segunda a domingo). (incluído em 13/11/2026)"
+  },
+  {
+    "id": "GS_TEM_104",
+    "complexity": "Abstract",
+    "query": "Sinistros entre 2019 e 2022.",
+    "expected_slots": {
+      "ano_inicio": 2019,
+      "ano_fim": 2022
+    },
+    "notes": "Intervalo de anos. (incluído em 13/11/2026)"
+  },
+  {
+    "id": "GS_TEM_105",
+    "complexity": "Complex",
+    "query": "Colisões entre as 18:00 e 20:00 em 2023.",
+    "expected_slots": {
+      "horario_inicio": "18:00",
+      "horario_fim": "20:00",
+      "ano": 2023
+    },
+    "notes": "Intervalo de horários com ano. (incluído em 13/11/2026)"
+  },
+  {
+    "id": "GS_TEM_106",
+    "complexity": "Complex",
+    "query": "Ocorrências em 2023-03-15 na BR-101.",
+    "expected_slots": {
+      "data_inicio": "2023-03-15",
+      "data_fim": "2023-03-15",
+      "data_exacta": "2023-03-15"
+    },
+    "notes": "Data ISO. (incluído em 13/11/2026)"
+  },
+  {
+    "id": "GS_TEM_107",
+    "complexity": "Abstract",
+    "query": "Compare março e maio de 2022.",
+    "expected_slots": {
+      "ano": 2022,
+      "mes": [
+        3,
+        5
+      ]
+    },
+    "notes": "Comparação entre dois meses. (incluído em 13/11/2026)"
+  },
+  {
+    "id": "GS_TEM_108",
+    "complexity": "Abstract",
+    "query": "Acidentes entre março e maio de 2022.",
+    "expected_slots": {
+      "ano": 2022,
+      "mes": [
+        3,
+        4,
+        5
+      ]
+    },
+    "notes": "Intervalo de meses. (incluído em 13/11/2026)"
+  },
+  {
+    "id": "GS_TEM_109",
+    "complexity": "Abstract",
+    "query": "Quantos acidentes no Q3 e no Q4 de 2021?",
+    "expected_slots": {
+      "ano": 2021,
+      "trimestre": [
+        3,
+        4
+      ]
+    },
+    "notes": "Dois trimestres. (incluído em 13/11/2026)"
+  },
+  {
+    "id": "GS_TEM_110",
+    "complexity": "Complex",
+    "query": "Acidentes nas férias de julho de 2022.",
+    "expected_slots": {
+      "ano": 2022,
+      "mes": 7,
+      "periodo_especial": "ferias_escolares_inverno"
+    },
+    "notes": "Férias de inverno. (incluído em 13/11/2026)"
+  },
+  {
+    "id": "GS_TEM_111",
+    "complexity": "Abstract",
+    "query": "Mortes nas férias de 2021.",
+    "expected_slots": {
+      "ano": 2021,
+      "periodo_especial": "ferias_escolares_verao"
+    },
+    "notes": "Férias sem mês: as de verão. (incluído em 13/11/2026)"
+  },
+  {
+    "id": "GS_TEM_112",
+    "complexity": "Complex",
+    "query": "Atropelamentos aos sábados e domingos de 2020 à noite.",
+    "expected_slots": {
+      "ano": 2020,
+      "dia_semana": [
+        "sabado",
+        "domingo"
+      ],
+      "fase_dia": "noite"
+    },
+    "notes": "Lista de dias da semana com turno. (incluído em 13/11/2026)"
+  },
+  {
+    "id": "GS_TEM_113",
+    "complexity": "Complex",
+    "query": "Acidentes na primeira quinzena de março de 2023.",
+    "expected_slots": {
+      "ano": 2023,
+      "mes": 3,
+      "quinzena": 1
+    },
+    "notes": "Quinzena. (incluído em 13/11/2026)"
+  },
+  {
+    "id": "GS_TEM_114",
+    "complexity": "Complex",
+    "query": "Sinistros de hoje.",
+    "expected_slots": {
+      "data_inicio": "2023-08-01",
+      "data_fim": "2023-08-01",
+      "data_exacta": "2023-08-01"
+    },
+    "notes": "Dia relativo (data de referência). (incluído em 13/11/2026)"
+  },
+  {
+    "id": "GS_TEM_115",
+    "complexity": "Complex",
+    "query": "Mostre os sinistros nos meses 10, 11 e 12 de 2023.",
+    "expected_slots": {
+      "ano": 2023,
+      "mes": [
+        10,
+        11,
+        12
+      ]
+    },
+    "notes": "Meses por número, em lista (incluído em 13/11/2026)."
+  },
+  {
+    "id": "GS_TEM_116",
+    "complexity": "Abstract",
+    "query": "Qual a volumetria média no mês 12?",
+    "expected_slots": {
+      "mes": 12
+    },
+    "notes": "Mês por número (incluído em 13/11/2026)."
+  }
+]

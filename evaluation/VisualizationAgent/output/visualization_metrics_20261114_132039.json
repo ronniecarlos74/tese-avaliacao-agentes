@@ -1,0 +1,22 @@
+{
+  "Geral": {
+    "n": 100,
+    "Task_Completion": 100.0,
+    "Tipo_correto": 100.0,
+    "Tipo_e_modificadores": 100.0,
+    "Colunas_completas": 99.0,
+    "Passos_medios": 1.07,
+    "Na_primeira_tentativa": 94,
+    "Latencia_media_s": 1.65,
+    "Latencia_p95_s": 2.74
+  },
+  "Falhas": [
+    {
+      "id": "TC_84",
+      "esperado": "Indicador / Gauge (go.Indicator)",
+      "tracos": "indicator",
+      "colunas_ausentes": "metrica",
+      "erro": ""
+    }
+  ]
+}

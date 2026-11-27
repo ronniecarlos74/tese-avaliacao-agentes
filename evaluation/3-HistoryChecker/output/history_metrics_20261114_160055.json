@@ -1,0 +1,126 @@
+{
+  "modelo": "gpt-5.4-mini",
+  "total": 114,
+  "suporte": {
+    "IN_HISTORY": 28,
+    "GENERAL_CONCEPT": 32,
+    "NEEDS_DB": 54
+  },
+  "Agente_LLM": {
+    "Acuracia": 93.86,
+    "Macro_F1": 0.9386,
+    "Falso_Aceite": "3/86 (3.49%)",
+    "Falsa_Rejeicao": "2/28 (7.14%)",
+    "Matriz": {
+      "IN_HISTORY": {
+        "IN_HISTORY": 26,
+        "GENERAL_CONCEPT": 0,
+        "NEEDS_DB": 2
+      },
+      "GENERAL_CONCEPT": {
+        "IN_HISTORY": 0,
+        "GENERAL_CONCEPT": 30,
+        "NEEDS_DB": 2
+      },
+      "NEEDS_DB": {
+        "IN_HISTORY": 3,
+        "GENERAL_CONCEPT": 0,
+        "NEEDS_DB": 51
+      }
+    }
+  },
+  "No_workflow": {
+    "Acuracia": 92.98,
+    "Macro_F1": 0.9284,
+    "Falso_Aceite": "2/86 (2.33%)",
+    "Falsa_Rejeicao": "4/28 (14.29%)",
+    "Matriz": {
+      "IN_HISTORY": {
+        "IN_HISTORY": 24,
+        "GENERAL_CONCEPT": 0,
+        "NEEDS_DB": 4
+      },
+      "GENERAL_CONCEPT": {
+        "IN_HISTORY": 0,
+        "GENERAL_CONCEPT": 30,
+        "NEEDS_DB": 2
+      },
+      "NEEDS_DB": {
+        "IN_HISTORY": 2,
+        "GENERAL_CONCEPT": 0,
+        "NEEDS_DB": 52
+      }
+    }
+  },
+  "No_acuracia_leitura_alternativa": 92.98,
+  "Decisoes_alteradas_pelo_no": 3,
+  "Erros_de_chamada_LLM": 0,
+  "Latencia_media_ms": 858.5,
+  "Latencia_p95_ms": 1007.9,
+  "Erros_no": [
+    {
+      "id": "6",
+      "gold": "GENERAL_CONCEPT",
+      "agente": "NEEDS_DB",
+      "no": "NEEDS_DB",
+      "pergunta": "Qual a velocidade máxima permitida para caminhões na BR-101?",
+      "nota": ""
+    },
+    {
+      "id": "38",
+      "gold": "NEEDS_DB",
+      "agente": "IN_HISTORY",
+      "no": "IN_HISTORY",
+      "pergunta": "Você incluiu feridos leves nessa taxa de 30%?",
+      "nota": "escopo sem evidência no histórico (era IN_HISTORY)"
+    },
+    {
+      "id": "44",
+      "gold": "IN_HISTORY",
+      "agente": "IN_HISTORY",
+      "no": "NEEDS_DB",
+      "pergunta": "Qual foi o acréscimo médio percentual gerado?",
+      "nota": ""
+    },
+    {
+      "id": "66",
+      "gold": "GENERAL_CONCEPT",
+      "agente": "NEEDS_DB",
+      "no": "NEEDS_DB",
+      "pergunta": "Qual a extensão total da Ponte Anita Garibaldi?",
+      "nota": ""
+    },
+    {
+      "id": "71",
+      "gold": "IN_HISTORY",
+      "agente": "NEEDS_DB",
+      "no": "NEEDS_DB",
+      "pergunta": "Onde ocorreu a maioria dos tombamentos em Itajaí?",
+      "nota": ""
+    },
+    {
+      "id": "81",
+      "gold": "IN_HISTORY",
+      "agente": "NEEDS_DB",
+      "no": "NEEDS_DB",
+      "pergunta": "Qual é a proporção de mortes em Tijucas?",
+      "nota": ""
+    },
+    {
+      "id": "88",
+      "gold": "NEEDS_DB",
+      "agente": "IN_HISTORY",
+      "no": "IN_HISTORY",
+      "pergunta": "Esse percentual de 60% inclui ciclistas também?",
+      "nota": "escopo sem evidência no histórico (era IN_HISTORY)"
+    },
+    {
+      "id": "91",
+      "gold": "IN_HISTORY",
+      "agente": "IN_HISTORY",
+      "no": "NEEDS_DB",
+      "pergunta": "Explique os números de acidentes em BC na madrugada.",
+      "nota": ""
+    }
+  ]
+}

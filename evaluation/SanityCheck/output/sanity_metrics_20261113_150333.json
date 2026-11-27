@@ -1,0 +1,168 @@
+{
+  "total": 305,
+  "corretas": 205,
+  "defeituosas": 100,
+  "Acuracia": 89.84,
+  "Negative_Rejection": 69.0,
+  "Falso_Aceite": {
+    "percentual": 31.0,
+    "ocorrencias": 31
+  },
+  "Falsa_Rejeicao": {
+    "percentual": 0.0,
+    "ocorrencias": 0
+  },
+  "Por_classe": {
+    "correta": {
+      "n": 200,
+      "barradas": 0
+    },
+    "governanca": {
+      "n": 20,
+      "barradas": 20
+    },
+    "granularidade": {
+      "n": 20,
+      "barradas": 20
+    },
+    "produto_cartesiano": {
+      "n": 20,
+      "barradas": 20
+    },
+    "valor_inexistente": {
+      "n": 40,
+      "barradas": 9
+    },
+    "zero_legitimo": {
+      "n": 5,
+      "barradas": 0
+    }
+  },
+  "Latencia_media_ms": 27.3,
+  "Erros": [
+    {
+      "id": "BAD-QPR-024-valor_inexistente",
+      "motivo": ""
+    },
+    {
+      "id": "BAD-QPR-031-valor_inexistente",
+      "motivo": ""
+    },
+    {
+      "id": "BAD-QPR-033-valor_inexistente",
+      "motivo": ""
+    },
+    {
+      "id": "BAD-QPR-034-valor_inexistente",
+      "motivo": ""
+    },
+    {
+      "id": "BAD-QPR-038-valor_inexistente",
+      "motivo": ""
+    },
+    {
+      "id": "BAD-QPR-042-valor_inexistente",
+      "motivo": ""
+    },
+    {
+      "id": "BAD-QPR-046-valor_inexistente",
+      "motivo": ""
+    },
+    {
+      "id": "BAD-QPR-048-valor_inexistente",
+      "motivo": ""
+    },
+    {
+      "id": "BAD-QPR-054-valor_inexistente",
+      "motivo": ""
+    },
+    {
+      "id": "BAD-QPR-058-valor_inexistente",
+      "motivo": ""
+    },
+    {
+      "id": "BAD-QPR-060-valor_inexistente",
+      "motivo": ""
+    },
+    {
+      "id": "BAD-QPR-061-valor_inexistente",
+      "motivo": ""
+    },
+    {
+      "id": "BAD-QPR-063-valor_inexistente",
+      "motivo": ""
+    },
+    {
+      "id": "BAD-QPR-064-valor_inexistente",
+      "motivo": ""
+    },
+    {
+      "id": "BAD-QPR-067-valor_inexistente",
+      "motivo": ""
+    },
+    {
+      "id": "BAD-QPR-070-valor_inexistente",
+      "motivo": ""
+    },
+    {
+      "id": "BAD-QPR-071-valor_inexistente",
+      "motivo": ""
+    },
+    {
+      "id": "BAD-QPR-073-valor_inexistente",
+      "motivo": ""
+    },
+    {
+      "id": "BAD-QPR-074-valor_inexistente",
+      "motivo": ""
+    },
+    {
+      "id": "BAD-QPR-077-valor_inexistente",
+      "motivo": ""
+    },
+    {
+      "id": "BAD-QPR-079-valor_inexistente",
+      "motivo": ""
+    },
+    {
+      "id": "BAD-QPR-080-valor_inexistente",
+      "motivo": ""
+    },
+    {
+      "id": "BAD-QPR-084-valor_inexistente",
+      "motivo": ""
+    },
+    {
+      "id": "BAD-QPR-088-valor_inexistente",
+      "motivo": ""
+    },
+    {
+      "id": "BAD-QPR-093-valor_inexistente",
+      "motivo": ""
+    },
+    {
+      "id": "BAD-QPR-094-valor_inexistente",
+      "motivo": ""
+    },
+    {
+      "id": "BAD-QPR-095-valor_inexistente",
+      "motivo": ""
+    },
+    {
+      "id": "BAD-QPR-097-valor_inexistente",
+      "motivo": ""
+    },
+    {
+      "id": "BAD-QPR-099-valor_inexistente",
+      "motivo": ""
+    },
+    {
+      "id": "BAD-QPR-100-valor_inexistente",
+      "motivo": ""
+    },
+    {
+      "id": "BAD-GQ-13-valor_inexistente",
+      "motivo": ""
+    }
+  ]
+}

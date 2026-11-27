@@ -1,0 +1,62 @@
+{
+  "Geral": {
+    "n": 100,
+    "Correcao_validada": 0.99,
+    "EM_estrutura": 0.72,
+    "RQ_media": 4.73,
+    "RQ_base": 91,
+    "Planning_Length": 1.12,
+    "Planning_Length_gabarito": 1.27,
+    "Falhas": 0
+  },
+  "BAD_RELATIONSHIP_TYPE": {
+    "n": 20,
+    "Correcao_validada": 1.0,
+    "EM_estrutura": 0.75,
+    "RQ_media": 5.0,
+    "RQ_base": 18,
+    "Planning_Length": 1.3,
+    "Planning_Length_gabarito": 1.45,
+    "Falhas": 0
+  },
+  "HALLUCINATED_NODE_LABEL": {
+    "n": 20,
+    "Correcao_validada": 1.0,
+    "EM_estrutura": 0.55,
+    "RQ_media": 5.0,
+    "RQ_base": 16,
+    "Planning_Length": 1.0,
+    "Planning_Length_gabarito": 1.65,
+    "Falhas": 0
+  },
+  "INVALID_PROPERTY_NAME": {
+    "n": 20,
+    "Correcao_validada": 1.0,
+    "EM_estrutura": 0.85,
+    "RQ_media": 4.53,
+    "RQ_base": 19,
+    "Planning_Length": 1.1,
+    "Planning_Length_gabarito": 1.0,
+    "Falhas": 0
+  },
+  "PARAMETER_BINDING_COLLISION": {
+    "n": 20,
+    "Correcao_validada": 1.0,
+    "EM_estrutura": 0.95,
+    "RQ_media": 4.68,
+    "RQ_base": 19,
+    "Planning_Length": 1.15,
+    "Planning_Length_gabarito": 1.25,
+    "Falhas": 0
+  },
+  "WRONG_AGGREGATION_FUNCTION": {
+    "n": 20,
+    "Correcao_validada": 0.95,
+    "EM_estrutura": 0.5,
+    "RQ_media": 4.47,
+    "RQ_base": 19,
+    "Planning_Length": 1.05,
+    "Planning_Length_gabarito": 1.0,
+    "Falhas": 0
+  }
+}

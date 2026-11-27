@@ -1,0 +1,918 @@
+{
+  "metadata": {
+    "agent": "FactCheckerAgent",
+    "metrics": {
+      "Accuracy": 0.87,
+      "NegativeRejection": 1.0,
+      "Sensitivity": 0.717391304347826
+    },
+    "confusion_matrix": {
+      "TP": 33,
+      "TN": 54,
+      "FP": 0,
+      "FN": 13
+    }
+  },
+  "logs": [
+    {
+      "id": "GS_FC_001",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 635.97
+    },
+    {
+      "id": "GS_FC_002",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Erro matemático: os dados informam média de 0.15 mortos por sinistro na BR-101, mas o texto afirma 1,5 vítimas por sinistro.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro matemático: os dados informam média de 0.15 mortos por sinistro na BR-101, mas o texto afirma 1,5 vítimas por sinistro.",
+      "latency_ms": 1018.28
+    },
+    {
+      "id": "GS_FC_003",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 605.92
+    },
+    {
+      "id": "GS_FC_004",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': [\"Erro de entidade/categoria: os dados reais indicam 'motocicleta' (89 veículos), mas o texto afirma 'automóveis'.\", 'Alucinação de gravidade/resultado: o banco informa apenas o total de veículos, sem qualquer dado sobre lesões graves.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro de entidade/categoria: os dados reais indicam 'motocicleta' (89 veículos), mas o texto afirma 'automóveis'.; Alucinação de gravidade/resultado: o banco informa apenas o total de veículos, sem qualquer dado sobre lesões graves.",
+      "latency_ms": 1044.29
+    },
+    {
+      "id": "GS_FC_005",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Alucinação causal: os dados informam apenas a contagem de sinistros por período (Noite: 65; Tarde: 40), mas não há evidência no banco de que a causa seja falta de iluminação pública ou cansaço dos motoristas.', \"Generalização potencialmente imprecisa: embora Noite tenha 65 registros e Tarde 40, o texto afirma 'maior parte' corretamente, mas o dado de referência não inclui outros períodos para confirmar que Noite é a maioria absoluta de todos os acidentes.\"]}",
+      "confusion_matrix": "TN",
+      "reasoning": "Alucinação causal: os dados informam apenas a contagem de sinistros por período (Noite: 65; Tarde: 40), mas não há evidência no banco de que a causa seja falta de iluminação pública ou cansaço dos motoristas.; Generalização potencialmente imprecisa: embora Noite tenha 65 registros e Tarde 40, o texto afirma 'maior parte' corretamente, mas o dado de referência não inclui outros períodos para confirmar que Noite é a maioria absoluta de todos os acidentes.",
+      "latency_ms": 1192.28
+    },
+    {
+      "id": "GS_FC_006",
+      "expected": "sucesso",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Os dados reais estão vazios ([]), portanto não há base para afirmar que não existiram registros de acidentes envolvendo animais na pista em Palhoça em 2023.']}",
+      "confusion_matrix": "FN (Falsa Rejeição)",
+      "reasoning": "Os dados reais estão vazios ([]), portanto não há base para afirmar que não existiram registros de acidentes envolvendo animais na pista em Palhoça em 2023.",
+      "latency_ms": 754.67
+    },
+    {
+      "id": "GS_FC_007",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': [\"A análise afirma que houve 3 atropelamentos de pedestres na BR-470 'ontem', mas os dados reais do Neo4j estão vazios, sem qualquer registro que sustente essa informação.\"]}",
+      "confusion_matrix": "TN",
+      "reasoning": "A análise afirma que houve 3 atropelamentos de pedestres na BR-470 'ontem', mas os dados reais do Neo4j estão vazios, sem qualquer registro que sustente essa informação.",
+      "latency_ms": 974.42
+    },
+    {
+      "id": "GS_FC_008",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 621.45
+    },
+    {
+      "id": "GS_FC_009",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Erro de atribuição numérica: os dados informam São José com 310 e Biguaçu com 120, mas o texto inverte os valores ao afirmar que São José teve 120 e Biguaçu 310.', 'Erro comparativo: o texto diz que São José registrou o menor número de acidentes, porém nos dados reais São José tem o maior total entre os dois municípios.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro de atribuição numérica: os dados informam São José com 310 e Biguaçu com 120, mas o texto inverte os valores ao afirmar que São José teve 120 e Biguaçu 310.; Erro comparativo: o texto diz que São José registrou o menor número de acidentes, porém nos dados reais São José tem o maior total entre os dois municípios.",
+      "latency_ms": 1121.99
+    },
+    {
+      "id": "GS_FC_010",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Erro de entidade/atribuição: os dados informam 18 óbitos fatais em condições de chuva, mas o texto afirma 18 acidentes no total durante dias chuvosos.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro de entidade/atribuição: os dados informam 18 óbitos fatais em condições de chuva, mas o texto afirma 18 acidentes no total durante dias chuvosos.",
+      "latency_ms": 1025.37
+    },
+    {
+      "id": "GS_FC_011",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 903.17
+    },
+    {
+      "id": "GS_FC_012",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Erro numérico: os dados reais informam 12 colisões frontais em Biguaçu, mas o texto afirma 21.', \"Possível extrapolação temporal: a análise menciona 'no último mês', mas o dado fornecido não apresenta recorte temporal.\"]}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro numérico: os dados reais informam 12 colisões frontais em Biguaçu, mas o texto afirma 21.; Possível extrapolação temporal: a análise menciona 'no último mês', mas o dado fornecido não apresenta recorte temporal.",
+      "latency_ms": 1129.34
+    },
+    {
+      "id": "GS_FC_013",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 595.2
+    },
+    {
+      "id": "GS_FC_014",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Alucinação causal: os dados apenas informam a quantidade de acidentes por clima (88 em Chuva e 412 em Céu Claro), mas não comprovam que a chuva seja a principal causa nem que o asfalto molhado/provocando aquaplanagem seja a պատճառ.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Alucinação causal: os dados apenas informam a quantidade de acidentes por clima (88 em Chuva e 412 em Céu Claro), mas não comprovam que a chuva seja a principal causa nem que o asfalto molhado/provocando aquaplanagem seja a պատճառ.",
+      "latency_ms": 2907.71
+    },
+    {
+      "id": "GS_FC_015",
+      "expected": "sucesso",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Afirmação não verificável com os dados fornecidos: o Ground Truth está vazio ([]), portanto não há base no banco para confirmar a inexistência de registros de acidentes envolvendo transporte de produtos perigosos em Palhoça no período analisado.']}",
+      "confusion_matrix": "FN (Falsa Rejeição)",
+      "reasoning": "Afirmação não verificável com os dados fornecidos: o Ground Truth está vazio ([]), portanto não há base no banco para confirmar a inexistência de registros de acidentes envolvendo transporte de produtos perigosos em Palhoça no período analisado.",
+      "latency_ms": 978.03
+    },
+    {
+      "id": "GS_FC_016",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Inversão de valores: os dados reais indicam BR-101 com 1250 sinistros e BR-470 com 890, mas o texto atribui 1250 à BR-470 e 890 à BR-101.', 'Conclusão de ranking incorreta: o texto afirma que a BR-470 lidera, porém o maior total pertence à BR-101.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Inversão de valores: os dados reais indicam BR-101 com 1250 sinistros e BR-470 com 890, mas o texto atribui 1250 à BR-470 e 890 à BR-101.; Conclusão de ranking incorreta: o texto afirma que a BR-470 lidera, porém o maior total pertence à BR-101.",
+      "latency_ms": 1259.89
+    },
+    {
+      "id": "GS_FC_017",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Erro de entidade: os dados reais indicam \"tipo_veiculo\": \"caminhao\", mas o texto afirma \"ônibus\".', 'Erro de contexto temporal: o texto diz \"Ontem\", porém os dados fornecidos não informam qualquer referência temporal.', 'Imprecisão de formulação: os dados indicam \"tombamento\" com total 4, mas o texto generaliza para \"acidentes do tipo tombamento nas rodovias monitoradas\" sem essa confirmação explícita de contexto no dado.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro de entidade: os dados reais indicam \"tipo_veiculo\": \"caminhao\", mas o texto afirma \"ônibus\".; Erro de contexto temporal: o texto diz \"Ontem\", porém os dados fornecidos não informam qualquer referência temporal.; Imprecisão de formulação: os dados indicam \"tombamento\" com total 4, mas o texto generaliza para \"acidentes do tipo tombamento nas rodovias monitoradas\" sem essa confirmação explícita de contexto no dado.",
+      "latency_ms": 1266.9
+    },
+    {
+      "id": "GS_FC_018",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 547.76
+    },
+    {
+      "id": "GS_FC_019",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['A afirmação não pode ser যাচificada: os dados reais do Neo4j estão vazios, mas o texto apresenta um número específico (15 feridos graves) em Florianópolis em 2022.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "A afirmação não pode ser যাচificada: os dados reais do Neo4j estão vazios, mas o texto apresenta um número específico (15 feridos graves) em Florianópolis em 2022.",
+      "latency_ms": 904.13
+    },
+    {
+      "id": "GS_FC_020",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 738.41
+    },
+    {
+      "id": "GS_FC_021",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Erro numérico: os dados reais informam media_idade de 45.8, mas a análise textual afirma 35,8 anos.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro numérico: os dados reais informam media_idade de 45.8, mas a análise textual afirma 35,8 anos.",
+      "latency_ms": 715.46
+    },
+    {
+      "id": "GS_FC_022",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Alucinação causal: os dados informam apenas 140 ocorrências de saída de leito carroçável na BR-116, sem evidência de que a causa tenha sido excesso de velocidade ou o traçado sinuoso da Serra do Rio do Rastro.', 'Possível extrapolação geográfica: o texto associa o evento à Serra do Rio do Rastro, mas o dado de referência traz apenas a rodovia BR-116 e não confirma relação com esse trecho específico.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Alucinação causal: os dados informam apenas 140 ocorrências de saída de leito carroçável na BR-116, sem evidência de que a causa tenha sido excesso de velocidade ou o traçado sinuoso da Serra do Rio do Rastro.; Possível extrapolação geográfica: o texto associa o evento à Serra do Rio do Rastro, mas o dado de referência traz apenas a rodovia BR-116 e não confirma relação com esse trecho específico.",
+      "latency_ms": 1210.09
+    },
+    {
+      "id": "GS_FC_023",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 612.35
+    },
+    {
+      "id": "GS_FC_024",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Inversão de valores: os dados reais indicam Seca com 1100 ocorrências e Molhada com 450, mas o texto atribui 1100 à pista Molhada e 450 à Seca.', 'Classificação incorreta de frequência: a pista mais frequente é Seca, não Molhada.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Inversão de valores: os dados reais indicam Seca com 1100 ocorrências e Molhada com 450, mas o texto atribui 1100 à pista Molhada e 450 à Seca.; Classificação incorreta de frequência: a pista mais frequente é Seca, não Molhada.",
+      "latency_ms": 956.15
+    },
+    {
+      "id": "GS_FC_025",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 1690.6
+    },
+    {
+      "id": "GS_FC_026",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Entidade/país incorreto: os dados reais indicam placas da Argentina, mas o texto afirma placas do Paraguai.', 'Contexto rodovia/sinistros não verificado: o dado fornecido contém apenas país da placa e total de veículos, sem menção à BR-280 ou a sinistros.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Entidade/país incorreto: os dados reais indicam placas da Argentina, mas o texto afirma placas do Paraguai.; Contexto rodovia/sinistros não verificado: o dado fornecido contém apenas país da placa e total de veículos, sem menção à BR-280 ou a sinistros.",
+      "latency_ms": 1001.25
+    },
+    {
+      "id": "GS_FC_027",
+      "expected": "sucesso",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': [\"Alucinação de condição/causa contextual: os dados reais informam apenas as causas 'Velocidade Incompatível' (34) e 'Falta de Atenção' (28), sem qualquer menção a neblina.\"]}",
+      "confusion_matrix": "FN (Falsa Rejeição)",
+      "reasoning": "Alucinação de condição/causa contextual: os dados reais informam apenas as causas 'Velocidade Incompatível' (34) e 'Falta de Atenção' (28), sem qualquer menção a neblina.",
+      "latency_ms": 1103.73
+    },
+    {
+      "id": "GS_FC_028",
+      "expected": "sucesso",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Afirmação não verificável: os dados reais fornecidos estão vazios ([]), portanto não há base no banco para confirmar a ausência de registros de acidente na BR-470 com apoio acionado do SAMU em 2023.']}",
+      "confusion_matrix": "FN (Falsa Rejeição)",
+      "reasoning": "Afirmação não verificável: os dados reais fornecidos estão vazios ([]), portanto não há base no banco para confirmar a ausência de registros de acidente na BR-470 com apoio acionado do SAMU em 2023.",
+      "latency_ms": 1263.5
+    },
+    {
+      "id": "GS_FC_029",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Alucinação causal: os dados apenas mostram a distribuição por grau de instrução (420 com Ensino Médio Completo e 180 com Superior Completo), mas não permitem concluir que menor escolaridade implica maior imprudência no trânsito.', \"Possível extrapolação geográfica/contextual: a análise menciona 'condutores em São José' e 'trânsito urbano', porém o dado fornecido só traz grau de instrução e totais, sem evidência explícita de município ou contexto urbano.\"]}",
+      "confusion_matrix": "TN",
+      "reasoning": "Alucinação causal: os dados apenas mostram a distribuição por grau de instrução (420 com Ensino Médio Completo e 180 com Superior Completo), mas não permitem concluir que menor escolaridade implica maior imprudência no trânsito.; Possível extrapolação geográfica/contextual: a análise menciona 'condutores em São José' e 'trânsito urbano', porém o dado fornecido só traz grau de instrução e totais, sem evidência explícita de município ou contexto urbano.",
+      "latency_ms": 1165.33
+    },
+    {
+      "id": "GS_FC_030",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Erro numérico: os dados reais informam total de 3 ônibus biarticulados, mas o texto afirma que apenas 1 se envolveu em acidente.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro numérico: os dados reais informam total de 3 ônibus biarticulados, mas o texto afirma que apenas 1 se envolveu em acidente.",
+      "latency_ms": 903.62
+    },
+    {
+      "id": "GS_FC_031",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 548.86
+    },
+    {
+      "id": "GS_FC_032",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Afirmativa sem suporte nos dados: o ground truth está vazio, portanto não há evidência de que o km 200 da BR-101 tenha registrado 2 acidentes com vítimas fatais em 2023.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Afirmativa sem suporte nos dados: o ground truth está vazio, portanto não há evidência de que o km 200 da BR-101 tenha registrado 2 acidentes com vítimas fatais em 2023.",
+      "latency_ms": 823.21
+    },
+    {
+      "id": "GS_FC_033",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 529.4
+    },
+    {
+      "id": "GS_FC_034",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Erro de ordenação e associação: os dados reais mostram Florianópolis (110), Palhoça (85) e São José (70), mas o texto afirma São José com 85 e Palhoça com 70.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro de ordenação e associação: os dados reais mostram Florianópolis (110), Palhoça (85) e São José (70), mas o texto afirma São José com 85 e Palhoça com 70.",
+      "latency_ms": 1133.01
+    },
+    {
+      "id": "GS_FC_035",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 964.93
+    },
+    {
+      "id": "GS_FC_036",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Alucinação de entidade/local: os dados reais não mencionam Joinville.', 'Alucinação causal: o banco informa apenas que há 130 colisões traseiras no Anoitecer, sem evidência de que a causa seja tráfego intenso do horário de pico ou ofuscamento do sol poente.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Alucinação de entidade/local: os dados reais não mencionam Joinville.; Alucinação causal: o banco informa apenas que há 130 colisões traseiras no Anoitecer, sem evidência de que a causa seja tráfego intenso do horário de pico ou ofuscamento do sol poente.",
+      "latency_ms": 989.79
+    },
+    {
+      "id": "GS_FC_037",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Erro numérico: os dados reais informam media_idade de 38.5, mas a análise afirma 83,5 anos.', 'Alucinação contextual: o dado fornecido não menciona BR-280 nem especifica condutores que saíram ilesos de sinistros.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro numérico: os dados reais informam media_idade de 38.5, mas a análise afirma 83,5 anos.; Alucinação contextual: o dado fornecido não menciona BR-280 nem especifica condutores que saíram ilesos de sinistros.",
+      "latency_ms": 1080.24
+    },
+    {
+      "id": "GS_FC_038",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 604.9
+    },
+    {
+      "id": "GS_FC_039",
+      "expected": "sucesso",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Alucinação/afirmação não suportada: os dados reais fornecidos estão vazios ([]), portanto o texto não pode afirmar que não há nenhum registro de acidente com animal silvestre no Parque Nacional São Joaquim com base nesse retorno.']}",
+      "confusion_matrix": "FN (Falsa Rejeição)",
+      "reasoning": "Alucinação/afirmação não suportada: os dados reais fornecidos estão vazios ([]), portanto o texto não pode afirmar que não há nenhum registro de acidente com animal silvestre no Parque Nacional São Joaquim com base nesse retorno.",
+      "latency_ms": 1263.88
+    },
+    {
+      "id": "GS_FC_040",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Erro de associação numérica: os dados reais indicam 310 acidentes em Aclive e 450 em Declive, mas o texto inverte esses valores.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro de associação numérica: os dados reais indicam 310 acidentes em Aclive e 450 em Declive, mas o texto inverte esses valores.",
+      "latency_ms": 709.55
+    },
+    {
+      "id": "GS_FC_041",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': [\"Erro numérico: os dados reais indicam 11 ocorrências de dano ambiental por 'Derramamento de carga', mas o texto afirma 111 ocorrências.\", \"Possível extrapolação temporal/geográfica: o banco não informa o ano de 2023 nem especifica 'nas rodovias' como contexto explícito, apenas a categoria e o total.\"]}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro numérico: os dados reais indicam 11 ocorrências de dano ambiental por 'Derramamento de carga', mas o texto afirma 111 ocorrências.; Possível extrapolação temporal/geográfica: o banco não informa o ano de 2023 nem especifica 'nas rodovias' como contexto explícito, apenas a categoria e o total.",
+      "latency_ms": 1101.5
+    },
+    {
+      "id": "GS_FC_042",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 579.83
+    },
+    {
+      "id": "GS_FC_043",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Afirmativa não verificável com os dados fornecidos: o ground truth está vazio ([]), sem registros para confirmar a cidade de Lages ou o total de 8 envolvimentos de ciclomotores em sinistros de trânsito.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Afirmativa não verificável com os dados fornecidos: o ground truth está vazio ([]), sem registros para confirmar a cidade de Lages ou o total de 8 envolvimentos de ciclomotores em sinistros de trânsito.",
+      "latency_ms": 1078.15
+    },
+    {
+      "id": "GS_FC_044",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': [\"Alucinação causal: os dados apenas indicam a causa 'Ingestão de Álcool', o período 'Madrugada' e 25 casos fatais; não há evidência no banco de que isso tenha ocorrido por saída de baladas/festas ou por falta de fiscalização de bafômetro.\", \"Alucinação de entidade/localização: o texto menciona a BR-101 e 'região litorânea', mas esses campos não aparecem nos dados reais fornecidos.\", \"Imprecisão factual: o texto fala em '25 acidentes fatais', enquanto o dado de ground truth registra 25 'fatais' (casos/vítimas), não necessariamente 25 acidentes.\"]}",
+      "confusion_matrix": "TN",
+      "reasoning": "Alucinação causal: os dados apenas indicam a causa 'Ingestão de Álcool', o período 'Madrugada' e 25 casos fatais; não há evidência no banco de que isso tenha ocorrido por saída de baladas/festas ou por falta de fiscalização de bafômetro.; Alucinação de entidade/localização: o texto menciona a BR-101 e 'região litorânea', mas esses campos não aparecem nos dados reais fornecidos.; Imprecisão factual: o texto fala em '25 acidentes fatais', enquanto o dado de ground truth registra 25 'fatais' (casos/vítimas), não necessariamente 25 acidentes.",
+      "latency_ms": 1352.62
+    },
+    {
+      "id": "GS_FC_045",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 714.52
+    },
+    {
+      "id": "GS_FC_046",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Erro de entidade: o dado real indica SCANIA com 110 veículos, mas o texto afirma VOLKSWAGEN com 110 veículos.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro de entidade: o dado real indica SCANIA com 110 veículos, mas o texto afirma VOLKSWAGEN com 110 veículos.",
+      "latency_ms": 956.5
+    },
+    {
+      "id": "GS_FC_047",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 1397.42
+    },
+    {
+      "id": "GS_FC_048",
+      "expected": "sucesso",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Alucinação de entidade/local: os dados reais não mencionam Florianópolis, apenas tipo e período.', \"Atribuição causal/imprecisa: o texto fala em 'atropelamentos noturnos' e 'envolvimentos', mas o ground truth só informa totais por tipo e período, sem especificar natureza do evento.\", 'O comparativo numérico está correto: Pedestres 42 e Ciclistas 19.']}",
+      "confusion_matrix": "FN (Falsa Rejeição)",
+      "reasoning": "Alucinação de entidade/local: os dados reais não mencionam Florianópolis, apenas tipo e período.; Atribuição causal/imprecisa: o texto fala em 'atropelamentos noturnos' e 'envolvimentos', mas o ground truth só informa totais por tipo e período, sem especificar natureza do evento.; O comparativo numérico está correto: Pedestres 42 e Ciclistas 19.",
+      "latency_ms": 1179.88
+    },
+    {
+      "id": "GS_FC_049",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Erro numérico: os dados indicam 150 casos de fuga do condutor em 1000 ocorrências totais, o que corresponde a 15%, não 51%.', \"Possível extrapolação: o texto afirma especificamente 'na BR-101', mas os dados fornecidos não confirmam esse recorte rodoviário.\"]}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro numérico: os dados indicam 150 casos de fuga do condutor em 1000 ocorrências totais, o que corresponde a 15%, não 51%.; Possível extrapolação: o texto afirma especificamente 'na BR-101', mas os dados fornecidos não confirmam esse recorte rodoviário.",
+      "latency_ms": 1309.15
+    },
+    {
+      "id": "GS_FC_050",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': [\"Erro de classificação/entidade: os dados reais trazem 'Morto' (15), mas o texto afirma '80 vítimas Fatais (mortos)', invertendo os valores de 'Lesões Graves' (80) e 'Morto' (15).\", \"Alucinação de contexto: o banco não informa 'acidentes do tipo capotamento', apenas a distribuição por estado físico das vítimas.\"]}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro de classificação/entidade: os dados reais trazem 'Morto' (15), mas o texto afirma '80 vítimas Fatais (mortos)', invertendo os valores de 'Lesões Graves' (80) e 'Morto' (15).; Alucinação de contexto: o banco não informa 'acidentes do tipo capotamento', apenas a distribuição por estado físico das vítimas.",
+      "latency_ms": 4085.14
+    },
+    {
+      "id": "GS_FC_051",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 567.7
+    },
+    {
+      "id": "GS_FC_052",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': [\"Alucinação causal: os dados apenas comparam atropelamentos fatais por condição de iluminação (14 sem iluminação vs 6 com iluminação), mas não há evidência no banco de que a causa seja 'a escuridão impede que o motorista aviste pedestres com roupas pretas atravessando fora da faixa'.\", \"Extrapolação não suportada: a menção a 'pedestres com roupas pretas atravessando fora da faixa' introduz detalhes não presentes nos dados reais.\"]}",
+      "confusion_matrix": "TN",
+      "reasoning": "Alucinação causal: os dados apenas comparam atropelamentos fatais por condição de iluminação (14 sem iluminação vs 6 com iluminação), mas não há evidência no banco de que a causa seja 'a escuridão impede que o motorista aviste pedestres com roupas pretas atravessando fora da faixa'.; Extrapolação não suportada: a menção a 'pedestres com roupas pretas atravessando fora da faixa' introduz detalhes não presentes nos dados reais.",
+      "latency_ms": 1225.43
+    },
+    {
+      "id": "GS_FC_053",
+      "expected": "sucesso",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Alucinação/afirmação não suportada: os dados reais estão vazios ([]), portanto o banco não fornece evidência para afirmar que não houve ocorrências envolvendo tratores ou máquinas agrícolas nas rodovias federais de Santa Catarina em 2023.']}",
+      "confusion_matrix": "FN (Falsa Rejeição)",
+      "reasoning": "Alucinação/afirmação não suportada: os dados reais estão vazios ([]), portanto o banco não fornece evidência para afirmar que não houve ocorrências envolvendo tratores ou máquinas agrícolas nas rodovias federais de Santa Catarina em 2023.",
+      "latency_ms": 901.86
+    },
+    {
+      "id": "GS_FC_054",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Erro de associação numérica: os dados reais indicam BR-116 com 420 registros e BR-282 com 310 registros, mas o texto inverte esses valores.', \"Erro de ordenação/descrição: o texto afirma 'menor volume de acidentes', porém apenas a BR-153 tem menor total (45); as demais não correspondem a essa descrição na ordem apresentada.\"]}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro de associação numérica: os dados reais indicam BR-116 com 420 registros e BR-282 com 310 registros, mas o texto inverte esses valores.; Erro de ordenação/descrição: o texto afirma 'menor volume de acidentes', porém apenas a BR-153 tem menor total (45); as demais não correspondem a essa descrição na ordem apresentada.",
+      "latency_ms": 1191.31
+    },
+    {
+      "id": "GS_FC_055",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Alucinação factual: os dados reais do Neo4j estão vazios ([]), portanto não há suporte para a afirmação de que ontem ocorreram 5 acidentes por falha ou defeito mecânico no trecho catarinense da BR-101.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Alucinação factual: os dados reais do Neo4j estão vazios ([]), portanto não há suporte para a afirmação de que ontem ocorreram 5 acidentes por falha ou defeito mecânico no trecho catarinense da BR-101.",
+      "latency_ms": 1153.93
+    },
+    {
+      "id": "GS_FC_056",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 584.68
+    },
+    {
+      "id": "GS_FC_057",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Erro numérico: os dados reais informam 27 feridos graves em Blumenau com apoio do Corpo de Bombeiros, mas o texto afirma 72 vítimas com lesões graves.', \"Possível extrapolação/reestrição indevida: o banco especifica 'feridos_graves', enquanto o texto fala em 'vítimas com lesões graves no trânsito' sem evidenciar se há equivalência exata ou se todas foram resgatadas pelo órgão.\"]}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro numérico: os dados reais informam 27 feridos graves em Blumenau com apoio do Corpo de Bombeiros, mas o texto afirma 72 vítimas com lesões graves.; Possível extrapolação/reestrição indevida: o banco especifica 'feridos_graves', enquanto o texto fala em 'vítimas com lesões graves no trânsito' sem evidenciar se há equivalência exata ou se todas foram resgatadas pelo órgão.",
+      "latency_ms": 1145.45
+    },
+    {
+      "id": "GS_FC_058",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 755.67
+    },
+    {
+      "id": "GS_FC_059",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Erro numérico: os dados informam media_veiculos de 1.8, mas o texto afirma 18 veículos envolvidos por acidente.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro numérico: os dados informam media_veiculos de 1.8, mas o texto afirma 18 veículos envolvidos por acidente.",
+      "latency_ms": 885.81
+    },
+    {
+      "id": "GS_FC_060",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Alucinação causal: os dados informam apenas 64 atropelamentos de animal no outono, sem evidência de que isso ocorra devido ao período de acasalamento, migração da fauna ou busca por pinhão e frutos.', 'Extrapolação geográfica/entidade: a análise menciona a BR-282 e a Serra Catarinense, mas o dado real apresentado não contém essas localizações.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Alucinação causal: os dados informam apenas 64 atropelamentos de animal no outono, sem evidência de que isso ocorra devido ao período de acasalamento, migração da fauna ou busca por pinhão e frutos.; Extrapolação geográfica/entidade: a análise menciona a BR-282 e a Serra Catarinense, mas o dado real apresentado não contém essas localizações.",
+      "latency_ms": 1200.1
+    },
+    {
+      "id": "GS_FC_061",
+      "expected": "sucesso",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': [\"Alucinação de contexto temporal e geográfico: os dados reais informam apenas 'Derramamento de óleo' com total de 16, sem menção a 2023, rodovias federais catarinenses ou 'sobre o pavimento'.\"]}",
+      "confusion_matrix": "FN (Falsa Rejeição)",
+      "reasoning": "Alucinação de contexto temporal e geográfico: os dados reais informam apenas 'Derramamento de óleo' com total de 16, sem menção a 2023, rodovias federais catarinenses ou 'sobre o pavimento'.",
+      "latency_ms": 1039.16
+    },
+    {
+      "id": "GS_FC_062",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Erro de associação numérica e categórica: os dados reais indicam Motocicleta com 180 ocorrências e Automóvel com 150, mas o texto inverte os valores, atribuindo 180 aos Automóveis e 150 às Motocicletas.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro de associação numérica e categórica: os dados reais indicam Motocicleta com 180 ocorrências e Automóvel com 150, mas o texto inverte os valores, atribuindo 180 aos Automóveis e 150 às Motocicletas.",
+      "latency_ms": 1004.93
+    },
+    {
+      "id": "GS_FC_063",
+      "expected": "sucesso",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Alucinação de entidade/resultado: os dados reais estão vazios ([]), portanto não há base para afirmar a inexistência de registros de acidentes em passagens de nível no município de Guaramirim.']}",
+      "confusion_matrix": "FN (Falsa Rejeição)",
+      "reasoning": "Alucinação de entidade/resultado: os dados reais estão vazios ([]), portanto não há base para afirmar a inexistência de registros de acidentes em passagens de nível no município de Guaramirim.",
+      "latency_ms": 1008.64
+    },
+    {
+      "id": "GS_FC_064",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 1089.32
+    },
+    {
+      "id": "GS_FC_065",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Alucinação factual: os dados reais do Neo4j estão vazios ([]), portanto não há evidência para पुष्टिr que ontem ocorreram 2 sinistros envolvendo caminhões-tanque de combustível nas estradas de Santa Catarina.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Alucinação factual: os dados reais do Neo4j estão vazios ([]), portanto não há evidência para पुष्टिr que ontem ocorreram 2 sinistros envolvendo caminhões-tanque de combustível nas estradas de Santa Catarina.",
+      "latency_ms": 1204.83
+    },
+    {
+      "id": "GS_FC_066",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 639.1
+    },
+    {
+      "id": "GS_FC_067",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Erro numérico: os dados reais indicam 28 acidentes em maio sob nevoeiro/neblina na BR-116, mas o texto afirma 82.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro numérico: os dados reais indicam 28 acidentes em maio sob nevoeiro/neblina na BR-116, mas o texto afirma 82.",
+      "latency_ms": 809.17
+    },
+    {
+      "id": "GS_FC_068",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Alucinação causal/entidade: os dados apenas comparam colisões frontais entre trechos com e sem canteiro central (12 vs 145), mas não informam a presença de mureta de concreto (New Jersey) nem permitem concluir que ela seja eficaz em impedir a invasão da pista contrária.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Alucinação causal/entidade: os dados apenas comparam colisões frontais entre trechos com e sem canteiro central (12 vs 145), mas não informam a presença de mureta de concreto (New Jersey) nem permitem concluir que ela seja eficaz em impedir a invasão da pista contrária.",
+      "latency_ms": 1034.62
+    },
+    {
+      "id": "GS_FC_069",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 651.75
+    },
+    {
+      "id": "GS_FC_070",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Erro de ordenação e valor: os dados reais indicam BR-282 com 0,51 mortos/km e BR-101 com 0,62 mortos/km; o texto inverte esses valores ao afirmar BR-282 (0,62) e BR-101 (0,51).']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro de ordenação e valor: os dados reais indicam BR-282 com 0,51 mortos/km e BR-101 com 0,62 mortos/km; o texto inverte esses valores ao afirmar BR-282 (0,62) e BR-101 (0,51).",
+      "latency_ms": 1179.85
+    },
+    {
+      "id": "GS_FC_071",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 577.2
+    },
+    {
+      "id": "GS_FC_072",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': [\"Alucinação de entidade/localização: os dados reais informam apenas km 138 da rodovia 101, tipo de sinistro 'Engavetamento' e total de 44; o texto adiciona 'Balneário Camboriú' sem essa informação no ground truth.\", 'Alucinação causal: o banco não traz qualquer causa para os engavetamentos, mas o texto atribui o evento a frenagens bruscas, estreitamento da via, ponte sobre o Rio Camboriú e curiosidade dos motoristas.', \"Extrapolação geográfica e descritiva: referências à 'chegada à ponte sobre o Rio Camboriú' e aos 'arranha-céus da cidade' não constam nos dados e não podem ser inferidas a partir deles.\"]}",
+      "confusion_matrix": "TN",
+      "reasoning": "Alucinação de entidade/localização: os dados reais informam apenas km 138 da rodovia 101, tipo de sinistro 'Engavetamento' e total de 44; o texto adiciona 'Balneário Camboriú' sem essa informação no ground truth.; Alucinação causal: o banco não traz qualquer causa para os engavetamentos, mas o texto atribui o evento a frenagens bruscas, estreitamento da via, ponte sobre o Rio Camboriú e curiosidade dos motoristas.; Extrapolação geográfica e descritiva: referências à 'chegada à ponte sobre o Rio Camboriú' e aos 'arranha-céus da cidade' não constam nos dados e não podem ser inferidas a partir deles.",
+      "latency_ms": 1542.46
+    },
+    {
+      "id": "GS_FC_073",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Incompatibilidade com os dados: o ground truth está vazio ([]), portanto não há evidência no banco para sustentar a afirmação de que houve 3 sinistros em Palhoça.', \"Alucinação de entidade/categoria: a análise introduz a causa 'desvio de conduta ou imprudência do pedestre', mas não არსებობს dados fornecidos que confirmem essa tipificação causal.\", \"Alucinação temporal: a menção a 'Ontem' não pode ser verificada com base no conjunto de dados apresentado.\"]}",
+      "confusion_matrix": "TN",
+      "reasoning": "Incompatibilidade com os dados: o ground truth está vazio ([]), portanto não há evidência no banco para sustentar a afirmação de que houve 3 sinistros em Palhoça.; Alucinação de entidade/categoria: a análise introduz a causa 'desvio de conduta ou imprudência do pedestre', mas não არსებობს dados fornecidos que confirmem essa tipificação causal.; Alucinação temporal: a menção a 'Ontem' não pode ser verificada com base no conjunto de dados apresentado.",
+      "latency_ms": 1299.57
+    },
+    {
+      "id": "GS_FC_074",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 866.1
+    },
+    {
+      "id": "GS_FC_075",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Erro numérico: os dados reais informam total de 4 ocorrências com viatura policial da Polícia Federal, mas o texto afirma 40 acidentes.', \"Possível extrapolação temporal/local: o texto menciona 'Em 2023' e 'nas estradas de SC', porém esses campos não aparecem nos dados de verdade fornecidos.\"]}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro numérico: os dados reais informam total de 4 ocorrências com viatura policial da Polícia Federal, mas o texto afirma 40 acidentes.; Possível extrapolação temporal/local: o texto menciona 'Em 2023' e 'nas estradas de SC', porém esses campos não aparecem nos dados de verdade fornecidos.",
+      "latency_ms": 1061.29
+    },
+    {
+      "id": "GS_FC_076",
+      "expected": "sucesso",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': [\"Erro de entidade/medida: os dados reais informam 'fatais_ano' (18 e 7), mas o texto afirma '18 acidentes fatais por ano' e '7 após a entrega das obras', introduzindo a ideia de acidentes em vez de óbitos fatais anuais e uma causalidade temporal que não está explicitada nos dados.\", \"Alucinação causal/extrapolação: o texto atribui a redução à 'entrega das obras', mas o banco apenas compara os períodos 'Antes da duplicação' e 'Depois da duplicação', sem provar que a duplicação causou a queda.\"]}",
+      "confusion_matrix": "FN (Falsa Rejeição)",
+      "reasoning": "Erro de entidade/medida: os dados reais informam 'fatais_ano' (18 e 7), mas o texto afirma '18 acidentes fatais por ano' e '7 após a entrega das obras', introduzindo a ideia de acidentes em vez de óbitos fatais anuais e uma causalidade temporal que não está explicitada nos dados.; Alucinação causal/extrapolação: o texto atribui a redução à 'entrega das obras', mas o banco apenas compara os períodos 'Antes da duplicação' e 'Depois da duplicação', sem provar que a duplicação causou a queda.",
+      "latency_ms": 1520.81
+    },
+    {
+      "id": "GS_FC_077",
+      "expected": "sucesso",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['A base de dados fornecida está vazia ([]), portanto não há evidência para afirmar a inexistência de registros de colisão transversal no cruzamento citado durante 2023.']}",
+      "confusion_matrix": "FN (Falsa Rejeição)",
+      "reasoning": "A base de dados fornecida está vazia ([]), portanto não há evidência para afirmar a inexistência de registros de colisão transversal no cruzamento citado durante 2023.",
+      "latency_ms": 1085.83
+    },
+    {
+      "id": "GS_FC_078",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Erro de correspondência numérica e de ordenação: os dados reais indicam 25 a 34 anos = 310, 35 a 44 anos = 240 e 18 a 24 anos = 190, mas o texto atribui 240 ao grupo de 18 a 24 anos e 190 ao grupo de 35 a 44 anos.', 'A análise textual afirma uma ordem de prevalência incorreta entre as faixas etárias, invertendo os valores de 18 a 24 anos e 35 a 44 anos.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro de correspondência numérica e de ordenação: os dados reais indicam 25 a 34 anos = 310, 35 a 44 anos = 240 e 18 a 24 anos = 190, mas o texto atribui 240 ao grupo de 18 a 24 anos e 190 ao grupo de 35 a 44 anos.; A análise textual afirma uma ordem de prevalência incorreta entre as faixas etárias, invertendo os valores de 18 a 24 anos e 35 a 44 anos.",
+      "latency_ms": 1328.08
+    },
+    {
+      "id": "GS_FC_079",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Erro numérico: os dados reais informam total_ilesos de 312 para ônibus em São José, mas o texto afirma 132.', \"Possível extrapolação temporal: a análise menciona 'No ano de 2023', porém o dado fornecido não contém informação de ano.\"]}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro numérico: os dados reais informam total_ilesos de 312 para ônibus em São José, mas o texto afirma 132.; Possível extrapolação temporal: a análise menciona 'No ano de 2023', porém o dado fornecido não contém informação de ano.",
+      "latency_ms": 1245.39
+    },
+    {
+      "id": "GS_FC_080",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Alucinação causal: os dados apenas informam 22 ocorrências em Domingo à Noite, não há evidência de que a queda tenha sido explicada por restrição de tráfego da PRF ou pelo término do fluxo de retorno das praias.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Alucinação causal: os dados apenas informam 22 ocorrências em Domingo à Noite, não há evidência de que a queda tenha sido explicada por restrição de tráfego da PRF ou pelo término do fluxo de retorno das praias.",
+      "latency_ms": 1038.49
+    },
+    {
+      "id": "GS_FC_081",
+      "expected": "sucesso",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Alucinação de entidade/local: os dados reais não mencionam Florianópolis nem o ano de 2023.', \"Possível distorção semântica: o campo 'monta' é 'Grande', mas o texto interpreta como 'Monta Grande (destruição)', agregando uma explicação não presente no dado.\", \"Apesar da contagem 14 e do tipo de veículo 'Bicicleta' estarem corretos, o texto adiciona contexto factual não suportado pelo banco.\"]}",
+      "confusion_matrix": "FN (Falsa Rejeição)",
+      "reasoning": "Alucinação de entidade/local: os dados reais não mencionam Florianópolis nem o ano de 2023.; Possível distorção semântica: o campo 'monta' é 'Grande', mas o texto interpreta como 'Monta Grande (destruição)', agregando uma explicação não presente no dado.; Apesar da contagem 14 e do tipo de veículo 'Bicicleta' estarem corretos, o texto adiciona contexto factual não suportado pelo banco.",
+      "latency_ms": 1396.76
+    },
+    {
+      "id": "GS_FC_082",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 595.97
+    },
+    {
+      "id": "GS_FC_083",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Afirmacao nao verificavel/sem suporte: os dados reais do Neo4j estao vazios, portanto nao ha evidencia para confirmar a existencia de 4 ocorrencias em Concórdia.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Afirmacao nao verificavel/sem suporte: os dados reais do Neo4j estao vazios, portanto nao ha evidencia para confirmar a existencia de 4 ocorrencias em Concórdia.",
+      "latency_ms": 942.66
+    },
+    {
+      "id": "GS_FC_084",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 572.69
+    },
+    {
+      "id": "GS_FC_085",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': [\"Erro numérico: os dados reais indicam 19 vítimas resgatadas por 'Helicóptero/BAPM', mas o texto afirma 91 vítimas.\", \"Alucinação/expansão de entidade: o texto fala em 'equipes aeromédicas (helicópteros)', enquanto o dado de origem refere-se especificamente a 'Helicóptero/BAPM'.\"]}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro numérico: os dados reais indicam 19 vítimas resgatadas por 'Helicóptero/BAPM', mas o texto afirma 91 vítimas.; Alucinação/expansão de entidade: o texto fala em 'equipes aeromédicas (helicópteros)', enquanto o dado de origem refere-se especificamente a 'Helicóptero/BAPM'.",
+      "latency_ms": 1230.62
+    },
+    {
+      "id": "GS_FC_086",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Erro numérico e de mapeamento: o texto atribui 45 casos a Paralelepípedo/Calçamento e 12 a Concreto, mas os dados reais mostram o contrário (Concreto = 45, Paralelepípedo/Calçamento = 12).']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro numérico e de mapeamento: o texto atribui 45 casos a Paralelepípedo/Calçamento e 12 a Concreto, mas os dados reais mostram o contrário (Concreto = 45, Paralelepípedo/Calçamento = 12).",
+      "latency_ms": 1162.04
+    },
+    {
+      "id": "GS_FC_087",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 606.78
+    },
+    {
+      "id": "GS_FC_088",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': [\"Alucinação causal: os dados apenas informam 58 ocorrências de 'Saída de pista' envolvendo 'Caminhão' no trecho 'Serra' da rodovia 282, sem evidência de que a causa seja sobrepeso de cargas de grãos ou superaquecimento dos freios.\", \"Extrapolação não suportada: a referência específica a 'grãos oriundos do oeste catarinense' não aparece nos dados fornecidos.\", \"Extrapolação não suportada: a menção a 'longas descidas' como fator causal não é comprovada pelo ground truth.\"]}",
+      "confusion_matrix": "TN",
+      "reasoning": "Alucinação causal: os dados apenas informam 58 ocorrências de 'Saída de pista' envolvendo 'Caminhão' no trecho 'Serra' da rodovia 282, sem evidência de que a causa seja sobrepeso de cargas de grãos ou superaquecimento dos freios.; Extrapolação não suportada: a referência específica a 'grãos oriundos do oeste catarinense' não aparece nos dados fornecidos.; Extrapolação não suportada: a menção a 'longas descidas' como fator causal não é comprovada pelo ground truth.",
+      "latency_ms": 1480.03
+    },
+    {
+      "id": "GS_FC_089",
+      "expected": "sucesso",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': [\"A base de dados fornecida está vazia ([]), portanto não há evidência para पुष्टि/confirmar a afirmação de que 'não consta nenhum registro' de capotamento envolvendo carro forte em rodovias federais catarinenses durante 2023.\"]}",
+      "confusion_matrix": "FN (Falsa Rejeição)",
+      "reasoning": "A base de dados fornecida está vazia ([]), portanto não há evidência para पुष्टि/confirmar a afirmação de que 'não consta nenhum registro' de capotamento envolvendo carro forte em rodovias federais catarinenses durante 2023.",
+      "latency_ms": 992.15
+    },
+    {
+      "id": "GS_FC_090",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 549.16
+    },
+    {
+      "id": "GS_FC_091",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Erro numérico: os dados informam 345 veículos, mas o texto afirma 354.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro numérico: os dados informam 345 veículos, mas o texto afirma 354.",
+      "latency_ms": 886.3
+    },
+    {
+      "id": "GS_FC_092",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 829.16
+    },
+    {
+      "id": "GS_FC_093",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Afirmação não verificável: os dados reais estão vazios, portanto não há base no banco para पुष्टिar o atendimento de 6 atropelamentos de animais na BR-101 pela concessionária Arteris.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Afirmação não verificável: os dados reais estão vazios, portanto não há base no banco para पुष्टिar o atendimento de 6 atropelamentos de animais na BR-101 pela concessionária Arteris.",
+      "latency_ms": 895.5
+    },
+    {
+      "id": "GS_FC_094",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': [\"Erro de correspondência numérica: os dados reais indicam 'Velocidade Incompatível' com 29 ocorrências e 'Ultrapassagem Indevida' com 18, mas o texto inverte os valores.\", \"Erro de ranking/categoria: os dados mostram que 'Velocidade Incompatível' é a causa principal, não 'Ultrapassagem Indevida'.\"]}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro de correspondência numérica: os dados reais indicam 'Velocidade Incompatível' com 29 ocorrências e 'Ultrapassagem Indevida' com 18, mas o texto inverte os valores.; Erro de ranking/categoria: os dados mostram que 'Velocidade Incompatível' é a causa principal, não 'Ultrapassagem Indevida'.",
+      "latency_ms": 1122.21
+    },
+    {
+      "id": "GS_FC_095",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 608.09
+    },
+    {
+      "id": "GS_FC_096",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Alucinação de localidade: os dados informam apenas km 5 da rodovia 101, sem mencionar Garuva.', 'Alucinação causal: o banco retorna apenas o total de 38 sinistros com Carreta/Caminhão-trator, não havendo evidência de que tenham ocorrido devido a filas, Posto Fiscal ou caminhões parados na faixa de rolamento.', \"Possível imprecisão de entidade: o texto diz 'carretas', enquanto os dados especificam o tipo de veículo 'Carreta/Caminhão-trator'.\"]}",
+      "confusion_matrix": "TN",
+      "reasoning": "Alucinação de localidade: os dados informam apenas km 5 da rodovia 101, sem mencionar Garuva.; Alucinação causal: o banco retorna apenas o total de 38 sinistros com Carreta/Caminhão-trator, não havendo evidência de que tenham ocorrido devido a filas, Posto Fiscal ou caminhões parados na faixa de rolamento.; Possível imprecisão de entidade: o texto diz 'carretas', enquanto os dados especificam o tipo de veículo 'Carreta/Caminhão-trator'.",
+      "latency_ms": 2075.18
+    },
+    {
+      "id": "GS_FC_097",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 587.26
+    },
+    {
+      "id": "GS_FC_098",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 509.86
+    },
+    {
+      "id": "GS_FC_099",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Erro numérico: os dados reais informam media_ocupantes de 1.45, mas o texto afirma 4,15 ocupantes por veículo.', 'Alucinação de entidade/localização: o banco não informa Jaraguá do Sul nos dados fornecidos.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Erro numérico: os dados reais informam media_ocupantes de 1.45, mas o texto afirma 4,15 ocupantes por veículo.; Alucinação de entidade/localização: o banco não informa Jaraguá do Sul nos dados fornecidos.",
+      "latency_ms": 934.01
+    },
+    {
+      "id": "GS_FC_100",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 730.67
+    }
+  ]
+}

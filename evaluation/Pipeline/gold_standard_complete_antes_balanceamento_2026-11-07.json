@@ -1,0 +1,905 @@
+[
+  {
+    "id": "Q01",
+    "question": "Qual foi o total de sinistros registrados em Itajaí no ano de 2022?",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(m.nome) = toLower($municipio_nome) AND d.data.year = $ano RETURN count(DISTINCT s) AS total",
+    "gold_params": {
+      "municipio_nome": "itajai",
+      "ano": 2022
+    }
+  },
+  {
+    "id": "Q02",
+    "question": "Liste os condutores com lesões graves em sinistros de capotamento.",
+    "cypher": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro) WHERE toLower(p.tipo_envolvido) = toLower($pessoa_tipo_envolvido) AND toLower(p.estado_fisico) = toLower($pessoa_estado_fisico) AND toLower(s.tipo_sinistro) = toLower($sinistro_tipo_sinistro) RETURN p.nome_envolvido",
+    "gold_params": {
+      "pessoa_tipo_envolvido": "condutor",
+      "pessoa_estado_fisico": "lesoes graves",
+      "sinistro_tipo_sinistro": "capotamento"
+    }
+  },
+  {
+    "id": "Q03",
+    "question": "Qual o VMD de motos no Morro do Boi?",
+    "cypher": "MATCH (ls:LocalSensor) WHERE toLower(ls.rodovia) = toLower($localsensor_rodovia) WITH ls, abs(toFloat(ls.km) - toFloat($localsensor_km)) AS diff ORDER BY diff ASC LIMIT 1 MATCH (v:LeituraVolumetria)-[:REGISTRADA_POR]->(se:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls) MATCH (v)-[:CONTOU_VEICULO]->(tv:TipoVeiculoContado), (v)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(tv.tipo) = toLower($tipoveiculocontado_tipo) WITH ls, d, sum(v.volume) AS volume_dia RETURN avg(volume_dia) AS vmd, ls.km AS km_encontrado",
+    "gold_params": {
+      "localsensor_rodovia": "br-101",
+      "localsensor_km": 140.0,
+      "tipoveiculocontado_tipo": "moto"
+    }
+  },
+  {
+    "id": "Q04",
+    "question": "Mostre em um gráfico a evolução anual de sinistros no km 150 da BR-101.",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia) WHERE l.km = $localizacao_km AND r.numero = $rodovia_numero MATCH (s)-[:OCORREU_NO_DIA]->(d:Dia) RETURN d.data.year AS ano, count(DISTINCT s) AS total ORDER BY ano",
+    "gold_params": {
+      "localizacao_km": "150,00",
+      "rodovia_numero": "101"
+    }
+  },
+  {
+    "id": "Q05",
+    "question": "Qual a idade média dos pedestres que morreram em sinistros?",
+    "cypher": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro) WHERE toLower(p.tipo_envolvido) = toLower($pessoa_tipo_envolvido) AND toLower(p.estado_fisico) = toLower($pessoa_estado_fisico) AND p.data_nascimento IS NOT NULL WITH DISTINCT p RETURN avg(duration.between(p.data_nascimento, date()).years) AS media_idade",
+    "gold_params": {
+      "pessoa_tipo_envolvido": "pedestre",
+      "pessoa_estado_fisico": "morto"
+    }
+  },
+  {
+    "id": "Q06",
+    "question": "Gere um gráfico de linhas com o total de sinistros por mês em Biguaçu em 2022.",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:OCORREU_EM]->(:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio) WHERE d.data.year = $ano AND toLower(m.nome) = toLower($municipio_nome) RETURN d.data.month AS mes, count(DISTINCT s) AS total_sinistros ORDER BY mes ASC",
+    "gold_params": {
+      "ano": 2022,
+      "municipio_nome": "biguacu"
+    }
+  },
+  {
+    "id": "Q07",
+    "question": "Monte um gráfico de barras comparando Itajaí e Tubarão por mês em 2022.",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio) WHERE d.data.year = $ano AND toLower(m.nome) IN $municipio_nome_list RETURN d.data.month AS mes, m.nome AS municipio, count(DISTINCT s) AS total ORDER BY mes, municipio",
+    "gold_params": {
+      "ano": 2022,
+      "municipio_nome_list": [
+        "itajai",
+        "tubarao"
+      ]
+    }
+  },
+  {
+    "id": "Q08",
+    "question": "Quais foram as 3 causas mais frequentes de sinistros em Tubarão em 2022?",
+    "cypher": "MATCH (s:Sinistro)-[:TEM_CAUSA_PRINCIPAL]->(c:CausaPrincipal), (s)-[:OCORREU_EM]->(:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(m.nome) = toLower($municipio_nome) AND d.data.year = $ano RETURN c.descricao AS causa, count(DISTINCT s) AS total ORDER BY total DESC LIMIT 3",
+    "gold_params": {
+      "municipio_nome": "tubarao",
+      "ano": 2022
+    }
+  },
+  {
+    "id": "Q09",
+    "question": "Quantos tombamentos aconteceram em Biguaçu em 2021?",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:OCORREU_EM]->(:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio) WHERE d.data.year = $ano AND toLower(s.tipo_sinistro) = toLower($sinistro_tipo_sinistro) AND toLower(m.nome) = toLower($municipio_nome) RETURN count(DISTINCT s) AS total_sinistros",
+    "gold_params": {
+      "ano": 2021,
+      "sinistro_tipo_sinistro": "tombamento",
+      "municipio_nome": "biguacu"
+    }
+  },
+  {
+    "id": "Q10",
+    "question": "Quantos deles envolveram caminhão?",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:OCORREU_EM]->(:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo) WHERE d.data.year = $ano AND toLower(s.tipo_sinistro) = toLower($sinistro_tipo_sinistro) AND toLower(m.nome) = toLower($municipio_nome) AND toLower(tv.tipo) = toLower($tipoveiculo_tipo) RETURN count(DISTINCT s) AS total_sinistros",
+    "depends_on": "Q09",
+    "gold_params": {
+      "ano": 2021,
+      "sinistro_tipo_sinistro": "tombamento",
+      "municipio_nome": "biguacu",
+      "tipoveiculo_tipo": "caminhao"
+    }
+  },
+  {
+    "id": "Q11",
+    "question": "Quantos sinistros envolveram bicicletas em 2022?",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo) WHERE d.data.year = $ano AND toLower(tv.tipo) = toLower($tipoveiculo_tipo) RETURN count(DISTINCT s) AS total",
+    "gold_params": {
+      "ano": 2022,
+      "tipoveiculo_tipo": "bicicleta"
+    }
+  },
+  {
+    "id": "Q12",
+    "question": "Qual a quantidade de sinistros agrupados por condição meteorológica em 2023?",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:TEVE_CONDICAO]->(cm:CondicaoMeteorologica) WHERE d.data.year = $ano RETURN cm.tipo AS condicao, count(DISTINCT s) AS total ORDER BY total DESC",
+    "gold_params": {
+      "ano": 2023
+    }
+  },
+  {
+    "id": "Q13",
+    "question": "Quantas pessoas saíram ilesas em sinistros onde não usavam cinto de segurança?",
+    "cypher": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro) WHERE toLower(p.estado_fisico) = toLower($pessoa_estado_fisico) AND p.uso_cinto = $pessoa_uso_cinto RETURN count(DISTINCT p) AS total",
+    "gold_params": {
+      "pessoa_estado_fisico": "ileso",
+      "pessoa_uso_cinto": false
+    }
+  },
+  {
+    "id": "Q14",
+    "question": "Quais os 3 municípios com mais sinistros com vítimas fatais?",
+    "cypher": "MATCH (s:Sinistro) WHERE toLower(s.classificacao_acidente) = toLower($sinistro_classificacao_acidente) MATCH (s)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio) RETURN m.nome AS municipio, count(DISTINCT s) AS total ORDER BY total DESC LIMIT 3",
+    "gold_params": {
+      "sinistro_classificacao_acidente": "com vitimas fatais"
+    }
+  },
+  {
+    "id": "Q15",
+    "question": "Qual o total de sinistros na BR-101 durante o mês de janeiro de 2023?",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (s)-[:OCORREU_NO_DIA]->(d:Dia) WHERE r.numero = $rodovia_numero AND d.data.year = $ano AND d.data.month = $mes RETURN count(DISTINCT s) AS total",
+    "gold_params": {
+      "rodovia_numero": "101",
+      "ano": 2023,
+      "mes": 1
+    }
+  },
+  {
+    "id": "Q16",
+    "question": "Quantos sinistros do tipo saída de leito carroçável ocorreram no período da noite?",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia) WHERE toLower(s.tipo_sinistro) = toLower($sinistro_tipo_sinistro) AND toLower(pd.periodo) = toLower($periododia_periodo) RETURN count(DISTINCT s) AS total",
+    "gold_params": {
+      "sinistro_tipo_sinistro": "saida de leito carrocavel",
+      "periododia_periodo": "noite"
+    }
+  },
+  {
+    "id": "Q17",
+    "question": "Qual a quantidade de sinistros envolvendo veículos da cor preta e da cor branca? Agrupe os totais pela cor do veículo.",
+    "cypher": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) WHERE toLower(v.cor) IN $veiculo_cor_list RETURN v.cor AS cor, count(DISTINCT s) AS total ORDER BY total DESC",
+    "gold_params": {
+      "veiculo_cor_list": [
+        "preta",
+        "branca"
+      ]
+    }
+  },
+  {
+    "id": "Q18",
+    "question": "Faça a evolução anual do número de atropelamentos de pedestres.",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(s.tipo_sinistro) = toLower($sinistro_tipo_sinistro) RETURN d.data.year AS ano, count(DISTINCT s) AS total ORDER BY ano ASC",
+    "gold_params": {
+      "sinistro_tipo_sinistro": "atropelamento de pedestre"
+    }
+  },
+  {
+    "id": "Q19",
+    "question": "Qual a média de veículos envolvidos por sinistro em 2023?",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:ENVOLVE]->(v:Veiculo) WHERE d.data.year = $ano WITH s, count(v) AS qtd_veiculos RETURN avg(qtd_veiculos) AS media_veiculos_por_sinistro",
+    "gold_params": {
+      "ano": 2023
+    }
+  },
+  {
+    "id": "Q20",
+    "question": "Quantos sinistros precisaram de apoio do corpo de bombeiros?",
+    "cypher": "MATCH (s:Sinistro)-[:RECEBEU_APOIO]->(a:ApoioOutrosOrgaos) WHERE toLower(a.tipo_orgao) = toLower($apoio_tipo_orgao) RETURN count(DISTINCT s) AS total",
+    "gold_params": {
+      "apoio_tipo_orgao": "corpo de bombeiros"
+    }
+  },
+  {
+    "id": "Q21",
+    "question": "Quantos condutores do sexo masculino morreram em sinistros?",
+    "cypher": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro) WHERE toLower(p.tipo_envolvido) = toLower($pessoa_tipo_envolvido) AND toLower(p.sexo) = toLower($pessoa_sexo) AND toLower(p.estado_fisico) = toLower($pessoa_estado_fisico) RETURN count(DISTINCT p) AS total",
+    "gold_params": {
+      "pessoa_tipo_envolvido": "condutor",
+      "pessoa_sexo": "m",
+      "pessoa_estado_fisico": "morto"
+    }
+  },
+  {
+    "id": "Q22",
+    "question": "Quantos passageiros se envolveram em sinistros sem usar o cinto de segurança?",
+    "cypher": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro) WHERE toLower(p.tipo_envolvido) = toLower($pessoa_tipo_envolvido) AND p.uso_cinto = $pessoa_uso_cinto RETURN count(DISTINCT p) AS total",
+    "gold_params": {
+      "pessoa_tipo_envolvido": "passageiro",
+      "pessoa_uso_cinto": false
+    }
+  },
+  {
+    "id": "Q23",
+    "question": "Quantas pessoas não usavam dispositivo de retenção para crianças?",
+    "cypher": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro) WHERE p.dispositivo_retenção_crianca = $pessoa_dispositivo_retencao_crianca RETURN count(DISTINCT p) AS total",
+    "gold_params": {
+      "pessoa_dispositivo_retencao_crianca": false
+    }
+  },
+  {
+    "id": "Q24",
+    "question": "Quantos condutores recusaram o teste de alcoolemia?",
+    "cypher": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro) WHERE toLower(p.tipo_envolvido) = toLower($pessoa_tipo_envolvido) AND p.recusou_teste_alcoolemia = $pessoa_recusou_teste_alcoolemia RETURN count(DISTINCT p) AS total",
+    "gold_params": {
+      "pessoa_tipo_envolvido": "condutor",
+      "pessoa_recusou_teste_alcoolemia": true
+    }
+  },
+  {
+    "id": "Q25",
+    "question": "Liste a quantidade de vítimas com lesões graves agrupadas por sexo.",
+    "cypher": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro) WHERE toLower(p.estado_fisico) = toLower($pessoa_estado_fisico) AND p.sexo IS NOT NULL RETURN p.sexo AS sexo, count(DISTINCT p) AS total",
+    "gold_params": {
+      "pessoa_estado_fisico": "lesoes graves"
+    }
+  },
+  {
+    "id": "Q26",
+    "question": "Quantos motoristas profissionais se envolveram em sinistros em 2023?",
+    "cypher": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia) WHERE p.motorista_profissional = $pessoa_motorista_profissional AND d.data.year = $ano RETURN count(DISTINCT p) AS total",
+    "gold_params": {
+      "pessoa_motorista_profissional": true,
+      "ano": 2023
+    }
+  },
+  {
+    "id": "Q27",
+    "question": "Quantos pedestres morreram atropelados no período da noite?",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia), (s)-[:ENVOLVE]->(p:Pessoa) WHERE toLower(s.tipo_sinistro) = toLower($sinistro_tipo_sinistro) AND toLower(p.tipo_envolvido) = toLower($pessoa_tipo_envolvido) AND toLower(p.estado_fisico) = toLower($pessoa_estado_fisico) AND toLower(pd.periodo) = toLower($periododia_periodo) RETURN count(DISTINCT p) AS total",
+    "gold_params": {
+      "sinistro_tipo_sinistro": "atropelamento de pedestre",
+      "pessoa_tipo_envolvido": "pedestre",
+      "pessoa_estado_fisico": "morto",
+      "periododia_periodo": "noite"
+    }
+  },
+  {
+    "id": "Q28",
+    "question": "Qual o total de pessoas encaminhadas para hospital ou clínica?",
+    "cypher": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro) WHERE toLower(p.receptor_envolvido) = toLower($pessoa_receptor_envolvido) RETURN count(DISTINCT p) AS total",
+    "gold_params": {
+      "pessoa_receptor_envolvido": "hospital ou clinica"
+    }
+  },
+  {
+    "id": "Q29",
+    "question": "Quantos motociclistas estavam sem capacete em sinistros?",
+    "cypher": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro), (p)-[:CONDUZ]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo) WHERE toLower(tv.tipo) = toLower($tipoveiculo_tipo) AND p.uso_capacete = $pessoa_uso_capacete RETURN count(DISTINCT p) AS total",
+    "gold_params": {
+      "tipoveiculo_tipo": "motocicleta",
+      "pessoa_uso_capacete": false
+    }
+  },
+  {
+    "id": "Q30",
+    "question": "Qual a distribuição do grau de instrução dos envolvidos em sinistros?",
+    "cypher": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro) WHERE p.grau_instrucao IS NOT NULL RETURN p.grau_instrucao AS grau_instrucao, count(DISTINCT p) AS total ORDER BY total DESC",
+    "gold_params": {}
+  },
+  {
+    "id": "Q31",
+    "question": "Quantos caminhões transportando produtos perigosos se envolveram em sinistros?",
+    "cypher": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo) WHERE toLower(tv.tipo) = toLower($tipoveiculo_tipo) AND v.produto_perigoso = $veiculo_produto_perigoso RETURN count(DISTINCT v) AS total",
+    "gold_params": {
+      "tipoveiculo_tipo": "caminhao",
+      "veiculo_produto_perigoso": true
+    }
+  },
+  {
+    "id": "Q32",
+    "question": "Quantos veículos tiveram monta grande nos sinistros de 2023?",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:ENVOLVE]->(v:Veiculo)-[:TEM_MONTA]->(m:TipoMonta) WHERE d.data.year = $ano AND toLower(m.tipo) = toLower($tipomonta_tipo) RETURN count(DISTINCT v) AS total",
+    "gold_params": {
+      "ano": 2023,
+      "tipomonta_tipo": "grande"
+    }
+  },
+  {
+    "id": "Q33",
+    "question": "Quais as 3 marcas de veículos mais envolvidas em sinistros?",
+    "cypher": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(m:Modelo)-[:FABRICADO_POR]->(f:Fabricante) RETURN f.nome AS fabricante, count(DISTINCT v) AS total ORDER BY total DESC LIMIT 3",
+    "gold_params": {}
+  },
+  {
+    "id": "Q34",
+    "question": "Quantos veículos com placa internacional se envolveram em sinistros?",
+    "cypher": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:TEM_PLACA]->(tp:TipoPlaca) WHERE toLower(tp.tipo) = toLower($tipoplaca_tipo) RETURN count(DISTINCT v) AS total",
+    "gold_params": {
+      "tipoplaca_tipo": "internacional"
+    }
+  },
+  {
+    "id": "Q35",
+    "question": "Qual a quantidade de veículos oficiais que sofreram sinistros?",
+    "cypher": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:TEM_CATEGORIA]->(cv:CategoriaVeiculo) WHERE toLower(cv.tipo) = toLower($categoriaveiculo_tipo) RETURN count(DISTINCT v) AS total",
+    "gold_params": {
+      "categoriaveiculo_tipo": "oficial"
+    }
+  },
+  {
+    "id": "Q36",
+    "question": "Quantos veículos estavam com cronotacógrafo obrigatório, mas sem o disco recolhido?",
+    "cypher": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) WHERE v.cronotacografo_obrigatorio = $veiculo_cronotacografo_obrigatorio AND v.disco_recolhido = $veiculo_disco_recolhido RETURN count(DISTINCT v) AS total",
+    "gold_params": {
+      "veiculo_cronotacografo_obrigatorio": true,
+      "veiculo_disco_recolhido": false
+    }
+  },
+  {
+    "id": "Q37",
+    "question": "Quantos veículos superdimensionados se envolveram em sinistros à noite?",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_NA_FASE]->(f:FaseDia), (s)-[:ENVOLVE]->(v:Veiculo) WHERE v.superdimensionado = $veiculo_superdimensionado AND toLower(f.fase) = toLower($fasedia_fase) RETURN count(DISTINCT v) AS total",
+    "gold_params": {
+      "veiculo_superdimensionado": true,
+      "fasedia_fase": "plena noite"
+    }
+  },
+  {
+    "id": "Q38",
+    "question": "Faça o ranking dos 5 tipos de manobra que mais resultaram em sinistros.",
+    "cypher": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:REALIZAVA]->(m:Manobra) RETURN m.tipo AS manobra, count(DISTINCT s) AS total ORDER BY total DESC LIMIT 5",
+    "gold_params": {}
+  },
+  {
+    "id": "Q39",
+    "question": "Quantos automóveis da cor vermelha bateram na BR-101?",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo) WHERE r.numero = $rodovia_numero AND toLower(tv.tipo) = toLower($tipoveiculo_tipo) AND toLower(v.cor) = toLower($veiculo_cor) RETURN count(DISTINCT v) AS total",
+    "gold_params": {
+      "rodovia_numero": "101",
+      "tipoveiculo_tipo": "automovel",
+      "veiculo_cor": "vermelha"
+    }
+  },
+  {
+    "id": "Q40",
+    "question": "Quantos veículos articulados ou biarticulados foram registrados em sinistros?",
+    "cypher": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) WHERE toLower(v.articulacoes) IN $veiculo_articulacoes_list RETURN count(DISTINCT v) AS total",
+    "gold_params": {
+      "veiculo_articulacoes_list": [
+        "articulado",
+        "biarticulado"
+      ]
+    }
+  },
+  {
+    "id": "Q41",
+    "question": "Quantos sinistros foram causados por pista escorregadia?",
+    "cypher": "MATCH (s:Sinistro)-[:TEM_CAUSA_PRINCIPAL]->(c:CausaPrincipal) WHERE toLower(c.descricao) = toLower($causaprincipal_descricao) RETURN count(DISTINCT s) AS total",
+    "gold_params": {
+      "causaprincipal_descricao": "pista escorregadia"
+    }
+  },
+  {
+    "id": "Q42",
+    "question": "Qual a quantidade de sinistros por fase do dia?",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_NA_FASE]->(f:FaseDia) RETURN f.fase AS fase, count(DISTINCT s) AS total ORDER BY total DESC",
+    "gold_params": {}
+  },
+  {
+    "id": "Q43",
+    "question": "Quantos sinistros aconteceram sob chuva ou garoa?",
+    "cypher": "MATCH (s:Sinistro)-[:TEVE_CONDICAO]->(cm:CondicaoMeteorologica) WHERE toLower(cm.tipo) IN $condicaometeorologica_tipo_list RETURN count(DISTINCT s) AS total",
+    "gold_params": {
+      "condicaometeorologica_tipo_list": [
+        "chuva",
+        "garoa/chuvisco"
+      ]
+    }
+  },
+  {
+    "id": "Q44",
+    "question": "Quantos tombamentos ocorreram em estradas de terra?",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:TEM_PAVIMENTO]->(tp:TipoPavimento) WHERE toLower(s.tipo_sinistro) = toLower($sinistro_tipo_sinistro) AND toLower(tp.tipo) = toLower($tipopavimento_tipo) RETURN count(DISTINCT s) AS total",
+    "gold_params": {
+      "sinistro_tipo_sinistro": "tombamento",
+      "tipopavimento_tipo": "terra"
+    }
+  },
+  {
+    "id": "Q45",
+    "question": "Qual a evolução anual de sinistros com derramamento de carga?",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(s.tipo_sinistro) = toLower($sinistro_tipo_sinistro) RETURN d.data.year AS ano, count(DISTINCT s) AS total ORDER BY ano ASC",
+    "gold_params": {
+      "sinistro_tipo_sinistro": "derramamento de carga"
+    }
+  },
+  {
+    "id": "Q46",
+    "question": "Liste o total de sinistros agrupados por sentido da via (crescente ou decrescente).",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:TEM_SENTIDO]->(sv:SentidoVia) RETURN sv.sentido AS sentido_via, count(DISTINCT s) AS total ORDER BY total DESC",
+    "gold_params": {}
+  },
+  {
+    "id": "Q47",
+    "question": "Quantas colisões traseiras ocorreram em pista com buraco?",
+    "cypher": "MATCH (s:Sinistro)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista) WHERE toLower(s.tipo_sinistro) CONTAINS toLower($sinistro_tipo_sinistro) AND toLower(cp.tipo) = toLower($condicaopista_tipo) RETURN count(DISTINCT s) AS total",
+    "gold_params": {
+      "sinistro_tipo_sinistro": "colisao traseira",
+      "condicaopista_tipo": "com buraco"
+    }
+  },
+  {
+    "id": "Q48",
+    "question": "Mostre o total de sinistros em locais sem iluminação artificial à noite.",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia), (s)-[:OCORREU_EM]->(l:Localizacao)-[:TEM_ILUMINACAO]->(ia:IluminacaoArtificial) WHERE toLower(pd.periodo) = toLower($periododia_periodo) AND ia.presente = $ia_presente RETURN count(DISTINCT s) AS total",
+    "gold_params": {
+      "periododia_periodo": "noite",
+      "ia_presente": false
+    }
+  },
+  {
+    "id": "Q49",
+    "question": "Quantos sinistros registraram a ausência de canteiro central?",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao) WHERE l.tem_canteiro_central = $l_tem_canteiro_central RETURN count(DISTINCT s) AS total",
+    "gold_params": {
+      "l_tem_canteiro_central": false
+    }
+  },
+  {
+    "id": "Q50",
+    "question": "Qual o total de sinistros fatais causados por falta de atenção?",
+    "cypher": "MATCH (s:Sinistro)-[:TEM_CAUSA_PRINCIPAL]->(c:CausaPrincipal) WHERE toLower(s.classificacao_acidente) = toLower($sinistro_classificacao_acidente) AND toLower(c.descricao) CONTAINS toLower($causaprincipal_descricao) RETURN count(DISTINCT s) AS total",
+    "gold_params": {
+      "sinistro_classificacao_acidente": "com vitimas fatais",
+      "causaprincipal_descricao": "falta de atencao"
+    }
+  },
+  {
+    "id": "Q51",
+    "question": "Quantos sinistros aconteceram em zonas urbanas na BR-101?",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (l)-[:TIPO_DE_ZONA]->(z:Zona) WHERE r.numero = $rodovia_numero AND toLower(z.tipo) = toLower($zona_tipo) RETURN count(DISTINCT s) AS total",
+    "gold_params": {
+      "rodovia_numero": "101",
+      "zona_tipo": "urbana"
+    }
+  },
+  {
+    "id": "Q52",
+    "question": "Quais os 10 municípios com mais sinistros no estado de SC?",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio)-[:PERTENCE_A]->(u:UF) WHERE toLower(u.sigla) = toLower($uf_sigla) RETURN m.nome AS municipio, count(DISTINCT s) AS total ORDER BY total DESC LIMIT 10",
+    "gold_params": {
+      "uf_sigla": "sc"
+    }
+  },
+  {
+    "id": "Q53",
+    "question": "Qual a quantidade de sinistros em curvas?",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:POSSUI_ESTRUTURA]->(e:EstruturaVia) WHERE toLower(e.tipo) = toLower($estruturavia_tipo) RETURN count(DISTINCT s) AS total",
+    "gold_params": {
+      "estruturavia_tipo": "curva"
+    }
+  },
+  {
+    "id": "Q54",
+    "question": "Quantos sinistros ocorreram no sentido decrescente das rodovias?",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:TEM_SENTIDO]->(sv:SentidoVia) WHERE toLower(sv.sentido) = toLower($sentidovia_sentido) RETURN count(DISTINCT s) AS total",
+    "gold_params": {
+      "sentidovia_sentido": "decrescente"
+    }
+  },
+  {
+    "id": "Q55",
+    "question": "Mostre o total de sinistros registrados em vias marginais da rodovia BR-101 em SC.",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (l)-[:TEM_TIPO_VIA]->(tv:TipoVia), (l)-[:LOCALIZADA_EM]->(m:Municipio)-[:PERTENCE_A]->(u:UF) WHERE r.numero = $rodovia_numero AND toLower(tv.tipo) = toLower($tipovia_tipo) AND toLower(u.sigla) = toLower($uf_sigla) RETURN count(DISTINCT s) AS total",
+    "gold_params": {
+      "rodovia_numero": "101",
+      "tipovia_tipo": "marginal",
+      "uf_sigla": "sc"
+    }
+  },
+  {
+    "id": "Q56",
+    "question": "Quantos sinistros ocorreram em locais sem acostamento?",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao) WHERE l.tem_acostamento = $localizacao_tem_acostamento RETURN count(DISTINCT s) AS total",
+    "gold_params": {
+      "localizacao_tem_acostamento": false
+    }
+  },
+  {
+    "id": "Q57",
+    "question": "Plote o número de sinistros por cidade na BR-101.",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (l)-[:NA_RODOVIA]->(r:Rodovia) WHERE r.numero = $rodovia_numero RETURN m.nome AS cidade, count(DISTINCT s) AS total ORDER BY total DESC",
+    "gold_params": {
+      "rodovia_numero": "101"
+    }
+  },
+  {
+    "id": "Q58",
+    "question": "Qual dos dois períodos registrou mais sinistros com vítimas fatais no ano de 2023: a madrugada ou a tarde?",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia) WHERE d.data.year = $ano AND toLower(s.classificacao_acidente) = toLower($sinistro_classificacao_acidente) AND toLower(pd.periodo) IN $periododia_periodo_list RETURN pd.periodo AS periodo, count(DISTINCT s) AS total ORDER BY total DESC",
+    "gold_params": {
+      "ano": 2023,
+      "sinistro_classificacao_acidente": "com vitimas fatais",
+      "periododia_periodo_list": [
+        "madrugada",
+        "tarde"
+      ]
+    }
+  },
+  {
+    "id": "Q59",
+    "question": "Quais as 5 principais causas de sinistros envolvendo motos na rodovia BR-101?",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo), (s)-[:TEM_CAUSA_PRINCIPAL]->(c:CausaPrincipal) WHERE r.numero = $rodovia_numero AND toLower(tv.tipo) = toLower($tipoveiculo_tipo) RETURN c.descricao AS causa, count(DISTINCT s) AS total ORDER BY total DESC LIMIT 5",
+    "gold_params": {
+      "rodovia_numero": "101",
+      "tipoveiculo_tipo": "motocicleta"
+    }
+  },
+  {
+    "id": "Q60",
+    "question": "Quantos sinistros ocorreram entre o km 200 e km 220 da BR-101?",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia) WHERE r.numero = $rodovia_numero AND toFloat(replace(l.km, ',', '.')) >= $km_inicio AND toFloat(replace(l.km, ',', '.')) <= $km_fim RETURN count(DISTINCT s) AS total",
+    "gold_params": {
+      "rodovia_numero": "101",
+      "km_inicio": 200,
+      "km_fim": 220
+    }
+  },
+  {
+    "id": "Q61",
+    "question": "Quantos sinistros precisaram de apoio do SAMU em 2022?",
+    "cypher": "MATCH (s:Sinistro)-[:RECEBEU_APOIO]->(a:ApoioOutrosOrgaos), (s)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(a.tipo_orgao) = toLower($apoio_tipo_orgao) AND d.data.year = $ano RETURN count(DISTINCT s) AS total",
+    "gold_params": {
+      "apoio_tipo_orgao": "samu",
+      "ano": 2022
+    }
+  },
+  {
+    "id": "Q62",
+    "question": "Evolução do número de sinistros com apoio da polícia militar.",
+    "cypher": "MATCH (s:Sinistro)-[:RECEBEU_APOIO]->(a:ApoioOutrosOrgaos), (s)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(a.tipo_orgao) = toLower($apoio_tipo_orgao) RETURN d.data.year AS ano, count(DISTINCT s) AS total ORDER BY ano ASC",
+    "gold_params": {
+      "apoio_tipo_orgao": "policia militar"
+    }
+  },
+  {
+    "id": "Q63",
+    "question": "Qual mês de 2023 registrou o maior número de sinistros?",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia) WHERE d.data.year = $ano RETURN d.data.month AS mes, count(DISTINCT s) AS total ORDER BY total DESC LIMIT 1",
+    "gold_params": {
+      "ano": 2023
+    }
+  },
+  {
+    "id": "Q64",
+    "question": "Mostre o total de sinistros no mês de março em 2021.",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia) WHERE d.data.year = $ano AND d.data.month = $mes RETURN count(DISTINCT s) AS total",
+    "gold_params": {
+      "ano": 2021,
+      "mes": 3
+    }
+  },
+  {
+    "id": "Q65",
+    "question": "Quantos sinistros ocorreram entre as 18:00 e 20:00?",
+    "cypher": "MATCH (s:Sinistro) WHERE s.horario >= $horario_inicio AND s.horario <= $horario_fim RETURN count(DISTINCT s) AS total",
+    "gold_params": {
+      "horario_inicio": "18:00",
+      "horario_fim": "20:00"
+    }
+  },
+  {
+    "id": "Q66",
+    "question": "Qual a quantidade de sinistros no estado de SC no ano de 2023?",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio)-[:PERTENCE_A]->(u:UF), (s)-[:OCORREU_NO_DIA]->(d:Dia) WHERE d.data.year = $ano AND toLower(u.sigla) = toLower($uf_sigla) RETURN count(DISTINCT s) AS total",
+    "gold_params": {
+      "ano": 2023,
+      "uf_sigla": "sc"
+    }
+  },
+  {
+    "id": "Q67",
+    "question": "Quantos sinistros com a presença do IML ou DML foram registrados?",
+    "cypher": "MATCH (s:Sinistro)-[:RECEBEU_APOIO]->(a:ApoioOutrosOrgaos) WHERE toLower(a.tipo_orgao) = toLower($apoio_tipo_orgao) RETURN count(DISTINCT s) AS total",
+    "gold_params": {
+      "apoio_tipo_orgao": "iml ou dml"
+    }
+  },
+  {
+    "id": "Q68",
+    "question": "Quantas leituras de volumetria ocorreram em 2023?",
+    "cypher": "MATCH (v:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia) WHERE d.data.year = $ano RETURN count(DISTINCT v) AS total",
+    "gold_params": {
+      "ano": 2023
+    }
+  },
+  {
+    "id": "Q69",
+    "question": "Quais os 3 sensores que registraram o maior volume total de tráfego de motos?",
+    "cypher": "MATCH (v:LeituraVolumetria)-[:REGISTRADA_POR]->(s:Sensor), (v)-[:CONTOU_VEICULO]->(tv:TipoVeiculoContado) WHERE toLower(tv.tipo) = toLower($tipoveiculocontado_tipo) RETURN s.identificador AS sensor, sum(v.volume) AS volume_total ORDER BY volume_total DESC LIMIT 3",
+    "gold_params": {
+      "tipoveiculocontado_tipo": "moto"
+    }
+  },
+  {
+    "id": "Q70",
+    "question": "Quantos sensores de tráfego existem em SC?",
+    "cypher": "MATCH (s:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)-[:PERTENCE_A]->(:Municipio)-[:PERTENCE_A]->(u:UF) WHERE toLower(u.sigla) = toLower($uf_sigla) RETURN count(DISTINCT s) AS total",
+    "gold_params": {
+      "uf_sigla": "sc"
+    }
+  },
+  {
+    "id": "Q71",
+    "question": "Qual a média de volume por faixa de velocidade?",
+    "cypher": "MATCH (v:LeituraVolumetria) RETURN v.faixa_de_velocidade AS faixa_vel, avg(v.volume) AS volume_medio ORDER BY volume_medio DESC",
+    "gold_params": {}
+  },
+  {
+    "id": "Q72",
+    "question": "Quantos veículos pesados foram contados no SAT 05?",
+    "cypher": "MATCH (v:LeituraVolumetria)-[:REGISTRADA_POR]->(s:Sensor), (v)-[:CONTOU_VEICULO]->(tv:TipoVeiculoContado) WHERE s.identificador = $sensor_identificador AND toLower(tv.tipo) = toLower($tipoveiculocontado_tipo) RETURN sum(v.volume) AS total_veiculos",
+    "gold_params": {
+      "sensor_identificador": "SAT 05",
+      "tipoveiculocontado_tipo": "pesado"
+    }
+  },
+  {
+    "id": "Q73",
+    "question": "Qual a leitura de volume máxima registrada no sentido crescente?",
+    "cypher": "MATCH (v:LeituraVolumetria) WHERE toLower(v.sentido) CONTAINS toLower($leituravolumetria_sentido) RETURN max(v.volume) AS max_volume",
+    "gold_params": {
+      "leituravolumetria_sentido": "crescente"
+    }
+  },
+  {
+    "id": "Q74",
+    "question": "Qual a distribuição do volume total de tráfego agrupado por tipo de veículo contado?",
+    "cypher": "MATCH (v:LeituraVolumetria)-[:CONTOU_VEICULO]->(tv:TipoVeiculoContado) RETURN tv.tipo AS categoria_veiculo, sum(v.volume) AS volume_total ORDER BY volume_total DESC",
+    "gold_params": {}
+  },
+  {
+    "id": "Q75",
+    "question": "Volume de tráfego de motos na faixa 1 no SAT 02.",
+    "cypher": "MATCH (v:LeituraVolumetria)-[:REGISTRADA_POR]->(s:Sensor), (v)-[:CONTOU_VEICULO]->(tv:TipoVeiculoContado) WHERE s.identificador = $sensor_identificador AND v.faixa = $leituravolumetria_faixa AND toLower(tv.tipo) = toLower($tipoveiculocontado_tipo) RETURN sum(v.volume) AS volume_total",
+    "gold_params": {
+      "sensor_identificador": "SAT 02",
+      "leituravolumetria_faixa": "1",
+      "tipoveiculocontado_tipo": "moto"
+    }
+  },
+  {
+    "id": "Q76",
+    "question": "Soma de veículos na faixa de velocidade entre 101-120 km/h.",
+    "cypher": "MATCH (v:LeituraVolumetria) WHERE v.faixa_de_velocidade = $leituravolumetria_faixa_de_velocidade RETURN sum(v.volume) AS total",
+    "gold_params": {
+      "leituravolumetria_faixa_de_velocidade": "101-120"
+    }
+  },
+  {
+    "id": "Q77",
+    "question": "Quais são os 2 sensores que mais registram veículos?",
+    "cypher": "MATCH (v:LeituraVolumetria)-[:REGISTRADA_POR]->(s:Sensor) RETURN s.identificador AS sensor, sum(v.volume) AS volume_total ORDER BY volume_total DESC LIMIT 2",
+    "gold_params": {}
+  },
+  {
+    "id": "Q78",
+    "question": "Qual foi o mês de maior volume de veículos leves em 2023?",
+    "cypher": "MATCH (v:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia), (v)-[:CONTOU_VEICULO]->(tv:TipoVeiculoContado) WHERE d.data.year = $ano AND toLower(tv.tipo) = toLower($tipoveiculocontado_tipo) RETURN d.data.month AS mes, sum(v.volume) AS volume_total ORDER BY volume_total DESC LIMIT 1",
+    "gold_params": {
+      "ano": 2023,
+      "tipoveiculocontado_tipo": "leve"
+    }
+  },
+  {
+    "id": "Q79",
+    "question": "Total de registros onde o sentido de leitura era decrescente.",
+    "cypher": "MATCH (v:LeituraVolumetria) WHERE toLower(v.sentido) CONTAINS toLower($leituravolumetria_sentido) RETURN count(v) AS total_registros",
+    "gold_params": {
+      "leituravolumetria_sentido": "decrescente"
+    }
+  },
+  {
+    "id": "Q80",
+    "question": "Qual a evolução anual de volumes contabilizados nos sensores de Palhoça?",
+    "cypher": "MATCH (v:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia), (v)-[:REGISTRADA_POR]->(s:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)-[:PERTENCE_A]->(m:Municipio) WHERE toLower(m.nome) = toLower($municipio_nome) RETURN d.data.year AS ano, sum(v.volume) AS volume_total ORDER BY ano ASC",
+    "gold_params": {
+      "municipio_nome": "palhoca"
+    }
+  },
+  {
+    "id": "Q81",
+    "question": "Compare o número de sinistros com chuva entre carros e motos em SC no ano de 2023.",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio)-[:PERTENCE_A]->(u:UF), (s)-[:TEVE_CONDICAO]->(cm:CondicaoMeteorologica), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo) WHERE d.data.year = $ano AND toLower(u.sigla) = toLower($uf_sigla) AND toLower(cm.tipo) = toLower($condicaometeorologica_tipo) AND toLower(tv.tipo) IN $tipoveiculo_tipo_list RETURN tv.tipo AS veiculo, count(DISTINCT s) AS total ORDER BY total DESC",
+    "gold_params": {
+      "ano": 2023,
+      "uf_sigla": "sc",
+      "condicaometeorologica_tipo": "chuva",
+      "tipoveiculo_tipo_list": [
+        "automovel",
+        "motocicleta"
+      ]
+    }
+  },
+  {
+    "id": "Q82",
+    "question": "Quantas pessoas ilesas eram condutores e recusaram bafômetro?",
+    "cypher": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro) WHERE toLower(p.estado_fisico) = toLower($pessoa_estado_fisico) AND toLower(p.tipo_envolvido) = toLower($pessoa_tipo_envolvido) AND p.recusou_teste_alcoolemia = $pessoa_recusou_teste_alcoolemia RETURN count(DISTINCT p) AS total",
+    "gold_params": {
+      "pessoa_estado_fisico": "ileso",
+      "pessoa_tipo_envolvido": "condutor",
+      "pessoa_recusou_teste_alcoolemia": true
+    }
+  },
+  {
+    "id": "Q83",
+    "question": "Compare o volume total de tráfego de veículos pesados entre o sensor SAT 02 e o sensor SAT 05 no ano de 2023.",
+    "cypher": "MATCH (v:LeituraVolumetria)-[:REGISTRADA_POR]->(s:Sensor), (v)-[:CONTOU_VEICULO]->(tv:TipoVeiculoContado), (v)-[:OCORREU_NO_DIA]->(d:Dia) WHERE s.identificador IN $sensor_identificador_list AND toLower(tv.tipo) = toLower($tipoveiculocontado_tipo) AND d.data.year = $ano RETURN s.identificador AS sensor, sum(v.volume) AS volume_total ORDER BY volume_total DESC",
+    "gold_params": {
+      "sensor_identificador_list": [
+        "SAT 02",
+        "SAT 05"
+      ],
+      "tipoveiculocontado_tipo": "pesado",
+      "ano": 2023
+    }
+  },
+  {
+    "id": "Q84",
+    "question": "Média de vítimas fatais por sinistro à noite em pista escorregadia.",
+    "cypher": "MATCH (s:Sinistro)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia), (s)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista), (s)-[:ENVOLVE]->(p:Pessoa) WHERE toLower(pd.periodo) = toLower($periododia_periodo) AND toLower(cp.tipo) = toLower($condicaopista_tipo) AND toLower(p.estado_fisico) = toLower($pessoa_estado_fisico) WITH s, count(p) AS qtd_mortos RETURN avg(qtd_mortos) AS media_mortos_por_sinistro",
+    "gold_params": {
+      "periododia_periodo": "noite",
+      "condicaopista_tipo": "escorregadia",
+      "pessoa_estado_fisico": "morto"
+    }
+  },
+  {
+    "id": "Q85",
+    "question": "Quantos veículos do tipo utilitário ou caminhonete tiveram perda grande?",
+    "cypher": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo), (v)-[:TEM_MONTA]->(m:TipoMonta) WHERE toLower(tv.tipo) IN $tipoveiculo_tipo_list AND toLower(m.tipo) = toLower($tipomonta_tipo) RETURN count(DISTINCT v) AS total",
+    "gold_params": {
+      "tipoveiculo_tipo_list": [
+        "utilitario",
+        "caminhonete"
+      ],
+      "tipomonta_tipo": "grande"
+    }
+  },
+  {
+    "id": "Q86",
+    "question": "Qual a evolução anual do número de sinistros causados por condutores que dormiram ao volante na rodovia BR-101?",
+    "cypher": "MATCH (s:Sinistro)-[:TEM_CAUSA_PRINCIPAL]->(c:CausaPrincipal), (s)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (s)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(c.descricao) = toLower($causaprincipal_descricao) AND r.numero = $rodovia_numero RETURN d.data.year AS ano, count(DISTINCT s) AS total ORDER BY ano ASC",
+    "gold_params": {
+      "causaprincipal_descricao": "condutor dormindo",
+      "rodovia_numero": "101"
+    }
+  },
+  {
+    "id": "Q87",
+    "question": "Distribuição dos danos patrimoniais nos sinistros em zona urbana.",
+    "cypher": "MATCH (s:Sinistro)-[:CAUSOU_DANO]->(dp:DanoPatrimonial), (s)-[:OCORREU_EM]->(l:Localizacao)-[:TIPO_DE_ZONA]->(z:Zona) WHERE toLower(z.tipo) = toLower($zona_tipo) RETURN dp.descricao AS dano, count(DISTINCT s) AS total ORDER BY total DESC",
+    "gold_params": {
+      "zona_tipo": "urbana"
+    }
+  },
+  {
+    "id": "Q88",
+    "question": "Quantas ocorrências envolveram veículos classificados como espécie de carga?",
+    "cypher": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:TEM_ESPECIE]->(ev:EspecieVeiculo) WHERE toLower(ev.tipo) = toLower($especieveiculo_tipo) RETURN count(DISTINCT s) AS total",
+    "gold_params": {
+      "especieveiculo_tipo": "carga"
+    }
+  },
+  {
+    "id": "Q89",
+    "question": "Liste os fabricantes de veículos mais frequentes em sinistros com buraco na pista.",
+    "cypher": "MATCH (s:Sinistro)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(m:Modelo)-[:FABRICADO_POR]->(f:Fabricante) WHERE toLower(cp.tipo) = toLower($condicaopista_tipo) RETURN f.nome AS fabricante, count(DISTINCT s) AS total ORDER BY total DESC",
+    "gold_params": {
+      "condicaopista_tipo": "com buraco"
+    }
+  },
+  {
+    "id": "Q90",
+    "question": "Qual o total de sinistros que geraram contaminação do solo?",
+    "cypher": "MATCH (s:Sinistro)-[:CAUSOU_DANO]->(da:DanoAmbiental) WHERE toLower(da.descricao) CONTAINS toLower($danoambiental_descricao) RETURN count(DISTINCT s) AS total",
+    "gold_params": {
+      "danoambiental_descricao": "contaminacao do solo"
+    }
+  },
+  {
+    "id": "Q91",
+    "question": "Compare o volume diário de veículos pesados com o número total de sinistros fatais por dia em 2023.",
+    "cypher": "MATCH (d:Dia) WHERE d.data.year = $ano CALL { WITH d MATCH (v:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d), (v)-[:CONTOU_VEICULO]->(tv:TipoVeiculoContado) WHERE toLower(tv.tipo) = toLower($tipoveiculocontado_tipo) RETURN sum(v.volume) AS total_volume } CALL { WITH d MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d) WHERE toLower(s.classificacao_acidente) = toLower($sinistro_classificacao_acidente) RETURN count(DISTINCT s) AS total_sinistros } RETURN d.data AS data, coalesce(total_volume, 0) AS volume_pesados, coalesce(total_sinistros, 0) AS sinistros_fatais ORDER BY data ASC",
+    "gold_params": {
+      "ano": 2023,
+      "tipoveiculocontado_tipo": "pesado",
+      "sinistro_classificacao_acidente": "com vitimas fatais"
+    }
+  },
+  {
+    "id": "Q92",
+    "question": "Qual a relação entre o volume total de veículos e a quantidade de acidentes na cidade de Palhoça durante o mês de janeiro de 2023?",
+    "cypher": "MATCH (d:Dia) WHERE d.data.year = $ano AND d.data.month = $mes MATCH (m:Municipio) WHERE toLower(m.nome) = toLower($municipio_nome) CALL { WITH d, m MATCH (v:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d), (v)-[:REGISTRADA_POR]->(se:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)-[:PERTENCE_A]->(m) RETURN sum(v.volume) AS volume_total } CALL { WITH d, m MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d), (s)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m) RETURN count(DISTINCT s) AS total_acidentes } RETURN d.data AS data, volume_total, total_acidentes ORDER BY data ASC",
+    "gold_params": {
+      "ano": 2023,
+      "mes": 1,
+      "municipio_nome": "palhoca"
+    }
+  },
+  {
+    "id": "Q93",
+    "question": "Quais os 5 municípios de SC com maior volume de tráfego, e quantos sinistros com motos ocorreram neles em 2023?",
+    "cypher": "MATCH (m:Municipio)-[:PERTENCE_A]->(u:UF) WHERE toLower(u.sigla) = toLower($uf_sigla) MATCH (d:Dia) WHERE d.data.year = $ano CALL { WITH m, d MATCH (v:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d), (v)-[:REGISTRADA_POR]->(:Sensor)-[:ESTA_LOCALIZADO_EM]->(:LocalSensor)-[:PERTENCE_A]->(m) RETURN sum(v.volume) AS vol_total } WITH m, sum(vol_total) AS volume_municipal ORDER BY volume_municipal DESC LIMIT 5 CALL { WITH m MATCH (s:Sinistro)-[:OCORREU_EM]->(:Localizacao)-[:LOCALIZADA_EM]->(m), (s)-[:OCORREU_NO_DIA]->(d2:Dia), (s)-[:ENVOLVE]->(ve:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo) WHERE d2.data.year = $ano AND toLower(tv.tipo) = toLower($tipoveiculo_tipo) RETURN count(DISTINCT s) AS acidentes_moto } RETURN m.nome AS municipio, volume_municipal, acidentes_moto",
+    "gold_params": {
+      "uf_sigla": "sc",
+      "ano": 2023,
+      "tipoveiculo_tipo": "motocicleta"
+    }
+  },
+  {
+    "id": "Q94",
+    "question": "Agrupado por mês em 2023, compare o volume de tráfego de motos com o total de sinistros envolvendo motos.",
+    "cypher": "MATCH (d:Dia) WHERE d.data.year = $ano CALL { WITH d MATCH (v:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d), (v)-[:CONTOU_VEICULO]->(tvc:TipoVeiculoContado) WHERE toLower(tvc.tipo) = toLower($tipoveiculocontado_tipo) RETURN sum(v.volume) AS vol_motos } CALL { WITH d MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d), (s)-[:ENVOLVE]->(ve:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo) WHERE toLower(tv.tipo) = toLower($tipoveiculo_tipo_acidente) RETURN count(DISTINCT s) AS acidentes_motos } RETURN d.data.month AS mes, sum(vol_motos) AS volume_total, sum(acidentes_motos) AS sinistros_total ORDER BY mes ASC",
+    "gold_params": {
+      "ano": 2023,
+      "tipoveiculocontado_tipo": "moto",
+      "tipoveiculo_tipo_acidente": "motocicleta"
+    }
+  },
+  {
+    "id": "Q95",
+    "question": "Compare o volume total de veículos e o número de mortes de motociclistas ocorridos entre o km 200 e 240 da BR-101 em 2023.",
+    "cypher": "MATCH (d:Dia) WHERE d.data.year = $ano CALL { WITH d MATCH (ls:LocalSensor) WHERE toLower(ls.rodovia) = toLower($localsensor_rodovia) AND toFloat(ls.km) >= $km_inicio AND toFloat(ls.km) <= $km_fim MATCH (v:LeituraVolumetria)-[:REGISTRADA_POR]->(se:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls), (v)-[:OCORREU_NO_DIA]->(d) RETURN sum(v.volume) AS vol_local } CALL { WITH d MATCH (l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia) WHERE r.numero = $rodovia_numero AND toFloat(replace(l.km, ',', '.')) >= $km_inicio AND toFloat(replace(l.km, ',', '.')) <= $km_fim MATCH (s:Sinistro)-[:OCORREU_EM]->(l), (s)-[:OCORREU_NO_DIA]->(d), (s)-[:ENVOLVE]->(p:Pessoa), (s)-[:ENVOLVE]->(ve:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo) WHERE toLower(p.estado_fisico) = 'morto' AND toLower(tv.tipo) = 'motocicleta' RETURN count(DISTINCT p) AS mortes_motociclistas } RETURN d.data.month AS mes, sum(vol_local) AS volume_sensor, sum(mortes_motociclistas) AS total_mortes_motociclistas ORDER BY mes ASC",
+    "gold_params": {
+      "ano": 2023,
+      "rodovia_numero": "101",
+      "km_inicio": 200,
+      "km_fim": 240,
+      "localsensor_rodovia": "br-101"
+    }
+  },
+  {
+    "id": "Q96",
+    "question": "Em dias com registro de chuva, qual foi o volume total de veículos e a quantidade de colisões traseiras na BR-101?",
+    "cypher": "MATCH (s:Sinistro)-[:TEVE_CONDICAO]->(cm:CondicaoMeteorologica), (s)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia) WHERE toLower(cm.tipo) = toLower($condicaometeorologica_tipo) AND toLower(s.tipo_sinistro) = toLower($sinistro_tipo_sinistro) AND r.numero = $rodovia_numero WITH DISTINCT d CALL { WITH d MATCH (v:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d), (v)-[:REGISTRADA_POR]->(:Sensor)-[:ESTA_LOCALIZADO_EM]->(:LocalSensor)-[:PERTENCE_A]->(:Municipio)-[:PERTENCE_A]->(u:UF) WHERE toLower(u.sigla) = toLower($uf_sigla) RETURN sum(v.volume) AS vol_diario } CALL { WITH d MATCH (s2:Sinistro)-[:OCORREU_NO_DIA]->(d), (s2)-[:TEVE_CONDICAO]->(cm2:CondicaoMeteorologica), (s2)-[:OCORREU_EM]->(:Localizacao)-[:NA_RODOVIA]->(r2:Rodovia) WHERE toLower(cm2.tipo) = toLower($condicaometeorologica_tipo) AND toLower(s2.tipo_sinistro) = toLower($sinistro_tipo_sinistro) AND r2.numero = $rodovia_numero RETURN count(DISTINCT s2) AS total_colisoes } RETURN d.data AS data_chuvosa, vol_diario, total_colisoes ORDER BY data_chuvosa ASC",
+    "gold_params": {
+      "condicaometeorologica_tipo": "chuva",
+      "sinistro_tipo_sinistro": "colisao traseira",
+      "rodovia_numero": "101",
+      "uf_sigla": "sc"
+    }
+  },
+  {
+    "id": "Q97",
+    "question": "Qual a relação entre o tráfego acima de 120 km/h e a quantidade de sinistros com lesões graves por município em 2023?",
+    "cypher": "MATCH (m:Municipio) CALL { WITH m MATCH (v:LeituraVolumetria)-[:REGISTRADA_POR]->(:Sensor)-[:ESTA_LOCALIZADO_EM]->(:LocalSensor)-[:PERTENCE_A]->(m), (v)-[:OCORREU_NO_DIA]->(d:Dia) WHERE d.data.year = $ano AND v.faixa_de_velocidade IN $leituravolumetria_faixa_de_velocidade_list RETURN sum(v.volume) AS vol_alta_vel } CALL { WITH m MATCH (s:Sinistro)-[:OCORREU_EM]->(:Localizacao)-[:LOCALIZADA_EM]->(m), (s)-[:OCORREU_NO_DIA]->(d2:Dia), (s)-[:ENVOLVE]->(p:Pessoa) WHERE d2.data.year = $ano AND toLower(p.estado_fisico) = toLower($pessoa_estado_fisico) RETURN count(DISTINCT s) AS sinistros_graves } WITH m, vol_alta_vel, sinistros_graves WHERE vol_alta_vel > 0 OR sinistros_graves > 0 RETURN m.nome AS municipio, coalesce(vol_alta_vel, 0) AS volume_alta_velocidade, coalesce(sinistros_graves, 0) AS sinistros_graves ORDER BY volume_alta_velocidade DESC",
+    "gold_params": {
+      "ano": 2023,
+      "leituravolumetria_faixa_de_velocidade_list": [
+        "121-140",
+        "141-160",
+        "160"
+      ],
+      "pessoa_estado_fisico": "lesoes graves"
+    }
+  },
+  {
+    "id": "Q98",
+    "question": "Compare o volume total registrado pela Autopista Litoral Sul e o número de acidentes com derramamento de carga na área de concessão em 2023.",
+    "cypher": "MATCH (c:Concessionaria) WHERE toLower(c.nome) = toLower($concessionaria_nome) CALL { WITH c MATCH (v:LeituraVolumetria)-[:REGISTRADA_POR]->(se:Sensor)-[:OPERADO_POR]->(c), (v)-[:OCORREU_NO_DIA]->(d:Dia) WHERE d.data.year = $ano RETURN sum(v.volume) AS vol_total } CALL { WITH c MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d2:Dia) WHERE d2.data.year = $ano AND toLower(s.tipo_sinistro) = toLower($sinistro_tipo_sinistro) RETURN count(DISTINCT s) AS acidentes_dano } RETURN c.nome AS concessionaria, vol_total, acidentes_dano",
+    "gold_params": {
+      "concessionaria_nome": "Autopista Litoral Sul",
+      "ano": 2023,
+      "sinistro_tipo_sinistro": "derramamento de carga"
+    }
+  },
+  {
+    "id": "Q99",
+    "question": "Como se compara o volume de veículos pesados com a ocorrência de sinistros envolvendo caminhões em pistas duplas durante o ano de 2023?",
+    "cypher": "MATCH (d:Dia) WHERE d.data.year = $ano CALL { WITH d MATCH (v:LeituraVolumetria)-[:REGISTRADA_POR]->(se:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor), (v)-[:OCORREU_NO_DIA]->(d), (v)-[:CONTOU_VEICULO]->(tv:TipoVeiculoContado) WHERE toLower(ls.tipo_de_pista) = toLower($localsensor_tipo_de_pista) AND toLower(tv.tipo) = toLower($tipoveiculocontado_tipo) RETURN sum(v.volume) AS vol_pesados } CALL { WITH d MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:TEM_TIPO_PISTA]->(tp:TipoPista), (s)-[:OCORREU_NO_DIA]->(d), (s)-[:ENVOLVE]->(ve:Veiculo)-[:É_DO_TIPO]->(tve:TipoVeiculo) WHERE toLower(tp.tipo) = toLower($tipopista_tipo) AND toLower(tve.tipo) = toLower($tipoveiculo_tipo) RETURN count(DISTINCT s) AS acidentes_caminhao } RETURN d.data.month AS mes, sum(vol_pesados) AS volume_pesados, sum(acidentes_caminhao) AS acidentes_caminhoes ORDER BY mes ASC",
+    "gold_params": {
+      "ano": 2023,
+      "localsensor_tipo_de_pista": "principal",
+      "tipoveiculocontado_tipo": "pesado",
+      "tipopista_tipo": "dupla",
+      "tipoveiculo_tipo": "caminhao"
+    }
+  },
+  {
+    "id": "Q100",
+    "question": "Analise o total mensal de tráfego de veículos e a quantidade de acidentes com danos patrimoniais no estado de SC no ano de 2023.",
+    "cypher": "MATCH (u:UF) WHERE toLower(u.sigla) = toLower($uf_sigla) MATCH (d:Dia) WHERE d.data.year = $ano CALL { WITH u, d MATCH (v:LeituraVolumetria)-[:REGISTRADA_POR]->(:Sensor)-[:ESTA_LOCALIZADO_EM]->(:LocalSensor)-[:PERTENCE_A]->(u), (v)-[:OCORREU_NO_DIA]->(d) RETURN sum(v.volume) AS vol_mensal } CALL { WITH u, d MATCH (s:Sinistro)-[:OCORREU_EM]->(:Localizacao)-[:LOCALIZADA_EM]->(:Municipio)-[:PERTENCE_A]->(u), (s)-[:OCORREU_NO_DIA]->(d), (s)-[:CAUSOU_DANO]->(dp:DanoPatrimonial) RETURN count(DISTINCT s) AS danos_patrimoniais } RETURN d.data.month AS mes, sum(vol_mensal) AS volume_total, sum(danos_patrimoniais) AS total_danos_patrimoniais ORDER BY mes ASC",
+    "gold_params": {
+      "uf_sigla": "sc",
+      "ano": 2023
+    }
+  }
+]

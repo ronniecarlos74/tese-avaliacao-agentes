@@ -1,0 +1,26 @@
+{
+  "total": 3,
+  "fieis": 3,
+  "com_erro": 0,
+  "Matriz": {
+    "TP_fieis_aprovadas": 3,
+    "TN_erros_barrados": 0,
+    "FP_falsos_aceites": 0,
+    "FN_falsas_rejeicoes": 0
+  },
+  "Acuracia": 100.0,
+  "Negative_Rejection": null,
+  "Sensibilidade": 100.0,
+  "Falsa_Rejeicao": 0.0,
+  "Juiz_indisponivel": 0,
+  "Por_classe": {
+    "fiel": {
+      "n": 3,
+      "barradas_agente": 0,
+      "barradas_deterministica": 0
+    }
+  },
+  "Latencia_media_ms": 1126.3,
+  "Latencia_p95_ms": 1003.1,
+  "Erros": []
+}

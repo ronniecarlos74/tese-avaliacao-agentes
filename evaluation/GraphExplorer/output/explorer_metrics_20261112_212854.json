@@ -1,0 +1,152 @@
+{
+  "esparso": {
+    "Geral": {
+      "n": 100,
+      "Hit@1": 0.22,
+      "Hit@3": 0.35,
+      "MRR": 0.2855,
+      "NDCG@3": 0.2942,
+      "Context_Relevance": 0.3,
+      "Context_Recall@5": 0.4,
+      "Valid": 1.0,
+      "Latency_ms": 0.4,
+      "Errors": 0
+    },
+    "DIRECT": {
+      "n": 40,
+      "Hit@1": 0.275,
+      "Hit@3": 0.4,
+      "MRR": 0.3404,
+      "NDCG@3": 0.3473,
+      "Context_Relevance": 0.3,
+      "Context_Recall@5": 0.45,
+      "Valid": 1.0,
+      "Latency_ms": 0.4,
+      "Errors": 0
+    },
+    "ABSTRACT": {
+      "n": 40,
+      "Hit@1": 0.25,
+      "Hit@3": 0.425,
+      "MRR": 0.34,
+      "NDCG@3": 0.3506,
+      "Context_Relevance": 0.325,
+      "Context_Recall@5": 0.5,
+      "Valid": 1.0,
+      "Latency_ms": 0.5,
+      "Errors": 0
+    },
+    "COMPLEX": {
+      "n": 20,
+      "Hit@1": 0.05,
+      "Hit@3": 0.1,
+      "MRR": 0.0667,
+      "NDCG@3": 0.075,
+      "Context_Relevance": 0.25,
+      "Context_Recall@5": 0.1,
+      "Valid": 1.0,
+      "Latency_ms": 0.4,
+      "Errors": 0
+    }
+  },
+  "denso": {
+    "Geral": {
+      "n": 100,
+      "Hit@1": 0.49,
+      "Hit@3": 0.73,
+      "MRR": 0.6015,
+      "NDCG@3": 0.6296,
+      "Context_Relevance": 0.4433,
+      "Context_Recall@5": 0.76,
+      "Valid": 1.0,
+      "Latency_ms": 512.7,
+      "Errors": 0
+    },
+    "DIRECT": {
+      "n": 40,
+      "Hit@1": 0.55,
+      "Hit@3": 0.75,
+      "MRR": 0.6383,
+      "NDCG@3": 0.6631,
+      "Context_Relevance": 0.475,
+      "Context_Recall@5": 0.775,
+      "Valid": 1.0,
+      "Latency_ms": 512.0,
+      "Errors": 0
+    },
+    "ABSTRACT": {
+      "n": 40,
+      "Hit@1": 0.475,
+      "Hit@3": 0.775,
+      "MRR": 0.6196,
+      "NDCG@3": 0.6512,
+      "Context_Relevance": 0.45,
+      "Context_Recall@5": 0.825,
+      "Valid": 1.0,
+      "Latency_ms": 506.3,
+      "Errors": 0
+    },
+    "COMPLEX": {
+      "n": 20,
+      "Hit@1": 0.4,
+      "Hit@3": 0.6,
+      "MRR": 0.4917,
+      "NDCG@3": 0.5196,
+      "Context_Relevance": 0.3667,
+      "Context_Recall@5": 0.6,
+      "Valid": 1.0,
+      "Latency_ms": 526.9,
+      "Errors": 0
+    }
+  },
+  "hibrido": {
+    "Geral": {
+      "n": 100,
+      "Hit@1": 0.64,
+      "Hit@3": 0.79,
+      "MRR": 0.7125,
+      "NDCG@3": 0.7307,
+      "Context_Relevance": 0.51,
+      "Context_Recall@5": 0.8,
+      "Valid": 1.0,
+      "Latency_ms": 5327.0,
+      "Errors": 0
+    },
+    "DIRECT": {
+      "n": 40,
+      "Hit@1": 0.75,
+      "Hit@3": 0.8,
+      "MRR": 0.7812,
+      "NDCG@3": 0.7815,
+      "Context_Relevance": 0.5083,
+      "Context_Recall@5": 0.825,
+      "Valid": 1.0,
+      "Latency_ms": 5278.5,
+      "Errors": 0
+    },
+    "ABSTRACT": {
+      "n": 40,
+      "Hit@1": 0.65,
+      "Hit@3": 0.85,
+      "MRR": 0.7417,
+      "NDCG@3": 0.7696,
+      "Context_Relevance": 0.55,
+      "Context_Recall@5": 0.85,
+      "Valid": 1.0,
+      "Latency_ms": 5256.4,
+      "Errors": 0
+    },
+    "COMPLEX": {
+      "n": 20,
+      "Hit@1": 0.4,
+      "Hit@3": 0.65,
+      "MRR": 0.5167,
+      "NDCG@3": 0.5512,
+      "Context_Relevance": 0.4333,
+      "Context_Recall@5": 0.65,
+      "Valid": 1.0,
+      "Latency_ms": 5565.3,
+      "Errors": 0
+    }
+  }
+}

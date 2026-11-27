@@ -1,0 +1,15 @@
+﻿id,pergunta,objetivo,CVR,SAR,DA,PSJS,linhas_geradas,linhas_gabarito,fora_do_esquema,consulta,erro
+1,Quantos sinistros ocorreram em sao jose no ano de 2023?,COUNT,True,True,False,0.0,1,1,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE toLower(toString(m.nome)) = toLower(toString($municipio))
+  AND d.data.year = toInteger($ano)
+RETURN count(DISTINCT s) AS total_sinistros",
+2,Quais as causas principais de sinistros registrados na rodovia 101?,LIST,True,True,False,0.0032,26556,85,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (s)-[:TEM_CAUSA_PRINCIPAL]->(cp:CausaPrincipal)
+WHERE toLower(toString(r.numero)) = toLower(toString($rodovia))
+  AND cp.descricao IS NOT NULL
+RETURN cp.descricao AS causa_principal",
+3,Qual a especie de veiculo mais comum envolvida em acidentes em palhoca?,RANKING,True,True,False,0.0,1,1,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:ENVOLVE]->(v:Veiculo)-[:TEM_ESPECIE]->(ev:EspecieVeiculo)
+WHERE toLower(toString(m.nome)) = toLower(toString($municipio))
+WITH ev.tipo AS especie, count(DISTINCT v) AS total
+ORDER BY total DESC
+LIMIT 1
+RETURN especie, total",

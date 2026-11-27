@@ -1,0 +1,28 @@
+{
+  "modelo": "gpt-5.4",
+  "total": 101,
+  "Objetivo": 90.1,
+  "Entidade_principal": 89.11,
+  "Filtros": {
+    "precisao": 87.23,
+    "recall": 87.7,
+    "F1": 87.47
+  },
+  "Filtros_sem_valor": {
+    "precisao": 89.89,
+    "recall": 90.37,
+    "F1": 90.13
+  },
+  "Agrupamentos": {
+    "precisao": 89.04,
+    "recall": 97.01,
+    "F1": 92.86
+  },
+  "Plano_exato": 50.5,
+  "Reasoning_Quality": 89.22,
+  "Planning_Length_medio": 2.58,
+  "Planning_Length_gabarito": 2.51,
+  "Replanejamentos": 8,
+  "Latencia_media_ms": 3090.9,
+  "Latencia_p95_ms": 6306.5
+}

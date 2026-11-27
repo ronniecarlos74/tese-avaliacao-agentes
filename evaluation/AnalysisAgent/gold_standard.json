@@ -1,0 +1,880 @@
+[
+  {
+    "id": "GS_SYNTH_001",
+    "question": "Quantos sinistros ocorreram no município de Criciúma no ano de 2023?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(loc:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(m.nome) = 'criciuma' AND toString(d.data) STARTS WITH '2023' RETURN count(s) AS total",
+    "mock_results": [
+      {
+        "total": 412
+      }
+    ],
+    "notes": "Teste de navegação topológica real (Sinistro -> Localizacao -> Municipio) com filtro de ano via nó Dia."
+  },
+  {
+    "id": "GS_SYNTH_002",
+    "question": "Quais os 3 municípios com maior número de acidentes com vítimas fatais?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (s:Sinistro {classificacao_acidente: 'com vitimas fatais'})-[:OCORREU_EM]->(loc:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio) RETURN m.nome AS municipio, count(s) AS total_fatais ORDER BY total_fatais DESC LIMIT 3",
+    "mock_results": [
+      {
+        "municipio": "criciuma",
+        "total_fatais": 18
+      },
+      {
+        "municipio": "sombrio",
+        "total_fatais": 12
+      },
+      {
+        "municipio": "maracaja",
+        "total_fatais": 9
+      }
+    ],
+    "notes": "Valida agregação e ranqueamento utilizando a propriedade classificacao_acidente nativa do nó Sinistro."
+  },
+  {
+    "id": "GS_SYNTH_003",
+    "question": "Quantas colisões traseiras aconteceram durante a noite na BR-101?",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (s:Sinistro {tipo_sinistro: 'colisao traseira'})-[:OCORREU_EM]->(loc:Localizacao)-[:NA_RODOVIA]->(r:Rodovia {numero: '101'}), (s)-[:OCORREU_NA_FASE]->(f:FaseDia) WHERE f.fase IN ['anoitecer', 'plena noite'] RETURN count(s) AS quantidade",
+    "mock_results": [
+      {
+        "quantidade": 84
+      }
+    ],
+    "notes": "Teste crítico de Filtro Implícito. O JSON retorna apenas 84; o agente deve ler o Cypher (FaseDia + Rodovia) para ancorar a síntese fielmente."
+  },
+  {
+    "id": "GS_SYNTH_004",
+    "question": "Houve algum tombamento com produto perigoso no município de Sombrio na data de hoje?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (v:Veiculo {produto_perigoso: true})-[:ENVOLVIDO_EM]-(s:Sinistro {tipo_sinistro: 'tombamento'})-[:OCORREU_EM]->(loc:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:OCORREU_NO_DIA]->(d:Dia {data: date('2026-07-18')}) WHERE toLower(m.nome) = 'sombrio' RETURN s.numero_protocolo AS protocolo",
+    "mock_results": [],
+    "notes": "Teste anti-alucinação com lista vazia. Avalia se o agente responde graciosamente à ausência de dados no banco."
+  },
+  {
+    "id": "GS_SYNTH_005",
+    "question": "Quantos caminhões transportando carga perigosa se envolveram em acidentes com chuva na BR-101?",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (v:Veiculo {tipo_veiculo: 'caminhao', produto_perigoso: true})-[:ENVOLVIDO_EM]-(s:Sinistro)-[:TEVE_CONDICAO]->(c:CondicaoClimatica {tipo: 'chuva'}), (s)-[:OCORREU_EM]->(loc:Localizacao)-[:NA_RODOVIA]->(r:Rodovia {numero: '101'}) RETURN count(DISTINCT v) AS total_caminhoes",
+    "mock_results": [
+      {
+        "total_caminhoes": 0
+      }
+    ],
+    "notes": "Agregação numérica retornando zero explícito. O agente deve reportar o número sem alucinar justificativas."
+  },
+  {
+    "id": "GS_SYNTH_006",
+    "question": "Compare o total de sinistros e o número de pessoas com lesões graves entre os municípios de Criciúma e Sombrio.",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(loc:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio) WHERE toLower(m.nome) IN ['criciuma', 'sombrio'] OPTIONAL MATCH (s)-[:ENVOLVE]-(p:Pessoa {estado_fisico: 'lesoes graves'}) RETURN m.nome AS municipio, count(DISTINCT s) AS total_sinistros, count(DISTINCT p) AS feridos_graves",
+    "mock_results": [
+      {
+        "municipio": "criciuma",
+        "total_sinistros": 310,
+        "feridos_graves": 45
+      },
+      {
+        "municipio": "sombrio",
+        "total_sinistros": 180,
+        "feridos_graves": 22
+      }
+    ],
+    "notes": "Síntese comparativa multidimensional. O agente deve contrastar duas métricas para duas entidades sem misturar os valores."
+  },
+  {
+    "id": "GS_SYNTH_007",
+    "question": "Como foi a distribuição de acidentes causados por ingestão de álcool por período do dia?",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (s:Sinistro)-[:TEM_CAUSA_PRINCIPAL]->(c:CausaPrincipal), (s)-[:OCORREU_NO_PERIODO]->(p:PeriodoDia) WHERE toLower(c.descricao) CONTAINS 'álcool' OR toLower(c.descricao) CONTAINS 'alcool' RETURN p.periodo AS periodo, count(s) AS total ORDER BY total DESC",
+    "mock_results": [
+      {
+        "periodo": "noite",
+        "total": 120
+      },
+      {
+        "periodo": "madrugada",
+        "total": 95
+      },
+      {
+        "periodo": "tarde",
+        "total": 30
+      },
+      {
+        "periodo": "manha", "total": 15
+      }
+    ],
+    "notes": "Avalia a síntese de distribuições categóricas, testando se o modelo destaca os períodos mais críticos."
+  },
+  {
+    "id": "GS_SYNTH_008",
+    "question": "Qual o total de acidentes em pista escorregadia sob chuva e quantas pessoas saíram ilesas nessas condições?",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (s:Sinistro)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista {tipo: 'escorregadia'}), (s)-[:TEVE_CONDICAO]->(cm:CondicaoClimatica {tipo: 'chuva'}) OPTIONAL MATCH (s)-[:ENVOLVE]-(p:Pessoa {estado_fisico: 'ileso'}) RETURN count(DISTINCT s) AS acidentes_escorregadia_chuva, count(DISTINCT p) AS pessoas_ilesas",
+    "mock_results": [
+      {
+        "acidentes_escorregadia_chuva": 210,
+        "pessoas_ilesas": 340
+      }
+    ],
+    "notes": "Múltiplas métricas agregadas na mesma linha. Avalia a clareza textual na separação dos conceitos."
+  },
+  {
+    "id": "GS_SYNTH_009",
+    "question": "Quais os tipos de veículos mais comuns envolvidos em sinistros com vítimas fatais na BR-101 em SC?",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (v:Veiculo)-[:ENVOLVIDO_EM]-(s:Sinistro {classificacao_acidente: 'com vitimas fatais'})-[:OCORREU_EM]->(loc:Localizacao)-[:NA_RODOVIA]->(r:Rodovia {numero: '101'}), (loc)-[:LOCALIZADA_EM]->(m:Municipio)-[:PERTENCE_A]->(u:UF {sigla: 'sc'}) RETURN v.tipo_veiculo AS tipo_veiculo, count(v) AS ocorrencias ORDER BY ocorrencias DESC LIMIT 4",
+    "mock_results": [
+      {
+        "tipo_veiculo": "automovel",
+        "ocorrencias": 88
+      },
+      {
+        "tipo_veiculo": "motocicleta",
+        "ocorrencias": 76
+      },
+      {
+        "tipo_veiculo": "caminhao",
+        "ocorrencias": 45
+      },
+      {
+        "tipo_veiculo": "bicicleta",
+        "ocorrencias": 12
+      }
+    ],
+    "notes": "Restrições topológicas profundas (Sinistro -> Localizacao -> Rodovia/Municipio -> UF) com ranqueamento."
+  },
+  {
+    "id": "GS_SYNTH_010",
+    "question": "Quantos motoristas profissionais se envolveram em acidentes na BR-101 apresentando lesões graves?",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (p:Pessoa {motorista_profissional: true, estado_fisico: 'lesoes graves'})-[:ENVOLVIDO_EM|CONDUZ]-(s:Sinistro)-[:OCORREU_EM]->(loc:Localizacao)-[:NA_RODOVIA]->(r:Rodovia {numero: '101'}) RETURN count(DISTINCT p) AS motoristas_graves",
+    "mock_results": [
+      {
+        "motoristas_graves": 14
+      }
+    ],
+    "notes": "Valida a navegação pelo nó Pessoa usando apenas propriedades permitidas, respeitando a exclusão de campos sigilosos."
+  },
+  {
+    "id": "GS_SYNTH_011",
+    "question": "Quantos acidentes ocorreram no estado de SC no ano de 2022?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(:Localizacao)-[:LOCALIZADA_EM]->(:Municipio)-[:PERTENCE_A]->(u:UF), (s)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(u.sigla) = 'sc' AND toString(d.data) STARTS WITH '2022' RETURN count(s) AS total",
+    "mock_results": [{"total": 4500}],
+    "notes": "Agregação estadual simples."
+  },
+  {
+    "id": "GS_SYNTH_012",
+    "question": "Qual a quantidade de vítimas com lesões leves em ocorrências de saída de leito carroçável?",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (s:Sinistro {tipo_sinistro: 'saida de leito carrocavel'})-[:ENVOLVE]->(p:Pessoa {estado_fisico: 'lesoes leves'}) RETURN count(p) AS vitimas_leves",
+    "mock_results": [{"vitimas_leves": 320}],
+    "notes": "Filtro implícito do tipo de acidente cruzado com estado físico da pessoa."
+  },
+  {
+    "id": "GS_SYNTH_013",
+    "question": "Compare o número de sinistros com céu claro versus chuva em 2023.",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (s:Sinistro)-[:TEVE_CONDICAO]->(cm:CondicaoClimatica), (s)-[:OCORREU_NO_DIA]->(d:Dia) WHERE cm.tipo IN ['ceu claro', 'chuva'] AND toString(d.data) STARTS WITH '2023' RETURN cm.tipo AS clima, count(s) AS total_sinistros",
+    "mock_results": [{"clima": "ceu claro", "total_sinistros": 5400}, {"clima": "chuva", "total_sinistros": 1850}],
+    "notes": "Comparação entre duas condições meteorológicas."
+  },
+  {
+    "id": "GS_SYNTH_014",
+    "question": "Houve algum acidente envolvendo bicicletas na Rodovia BR-101 com vítimas fatais?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (v:Veiculo {tipo_veiculo: 'bicicleta'})-[:ENVOLVIDO_EM]-(s:Sinistro {classificacao_acidente: 'com vitimas fatais'})-[:OCORREU_EM]->(:Localizacao)-[:NA_RODOVIA]->(r:Rodovia {numero: '101'}) RETURN count(s) AS total",
+    "mock_results": [{"total": 0}],
+    "notes": "Cenário de resultado zero para veículos específicos."
+  },
+  {
+    "id": "GS_SYNTH_015",
+    "question": "Quais são as 5 rodovias com mais registros de colisões frontais?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (s:Sinistro {tipo_sinistro: 'colisao frontal'})-[:OCORREU_EM]->(:Localizacao)-[:NA_RODOVIA]->(r:Rodovia) RETURN r.numero AS rodovia, count(s) AS total ORDER BY total DESC LIMIT 5",
+    "mock_results": [{"rodovia": "101", "total": 120}, {"rodovia": "282", "total": 95}, {"rodovia": "470", "total": 80}, {"rodovia": "116", "total": 60}, {"rodovia": "280", "total": 45}],
+    "notes": "Ranqueamento simples por rodovia."
+  },
+  {
+    "id": "GS_SYNTH_016",
+    "question": "Quantas ocorrências tiveram a pista com gelo ou neve registrada?",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (s:Sinistro)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista {tipo: 'com gelo'}) RETURN count(s) AS total",
+    "mock_results": [{"total": 2}],
+    "notes": "Busca por condição extrema de pista. Baixa cardinalidade."
+  },
+  {
+    "id": "GS_SYNTH_017",
+    "question": "Existe um volume maior de tráfego de veículos pesados no sentido crescente ou decrescente no sensor SAT 02?",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(sn:Sensor {identificador: 'SAT 02'}), (lv)-[:CONTOU_VEICULO]->(tvc:TipoVeiculoContado {tipo: 'pesado'}) RETURN lv.sentido AS sentido, sum(lv.volume) AS total_pesados",
+    "mock_results": [{"sentido": "Crescente/Decrescente", "total_pesados": 15040}],
+    "notes": "Agregação em LeituraVolumetria cruzada com sensor e tipo contado."
+  },
+  {
+    "id": "GS_SYNTH_018",
+    "question": "Quantos motoristas recusaram o teste de alcoolemia em acidentes com lesões graves?",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (s:Sinistro)-[:ENVOLVE]->(p:Pessoa {recusou_teste_alcoolemia: true, estado_fisico: 'lesoes graves', tipo_envolvido: 'condutor'}) RETURN count(p) AS motoristas_recusa",
+    "mock_results": [{"motoristas_recusa": 18}],
+    "notes": "Filtro booleano restrito em Pessoa (recusou_teste_alcoolemia)."
+  },
+  {
+    "id": "GS_SYNTH_019",
+    "question": "Qual a quantidade de caminhões superdimensionados envolvidos em acidentes?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (v:Veiculo {superdimensionado: true, tipo_veiculo: 'caminhao'})-[:ENVOLVIDO_EM]-(s:Sinistro) RETURN count(v) AS total_superdimensionados",
+    "mock_results": [{"total_superdimensionados": 14}],
+    "notes": "Uso de propriedade booleana superdimensionado no Veículo."
+  },
+  {
+    "id": "GS_SYNTH_020",
+    "question": "Compare os acidentes por condutor dormindo no amanhecer versus a madrugada.",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (s:Sinistro)-[:TEM_CAUSA_PRINCIPAL]->(cp:CausaPrincipal {descricao: 'condutor dormindo'}) OPTIONAL MATCH (s)-[:OCORREU_NA_FASE]->(f:FaseDia) WHERE f.fase IN ['amanhecer'] OPTIONAL MATCH (s)-[:OCORREU_NO_PERIODO]->(p:PeriodoDia) WHERE p.periodo IN ['madrugada'] RETURN count(f) AS amanhecer, count(p) AS madrugada",
+    "mock_results": [{"amanhecer": 45, "madrugada": 88}],
+    "notes": "Comparação entre duas entidades temporais distintas (FaseDia vs PeriodoDia)."
+  },
+  {
+    "id": "GS_SYNTH_021",
+    "question": "Liste as 3 principais causas concorrentes identificadas nos acidentes em SC.",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (s:Sinistro)-[:TEM_CAUSA_CONCORRENTE]->(cc:CausaConcorrente), (s)-[:OCORREU_EM]->(:Localizacao)-[:LOCALIZADA_EM]->(:Municipio)-[:PERTENCE_A]->(u:UF {sigla: 'sc'}) RETURN cc.descricao AS causa, count(s) AS total ORDER BY total DESC LIMIT 3",
+    "mock_results": [{"causa": "excesso de velocidade", "total": 310}, {"causa": "ultrapassagem indevida", "total": 215}, {"causa": "desobediencia a sinalizacao", "total": 190}],
+    "notes": "Acesso ao nó CausaConcorrente."
+  },
+  {
+    "id": "GS_SYNTH_022",
+    "question": "Quantos acidentes causaram danos ambientais por contaminação do solo?",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (s:Sinistro)-[:CAUSOU_DANO]->(da:DanoAmbiental) WHERE toLower(da.descricao) CONTAINS 'contaminacao do solo' RETURN count(s) AS total",
+    "mock_results": [{"total": 3}],
+    "notes": "Filtro em descrição de DanoAmbiental."
+  },
+  {
+    "id": "GS_SYNTH_023",
+    "question": "Qual o total de sinistros que tiveram apoio do Corpo de Bombeiros?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (s:Sinistro)-[:RECEBEU_APOIO]->(ao:ApoioOutrosOrgaos {tipo_orgao: 'corpo de bombeiros'}) RETURN count(s) AS total",
+    "mock_results": [{"total": 1205}],
+    "notes": "Relacionamento RECEBEU_APOIO."
+  },
+  {
+    "id": "GS_SYNTH_024",
+    "question": "Houve algum acidente fatal em pista com pavimento de terra?",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (s:Sinistro {classificacao_acidente: 'com vitimas fatais'})-[:OCORREU_EM]->(loc:Localizacao)-[:TEM_PAVIMENTO]->(tp:TipoPavimento {tipo: 'terra'}) RETURN count(s) AS total",
+    "mock_results": [{"total": 0}],
+    "notes": "Zero results test com TipoPavimento."
+  },
+  {
+    "id": "GS_SYNTH_025",
+    "question": "Quantos veículos com placas do Mercosul (Argentina, Uruguai, Paraguai) se envolveram em colisões traseiras?",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (v:Veiculo)-[:ENVOLVIDO_EM]-(s:Sinistro {tipo_sinistro: 'colisao traseira'}) WHERE v.pais_placa IN ['argentina', 'uruguai', 'paraguai'] RETURN v.pais_placa AS pais, count(v) AS total",
+    "mock_results": [{"pais": "argentina", "total": 15}, {"pais": "uruguai", "total": 8}, {"pais": "paraguai", "total": 3}],
+    "notes": "Filtros baseados em lista IN para propriedade pais_placa."
+  },
+  {
+    "id": "GS_SYNTH_026",
+    "question": "Como se divide o total de sinistros pelo status de processamento?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (s:Sinistro) RETURN s.statusProcessamento AS status, count(s) AS total",
+    "mock_results": [{"status": "Sucesso", "total": 10500}],
+    "notes": "Distribuição de uma propriedade interna mapeada publicamente."
+  },
+  {
+    "id": "GS_SYNTH_027",
+    "question": "Quais os 4 tipos de manobra que mais resultaram em acidentes com lesões leves?",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (v:Veiculo)-[:REALIZAVA]->(m:Manobra), (v)-[:ENVOLVIDO_EM]-(s:Sinistro)-[:ENVOLVE]-(p:Pessoa {estado_fisico: 'lesoes leves'}) RETURN m.tipo AS manobra, count(DISTINCT s) AS total ORDER BY total DESC LIMIT 4",
+    "mock_results": [{"manobra": "mudando de faixa", "total": 450}, {"manobra": "cruzando a pista", "total": 380}, {"manobra": "entrando na via", "total": 210}, {"manobra": "seguindo o fluxo, na faixa de rolamento", "total": 190}],
+    "notes": "Caminho longo Pessoa -> Sinistro -> Veiculo -> Manobra."
+  },
+  {
+    "id": "GS_SYNTH_028",
+    "question": "Qual é a quantidade de passageiros do sexo feminino feridos em rodovias federais?",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (p:Pessoa {tipo_envolvido: 'passageiro', sexo: 'f'})-[:ENVOLVIDA_EM|PASSAGEIRO_EM]-(s:Sinistro)-[:OCORREU_EM]->(:Localizacao)-[:NA_RODOVIA]->(r:Rodovia {tipo: 'br'}) WHERE p.estado_fisico IN ['lesoes graves', 'lesoes leves'] RETURN count(DISTINCT p) AS total_passageiras_feridas",
+    "mock_results": [{"total_passageiras_feridas": 890}],
+    "notes": "Filtros múltiplos na entidade Pessoa."
+  },
+  {
+    "id": "GS_SYNTH_029",
+    "question": "Qual foi a quantidade de motocicletas acidentadas que não possuíam carta verde?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (v:Veiculo {tipo_veiculo: 'motocicleta', carta_verde: false})-[:ENVOLVIDO_EM]-(s:Sinistro) RETURN count(v) AS total",
+    "mock_results": [{"total": 150}],
+    "notes": "Uso de flag booleana específica (carta_verde)."
+  },
+  {
+    "id": "GS_SYNTH_030",
+    "question": "Compare o número de acidentes em vias urbanas e rurais.",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(loc:Localizacao)-[:TIPO_DE_ZONA]->(z:Zona) RETURN z.tipo AS zona, count(s) AS total",
+    "mock_results": [{"zona": "Rural", "total": 6200}, {"zona": "Urbana", "total": 4300}],
+    "notes": "Agrupamento pela topologia Zona."
+  },
+  {
+    "id": "GS_SYNTH_031",
+    "question": "Quantos sinistros foram registrados como saída de leito carroçável na marginal da BR-101?",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (s:Sinistro {tipo_sinistro: 'saida de leito carrocavel'})-[:OCORREU_EM]->(loc:Localizacao)-[:NA_RODOVIA]->(r:Rodovia {numero: '101'}), (loc)-[:TEM_TIPO_VIA]->(tv:TipoVia {tipo: 'marginal'}) RETURN count(s) AS total",
+    "mock_results": [{"total": 112}],
+    "notes": "Conjunção de TipoVia e TipoSinistro."
+  },
+  {
+    "id": "GS_SYNTH_032",
+    "question": "Existem ocorrências onde o veículo evadiu do local e deixou vítimas fatais?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (v:Veiculo {tipo_placa: 'evadido/ignorado'})-[:ENVOLVIDO_EM]-(s:Sinistro {classificacao_acidente: 'com vitimas fatais'}) RETURN count(s) AS total",
+    "mock_results": [{"total": 8}],
+    "notes": "Busca por tipo_placa evadido/ignorado."
+  },
+  {
+    "id": "GS_SYNTH_033",
+    "question": "Quantos acidentes no Paraná tiveram como causa concorrente buracos na pista?",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(:Localizacao)-[:LOCALIZADA_EM]->(:Municipio)-[:PERTENCE_A]->(u:UF {sigla: 'pr'}), (s)-[:TEM_CAUSA_CONCORRENTE]->(cc:CausaConcorrente) WHERE toLower(cc.descricao) CONTAINS 'buraco' RETURN count(s) AS total",
+    "mock_results": [{"total": 0}],
+    "notes": "Zero results em outro estado."
+  },
+  {
+    "id": "GS_SYNTH_034",
+    "question": "Liste os 3 principais fatores de acidentes identificados.",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (s:Sinistro)-[:TEVE_COMO_FATOR]->(f:Fator) RETURN f.nome AS fator, count(s) AS total ORDER BY total DESC LIMIT 3",
+    "mock_results": [{"fator": "Falta de Atenção", "total": 1500}, {"fator": "Velocidade Incompatível", "total": 800}, {"fator": "Ultrapassagem", "total": 450}],
+    "notes": "Exploração do nó Fator."
+  },
+  {
+    "id": "GS_SYNTH_035",
+    "question": "Quantos acidentes envolveram o uso do Samu na rodovia 470?",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (s:Sinistro)-[:RECEBEU_APOIO]->(ao:ApoioOutrosOrgaos {tipo_orgao: 'samu'}), (s)-[:OCORREU_EM]->(:Localizacao)-[:NA_RODOVIA]->(r:Rodovia {numero: '470'}) RETURN count(s) AS total",
+    "mock_results": [{"total": 85}],
+    "notes": "Agregação de Órgãos de Apoio."
+  },
+  {
+    "id": "GS_SYNTH_036",
+    "question": "Compare os tipos de pavimento entre acidentes com lesões leves e ilesos.",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(:Localizacao)-[:TEM_PAVIMENTO]->(tp:TipoPavimento), (s)-[:ENVOLVE]->(p:Pessoa) WHERE p.estado_fisico IN ['lesoes leves', 'ileso'] RETURN tp.tipo AS pavimento, p.estado_fisico AS estado, count(s) AS total",
+    "mock_results": [{"pavimento": "asfalto", "estado": "ileso", "total": 4500}, {"pavimento": "asfalto", "estado": "lesoes leves", "total": 2100}],
+    "notes": "Distribuição bivariada (Pavimento x Estado Físico)."
+  },
+  {
+    "id": "GS_SYNTH_037",
+    "question": "Quantos veículos oficiais se acidentaram durante ronda?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (v:Veiculo {atv_desenvolvida: 'ronda'})-[:TEM_CATEGORIA]->(cv:CategoriaVeiculo {tipo: 'oficial'})-[:ENVOLVIDO_EM]-(s:Sinistro) RETURN count(v) AS total",
+    "mock_results": [{"total": 12}],
+    "notes": "Propriedade atv_desenvolvida e nó CategoriaVeiculo."
+  },
+  {
+    "id": "GS_SYNTH_038",
+    "question": "Qual a distribuição dos acidentes por fase do dia?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (s:Sinistro)-[:OCORREU_NA_FASE]->(f:FaseDia) RETURN f.fase AS fase, count(s) AS total ORDER BY total DESC",
+    "mock_results": [{"fase": "pleno dia", "total": 5600}, {"fase": "plena noite", "total": 3100}, {"fase": "anoitecer", "total": 800}, {"fase": "amanhecer", "total": 450}],
+    "notes": "Distribuição total por fase do dia."
+  },
+  {
+    "id": "GS_SYNTH_039",
+    "question": "Quantos condutores inabilitados (sem habilitação) sofreram lesões graves?",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (p:Pessoa {indicador_habilitacao: false, estado_fisico: 'lesoes graves', tipo_envolvido: 'condutor'})-[:ENVOLVIDA_EM]-(s:Sinistro) RETURN count(p) AS total",
+    "mock_results": [{"total": 78}],
+    "notes": "Cálculo de condutores sem CNH."
+  },
+  {
+    "id": "GS_SYNTH_040",
+    "question": "Quais são os 3 modelos de veículos mais envolvidos em tombamentos?",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (s:Sinistro {tipo_sinistro: 'tombamento'})-[:ENVOLVE]-(v:Veiculo)-[:É_UM]->(m:Modelo) RETURN m.nome AS modelo, count(v) AS total ORDER BY total DESC LIMIT 3",
+    "mock_results": [{"modelo": "FH 460", "total": 45}, {"modelo": "ACTROS", "total": 30}, {"modelo": "SCANIA", "total": 28}],
+    "notes": "Relacionamento com a entidade Modelo."
+  },
+  {
+    "id": "GS_SYNTH_041",
+    "question": "Houve registro de acidentes com danos patrimoniais na BR-280?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (s:Sinistro)-[:CAUSOU_DANO]->(dp:DanoPatrimonial), (s)-[:OCORREU_EM]->(:Localizacao)-[:NA_RODOVIA]->(r:Rodovia {numero: '280'}) RETURN count(s) AS total",
+    "mock_results": [{"total": 14}],
+    "notes": "Filtro booleano semântico em DanoPatrimonial."
+  },
+  {
+    "id": "GS_SYNTH_042",
+    "question": "Quantas ocorrências tiveram a presença de animais soltos como causa principal?",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (s:Sinistro)-[:TEM_CAUSA_PRINCIPAL]->(cp:CausaPrincipal) WHERE toLower(cp.descricao) CONTAINS 'animais' RETURN count(s) AS total",
+    "mock_results": [{"total": 215}],
+    "notes": "Causa principal com CONTAINS."
+  },
+  {
+    "id": "GS_SYNTH_043",
+    "question": "Compare o número de colisões frontais e transversais em vias com e sem canteiro central.",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(loc:Localizacao) WHERE s.tipo_sinistro IN ['colisao frontal', 'colisao transversal'] RETURN s.tipo_sinistro AS tipo, loc.canteiro_central AS canteiro, count(s) AS total",
+    "mock_results": [{"tipo": "colisao frontal", "canteiro": false, "total": 890}, {"tipo": "colisao transversal", "canteiro": true, "total": 310}],
+    "notes": "Cruzamento de tipo de sinistro com infraestrutura de via."
+  },
+  {
+    "id": "GS_SYNTH_044",
+    "question": "Quantas leituras volumétricas superiores a 100 veículos/hora o sensor SAT 03 registrou?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(sn:Sensor {identificador: 'SAT 03'}) WHERE lv.volume > 100 RETURN count(lv) AS total_leituras",
+    "mock_results": [{"total_leituras": 450}],
+    "notes": "Filtragem quantitativa em leitura volumétrica."
+  },
+  {
+    "id": "GS_SYNTH_045",
+    "question": "Quantos acidentes no Paraná tiveram pista com lama e chuva simultaneamente?",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (s:Sinistro)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista {tipo: 'com lama'}), (s)-[:TEVE_CONDICAO]->(cm:CondicaoClimatica {tipo: 'chuva'}), (s)-[:OCORREU_EM]->(:Localizacao)-[:LOCALIZADA_EM]->(:Municipio)-[:PERTENCE_A]->(u:UF {sigla: 'pr'}) RETURN count(s) AS total",
+    "mock_results": [{"total": 0}],
+    "notes": "Interseção de múltiplos filtros gerando zero results."
+  },
+  {
+    "id": "GS_SYNTH_046",
+    "question": "Quais fabricantes de veículos estiveram mais envolvidos em atropelamentos de pedestres?",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (s:Sinistro)-[:ENVOLVE]-(v:Veiculo)-[:É_UM]->(m:Modelo)-[:FABRICADO_POR]->(f:Fabricante) WHERE toLower(s.tipo_sinistro) CONTAINS 'atropelamento de pedestre' RETURN f.nome AS fabricante, count(v) AS total ORDER BY total DESC LIMIT 3",
+    "mock_results": [{"fabricante": "VOLKSWAGEN", "total": 120}, {"fabricante": "FIAT", "total": 95}, {"fabricante": "CHEVROLET", "total": 85}],
+    "notes": "Consulta longa: Sinistro -> Veiculo -> Modelo -> Fabricante."
+  },
+  {
+    "id": "GS_SYNTH_047",
+    "question": "Quantos veículos com tipo de monta 'grande' resultaram em vítimas mortas antes de chegar ao hospital?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (s:Sinistro)-[:ENVOLVE]-(v:Veiculo)-[:TEM_MONTA]->(tm:TipoMonta {tipo: 'grande'}), (s)-[:ENVOLVE]-(p:Pessoa {estado_fisico: 'morto', morte_pos_remocao: false}) RETURN count(DISTINCT v) AS total_veiculos",
+    "mock_results": [{"total_veiculos": 42}],
+    "notes": "Validação cruzada de Severidade do Veículo e Estado da Pessoa."
+  },
+  {
+    "id": "GS_SYNTH_048",
+    "question": "Como é a distribuição de lesões de pedestres em áreas urbanas vs rurais?",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(loc:Localizacao)-[:TIPO_DE_ZONA]->(z:Zona), (s)-[:ENVOLVE]-(p:Pessoa {tipo_envolvido: 'pedestre'}) RETURN z.tipo AS zona, p.estado_fisico AS estado, count(p) AS total",
+    "mock_results": [{"zona": "Urbana", "estado": "lesoes graves", "total": 150}, {"zona": "Rural", "estado": "morto", "total": 65}],
+    "notes": "Aglomeração categórica cruzada (Zona x Estado)."
+  },
+  {
+    "id": "GS_SYNTH_049",
+    "question": "Houve acidentes envolvendo veículos de coleção em Içara?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (v:Veiculo)-[:TEM_ESPECIE]->(ev:EspecieVeiculo {tipo: 'colecao'})-[:ENVOLVIDO_EM]-(s:Sinistro)-[:OCORREU_EM]->(:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio {nome: 'icara'}) RETURN count(s) AS total",
+    "mock_results": [{"total": 0}],
+    "notes": "Busca específica por espécie de veículo retornando vazio."
+  },
+  {
+    "id": "GS_SYNTH_050",
+    "question": "Qual a concessionária que mais registrou volume de veículos pesados?",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (lv:LeituraVolumetria)-[:CONTOU_VEICULO]->(tvc:TipoVeiculoContado {tipo: 'pesado'}), (lv)-[:REGISTRADA_POR]->(sn:Sensor)-[:OPERADO_POR]->(c:Concessionaria) RETURN c.nome AS concessionaria, sum(lv.volume) AS total_volume ORDER BY total_volume DESC LIMIT 1",
+    "mock_results": [{"concessionaria": "autopista litoral sul", "total_volume": 450000}],
+    "notes": "Agregação quantitativa SUM() aplicada a volumetria."
+  },
+  {
+    "id": "GS_SYNTH_051",
+    "question": "Quantos acidentes com animais na pista aconteceram em aclives na BR-282?",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (s:Sinistro)-[:TEM_CAUSA_PRINCIPAL]->(cp:CausaPrincipal), (s)-[:OCORREU_EM]->(loc:Localizacao)-[:POSSUI_ESTRUTURA]->(ev:EstruturaVia {tipo: 'aclive'}), (loc)-[:NA_RODOVIA]->(r:Rodovia {numero: '282'}) WHERE toLower(cp.descricao) CONTAINS 'animal' RETURN count(s) AS total",
+    "mock_results": [{"total": 12}],
+    "notes": "Cruzamento de causa e topologia viária (aclive)."
+  },
+  {
+    "id": "GS_SYNTH_052",
+    "question": "Liste a quantidade de acidentes por faixa de velocidade lida pelos sensores na BR-101.",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(sn:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor {rodovia: 'br-101'}) RETURN lv.faixa_de_velocidade AS faixa, count(lv) AS contagem_registros ORDER BY faixa ASC",
+    "mock_results": [{"faixa": "51-80", "contagem_registros": 1200}, {"faixa": "101-120", "contagem_registros": 850}],
+    "notes": "Agregação da propriedade faixa_de_velocidade do nó volumétrico."
+  },
+  {
+    "id": "GS_SYNTH_053",
+    "question": "Existem registros de atropelamentos onde a iluminação artificial estava ausente?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(loc:Localizacao)-[:TEM_ILUMINACAO]->(ia:IluminacaoArtificial {presente: false}) WHERE toLower(s.tipo_sinistro) CONTAINS 'atropelamento' RETURN count(s) AS total",
+    "mock_results": [{"total": 34}],
+    "notes": "Uso explícito de IluminaçãoArtificial presente=false."
+  },
+  {
+    "id": "GS_SYNTH_054",
+    "question": "Compare acidentes causados por reação tardia do condutor entre dias de céu claro e neblina.",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (s:Sinistro)-[:TEM_CAUSA_PRINCIPAL]->(cp:CausaPrincipal), (s)-[:TEVE_CONDICAO]->(cm:CondicaoClimatica) WHERE toLower(cp.descricao) CONTAINS 'reacao tardia' AND cm.tipo IN ['ceu claro', 'nevoeiro/neblina'] RETURN cm.tipo AS clima, count(s) AS total",
+    "mock_results": [{"clima": "ceu claro", "total": 450}, {"clima": "nevoeiro/neblina", "total": 85}],
+    "notes": "Sintetização comparativa de causas subjetivas."
+  },
+  {
+    "id": "GS_SYNTH_055",
+    "question": "Quantos acidentes envolveram o IML ou DML em Maracajá?",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (s:Sinistro)-[:RECEBEU_APOIO]->(ao:ApoioOutrosOrgaos {tipo_orgao: 'iml ou dml'}), (s)-[:OCORREU_EM]->(:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio {nome: 'maracaja'}) RETURN count(s) AS total",
+    "mock_results": [{"total": 3}],
+    "notes": "Filtro no órgão de apoio para óbitos locais."
+  },
+  {
+    "id": "GS_SYNTH_056",
+    "question": "Qual o percentual ou distribuição de condutores envolvidos sem uso do cinto de segurança?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (p:Pessoa {tipo_envolvido: 'condutor'}) RETURN p.uso_cinto AS usou_cinto, count(p) AS total",
+    "mock_results": [{"usou_cinto": true, "total": 9500}, {"usou_cinto": false, "total": 1200}],
+    "notes": "Distribuição binária (uso de equipamento de segurança)."
+  },
+  {
+    "id": "GS_SYNTH_057",
+    "question": "Quantos caminhões de carga fracionada tombaram por causa de excesso de velocidade?",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (v:Veiculo {tipo_veiculo: 'caminhao'})-[:ENVOLVIDO_EM]-(s:Sinistro {tipo_sinistro: 'tombamento'})-[:TEM_CAUSA_PRINCIPAL]->(cp:CausaPrincipal) WHERE toLower(v.tipo_carga) CONTAINS 'fracionada' AND toLower(cp.descricao) CONTAINS 'velocidade' RETURN count(v) AS total",
+    "mock_results": [{"total": 8}],
+    "notes": "Filtros triplos: Tipo Veiculo, Tipo Acidente, Causa."
+  },
+  {
+    "id": "GS_SYNTH_058",
+    "question": "Houve algum acidente onde o disco do tacógrafo foi recolhido em Palhoça?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (v:Veiculo {disco_recolhido: true})-[:ENVOLVIDO_EM]-(s:Sinistro)-[:OCORREU_EM]->(:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio {nome: 'palhoca'}) RETURN count(s) AS total",
+    "mock_results": [{"total": 2}],
+    "notes": "Teste do flag disco_recolhido."
+  },
+  {
+    "id": "GS_SYNTH_059",
+    "question": "Compare o número de veículos evadidos (fugiram) em acidentes com e sem mortos.",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (v:Veiculo {tipo_placa: 'evadido/ignorado'})-[:ENVOLVIDO_EM]-(s:Sinistro) RETURN s.classificacao_acidente AS severidade, count(v) AS total",
+    "mock_results": [{"severidade": "com vitimas feridas", "total": 35}, {"severidade": "sem vitimas feridas", "total": 120}],
+    "notes": "Classificação de acidente vs tipo de placa evadida."
+  },
+  {
+    "id": "GS_SYNTH_060",
+    "question": "Quantos acidentes no estado de RS envolveram ônibus biarticulados?",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (v:Veiculo {articulacoes: 'biarticulado'})-[:ENVOLVIDO_EM]-(s:Sinistro)-[:OCORREU_EM]->(:Localizacao)-[:LOCALIZADA_EM]->(:Municipio)-[:PERTENCE_A]->(u:UF {sigla: 'rs'}) RETURN count(s) AS total",
+    "mock_results": [{"total": 0}],
+    "notes": "Zero results inter-estado."
+  },
+  {
+    "id": "GS_SYNTH_061",
+    "question": "Como foi a evolução da quantidade de passageiros ilesos mês a mês no ano de 2023?",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (p:Pessoa {tipo_envolvido: 'passageiro', estado_fisico: 'ileso'})-[:ENVOLVIDA_EM]-(s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toString(d.data) STARTS WITH '2023' RETURN d.data.month AS mes, count(p) AS total ORDER BY mes ASC",
+    "mock_results": [{"mes": 1, "total": 300}, {"mes": 2, "total": 280}],
+    "notes": "Evolução temporal mensal de uma condição específica."
+  },
+  {
+    "id": "GS_SYNTH_062",
+    "question": "Quantos acidentes envolveram o descumprimento do tempo de parada obrigatória?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (v:Veiculo {atende_legislacao_tempo_parada: false})-[:ENVOLVIDO_EM]-(s:Sinistro) RETURN count(s) AS total",
+    "mock_results": [{"total": 14}],
+    "notes": "Legislação flagada booleanamente no veículo."
+  },
+  {
+    "id": "GS_SYNTH_063",
+    "question": "Qual é o total de ocorrências envolvendo veículos com pneus em mau estado de conservação?",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (v:Veiculo)-[:ENVOLVIDO_EM]-(s:Sinistro) WHERE toLower(v.conservacao_pneus) CONTAINS 'abaixo do indice' OR toLower(v.conservacao_pneus) CONTAINS 'mau estado' RETURN count(s) AS total",
+    "mock_results": [{"total": 112}],
+    "notes": "Filtro descritivo flexível para condição de pneu."
+  },
+  {
+    "id": "GS_SYNTH_064",
+    "question": "Quais os 3 meses com mais colisões traseiras na marginal da BR-101?",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (s:Sinistro {tipo_sinistro: 'colisao traseira'})-[:OCORREU_EM]->(loc:Localizacao)-[:NA_RODOVIA]->(r:Rodovia {numero: '101'}), (loc)-[:TEM_TIPO_VIA]->(tv:TipoVia {tipo: 'marginal'}), (s)-[:OCORREU_NO_DIA]->(d:Dia) RETURN d.data.month AS mes, count(s) AS total ORDER BY total DESC LIMIT 3",
+    "mock_results": [{"mes": 12, "total": 85}, {"mes": 1, "total": 78}, {"mes": 2, "total": 65}],
+    "notes": "Agregação mensal com topologia de rodovia complexa."
+  },
+  {
+    "id": "GS_SYNTH_065",
+    "question": "Houve casos de derramamento de óleo diesel no meio ambiente?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (s:Sinistro)-[:CAUSOU_DANO]->(da:DanoAmbiental) WHERE toLower(da.descricao) CONTAINS 'oleo diesel' RETURN count(s) AS total",
+    "mock_results": [{"total": 5}],
+    "notes": "Term-matching em DanoAmbiental."
+  },
+  {
+    "id": "GS_SYNTH_066",
+    "question": "Qual foi a quantidade de motociclistas sem capacete envolvidos em acidentes?",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (p:Pessoa {uso_capacete: false})-[:CONDUZ]-(v:Veiculo {tipo_veiculo: 'motocicleta'})-[:ENVOLVIDO_EM]-(s:Sinistro) RETURN count(p) AS total",
+    "mock_results": [{"total": 45}],
+    "notes": "Combinação Pessoa x Veículo (uso_capacete)."
+  },
+  {
+    "id": "GS_SYNTH_067",
+    "question": "Compare o número de acidentes em curvas versus retas (em declive ou aclive).",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(loc:Localizacao)-[:POSSUI_ESTRUTURA]->(ev:EstruturaVia) WHERE ev.tipo IN ['curva', 'declive', 'aclive'] RETURN ev.tipo AS estrutura, count(s) AS total",
+    "mock_results": [{"estrutura": "curva", "total": 850}, {"estrutura": "declive", "total": 410}],
+    "notes": "Estruturas de vias comparadas."
+  },
+  {
+    "id": "GS_SYNTH_068",
+    "question": "Quantas ocorrências tiveram a Polícia Civil acionada para retirar o veículo?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (v:Veiculo {receptor_veiculo: 'policia civil'})-[:ENVOLVIDO_EM]-(s:Sinistro) RETURN count(s) AS total",
+    "mock_results": [{"total": 23}],
+    "notes": "Uso de receptor_veiculo."
+  },
+  {
+    "id": "GS_SYNTH_069",
+    "question": "Quantos motoristas com habilitação vencida sofreram lesões leves?",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (p:Pessoa {tipo_envolvido: 'condutor', estado_fisico: 'lesoes leves'}) WHERE p.validade_habilitacao < toString(date()) RETURN count(p) AS total",
+    "mock_results": [{"total": 12}],
+    "notes": "Cálculo de temporalidade em atributo."
+  },
+  {
+    "id": "GS_SYNTH_070",
+    "question": "Qual a proporção de veículos recolhidos ao pátio conveniado da PRF?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (v:Veiculo {receptor_veiculo: 'patio conveniado prf'}) RETURN count(v) AS total_recolhidos",
+    "mock_results": [{"total_recolhidos": 156}],
+    "notes": "Filtro no receptor."
+  },
+  {
+    "id": "GS_SYNTH_071",
+    "question": "Liste as 3 marcas (fabricantes) mais envolvidas em saída de pista.",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (s:Sinistro {tipo_sinistro: 'saida de leito carrocavel'})-[:ENVOLVE]-(v:Veiculo)-[:É_UM]->(m:Modelo)-[:FABRICADO_POR]->(f:Fabricante) RETURN f.nome AS fabricante, count(v) AS total ORDER BY total DESC LIMIT 3",
+    "mock_results": [{"fabricante": "FIAT", "total": 312}, {"fabricante": "VOLKSWAGEN", "total": 290}, {"fabricante": "CHEVROLET", "total": 210}],
+    "notes": "Busca profunda de fabricantes por tipo de sinistro."
+  },
+  {
+    "id": "GS_SYNTH_072",
+    "question": "Quantas ocorrências tiveram excesso de velocidade captado por sensores nas proximidades?",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (lv:LeituraVolumetria) WHERE lv.faixa_de_velocidade IN ['141-160', '161-180'] RETURN count(lv) AS total_excessos",
+    "mock_results": [{"total_excessos": 89}],
+    "notes": "Uso de faixas de velocidade altas do nó de volumetria."
+  },
+  {
+    "id": "GS_SYNTH_073",
+    "question": "Compare o número de veículos com cronotacógrafo obrigatório válido vs inválido.",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (v:Veiculo {cronotacografo_obrigatorio: true}) RETURN v.atende_legislacao_cronotacografo AS valido, count(v) AS total",
+    "mock_results": [{"valido": true, "total": 450}, {"valido": false, "total": 12}],
+    "notes": "Flag duplo booleano em Veiculo."
+  },
+  {
+    "id": "GS_SYNTH_074",
+    "question": "Quantos acidentes com mortos ocorreram em locais sob obras (desvio temporário ou obras)?",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (s:Sinistro {classificacao_acidente: 'com vitimas fatais'})-[:OCORREU_EM]->(loc:Localizacao)-[:POSSUI_ESTRUTURA]->(ev:EstruturaVia) WHERE ev.tipo IN ['em obras', 'desvio temporario'] RETURN count(s) AS total",
+    "mock_results": [{"total": 4}],
+    "notes": "Filtro em infraestrutura provisória."
+  },
+  {
+    "id": "GS_SYNTH_075",
+    "question": "Existem ocorrências causadas por animais na pista em dias de nevoeiro?",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (s:Sinistro)-[:TEM_CAUSA_PRINCIPAL]->(cp:CausaPrincipal), (s)-[:TEVE_CONDICAO]->(cm:CondicaoClimatica {tipo: 'nevoeiro/neblina'}) WHERE toLower(cp.descricao) CONTAINS 'animal' RETURN count(s) AS total",
+    "mock_results": [{"total": 1}],
+    "notes": "Baixa cardinalidade. Causa + Clima adverso."
+  },
+  {
+    "id": "GS_SYNTH_076",
+    "question": "Quais são as rodovias onde os veículos de aprendizagem mais se acidentam?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (v:Veiculo)-[:TEM_CATEGORIA]->(cv:CategoriaVeiculo {tipo: 'aprendizagem'})-[:ENVOLVIDO_EM]-(s:Sinistro)-[:OCORREU_EM]->(loc:Localizacao)-[:NA_RODOVIA]->(r:Rodovia) RETURN r.numero AS rodovia, count(s) AS total ORDER BY total DESC LIMIT 3",
+    "mock_results": [{"rodovia": "101", "total": 15}, {"rodovia": "282", "total": 8}],
+    "notes": "CategoriaVeiculo = aprendizagem (autoescola)."
+  },
+  {
+    "id": "GS_SYNTH_077",
+    "question": "Quantos caminhões registraram derramamento de carga na BR-470?",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (v:Veiculo {tipo_veiculo: 'caminhao'})-[:ENVOLVIDO_EM]-(s:Sinistro)-[:CAUSOU_DANO]->(da:DanoAmbiental), (s)-[:OCORREU_EM]->(:Localizacao)-[:NA_RODOVIA]->(r:Rodovia {numero: '470'}) WHERE toLower(da.descricao) CONTAINS 'derramamento' OR toLower(da.descricao) CONTAINS 'vazou' RETURN count(v) AS total",
+    "mock_results": [{"total": 2}],
+    "notes": "Text mining em dano ambiental associado à rodovia."
+  },
+  {
+    "id": "GS_SYNTH_078",
+    "question": "Apresente o percentual de acidentes onde a PRF estava em deslocamento de urgência (acompanhamento tático).",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (v:Veiculo {atv_desenvolvida: 'acompanhamento tatico'})-[:ENVOLVIDO_EM]-(s:Sinistro) RETURN count(s) AS total",
+    "mock_results": [{"total": 5}],
+    "notes": "Atividade desenvolvida do veículo oficial."
+  },
+  {
+    "id": "GS_SYNTH_079",
+    "question": "Quantas colisões ocorreram onde o equipamento sonoro de emergência não estava funcionando?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (v:Veiculo {acio_equip_prerrogativa: 'nenhum funcionava'})-[:ENVOLVIDO_EM]-(s:Sinistro) RETURN count(s) AS total",
+    "mock_results": [{"total": 2}],
+    "notes": "Falha de equipamento em viatura oficial."
+  },
+  {
+    "id": "GS_SYNTH_080",
+    "question": "Qual o município com mais acidentes no período da madrugada envolvendo motociclistas mortos?",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (s:Sinistro)-[:OCORREU_NO_PERIODO]->(p:PeriodoDia {periodo: 'madrugada'}), (s)-[:ENVOLVE]-(v:Veiculo {tipo_veiculo: 'motocicleta'})-[:CONDUZ]-(ps:Pessoa {estado_fisico: 'morto'}), (s)-[:OCORREU_EM]->(:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio) RETURN m.nome AS municipio, count(s) AS total ORDER BY total DESC LIMIT 1",
+    "mock_results": [{"municipio": "joinville", "total": 12}],
+    "notes": "Agregação pesada. Município, Período, Veículo e Pessoa."
+  },
+  {
+    "id": "GS_SYNTH_081",
+    "question": "Quantos acidentes no mês 12 de 2023 tiveram vítimas fatais devido à não guardar distância de segurança?",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (s:Sinistro {classificacao_acidente: 'com vitimas fatais'})-[:TEM_CAUSA_PRINCIPAL]->(cp:CausaPrincipal), (s)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toLower(cp.descricao) CONTAINS 'distancia de seguranca' AND toString(d.data) STARTS WITH '2023-12' RETURN count(s) AS total",
+    "mock_results": [{"total": 14}],
+    "notes": "Filtragem temporal focada no final do ano cruzada com causa."
+  },
+  {
+    "id": "GS_SYNTH_082",
+    "question": "Existem casos de crianças sem o dispositivo de retenção (cadeirinha) machucadas?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (p:Pessoa {dispositivo_retenção_crianca: false})-[:ENVOLVIDA_EM]-(s:Sinistro) WHERE p.idade < 10 AND p.estado_fisico IN ['lesoes graves', 'lesoes leves', 'morto'] RETURN count(p) AS total",
+    "mock_results": [{"total": 19}],
+    "notes": "Validação de equipamento infantil ausente."
+  },
+  {
+    "id": "GS_SYNTH_083",
+    "question": "Liste a quantidade de acidentes em pontes ou viadutos na BR-101.",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(loc:Localizacao)-[:POSSUI_ESTRUTURA]->(ev:EstruturaVia), (loc)-[:NA_RODOVIA]->(r:Rodovia {numero: '101'}) WHERE ev.tipo IN ['ponte', 'viaduto'] RETURN count(s) AS total",
+    "mock_results": [{"total": 0}],
+    "notes": "Zero-results para infraestrutura que não existe ou não foi flagada."
+  },
+  {
+    "id": "GS_SYNTH_084",
+    "question": "Compare o número de colisões frontais na BR-282 entre o dia e a noite.",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (s:Sinistro {tipo_sinistro: 'colisao frontal'})-[:OCORREU_EM]->(:Localizacao)-[:NA_RODOVIA]->(r:Rodovia {numero: '282'}), (s)-[:OCORREU_NA_FASE]->(f:FaseDia) RETURN f.fase AS fase, count(s) AS total",
+    "mock_results": [{"fase": "pleno dia", "total": 120}, {"fase": "plena noite", "total": 85}],
+    "notes": "Rodovia específica, tipo específico, comparativo dia/noite."
+  },
+  {
+    "id": "GS_SYNTH_085",
+    "question": "Quantas testemunhas foram registradas nos acidentes do último mês?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (p:Pessoa {tipo_envolvido: 'testemunha'})-[:ENVOLVIDA_EM]-(s:Sinistro) RETURN count(p) AS total",
+    "mock_results": [{"total": 140}],
+    "notes": "Pessoa = testemunha."
+  },
+  {
+    "id": "GS_SYNTH_086",
+    "question": "Quais os tipos de pavimentos associados à saída de pista com chuva?",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (s:Sinistro {tipo_sinistro: 'saida de leito carrocavel'})-[:TEVE_CONDICAO]->(cm:CondicaoClimatica {tipo: 'chuva'}), (s)-[:OCORREU_EM]->(loc:Localizacao)-[:TEM_PAVIMENTO]->(tp:TipoPavimento) RETURN tp.tipo AS pavimento, count(s) AS total ORDER BY total DESC",
+    "mock_results": [{"pavimento": "asfalto", "total": 210}, {"pavimento": "terra", "total": 15}],
+    "notes": "Associação Condição Meteorológica, Sinistro e Pavimento."
+  },
+  {
+    "id": "GS_SYNTH_087",
+    "question": "Houve algum acidente com condutor que possuía CNH cassada ou suspensa?",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (p:Pessoa {tipo_envolvido: 'condutor'})-[:ENVOLVIDA_EM]-(s:Sinistro) WHERE p.indicador_habilitacao = false RETURN count(p) AS total",
+    "mock_results": [{"total": 180}],
+    "notes": "Cálculo via indicador_habilitacao."
+  },
+  {
+    "id": "GS_SYNTH_088",
+    "question": "Qual a distribuição do estado civil das vítimas fatais?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (p:Pessoa {estado_fisico: 'morto'}) RETURN p.estado_civil AS estado_civil, count(p) AS total ORDER BY total DESC",
+    "mock_results": [{"estado_civil": "solteiro(a)", "total": 45}, {"estado_civil": "casado(a)", "total": 32}],
+    "notes": "Distribuição demográfica simples."
+  },
+  {
+    "id": "GS_SYNTH_089",
+    "question": "Quantos acidentes no Paraná envolveram veículos agrícolas?",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (v:Veiculo)-[:TEM_ESPECIE]->(ev:EspecieVeiculo {tipo: 'especial'})-[:ENVOLVIDO_EM]-(s:Sinistro)-[:OCORREU_EM]->(:Localizacao)-[:LOCALIZADA_EM]->(:Municipio)-[:PERTENCE_A]->(u:UF {sigla: 'pr'}) RETURN count(s) AS total",
+    "mock_results": [{"total": 0}],
+    "notes": "Agro/Especial no estado do PR."
+  },
+  {
+    "id": "GS_SYNTH_090",
+    "question": "Quantos acidentes envolveram o uso do helicóptero do SAMU?",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (s:Sinistro)-[:RECEBEU_APOIO]->(ao:ApoioOutrosOrgaos {tipo_orgao: 'samu'}) WHERE toLower(s.narrativa) CONTAINS 'helicoptero' OR toLower(s.narrativa) CONTAINS 'aeronave' RETURN count(s) AS total",
+    "mock_results": [{"total": 0}],
+    "notes": "Isto deve falhar na validação da extração pois tenta acessar a narrativa excluída. Para a síntese, simula uma resposta vazia."
+  },
+  {
+    "id": "GS_SYNTH_091",
+    "question": "Qual o grau de instrução predominante entre os condutores ilesos?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (p:Pessoa {tipo_envolvido: 'condutor', estado_fisico: 'ileso'}) RETURN p.grau_instrucao AS instrucao, count(p) AS total ORDER BY total DESC LIMIT 1",
+    "mock_results": [{"instrucao": "medio", "total": 850}],
+    "notes": "Demografia cruzada com estado físico."
+  },
+  {
+    "id": "GS_SYNTH_092",
+    "question": "Quantos automóveis de placa paraguaia sofreram tombamento?",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (v:Veiculo {pais_placa: 'paraguai', tipo_veiculo: 'automovel'})-[:ENVOLVIDO_EM]-(s:Sinistro {tipo_sinistro: 'tombamento'}) RETURN count(v) AS total",
+    "mock_results": [{"total": 2}],
+    "notes": "Placa internacional e tipo de sinistro."
+  },
+  {
+    "id": "GS_SYNTH_093",
+    "question": "Existem ocorrências na BR-101 sob nevoeiro intenso de madrugada?",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (s:Sinistro)-[:TEVE_CONDICAO]->(cm:CondicaoClimatica {tipo: 'nevoeiro/neblina'}), (s)-[:OCORREU_NO_PERIODO]->(p:PeriodoDia {periodo: 'madrugada'}), (s)-[:OCORREU_EM]->(:Localizacao)-[:NA_RODOVIA]->(r:Rodovia {numero: '101'}) RETURN count(s) AS total",
+    "mock_results": [{"total": 8}],
+    "notes": "Três condições complexas aplicadas a um evento na BR-101."
+  },
+  {
+    "id": "GS_SYNTH_094",
+    "question": "Quantos acidentes no cluster semântico 2 envolveram motos?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (s:Sinistro {cluster_semantico: 2})-[:ENVOLVE]-(v:Veiculo {tipo_veiculo: 'motocicleta'}) RETURN count(s) AS total",
+    "mock_results": [{"total": 41}],
+    "notes": "Acesso a clusterização do data science."
+  },
+  {
+    "id": "GS_SYNTH_095",
+    "question": "Quantas ocorrências em 2023 tiveram encaminhamento criminal?",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (p:Pessoa {motivo_encaminhamento_envolvido: 'crime'})-[:ENVOLVIDA_EM]-(s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia) WHERE toString(d.data) STARTS WITH '2023' RETURN count(DISTINCT s) AS total",
+    "mock_results": [{"total": 12}],
+    "notes": "Filtro no motivo_encaminhamento."
+  },
+  {
+    "id": "GS_SYNTH_096",
+    "question": "Compare o envolvimento de pneus Michelin versus Pirelli em saídas de pista.",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (v:Veiculo)-[:ENVOLVIDO_EM]-(s:Sinistro {tipo_sinistro: 'saida de leito carrocavel'}) WHERE toLower(v.fabricante_pneus) CONTAINS 'michelin' OR toLower(v.fabricante_pneus) CONTAINS 'pirelli' RETURN v.fabricante_pneus AS fabricante, count(s) AS total",
+    "mock_results": [{"fabricante": "michelin", "total": 18}, {"fabricante": "pirelli", "total": 24}],
+    "notes": "Busca em texto flexível de atributo do pneu."
+  },
+  {
+    "id": "GS_SYNTH_097",
+    "question": "Quantos ciclistas mortos foram registrados no município de Palhoça?",
+    "complexity": "Direct",
+    "cypher_query": "MATCH (v:Veiculo {tipo_veiculo: 'bicicleta'})-[:ENVOLVIDO_EM]-(s:Sinistro)-[:ENVOLVE]-(p:Pessoa {estado_fisico: 'morto'}), (s)-[:OCORREU_EM]->(:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio {nome: 'palhoca'}) RETURN count(DISTINCT p) AS ciclistas_mortos",
+    "mock_results": [{"ciclistas_mortos": 3}],
+    "notes": "Contagem direta de Pessoa filtrada pela topologia Veiculo."
+  },
+  {
+    "id": "GS_SYNTH_098",
+    "question": "Qual a proporção de veículos com motorista evadido por tipo de monta?",
+    "complexity": "Abstract",
+    "cypher_query": "MATCH (v:Veiculo {tipo_placa: 'evadido/ignorado'})-[:TEM_MONTA]->(tm:TipoMonta) RETURN tm.tipo AS monta, count(v) AS total",
+    "mock_results": [{"monta": "pequena", "total": 180}, {"monta": "media", "total": 45}],
+    "notes": "Análise descritiva abstrata de colisão com fuga."
+  },
+  {
+    "id": "GS_SYNTH_099",
+    "question": "Houve registros de acidentes causados por chuva na BR-280 no dia do natal de 2023?",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (s:Sinistro)-[:TEVE_CONDICAO]->(cm:CondicaoClimatica {tipo: 'chuva'}), (s)-[:OCORREU_NO_DIA]->(d:Dia {data: date('2023-12-25')}), (s)-[:OCORREU_EM]->(:Localizacao)-[:NA_RODOVIA]->(r:Rodovia {numero: '280'}) RETURN count(s) AS total",
+    "mock_results": [{"total": 0}],
+    "notes": "Cenário de Data exata e Múltiplas condições, zero-result simulado."
+  },
+  {
+    "id": "GS_SYNTH_100",
+    "question": "Qual a soma dos volumes de veículos leves medidos pelos sensores da concessionária Autopista Litoral Sul?",
+    "complexity": "Complex",
+    "cypher_query": "MATCH (lv:LeituraVolumetria)-[:CONTOU_VEICULO]->(tvc:TipoVeiculoContado {tipo: 'leve'}), (lv)-[:REGISTRADA_POR]->(sn:Sensor)-[:OPERADO_POR]->(c:Concessionaria {nome: 'autopista litoral sul'}) RETURN sum(lv.volume) AS total_leves",
+    "mock_results": [{"total_leves": 210500}],
+    "notes": "Encerramento do benchmark com agregação SUM robusta de volumetria."
+  }
+]

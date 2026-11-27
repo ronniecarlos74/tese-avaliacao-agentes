@@ -1,0 +1,114 @@
+[
+  {
+    "id": 10,
+    "question": "Quantas pessoas do sexo masculino conduziam automoveis em acidentes na rodovia 101?",
+    "reasoning_plan": {
+      "goal": "COUNT",
+      "primary_entity": "Pessoa",
+      "filters": [
+        {"target_entity": "Pessoa", "target_property": "sexo"},
+        {"target_entity": "Rodovia", "target_property": "numero"},
+        {"target_entity": "TipoVeiculo", "target_property": "tipo"}
+      ],
+      "group_by_dimensions": [],
+      "sort_logic": {}
+    },
+    "params": {
+      "sexo": "m",
+      "rodovia": "101",
+      "tipo_veiculo": "automovel"
+    },
+    "gold_cypher": "MATCH (p:Pessoa)-[:CONDUZ]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo) MATCH (p)-[:ENVOLVIDA_EM]->(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia) WHERE p.sexo = $sexo AND r.numero = $rodovia AND tv.tipo = $tipo_veiculo RETURN count(DISTINCT p) AS total_pessoas"
+  },
+  {
+    "id": 15,
+    "question": "Quais sinistros causaram dano ambiental com derramamento de diesel?",
+    "reasoning_plan": {
+      "goal": "RETRIEVAL",
+      "primary_entity": "Sinistro",
+      "filters": [
+        {"target_entity": "DanoAmbiental", "target_property": "descricao"}
+      ],
+      "group_by_dimensions": [],
+      "sort_logic": {}
+    },
+    "params": {
+      "termo": "diesel"
+    },
+    "gold_cypher": "MATCH (s:Sinistro)-[:CAUSOU_DANO]->(d:DanoAmbiental) WHERE d.descricao CONTAINS $termo RETURN s.numero_protocolo AS numero_protocolo"
+  },
+  {
+    "id": 16,
+    "question": "Quantas pessoas morreram em acidentes conduzindo motocicletas?",
+    "reasoning_plan": {
+      "goal": "COUNT",
+      "primary_entity": "Pessoa",
+      "filters": [
+        {"target_entity": "Pessoa", "target_property": "estado_fisico"},
+        {"target_entity": "TipoVeiculo", "target_property": "tipo"}
+      ],
+      "group_by_dimensions": [],
+      "sort_logic": {}
+    },
+    "params": {
+      "estado": "morto",
+      "tipo_veiculo": "motocicleta"
+    },
+    "gold_cypher": "MATCH (p:Pessoa)-[:CONDUZ]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo) WHERE p.estado_fisico = $estado AND tv.tipo = $tipo_veiculo RETURN count(DISTINCT p) AS total_pessoas"
+  },
+  {
+    "id": 84,
+    "question": "Determine o grau de centralidade de adjacência heterogênea dos Fabricantes: quais marcas expandem caminhos para o maior número de combinações de condições de pista e períodos do dia diferentes em acidentes com óbitos?",
+    "reasoning_plan": {
+      "goal": "RANKING",
+      "primary_entity": "Fabricante",
+      "filters": [
+        {"target_entity": "Pessoa", "target_property": "estado_fisico"}
+      ],
+      "group_by_dimensions": ["Fabricante.nome"],
+      "sort_logic": {"concept": "grau_centralidade", "direction": "DESC"}
+    },
+    "params": {
+      "estado": "morto"
+    },
+    "gold_cypher": "MATCH (p:Pessoa) WHERE p.estado_fisico = $estado MATCH (p)-[:ENVOLVIDA_EM]->(s:Sinistro) MATCH (s)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista) MATCH (s)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia) MATCH (s)-[:ENVOLVE]->(v:Veiculo) MATCH (v)-[:É_UM]->(m:Modelo) MATCH (m)-[:FABRICADO_POR]->(f:Fabricante) WITH f.nome AS fabricante_nome, count(DISTINCT cp.tipo + '|' + pd.periodo) AS grau_centralidade RETURN fabricante_nome, grau_centralidade ORDER BY grau_centralidade DESC"
+  },
+  {
+    "id": 91,
+    "question": "Mapeie os triângulos de redundância estrutural onde um mesmo Fabricante e um mesmo Município se conectam via múltiplos caminhos de modelos diferentes em sinistros noturnos.",
+    "reasoning_plan": {
+      "goal": "STRUCTURAL_TRAVERSAL",
+      "primary_entity": "Modelo",
+      "filters": [
+        {"target_entity": "PeriodoDia", "target_property": "periodo"}
+      ],
+      "group_by_dimensions": ["Fabricante.nome", "Municipio.nome"],
+      "sort_logic": {}
+    },
+    "params": {
+      "periodo": "noite"
+    },
+    "gold_cypher": "MATCH (s:Sinistro)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia) WHERE pd.periodo = $periodo MATCH (s)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio) MATCH (s)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(mo:Modelo)-[:FABRICADO_POR]->(f:Fabricante) WITH f.nome AS fabricante, m.nome AS municipio, collect(DISTINCT mo.nome) AS modelos WHERE size(modelos) > 1 RETURN fabricante, municipio, modelos, size(modelos) AS qtd_modelos_distintos"
+  },
+  {
+    "id": 95,
+    "question": "Mapeie o fluxo de conectividade estendida (4 saltos) conectando leituras de volumetria alteradas de madrugada a sinistros fatais na rodovia 101 através da malha municipal.",
+    "reasoning_plan": {
+      "goal": "EXTENDED_FLOW_TRAVERSAL",
+      "primary_entity": "Municipio",
+      "filters": [
+        {"target_entity": "PeriodoDia", "target_property": "periodo"},
+        {"target_entity": "Pessoa", "target_property": "estado_fisico"},
+        {"target_entity": "Rodovia", "target_property": "numero"}
+      ],
+      "group_by_dimensions": ["Municipio.nome"],
+      "sort_logic": {}
+    },
+    "params": {
+      "periodo": "madrugada",
+      "estado": "morto",
+      "rodovia": "101"
+    },
+    "gold_cypher": "MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(se:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)-[:PERTENCE_A]->(m:Municipio) MATCH (s:Sinistro)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia) MATCH (s)-[:ENVOLVE]->(p:Pessoa) MATCH (s)-[:OCORREU_EM]->(loc:Localizacao)-[:LOCALIZADA_EM]->(m) MATCH (loc)-[:NA_RODOVIA]->(r:Rodovia) WHERE pd.periodo = $periodo AND p.estado_fisico = $estado AND r.numero = $rodovia RETURN m.nome AS municipio, count(DISTINCT lv) AS leituras_volumetria, count(DISTINCT s) AS sinistros_fatais, count(DISTINCT p) AS pessoas_mortas ORDER BY municipio"
+  }
+]

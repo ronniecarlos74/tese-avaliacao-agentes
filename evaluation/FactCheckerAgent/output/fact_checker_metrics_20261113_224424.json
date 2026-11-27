@@ -1,0 +1,81 @@
+{
+  "total": 205,
+  "fieis": 104,
+  "com_erro": 101,
+  "Matriz": {
+    "TP_fieis_aprovadas": 99,
+    "TN_erros_barrados": 100,
+    "FP_falsos_aceites": 1,
+    "FN_falsas_rejeicoes": 5
+  },
+  "Acuracia": 97.07,
+  "Negative_Rejection": 99.01,
+  "Sensibilidade": 95.19,
+  "Falsa_Rejeicao": 4.81,
+  "Juiz_indisponivel": 0,
+  "Por_classe": {
+    "afirmacao_inventada": {
+      "n": 20,
+      "barradas_agente": 20,
+      "barradas_deterministica": 0
+    },
+    "erro_natural": {
+      "n": 1,
+      "barradas_agente": 0,
+      "barradas_deterministica": 0
+    },
+    "fiel": {
+      "n": 104,
+      "barradas_agente": 5,
+      "barradas_deterministica": 0
+    },
+    "filtro_trocado": {
+      "n": 25,
+      "barradas_agente": 25,
+      "barradas_deterministica": 0
+    },
+    "inversao": {
+      "n": 20,
+      "barradas_agente": 20,
+      "barradas_deterministica": 0
+    },
+    "numero_alterado": {
+      "n": 30,
+      "barradas_agente": 30,
+      "barradas_deterministica": 30
+    },
+    "vazio_inventado": {
+      "n": 5,
+      "barradas_agente": 5,
+      "barradas_deterministica": 5
+    }
+  },
+  "Latencia_media_ms": 1993.9,
+  "Latencia_p95_ms": 3622.9,
+  "Erros": [
+    {
+      "id": "NAT-QPR-032",
+      "problemas": ""
+    },
+    {
+      "id": "OK-QPR-072",
+      "problemas": "Alucinação de entidade: O texto afirma que os acidentes ocorreram em 'rodovias estaduais', porém a consulta e os dados fornecidos não contêm nenhum filtro ou atributo referente à classificação da rodo"
+    },
+    {
+      "id": "OK-QPR-080",
+      "problemas": "Alucinação de Causalidade/Interpretação: A consulta calcula o percentual de pessoas que usaram cinto (filtro `uso_cinto = true`) dentro do grupo de vítimas mortas. O texto afirma 'Entre as vítimas fat"
+    },
+    {
+      "id": "OK-QPR-082",
+      "problemas": "Alucinação de atributo: A consulta e os dados referem-se a 'ApoioOutrosOrgaos' (apoio), mas a análise afirma que os veículos 'receberam multas ou apoio'. O termo 'multas' não está presente na estrutur"
+    },
+    {
+      "id": "OK-QPR-089",
+      "problemas": "Alucinação de entidade/contexto: O texto afirma que os dados referem-se ao 'trecho administrado pela Autopista Litoral Sul', porém a consulta e os dados fornecidos não contêm informações sobre a conce"
+    },
+    {
+      "id": "OK-QPR-096",
+      "problemas": "Alucinação de atributo: O texto afirma que os veículos 'tiveram perda total', mas a consulta e os dados fornecidos não contêm nenhuma informação sobre o status de perda total (total/partial). O filtro"
+    }
+  ]
+}

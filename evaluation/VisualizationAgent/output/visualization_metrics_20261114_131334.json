@@ -1,0 +1,29 @@
+{
+  "Geral": {
+    "n": 3,
+    "Task_Completion": 100.0,
+    "Tipo_correto": 100.0,
+    "Tipo_e_modificadores": 66.67,
+    "Colunas_completas": 66.67,
+    "Passos_medios": 1.0,
+    "Na_primeira_tentativa": 3,
+    "Latencia_media_s": 1.94,
+    "Latencia_p95_s": 1.91
+  },
+  "Falhas": [
+    {
+      "id": "TC_02",
+      "esperado": "Gráfico de Pizza ou Rosca (pie chart)",
+      "tracos": "pie",
+      "colunas_ausentes": "",
+      "erro": ""
+    },
+    {
+      "id": "TC_03",
+      "esperado": "Gráfico de Linhas (line chart)",
+      "tracos": "scatter",
+      "colunas_ausentes": "vitimas_graves",
+      "erro": ""
+    }
+  ]
+}

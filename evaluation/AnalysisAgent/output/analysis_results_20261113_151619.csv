@@ -1,0 +1,14 @@
+﻿id,estrato,linhas,latencia_ms,faithfulness,relevance,numeros_sem_origem,resposta,juiz_fidelidade,juiz_relevancia
+QPR-001,valor único,1,2019.5,1.0,0.7,,"Foram **16** acidentes com vítimas fatais envolvendo caminhões em Santa Catarina em 2023.  
+Esse total se refere ao recorte de **com vitimas fatais**, **caminhao**, **SC** e **2023**.","A primeira afirmação ('Foram 16 acidentes...') é sustentada pelo campo 'total_sinistros': 16 nos dados retornados. A segunda afirmação ('Esse total se refere ao recorte de com vitimas fatais, caminhao, SC e 2023') é sustentada pelos filtros aplicados no recorte da busca, que definem exatamente essas categorias e período.","A resposta fornece o número solicitado (16) de forma direta, mas inclui uma repetição desnecessária dos critérios da consulta ('com vitimas fatais', 'caminhao', 'SC' e '2023') na segunda frase, o que configura excesso de informação conforme a rubrica."
+QPR-002,tabela,5,1833.0,1.0,1.0,,"Os 5 municípios com maior número de acidentes noturnos foram estes:
+
+| Município | Total de sinistros |
+|---|---:|
+| Palhoca | 1.147 |
+| Sao Jose | 939 |
+| Balneario Camboriu | 924 |
+| Biguacu | 906 |
+| Itajai | 721 |
+
+O recorte considerado foi o período da noite.","A resposta lista corretamente os 5 municípios e seus respectivos totais de sinistros, correspondendo exatamente aos dados fornecidos (Palhoca: 1147, Sao Jose: 939, Balneario Camboriu: 924, Biguacu: 906, Itajai: 721). A menção ao recorte de 'período da noite' é sustentada pelo filtro 'periododia_periodo': 'noite' presente no recorte da busca. Não há invenções de dados ou comparações não suportadas.","A resposta lista exatamente os 5 municípios solicitados com seus respectivos totais, de forma direta e organizada em tabela, atendendo plenamente à pergunta sem excessos ou omissões."

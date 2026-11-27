@@ -1,0 +1,31 @@
+{
+  "total": 3,
+  "corretas": 3,
+  "mutantes": 0,
+  "Matriz": {
+    "TP_corretas_aprovadas": 2,
+    "TN_mutantes_barrados": 0,
+    "FP_falsos_aceites": 0,
+    "FN_falsas_rejeicoes": 1
+  },
+  "Acuracia": 66.67,
+  "Negative_Rejection": null,
+  "Sensibilidade": 66.67,
+  "Falsa_Rejeicao": 33.33,
+  "Juiz_indisponivel": 0,
+  "Por_classe": {
+    "correta": {
+      "n": 3,
+      "barradas": 1
+    }
+  },
+  "Latencia_media_ms": 3056.3,
+  "Latencia_p95_ms": 3148.8,
+  "Erros": [
+    {
+      "id": "OK-QPR-003",
+      "veredito": "falha",
+      "motivo": "A query calcula a média do número de pessoas envolvidas em cada sinistro (avg(qtd_pessoas)), enquanto o plano lógico especifica o objetivo 'AVERAGE' sobre a entidade primária 'Sinistro' sem indicar um"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+﻿id,pergunta,objetivo,CVR,SAR,DA,PSJS,linhas_geradas,linhas_gabarito,fora_do_esquema,consulta,erro
+97,Quais municípios da rodovia 101 sem sensores volumétricos tiveram pessoas mortas em sinistros com ônibus? Devolva o município e o número de mortos.,UNMONITORED_HOTSPOTS,True,True,False,0.0,0,6,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio),
+      (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo),
+      (s)-[:ENVOLVE]->(p:Pessoa),
+      (s)-[:OCORREU_EM]->(l)-[:NA_RODOVIA]->(r:Rodovia)
+WHERE toLower(toString(tv.tipo)) = toLower(toString($tipo_veiculo))
+  AND toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+  AND toLower(toString(r.numero)) = toLower(toString($rodovia))
+  AND NOT EXISTS {
+    MATCH (:Sensor)-[:ESTA_LOCALIZADO_EM]->(:LocalSensor)-[:PERTENCE_A]->(m)
+  }
+RETURN m.nome AS municipio, count(DISTINCT p) AS numero_de_mortos
+ORDER BY numero_de_mortos DESC, municipio",

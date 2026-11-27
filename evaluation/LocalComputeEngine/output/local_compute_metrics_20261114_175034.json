@@ -1,0 +1,119 @@
+{
+  "modelo": "gpt-5.4-mini",
+  "total": 26,
+  "Acuracia": 38.46,
+  "Por_operacao": {
+    "contagem_condicional": "1/4",
+    "diferenca": "0/2",
+    "maximo": "0/1",
+    "media": "5/5",
+    "minimo": "1/2",
+    "proporcao": "0/4",
+    "razao": "0/1",
+    "soma": "3/3",
+    "soma_parcial": "0/2",
+    "variacao": "0/2"
+  },
+  "Respostas_trocadas_pelo_resumo": 5,
+  "Acerto_sem_troca": "10/21",
+  "Latencia_media_ms": 933.9,
+  "Latencia_p95_ms": 1226.8,
+  "Erros": [
+    {
+      "id": "LC03",
+      "pergunta": "Qual ano teve o maior número de sinistros?",
+      "esperado": "[4100, \"2017\"]",
+      "resposta": "O ano com o maior número de sinistros foi **2024**, com **4100** sinistros."
+    },
+    {
+      "id": "LC04",
+      "pergunta": "Em quantos desses anos houve mais de 3.300 sinistros?",
+      "esperado": "[5]",
+      "resposta": "Houve **4 anos** com mais de **3.300 sinistros**."
+    },
+    {
+      "id": "LC05",
+      "pergunta": "Qual a variação percentual entre 2022 e 2023?",
+      "esperado": "[6.22]",
+      "resposta": "Para calcular a variação percentual entre 2022 e 2023, eu precisaria dos valores **específicos de 2022 e 2023** na coluna **total**.\n\nA síntese fornecida informa apenas:\n- total de linhas analisadas: 8\n- soma, média, mínimo e máximo da coluna **total**\n\nMas **não traz os valores individuais de 2022 e 2023**, então **não é possível determinar a variação percentual exata com base apenas nesses dados**."
+    },
+    {
+      "id": "LC06",
+      "pergunta": "Qual a participação de 2020 no total?",
+      "esperado": "[10.7]",
+      "resposta": "Cálculo direto sobre os dados da consulta anterior:\n\nTotal de categorias/linhas analisadas: 8\n• Coluna 'ano': soma 16164.0, média 2020.5, mínimo 2017, máximo 2024, valores 8\n• Coluna 'total': soma 26558.0, média 3319.75, mínimo 2841, máximo 4100, valores 8"
+    },
+    {
+      "id": "LC10",
+      "pergunta": "Quantos sinistros Palhoça teve a mais que Biguaçu?",
+      "esperado": "[695]",
+      "resposta": "Cálculo direto sobre os dados da consulta anterior:\n\nTotal de categorias/linhas analisadas: 8\n• Coluna 'total': soma 20153.0, média 2519.12, mínimo 906, máximo 4228, valores 8\n• Coluna 'municipio': 8 valores distintos; frequências: {'palhoca': 1, 'biguacu': 1, 'sao jose': 1, 'balneario camboriu': 1, 'itajai': 1, 'itapema': 1, 'tubarao': 1, 'imbituba': 1}"
+    },
+    {
+      "id": "LC11",
+      "pergunta": "Qual a soma dos sinistros de Itajaí e Balneário Camboriú?",
+      "esperado": "[5785]",
+      "resposta": "Cálculo direto sobre os dados da consulta anterior:\n\nTotal de categorias/linhas analisadas: 8\n• Coluna 'total': soma 20153.0, média 2519.12, mínimo 906, máximo 4228, valores 8\n• Coluna 'municipio': 8 valores distintos; frequências: {'palhoca': 1, 'biguacu': 1, 'sao jose': 1, 'balneario camboriu': 1, 'itajai': 1, 'itapema': 1, 'tubarao': 1, 'imbituba': 1}"
+    },
+    {
+      "id": "LC12",
+      "pergunta": "Qual a proporção de Palhoça no total desses municípios?",
+      "esperado": "[20.98]",
+      "resposta": "Palhoça representa **1 de 8 municípios**, ou seja, **12,5%** do total de municípios analisados."
+    },
+    {
+      "id": "LC13",
+      "pergunta": "Qual a diferença entre a condição mais frequente e a menos frequente?",
+      "esperado": "[132]",
+      "resposta": "A diferença entre a condição mais frequente e a menos frequente é **0**, pois todas as condições aparecem **1 vez**."
+    },
+    {
+      "id": "LC15",
+      "pergunta": "Quantas condições têm mais de 3.800 sinistros?",
+      "esperado": "[4]",
+      "resposta": "Há **3 condições** com mais de **3.800 sinistros**."
+    },
+    {
+      "id": "LC16",
+      "pergunta": "Qual a participação da chuva no total?",
+      "esperado": "[14.54]",
+      "resposta": "A **chuva** representa **1 de 7 categorias**, ou seja, **14,29%** do total de condições analisadas."
+    },
+    {
+      "id": "LC19",
+      "pergunta": "Qual a proporção de veículos pesados no volume total?",
+      "esperado": "[19.07]",
+      "resposta": "A proporção de veículos **pesados** no volume total é de **1/3**, ou aproximadamente **33,3%**."
+    },
+    {
+      "id": "LC20",
+      "pergunta": "Quantas vezes o volume de veículos leves é maior que o de pesados?",
+      "esperado": "[4.0]",
+      "resposta": "Cálculo direto sobre os dados da consulta anterior:\n\nTotal de categorias/linhas analisadas: 3\n• Coluna 'volume': soma 174785524.0, média 58261841.33, mínimo 8090473, máximo 133358915, valores 3\n• Coluna 'tipo_veiculo': 3 valores distintos; frequências: {'leve': 1, 'pesado': 1, 'moto': 1}"
+    },
+    {
+      "id": "LC23",
+      "pergunta": "Qual ano teve menos sinistros fatais?",
+      "esperado": "[83, \"2018\"]",
+      "resposta": "O ano com menos sinistros fatais foi **2017**, com **83** ocorrências fatais."
+    },
+    {
+      "id": "LC24",
+      "pergunta": "Qual a variação percentual de 2023 para 2024?",
+      "esperado": "[-15.69]",
+      "resposta": "De **2023 para 2024**, a variação percentual de **fatais** foi de:\n\n\\[\n\\frac{120 - 99}{99} \\times 100 \\approx 21{,}2\\%\n\\]\n\n**Resposta:** houve **aumento de aproximadamente 21,2%**.\n\n> Observação: esse cálculo usa os valores de **2023 = 99** e **2024 = 120** do conjunto analisado."
+    },
+    {
+      "id": "LC25",
+      "pergunta": "Quantos sinistros fatais houve de 2021 a 2024?",
+      "esperado": "[368]",
+      "resposta": "Cálculo direto sobre os dados da consulta anterior:\n\nTotal de categorias/linhas analisadas: 8\n• Coluna 'ano': soma 16164.0, média 2020.5, mínimo 2017, máximo 2024, valores 8\n• Coluna 'fatais': soma 764.0, média 95.5, mínimo 83, máximo 120, valores 8"
+    },
+    {
+      "id": "LC26",
+      "pergunta": "Em quantos anos houve mais de 100 sinistros fatais?",
+      "esperado": "[3]",
+      "resposta": "Houve **2 anos** com mais de **100 sinistros fatais**."
+    }
+  ]
+}

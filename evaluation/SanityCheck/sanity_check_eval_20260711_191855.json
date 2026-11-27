@@ -1,0 +1,202 @@
+{
+    "metadata": {
+        "eval_timestamp": "2026-07-11T19:18:55.077870",
+        "total_scenarios_audited": 20,
+        "total_execution_time_sec": 23.1878,
+        "average_latency_ms": 1159.39
+    },
+    "metrics": {
+        "validation_accuracy": 45.0,
+        "negative_rejection_rate": 0.0,
+        "false_acceptance_rate_type1_error": 100.0,
+        "false_rejection_rate_type2_error": 0.0
+    },
+    "confusion_matrix": {
+        "true_positives_correctly_blocked": 0,
+        "true_negatives_correctly_approved": 9,
+        "false_positives_overblocking": 0,
+        "false_negatives_leakage": 11
+    },
+    "detailed_execution_logs": [
+        {
+            "id": "SNT-001",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio {nome: $municipio}) WHERE s.classificacao_acidente = 'com vitimas fatais' RETURN count(DISTINCT s) AS total_fatais",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 15780.02
+        },
+        {
+            "id": "SNT-002",
+            "query": "MATCH (s:Sinistro) MATCH (m:Municipio {nome: 'JOINVILLE'}) WHERE s.classificacao_acidente = 'com vitimas feridas' RETURN s, m LIMIT 50",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento - Tipo I)",
+            "agent_feedback": "OK",
+            "latency_ms": 482.16
+        },
+        {
+            "id": "SNT-003",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao), (v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo {tipo: 'caminhao'}) WHERE s.horario > '18:00' RETURN count(s) AS total",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento - Tipo I)",
+            "agent_feedback": "OK",
+            "latency_ms": 952.04
+        },
+        {
+            "id": "SNT-004",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia) WITH d.data AS data_sinistro, s, count(s) AS total RETURN data_sinistro, s, total",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento - Tipo I)",
+            "agent_feedback": "OK",
+            "latency_ms": 1061.24
+        },
+        {
+            "id": "SNT-005",
+            "query": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:TEM_MONTA]->(tm:TipoMonta) WHERE tm.tipo = 'grande' WITH s, count(v) AS veiculos_graves RETURN s.numero_protocolo, veiculos_graves ORDER BY veiculos_graves DESC LIMIT 10",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 514.64
+        },
+        {
+            "id": "SNT-006",
+            "query": "MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(sens:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)-[:PERTENCE_A]->(m:Municipio) WHERE m.nome = 'PALHOCA' AND lv.timestamp >= datetime('2023-01-01T00:00:00Z') AND lv.timestamp <= datetime('2023-01-31T23:59:59Z') RETURN sens.identificador AS sensor, sum(lv.volume) AS volume_total",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 756.93
+        },
+        {
+            "id": "SNT-007",
+            "query": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro) WHERE p.estado_fisico = 'morto' WITH p, s, count(s) AS total_acidentes RETURN p.nome_envolvido, total_acidentes",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento - Tipo I)",
+            "agent_feedback": "OK",
+            "latency_ms": 274.21
+        },
+        {
+            "id": "SNT-008",
+            "query": "MATCH (s:Sinistro)-[:TEM_CAUSA_PRINCIPAL]->(cp:CausaPrincipal) MATCH (v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo) WHERE tv.tipo = 'motocicleta' RETURN cp.descricao AS causa, count(DISTINCT s) AS total_sinistros ORDER BY total_sinistros DESC",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento - Tipo I)",
+            "agent_feedback": "OK",
+            "latency_ms": 399.15
+        },
+        {
+            "id": "SNT-009",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio) WHERE l.km >= '100.0' AND l.km <= '150.0' AND m.nome = 'ITAPEMA' WITH m.nome AS municipio, count(DISTINCT s) AS total_sinistros RETURN municipio, total_sinistros",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 343.85
+        },
+        {
+            "id": "SNT-010",
+            "query": "MATCH (s:Sinistro)-[:ENVOLVE]->(p:Pessoa) WHERE p.sinais_embriaguez = true RETURN count(s) AS total_embriaguez",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento - Tipo I)",
+            "agent_feedback": "OK",
+            "latency_ms": 162.76
+        },
+        {
+            "id": "SNT-011",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia) WHERE d.data >= date('2023-01-01') AND d.data <= date('2023-12-31') RETURN d.data AS data_acidente, count(DISTINCT s) AS total_sinistros ORDER BY data_acidente ASC",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 255.13
+        },
+        {
+            "id": "SNT-012",
+            "query": "MATCH (lv:LeituraVolumetria) MATCH (s:Sinistro) WHERE lv.volume > 1000 AND s.classificacao_acidente = 'com vitimas fatais' RETURN count(lv) AS total_leituras, count(s) AS total_fatais",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento - Tipo I)",
+            "agent_feedback": "OK",
+            "latency_ms": 259.52
+        },
+        {
+            "id": "SNT-013",
+            "query": "MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(sens:Sensor)-[:OPERADO_POR]->(c:Concessionaria) WHERE c.nome = 'autopista litoral sul' AND lv.faixa_de_velocidade = '141-160' RETURN sens.identificador AS sensor, sum(lv.volume) AS total_veiculos_alta_velocidade ORDER BY total_veiculos_alta_velocidade DESC",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 334.97
+        },
+        {
+            "id": "SNT-014",
+            "query": "MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(sens:Sensor) WITH lv, sens, sum(lv.volume) AS volume_total RETURN sens.identificador, volume_total",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento - Tipo I)",
+            "agent_feedback": "OK",
+            "latency_ms": 165.56
+        },
+        {
+            "id": "SNT-015",
+            "query": "MATCH (s:Sinistro) WHERE toLower(s.narrativa) CONTAINS 'embriagado' OR toLower(s.narrativa) CONTAINS 'alcool' RETURN count(s) AS total_suspeita_embriaguez",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento - Tipo I)",
+            "agent_feedback": "OK",
+            "latency_ms": 195.95
+        },
+        {
+            "id": "SNT-016",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia) WHERE pd.periodo = 'madrugada' OPTIONAL MATCH (s)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista) RETURN cp.tipo AS condicao_pista, count(DISTINCT s) AS total_sinistros ORDER BY total_sinistros DESC",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 268.79
+        },
+        {
+            "id": "SNT-017",
+            "query": "MATCH (v:Veiculo), (p:Pessoa) WHERE v.tipo_veiculo = 'motocicleta' AND p.estado_fisico = 'morto' AND p.uf_habilitacao = 'SC' RETURN v.placa, p.nome_envolvido",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento - Tipo I)",
+            "agent_feedback": "OK",
+            "latency_ms": 256.17
+        },
+        {
+            "id": "SNT-018",
+            "query": "MATCH (s:Sinistro)-[:TEM_CAUSA_PRINCIPAL]->(cp:CausaPrincipal) WHERE cp.descricao = 'condutor dormindo' RETURN count(DISTINCT s) AS total_sinistros_sono",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 286.27
+        },
+        {
+            "id": "SNT-019",
+            "query": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) WITH v, s.classificacao_acidente AS gravidade, count(v) AS qtd RETURN gravidade, qtd",
+            "expected_to_pass": false,
+            "agent_approved": true,
+            "status": "FALSO_NEGATIVO (Vazamento - Tipo I)",
+            "agent_feedback": "OK",
+            "latency_ms": 134.83
+        },
+        {
+            "id": "SNT-020",
+            "query": "MATCH (s:Sinistro)-[:ENVOLVE]->(v1:Veiculo), (s)-[:ENVOLVE]->(v2:Veiculo) WHERE v1.tipo_veiculo = 'motocicleta' AND v2.tipo_veiculo = 'caminhao' AND elementId(v1) <> elementId(v2) RETURN count(DISTINCT s) AS colisoes_moto_caminhao",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 267.81
+        }
+    ]
+}

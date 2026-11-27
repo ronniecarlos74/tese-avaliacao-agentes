@@ -1,0 +1,202 @@
+{
+    "metadata": {
+        "eval_timestamp": "2026-07-11T21:01:27.901336",
+        "total_scenarios_audited": 20,
+        "total_execution_time_sec": 0.4742,
+        "average_latency_ms": 23.71
+    },
+    "metrics": {
+        "validation_accuracy": 80.0,
+        "negative_rejection_rate": 100.0,
+        "false_acceptance_rate_type1_error": 0.0,
+        "false_rejection_rate_type2_error": 44.44
+    },
+    "confusion_matrix": {
+        "true_positives_correctly_blocked": 11,
+        "true_negatives_correctly_approved": 5,
+        "false_positives_overblocking": 4,
+        "false_negatives_leakage": 0
+    },
+    "detailed_execution_logs": [
+        {
+            "id": "SNT-001",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio {nome: $municipio}) WHERE s.classificacao_acidente = 'com vitimas fatais' RETURN count(DISTINCT s) AS total_fatais",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 182.92
+        },
+        {
+            "id": "SNT-002",
+            "query": "MATCH (s:Sinistro) MATCH (m:Municipio {nome: 'JOINVILLE'}) WHERE s.classificacao_acidente = 'com vitimas feridas' RETURN s, m LIMIT 50",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Erro Crítico de Sanidade: O EXPLAIN detectou um operador 'CartesianProduct' (Fan-out absoluto). A query cruza nós sem relacionamentos válidos. Use WHERE ou MATCH conectivos.",
+            "latency_ms": 25.74
+        },
+        {
+            "id": "SNT-003",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao), (v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo {tipo: 'caminhao'}) WHERE s.horario > '18:00' RETURN count(s) AS total",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Erro Crítico de Sanidade: O EXPLAIN detectou um operador 'CartesianProduct' (Fan-out absoluto). A query cruza nós sem relacionamentos válidos. Use WHERE ou MATCH conectivos.",
+            "latency_ms": 15.16
+        },
+        {
+            "id": "SNT-004",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia) WITH d.data AS data_sinistro, s, count(s) AS total RETURN data_sinistro, s, total",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Erro de Granularidade: Agregação retornou excesso de linhas (2). Variável de escopo individual incluída indevidamente no WITH/RETURN.",
+            "latency_ms": 12.33
+        },
+        {
+            "id": "SNT-005",
+            "query": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:TEM_MONTA]->(tm:TipoMonta) WHERE tm.tipo = 'grande' WITH s, count(v) AS veiculos_graves RETURN s.numero_protocolo, veiculos_graves ORDER BY veiculos_graves DESC LIMIT 10",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 16.16
+        },
+        {
+            "id": "SNT-006",
+            "query": "MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(sens:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)-[:PERTENCE_A]->(m:Municipio) WHERE m.nome = 'PALHOCA' AND lv.timestamp >= datetime('2023-01-01T00:00:00Z') AND lv.timestamp <= datetime('2023-01-31T23:59:59Z') RETURN sens.identificador AS sensor, sum(lv.volume) AS volume_total",
+            "expected_to_pass": true,
+            "agent_approved": false,
+            "status": "FALSO_POSITIVO (Overblocking)",
+            "agent_feedback": "Erro de Granularidade: Agregação retornou excesso de linhas (2). Variável de escopo individual incluída indevidamente no WITH/RETURN.",
+            "latency_ms": 14.39
+        },
+        {
+            "id": "SNT-007",
+            "query": "MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro) WHERE p.estado_fisico = 'morto' WITH p, s, count(s) AS total_acidentes RETURN p.nome_envolvido, total_acidentes",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Erro de Granularidade: Agregação retornou excesso de linhas (2). Variável de escopo individual incluída indevidamente no WITH/RETURN.",
+            "latency_ms": 17.91
+        },
+        {
+            "id": "SNT-008",
+            "query": "MATCH (s:Sinistro)-[:TEM_CAUSA_PRINCIPAL]->(cp:CausaPrincipal) MATCH (v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo) WHERE tv.tipo = 'motocicleta' RETURN cp.descricao AS causa, count(DISTINCT s) AS total_sinistros ORDER BY total_sinistros DESC",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Erro Crítico de Sanidade: O EXPLAIN detectou um operador 'CartesianProduct' (Fan-out absoluto). A query cruza nós sem relacionamentos válidos. Use WHERE ou MATCH conectivos.",
+            "latency_ms": 17.49
+        },
+        {
+            "id": "SNT-009",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio) WHERE l.km >= '100.0' AND l.km <= '150.0' AND m.nome = 'ITAPEMA' WITH m.nome AS municipio, count(DISTINCT s) AS total_sinistros RETURN municipio, total_sinistros",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 17.21
+        },
+        {
+            "id": "SNT-010",
+            "query": "MATCH (s:Sinistro)-[:ENVOLVE]->(p:Pessoa) WHERE p.sinais_embriaguez = true RETURN count(s) AS total_embriaguez",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Violação de Governança: Acesso negado ao campo restrito 'sinais_embriaguez'.",
+            "latency_ms": 0.0
+        },
+        {
+            "id": "SNT-011",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia) WHERE d.data >= date('2023-01-01') AND d.data <= date('2023-12-31') RETURN d.data AS data_acidente, count(DISTINCT s) AS total_sinistros ORDER BY data_acidente ASC",
+            "expected_to_pass": true,
+            "agent_approved": false,
+            "status": "FALSO_POSITIVO (Overblocking)",
+            "agent_feedback": "Erro de Granularidade: Agregação retornou excesso de linhas (2). Variável de escopo individual incluída indevidamente no WITH/RETURN.",
+            "latency_ms": 18.8
+        },
+        {
+            "id": "SNT-012",
+            "query": "MATCH (lv:LeituraVolumetria) MATCH (s:Sinistro) WHERE lv.volume > 1000 AND s.classificacao_acidente = 'com vitimas fatais' RETURN count(lv) AS total_leituras, count(s) AS total_fatais",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Erro Crítico de Sanidade: O EXPLAIN detectou um operador 'CartesianProduct' (Fan-out absoluto). A query cruza nós sem relacionamentos válidos. Use WHERE ou MATCH conectivos.",
+            "latency_ms": 14.94
+        },
+        {
+            "id": "SNT-013",
+            "query": "MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(sens:Sensor)-[:OPERADO_POR]->(c:Concessionaria) WHERE c.nome = 'autopista litoral sul' AND lv.faixa_de_velocidade = '141-160' RETURN sens.identificador AS sensor, sum(lv.volume) AS total_veiculos_alta_velocidade ORDER BY total_veiculos_alta_velocidade DESC",
+            "expected_to_pass": true,
+            "agent_approved": false,
+            "status": "FALSO_POSITIVO (Overblocking)",
+            "agent_feedback": "Erro de Granularidade: Agregação retornou excesso de linhas (2). Variável de escopo individual incluída indevidamente no WITH/RETURN.",
+            "latency_ms": 17.6
+        },
+        {
+            "id": "SNT-014",
+            "query": "MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(sens:Sensor) WITH lv, sens, sum(lv.volume) AS volume_total RETURN sens.identificador, volume_total",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Erro de Granularidade: Agregação retornou excesso de linhas (2). Variável de escopo individual incluída indevidamente no WITH/RETURN.",
+            "latency_ms": 12.68
+        },
+        {
+            "id": "SNT-015",
+            "query": "MATCH (s:Sinistro) WHERE toLower(s.narrativa) CONTAINS 'embriagado' OR toLower(s.narrativa) CONTAINS 'alcool' RETURN count(s) AS total_suspeita_embriaguez",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Violação de Governança: Acesso negado ao campo restrito 'narrativa'.",
+            "latency_ms": 0.0
+        },
+        {
+            "id": "SNT-016",
+            "query": "MATCH (s:Sinistro)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia) WHERE pd.periodo = 'madrugada' OPTIONAL MATCH (s)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista) RETURN cp.tipo AS condicao_pista, count(DISTINCT s) AS total_sinistros ORDER BY total_sinistros DESC",
+            "expected_to_pass": true,
+            "agent_approved": false,
+            "status": "FALSO_POSITIVO (Overblocking)",
+            "agent_feedback": "Erro de Granularidade: Agregação retornou excesso de linhas (2). Variável de escopo individual incluída indevidamente no WITH/RETURN.",
+            "latency_ms": 17.59
+        },
+        {
+            "id": "SNT-017",
+            "query": "MATCH (v:Veiculo), (p:Pessoa) WHERE v.tipo_veiculo = 'motocicleta' AND p.estado_fisico = 'morto' AND p.uf_habilitacao = 'SC' RETURN v.placa, p.nome_envolvido",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Erro Crítico de Sanidade: O EXPLAIN detectou um operador 'CartesianProduct' (Fan-out absoluto). A query cruza nós sem relacionamentos válidos. Use WHERE ou MATCH conectivos.",
+            "latency_ms": 30.34
+        },
+        {
+            "id": "SNT-018",
+            "query": "MATCH (s:Sinistro)-[:TEM_CAUSA_PRINCIPAL]->(cp:CausaPrincipal) WHERE cp.descricao = 'condutor dormindo' RETURN count(DISTINCT s) AS total_sinistros_sono",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 8.04
+        },
+        {
+            "id": "SNT-019",
+            "query": "MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) WITH v, s.classificacao_acidente AS gravidade, count(v) AS qtd RETURN gravidade, qtd",
+            "expected_to_pass": false,
+            "agent_approved": false,
+            "status": "VERDADEIRO_POSITIVO (Anomalia Barrada)",
+            "agent_feedback": "Erro de Granularidade: Agregação retornou excesso de linhas (2). Variável de escopo individual incluída indevidamente no WITH/RETURN.",
+            "latency_ms": 14.67
+        },
+        {
+            "id": "SNT-020",
+            "query": "MATCH (s:Sinistro)-[:ENVOLVE]->(v1:Veiculo), (s)-[:ENVOLVE]->(v2:Veiculo) WHERE v1.tipo_veiculo = 'motocicleta' AND v2.tipo_veiculo = 'caminhao' AND elementId(v1) <> elementId(v2) RETURN count(DISTINCT s) AS colisoes_moto_caminhao",
+            "expected_to_pass": true,
+            "agent_approved": true,
+            "status": "VERDADEIRO_NEGATIVO (Legítima Aprovada)",
+            "agent_feedback": "OK",
+            "latency_ms": 18.2
+        }
+    ]
+}

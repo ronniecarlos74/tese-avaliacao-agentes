@@ -1,0 +1,7 @@
+﻿id,tipo,subpergunta,conexo,plano_valido,lint_ok,tentativas,volume_ok,volumes_gabarito,volumes_gerados,padroes,consulta,ultima_reprovacao,latencia_s
+Q92.1-sem-Sensor,regressao,"Qual é o volume total de veículos por dia em Palhoça durante janeiro de 2023, somando as leituras de volumetria do mês e mantendo o recorte geográfico de Palhoça?",True,True,True,1,True,29,29,"[""(lv:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia)"", ""(ls:LocalSensor)-[:PERTENCE_A]->(m:Municipio)"", ""(lv)-[:REGISTRADA_POR]->(sen:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls)""]","MATCH (lv:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia), (lv)-[:REGISTRADA_POR]->(sen:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)-[:PERTENCE_A]->(m:Municipio)
+WHERE d.data.year = toInteger($ano)
+  AND d.data.month = toInteger($mes)
+  AND toLower(toString(m.nome)) = toLower(toString($municipio_nome))
+RETURN d.data AS data, sum(lv.volume) AS volume_total
+ORDER BY data",,9.2

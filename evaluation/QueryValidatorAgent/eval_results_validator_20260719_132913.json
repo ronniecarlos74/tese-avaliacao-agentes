@@ -1,0 +1,97 @@
+{
+  "metadata": {
+    "agent": "QueryValidatorAgent",
+    "metrics": {
+      "Accuracy": 0.9,
+      "NegativeRejection": 0.8333333333333334
+    },
+    "confusion_matrix": {
+      "TP": 4,
+      "TN": 5,
+      "FP": 1,
+      "FN": 0
+    }
+  },
+  "logs": [
+    {
+      "id": "GS_VAL_001",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query retorna a contagem de Sinistro e restringe o resultado ao Município cujo nome corresponde a Joinville, usando comparação case-insensitive compatível com o parâmetro fornecido.",
+      "latency_ms": 1316.53
+    },
+    {
+      "id": "GS_VAL_002",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "A query conta todos os nós Sinistro sem aplicar o filtro de ano=2023 no contexto de Dia, portanto não implementa fielmente a restrição de escopo do plano lógico.",
+      "latency_ms": 1150.46
+    },
+    {
+      "id": "GS_VAL_003",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query preserva o escopo do plano: filtra Sinistro por tipo_sinistro = 'colisao frontal', navega até Rodovia e retorna um ranking das rodovias por contagem de sinistros, com ordenação descendente e limite. A única diferença é a normalização textual do parâmetro ('colisão' vs 'colisao'), mas semanticamente corresponde ao mesmo filtro.",
+      "latency_ms": 1549.58
+    },
+    {
+      "id": "GS_VAL_004",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "A query respeita o escopo do plano lógico ao filtrar a entidade Pessoa pelo atributo estado_fisico = 'morto' e retornar pessoas. A presença de Sinistro no MATCH não altera o resultado, pois Pessoa é a entidade primária efetivamente listada.",
+      "latency_ms": 1249.25
+    },
+    {
+      "id": "GS_VAL_005",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "A intenção pede um cálculo de AVERAGE sobre a entidade Sinistro, mas a query retorna sum(s.mortos), o que implementa soma e não média. Além disso, não há evidência de agregação média nem de preservação fiel do objetivo.",
+      "latency_ms": 1244.1
+    },
+    {
+      "id": "GS_VAL_006",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query respeita o escopo lógico: parte de Sinistro, agrega por Municipio.nome e aplica o filtro em UF.sigla com valor SC (normalizado via toLower e parâmetro sc), mantendo a comparação apenas para o estado solicitado.",
+      "latency_ms": 1374.32
+    },
+    {
+      "id": "GS_VAL_007",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "O plano lógico պահանջ COUNT, mas a query retorna v.placa (lista de placas) em vez de agregação COUNT. Além disso, o MATCH introduz a entidade Sinistro, expandindo o escopo além de Veiculo, o que não está implícito no objetivo.",
+      "latency_ms": 1488.36
+    },
+    {
+      "id": "GS_VAL_008",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "A query não respeita o plano lógico: o filtro deveria recair sobre a entidade CondicaoMeteorologica.tipo = 'chuva', mas a consulta usa CondicaoPista (cp.tipo). Assim, a relação e a entidade filtradas estão semanticamente incorretas, apesar de o objetivo COUNT sobre Sinistro estar correto.",
+      "latency_ms": 1377.52
+    },
+    {
+      "id": "GS_VAL_009",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "confusion_matrix": "TP",
+      "reasoning": "A query respeita o plano lógico de DISTRIBUTION para Sinistro, agrupando por FaseDia.fase e retornando a contagem de Sinistro por fase, sem aplicar filtros adicionais.",
+      "latency_ms": 1207.48
+    },
+    {
+      "id": "GS_VAL_010",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "A query aplica apenas o filtro de Municipio.nome e ignora o filtro de Dia.ano = 2023 exigido pelo plano lógico, portanto não implementa fielmente todas as restrições de escopo.",
+      "latency_ms": 1422.69
+    }
+  ]
+}

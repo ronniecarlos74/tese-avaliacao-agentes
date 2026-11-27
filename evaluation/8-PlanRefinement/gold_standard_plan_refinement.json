@@ -1,0 +1,3528 @@
+[
+  {
+    "id": "GS_REF_001",
+    "category": "HALLUCINATED_NODE_LABEL",
+    "question": "Quantos acidentes graves ocorreram na BR-101?",
+    "error": "Label 'Acidente' usado no pattern não existe no schema.",
+    "invalid_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(a:Acidente)-[:NA_RODOVIA]->(r:Rodovia)"
+      ],
+      "where_clauses": [
+        "r.numero = $rodovia",
+        "a.classificacao_acidente = $classificacao_acidente"
+      ],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": [
+        "$rodovia",
+        "$classificacao_acidente"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)",
+        "(l)-[:NA_RODOVIA]->(r:Rodovia)"
+      ],
+      "where_clauses": [
+        "r.numero = $rodovia",
+        "s.classificacao_acidente = $classificacao_acidente"
+      ],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": [
+        "$rodovia",
+        "$classificacao_acidente"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_002",
+    "category": "BAD_RELATIONSHIP_TYPE",
+    "question": "Liste as causas dos acidentes em Palhoça.",
+    "error": "Relacionamento 'OCORREU_POR' não existe no schema.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_POR]->(c:CausaPrincipal)",
+        "(s)-[:OCORREU_EM]->(l:Localizacao)",
+        "(l)-[:LOCALIZADA_EM]->(m:Municipio)"
+      ],
+      "where_clauses": [
+        "m.nome = $nome_municipio"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "c.descricao"
+      ],
+      "params_used": [
+        "$nome_municipio"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:TEM_CAUSA_PRINCIPAL]->(c:CausaPrincipal)",
+        "(s)-[:OCORREU_EM]->(l:Localizacao)",
+        "(l)-[:LOCALIZADA_EM]->(m:Municipio)"
+      ],
+      "where_clauses": [
+        "m.nome = $nome_municipio"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "c.descricao"
+      ],
+      "params_used": [
+        "$nome_municipio"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_003",
+    "category": "INVALID_PROPERTY_NAME",
+    "question": "Quais os sinistros envolvendo motoristas do gênero feminino?",
+    "error": "Propriedade 'genero' não está definida para 'Pessoa'.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "primary_entity": "Sinistro",
+      "match_patterns": [
+        "(s:Sinistro)-[:ENVOLVE]->(p:Pessoa)"
+      ],
+      "where_clauses": [
+        "p.genero = $genero_pessoa"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": [
+        "$genero_pessoa"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "primary_entity": "Sinistro",
+      "match_patterns": [
+        "(s:Sinistro)-[:ENVOLVE]->(p:Pessoa)"
+      ],
+      "where_clauses": [
+        "p.sexo = $genero_pessoa"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": [
+        "$genero_pessoa"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_004",
+    "category": "WRONG_AGGREGATION_FUNCTION",
+    "question": "Qual a média de idade das vítimas fatais?",
+    "error": "Tipo de agregação 'MED' não reconhecido.",
+    "invalid_plan": {
+      "goal": "AVERAGE",
+      "match_patterns": [
+        "(p:Pessoa)"
+      ],
+      "where_clauses": [
+        "p.estado_fisico = 'com vitimas fatais'"
+      ],
+      "aggregation_type": "MED",
+      "return_values": [
+        "media_idade"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "AVERAGE",
+      "match_patterns": [
+        "(p:Pessoa)"
+      ],
+      "where_clauses": [
+        "p.estado_fisico = 'com vitimas fatais'"
+      ],
+      "aggregation_type": "AVG",
+      "return_values": [
+        "media_idade"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_005",
+    "category": "PARAMETER_BINDING_COLLISION",
+    "question": "Quantos acidentes ocorreram sob chuva forte?",
+    "error": "Plano não define valores de retorno ('return_values')",
+    "invalid_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:TEVE_CONDICAO]->(c:CondicaoClimatica)"
+      ],
+      "where_clauses": [
+        "c.tipo = $tipo_condicao_meteorologica"
+      ],
+      "aggregation_type": "COUNT",
+      "return_values": [],
+      "params_used": [
+        "$tipo_condicao_meteorologica"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:TEVE_CONDICAO]->(c:CondicaoClimatica)"
+      ],
+      "where_clauses": [
+        "c.tipo = $tipo_condicao_meteorologica"
+      ],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": [
+        "$tipo_condicao_meteorologica"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_006",
+    "category": "HALLUCINATED_NODE_LABEL",
+    "question": "Qual a cidade com mais acidentes?",
+    "error": "Label 'Cidade' usado no pattern não existe no schema.",
+    "invalid_plan": {
+      "goal": "RANKING",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_EM]->(c:Cidade)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "c.nome",
+        "total"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "RANKING",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)",
+        "(l)-[:LOCALIZADA_EM]->(m:Municipio)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "m.nome",
+        "total"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_007",
+    "category": "BAD_RELATIONSHIP_TYPE",
+    "question": "Busque o volume de tráfego na BR-101.",
+    "error": "Relacionamento 'MEDIDO_EM' não existe no schema.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(v:LeituraVolumetria)-[:MEDIDO_EM]->(ls:LocalSensor)"
+      ],
+      "where_clauses": [
+        "ls.rodovia = $rodovia"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "v.volume"
+      ],
+      "params_used": [
+        "$rodovia"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(v:LeituraVolumetria)-[:REGISTRADA_POR]->(se:Sensor)",
+        "(se)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)"
+      ],
+      "where_clauses": [
+        "ls.rodovia = $rodovia"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "v.volume"
+      ],
+      "params_used": [
+        "$rodovia"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_008",
+    "category": "INVALID_PROPERTY_NAME",
+    "question": "Listar sinistros pelo código do protocolo.",
+    "error": "Propriedade 'codigo' não está definida para 'Sinistro'.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)"
+      ],
+      "where_clauses": [
+        "s.codigo = $protocolo"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": [
+        "$protocolo"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)"
+      ],
+      "where_clauses": [
+        "s.numero_protocolo = $protocolo"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": [
+        "$protocolo"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_009",
+    "category": "WRONG_AGGREGATION_FUNCTION",
+    "question": "Qual o somatório total de veículos envolvidos?",
+    "error": "Tipo de agregação 'PLUS' não reconhecido.",
+    "invalid_plan": {
+      "goal": "SUM",
+      "match_patterns": [
+        "(s:Sinistro)-[:ENVOLVE]->(v:Veiculo)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "PLUS",
+      "return_values": [
+        "total_veiculos"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "SUM",
+      "match_patterns": [
+        "(s:Sinistro)-[:ENVOLVE]->(v:Veiculo)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total_veiculos"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades",
+    "revisao_2026_11_13b": "contar veículos envolvidos é COUNT sobre (s)-[:ENVOLVE]->(v), não SUM"
+  },
+  {
+    "id": "GS_REF_010",
+    "category": "PARAMETER_BINDING_COLLISION",
+    "question": "Quais acidentes ocorreram no estado de SC?",
+    "error": "Plano não contém 'match_patterns' (padrões de busca)",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [],
+      "where_clauses": [
+        "u.sigla = $uf"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": [
+        "$uf"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)",
+        "(l)-[:LOCALIZADA_EM]->(m:Municipio)",
+        "(m)-[:PERTENCE_A]->(u:UF)"
+      ],
+      "where_clauses": [
+        "u.sigla = $uf"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": [
+        "$uf"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_011",
+    "category": "HALLUCINATED_NODE_LABEL",
+    "question": "Quantos carros se envolveram em acidentes?",
+    "error": "Label 'Carro' usado no pattern não existe no schema.",
+    "invalid_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:ENVOLVE]->(c:Carro)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:ENVOLVE]->(v:Veiculo)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_012",
+    "category": "BAD_RELATIONSHIP_TYPE",
+    "question": "Quais os veículos fabricados pela Ford?",
+    "error": "Relacionamento 'FEITO_POR' não existe no schema.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(v:Veiculo)-[:FEITO_POR]->(f:Fabricante)"
+      ],
+      "where_clauses": [
+        "f.nome = $fabricante"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "v.placa"
+      ],
+      "params_used": [
+        "$fabricante"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(v:Veiculo)-[:É_UM]->(m:Modelo)",
+        "(m)-[:FABRICADO_POR]->(f:Fabricante)"
+      ],
+      "where_clauses": [
+        "f.nome = $fabricante"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "v.placa"
+      ],
+      "params_used": [
+        "$fabricante"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_013",
+    "category": "INVALID_PROPERTY_NAME",
+    "question": "Listar motoristas pela sua faixa etária.",
+    "error": "Propriedade 'faixa_etaria' não está definida para 'Pessoa'.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(p:Pessoa)"
+      ],
+      "where_clauses": [
+        "p.faixa_etaria = $faixa"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "p.nome_envolvido"
+      ],
+      "params_used": [
+        "$faixa"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(p:Pessoa)"
+      ],
+      "where_clauses": [
+        "duration.between(p.data_nascimento, date()).years = $faixa"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "p.nome_envolvido"
+      ],
+      "params_used": [
+        "$faixa"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_014",
+    "category": "WRONG_AGGREGATION_FUNCTION",
+    "question": "Qual a menor idade registrada de um condutor ileso?",
+    "error": "Tipo de agregação 'MENOR' não reconhecido.",
+    "invalid_plan": {
+      "goal": "MIN",
+      "match_patterns": [
+        "(p:Pessoa)"
+      ],
+      "where_clauses": [
+        "p.estado_fisico = 'ileso'"
+      ],
+      "aggregation_type": "MENOR",
+      "return_values": [
+        "min_idade"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "MIN",
+      "match_patterns": [
+        "(p:Pessoa)"
+      ],
+      "where_clauses": [
+        "p.estado_fisico = 'ileso'"
+      ],
+      "aggregation_type": "MAX",
+      "return_values": [
+        "min_idade"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_015",
+    "category": "PARAMETER_BINDING_COLLISION",
+    "question": "Listar placas do tipo comercial.",
+    "error": "Plano não define valores de retorno ('return_values')",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(v:Veiculo)-[:TEM_PLACA]->(t:TipoPlaca)"
+      ],
+      "where_clauses": [
+        "t.tipo = $tipo_placa"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [],
+      "params_used": [
+        "$tipo_placa"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(v:Veiculo)-[:TEM_PLACA]->(t:TipoPlaca)"
+      ],
+      "where_clauses": [
+        "t.tipo = $tipo_placa"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "v.placa"
+      ],
+      "params_used": [
+        "$tipo_placa"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_016",
+    "category": "HALLUCINATED_NODE_LABEL",
+    "question": "Quantos acidentes ocorreram no período da noite?",
+    "error": "Label 'Noite' usado no pattern não existe no schema.",
+    "invalid_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_EM]->(n:Noite)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia)"
+      ],
+      "where_clauses": [
+        "pd.periodo = 'noite'"
+      ],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades",
+    "revisao_2026_11_13b": "período da noite é PeriodoDia.periodo (regra do workflow: o turno do dia fica em PeriodoDia; FaseDia não tem noite)"
+  },
+  {
+    "id": "GS_REF_017",
+    "category": "BAD_RELATIONSHIP_TYPE",
+    "question": "Quais sinistros ocorreram com pista seca?",
+    "error": "Relacionamento 'COM_PISTA' não existe no schema.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:COM_PISTA]->(p:CondicaoPista)"
+      ],
+      "where_clauses": [
+        "p.tipo = $pista"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": [
+        "$pista"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:TEVE_CONDICAO_PISTA]->(p:CondicaoPista)"
+      ],
+      "where_clauses": [
+        "p.tipo = $pista"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": [
+        "$pista"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_018",
+    "category": "INVALID_PROPERTY_NAME",
+    "question": "Buscar leituras de tráfego pelo identificador da rodovia.",
+    "error": "Propriedade 'id_rodovia' não está definida para 'Rodovia'.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(r:Rodovia)"
+      ],
+      "where_clauses": [
+        "r.id_rodovia = $rodovia_id"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "r.numero"
+      ],
+      "params_used": [
+        "$rodovia_id"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(r:Rodovia)"
+      ],
+      "where_clauses": [
+        "r.numero = $rodovia_id"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "r.numero"
+      ],
+      "params_used": [
+        "$rodovia_id"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_019",
+    "category": "WRONG_AGGREGATION_FUNCTION",
+    "question": "Qual o maior índice de volumetria medido?",
+    "error": "Tipo de agregação 'MAIOR' não reconhecido.",
+    "invalid_plan": {
+      "goal": "MAX",
+      "match_patterns": [
+        "(v:LeituraVolumetria)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "MAIOR",
+      "return_values": [
+        "max_volume"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "MAX",
+      "match_patterns": [
+        "(v:LeituraVolumetria)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "MAX",
+      "return_values": [
+        "max_volume"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_020",
+    "category": "PARAMETER_BINDING_COLLISION",
+    "question": "Contar as manobras do tipo ultrapassagem incorreta.",
+    "error": "Plano não define valores de retorno ('return_values')",
+    "invalid_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(v:Veiculo)-[:REALIZAVA]->(m:Manobra)"
+      ],
+      "where_clauses": [
+        "m.tipo = $manobra"
+      ],
+      "aggregation_type": "COUNT",
+      "return_values": [],
+      "params_used": [
+        "$manobra"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(v:Veiculo)-[:REALIZAVA]->(m:Manobra)"
+      ],
+      "where_clauses": [
+        "m.tipo = $manobra"
+      ],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": [
+        "$manobra"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_021",
+    "category": "HALLUCINATED_NODE_LABEL",
+    "question": "Quantos acidentes ocorrer em cruzamentos?",
+    "error": "Label 'Cruzamento' usado no pattern não existe no schema.",
+    "invalid_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_EM]->(c:Cruzamento)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)",
+        "(l)-[:POSSUI_ESTRUTURA]->(e:EstruturaVia)"
+      ],
+      "where_clauses": [
+        "e.tipo = 'intersecao de vias'"
+      ],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_022",
+    "category": "BAD_RELATIONSHIP_TYPE",
+    "question": "Quais as marcas de veículos que colidiram?",
+    "error": "Relacionamento 'MARCA_DO_VEICULO' não existe no schema.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(v:Veiculo)-[:MARCA_DO_VEICULO]->(f:Fabricante)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "f.nome"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(v:Veiculo)-[:É_UM]->(m:Modelo)",
+        "(m)-[:FABRICADO_POR]->(f:Fabricante)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "f.nome"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_023",
+    "category": "INVALID_PROPERTY_NAME",
+    "question": "Listar pessoas pelo município de residência.",
+    "error": "Propriedade 'naturalidade' não está definida para 'Pessoa'.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(p:Pessoa)"
+      ],
+      "where_clauses": [
+        "p.naturalidade = $municipio"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "p.nome_envolvido"
+      ],
+      "params_used": [
+        "$municipio"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(p:Pessoa)"
+      ],
+      "where_clauses": [
+        "p.municipio_residencia = $municipio"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "p.nome_envolvido"
+      ],
+      "params_used": [
+        "$municipio"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_024",
+    "category": "WRONG_AGGREGATION_FUNCTION",
+    "question": "Contar as placas distintas monitoradas.",
+    "error": "Tipo de agregação 'UNICOS' não reconhecido.",
+    "invalid_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(v:Veiculo)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "UNICOS",
+      "return_values": [
+        "total_placas"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(v:Veiculo)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total_placas"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_025",
+    "category": "PARAMETER_BINDING_COLLISION",
+    "question": "Buscar sinistros ocorridos no Km 10.",
+    "error": "Plano não define valores de retorno ('return_values')",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)"
+      ],
+      "where_clauses": [
+        "l.km = $km_id"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [],
+      "params_used": [
+        "$km_id"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)"
+      ],
+      "where_clauses": [
+        "l.km = $km_id"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": [
+        "$km_id"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_026",
+    "category": "HALLUCINATED_NODE_LABEL",
+    "question": "Quantos acidentes ocorreram no mês de maio?",
+    "error": "Label 'Mes' usado no pattern não existe no schema.",
+    "invalid_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_EM]->(m:Mes)"
+      ],
+      "where_clauses": [
+        "m.numero = 5"
+      ],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia)"
+      ],
+      "where_clauses": [
+        "d.data.month = 5"
+      ],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_027",
+    "category": "BAD_RELATIONSHIP_TYPE",
+    "question": "Quais os veículos com volumetria ativa?",
+    "error": "Relacionamento 'VOLUMETRIA_DO_VEICULO' não existe no schema.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(l:LeituraVolumetria)-[:VOLUMETRIA_DO_VEICULO]->(t:TipoVeiculoContado)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "t.tipo"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(l:LeituraVolumetria)-[:CONTOU_VEICULO]->(t:TipoVeiculoContado)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "t.tipo"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_028",
+    "category": "INVALID_PROPERTY_NAME",
+    "question": "Buscar sinistros com narrativa correspondente.",
+    "error": "Propriedade 'texto_narrativa' não está definida para 'Sinistro'.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)"
+      ],
+      "where_clauses": [
+        "s.texto_narrativa CONTAINS $busca"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": [
+        "$busca"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)"
+      ],
+      "where_clauses": [
+        "s.narrativa CONTAINS $busca"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": [
+        "$busca"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_029",
+    "category": "WRONG_AGGREGATION_FUNCTION",
+    "question": "Qual o somatório das leituras no Km 50?",
+    "error": "Tipo de agregação 'TOTALIZE' não reconhecido.",
+    "invalid_plan": {
+      "goal": "SUM",
+      "match_patterns": [
+        "(l:LeituraVolumetria)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "TOTALIZE",
+      "return_values": [
+        "soma_total"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "SUM",
+      "match_patterns": [
+        "(l:LeituraVolumetria)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "SUM",
+      "return_values": [
+        "soma_total"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_030",
+    "category": "PARAMETER_BINDING_COLLISION",
+    "question": "Listar sinistros ocorridos no sentido crescente.",
+    "error": "Plano não define valores de retorno ('return_values')",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)",
+        "(l)-[:TEM_SENTIDO]->(sv:SentidoVia)"
+      ],
+      "where_clauses": [
+        "sv.sentido = $sentido"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [],
+      "params_used": [
+        "$sentido"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)",
+        "(l)-[:TEM_SENTIDO]->(sv:SentidoVia)"
+      ],
+      "where_clauses": [
+        "sv.sentido = $sentido"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": [
+        "$sentido"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_031",
+    "category": "HALLUCINATED_NODE_LABEL",
+    "question": "Quantas pessoas do sexo masculino se envolveram em sinistros?",
+    "error": "Label 'Homem' usado no pattern não existe no schema.",
+    "invalid_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:ENVOLVE]->(h:Homem)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:ENVOLVE]->(p:Pessoa)"
+      ],
+      "where_clauses": [
+        "p.sexo = 'masculino'"
+      ],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_032",
+    "category": "BAD_RELATIONSHIP_TYPE",
+    "question": "Quais manobras geraram capotamentos?",
+    "error": "Relacionamento 'GEROU_MANOBRA' não existe no schema.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:GEROU_MANOBRA]->(m:Manobra)"
+      ],
+      "where_clauses": [
+        "s.tipo_sinistro = 'capotamento'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "m.tipo"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:ENVOLVE]->(v:Veiculo)",
+        "(v)-[:REALIZAVA]->(m:Manobra)"
+      ],
+      "where_clauses": [
+        "s.tipo_sinistro = 'capotamento'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "m.tipo"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_033",
+    "category": "INVALID_PROPERTY_NAME",
+    "question": "Listar municípios pelo código do IBGE.",
+    "error": "Propriedade 'ibge' não está definida para 'Municipio'.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(m:Municipio)"
+      ],
+      "where_clauses": [
+        "m.ibge = $ibge_id"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "m.nome"
+      ],
+      "params_used": [
+        "$ibge_id"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(m:Municipio)"
+      ],
+      "where_clauses": [
+        "m.codigo_ibge = $ibge_id"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "m.nome"
+      ],
+      "params_used": [
+        "$ibge_id"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_034",
+    "category": "WRONG_AGGREGATION_FUNCTION",
+    "question": "Qual a contagem de vítimas graves em Joinville?",
+    "error": "Tipo de agregação 'CONTAR' não reconhecido.",
+    "invalid_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:ENVOLVE]->(p:Pessoa)"
+      ],
+      "where_clauses": [
+        "p.estado_fisico = 'lesoes graves'"
+      ],
+      "aggregation_type": "CONTAR",
+      "return_values": [
+        "total_vítimas"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:ENVOLVE]->(p:Pessoa)"
+      ],
+      "where_clauses": [
+        "p.estado_fisico = 'lesoes graves'"
+      ],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total_vítimas"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_035",
+    "category": "PARAMETER_BINDING_COLLISION",
+    "question": "Buscar leituras efetuadas no ano de 2023.",
+    "error": "Plano não define valores de retorno ('return_values')",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(l:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia)"
+      ],
+      "where_clauses": [
+        "d.data.year = 2023"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(l:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia)"
+      ],
+      "where_clauses": [
+        "d.data.year = 2023"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "l.timestamp"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_036",
+    "category": "HALLUCINATED_NODE_LABEL",
+    "question": "Quantos acidentes ocorreram em pistas federais?",
+    "error": "Label 'Federal' usado no pattern não existe no schema.",
+    "invalid_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:NA_RODOVIA]->(f:Federal)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)",
+        "(l)-[:NA_RODOVIA]->(r:Rodovia)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_037",
+    "category": "BAD_RELATIONSHIP_TYPE",
+    "question": "Buscar sinistros com causas climáticas.",
+    "error": "Relacionamento 'CAUSA_CLIMATICA' não existe no schema.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:CAUSA_CLIMATICA]->(c:CondicaoClimatica)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:TEVE_CONDICAO]->(c:CondicaoClimatica)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_038",
+    "category": "INVALID_PROPERTY_NAME",
+    "question": "Listar pessoas pela sua idade exata.",
+    "error": "Propriedade 'anos_vida' não está definida para 'Pessoa'.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(p:Pessoa)"
+      ],
+      "where_clauses": [
+        "p.anos_vida = $idade"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "p.nome_envolvido"
+      ],
+      "params_used": [
+        "$idade"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(p:Pessoa)"
+      ],
+      "where_clauses": [
+        "duration.between(p.data_nascimento, date()).years = $idade"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "p.nome_envolvido"
+      ],
+      "params_used": [
+        "$idade"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_039",
+    "category": "WRONG_AGGREGATION_FUNCTION",
+    "question": "Qual a média volumétrica diária calculada?",
+    "error": "Tipo de agregação 'AVERAGE_VAL' não reconhecido.",
+    "invalid_plan": {
+      "goal": "AVERAGE",
+      "match_patterns": [
+        "(v:LeituraVolumetria)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "AVERAGE_VAL",
+      "return_values": [
+        "media_vol"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "AVERAGE",
+      "match_patterns": [
+        "(v:LeituraVolumetria)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "AVG",
+      "return_values": [
+        "media_vol"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_040",
+    "category": "PARAMETER_BINDING_COLLISION",
+    "question": "Buscar veículos envolvidos em colisões transversais.",
+    "error": "Plano não define valores de retorno ('return_values')",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:ENVOLVE]->(v:Veiculo)"
+      ],
+      "where_clauses": [
+        "s.tipo_sinistro = 'colisao transversal'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:ENVOLVE]->(v:Veiculo)"
+      ],
+      "where_clauses": [
+        "s.tipo_sinistro = 'colisao transversal'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "v.placa"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_041",
+    "category": "HALLUCINATED_NODE_LABEL",
+    "question": "Quantas colisões traseiras ocorreram no pleno dia?",
+    "error": "Label 'Fase' usado no pattern não existe no schema.",
+    "invalid_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_NA_FASE]->(f:Fase)"
+      ],
+      "where_clauses": [
+        "f.fase = 'pleno dia'",
+        "s.tipo_sinistro = 'colisao traseira'"
+      ],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_NA_FASE]->(f:FaseDia)"
+      ],
+      "where_clauses": [
+        "f.fase = 'pleno dia'",
+        "s.tipo_sinistro = 'colisao traseira'"
+      ],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_042",
+    "category": "BAD_RELATIONSHIP_TYPE",
+    "question": "Buscar manobras efetuadas por motocicletas.",
+    "error": "Relacionamento 'FEZ_MANOBRA' não existe no schema.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(v:Veiculo)-[:FEZ_MANOBRA]->(m:Manobra)",
+        "(v)-[:É_DO_TIPO]->(tv:TipoVeiculo)"
+      ],
+      "where_clauses": [
+        "tv.tipo = 'motocicleta'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "m.tipo"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(v:Veiculo)-[:REALIZAVA]->(m:Manobra)",
+        "(v)-[:É_DO_TIPO]->(tv:TipoVeiculo)"
+      ],
+      "where_clauses": [
+        "tv.tipo = 'motocicleta'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "m.tipo"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_043",
+    "category": "INVALID_PROPERTY_NAME",
+    "question": "Listar sinistros pelo horário informado.",
+    "error": "Propriedade 'hora_exata' não está definida para 'Sinistro'.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)"
+      ],
+      "where_clauses": [
+        "s.hora_exata = $hora"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": [
+        "$hora"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)"
+      ],
+      "where_clauses": [
+        "s.horario = $hora"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": [
+        "$hora"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_044",
+    "category": "WRONG_AGGREGATION_FUNCTION",
+    "question": "Qual o somatório de pessoas ilesas?",
+    "error": "Tipo de agregação 'ADD' não reconhecido.",
+    "invalid_plan": {
+      "goal": "SUM",
+      "match_patterns": [
+        "(p:Pessoa)"
+      ],
+      "where_clauses": [
+        "p.estado_fisico = 'ileso'"
+      ],
+      "aggregation_type": "ADD",
+      "return_values": [
+        "total_ilesos"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "SUM",
+      "match_patterns": [
+        "(p:Pessoa)"
+      ],
+      "where_clauses": [
+        "p.estado_fisico = 'ileso'"
+      ],
+      "aggregation_type": "SUM",
+      "return_values": [
+        "total_ilesos"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_045",
+    "category": "PARAMETER_BINDING_COLLISION",
+    "question": "Buscar sinistros com pista escorregadia.",
+    "error": "Plano não define valores de retorno ('return_values')",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:TEVE_CONDICAO_PISTA]->(p:CondicaoPista)"
+      ],
+      "where_clauses": [
+        "p.tipo = 'escorregadia'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:TEVE_CONDICAO_PISTA]->(p:CondicaoPista)"
+      ],
+      "where_clauses": [
+        "p.tipo = 'escorregadia'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_046",
+    "category": "HALLUCINATED_NODE_LABEL",
+    "question": "Quantos acidentes envolveram a fabricante Ford?",
+    "error": "Label 'Ford' usado no pattern não existe no schema.",
+    "invalid_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:ENVOLVE]->(f:Ford)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:ENVOLVE]->(v:Veiculo)",
+        "(v)-[:É_UM]->(m:Modelo)",
+        "(m)-[:FABRICADO_POR]->(f:Fabricante)"
+      ],
+      "where_clauses": [
+        "f.nome = 'ford'"
+      ],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_047",
+    "category": "BAD_RELATIONSHIP_TYPE",
+    "question": "Buscar leituras de volumetria no dia correto.",
+    "error": "Relacionamento 'MEDIDA_NO_DIA' não existe no schema.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(l:LeituraVolumetria)-[:MEDIDA_NO_DIA]->(d:Dia)"
+      ],
+      "where_clauses": [
+        "d.data.year = $ano"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "l.timestamp"
+      ],
+      "params_used": [
+        "$ano"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(l:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia)"
+      ],
+      "where_clauses": [
+        "d.data.year = $ano"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "l.timestamp"
+      ],
+      "params_used": [
+        "$ano"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_048",
+    "category": "INVALID_PROPERTY_NAME",
+    "question": "Listar locais pelo nome do traçado.",
+    "error": "Propriedade 'tracado_nome' não está definida para 'EstruturaVia'.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(l:Localizacao)-[:POSSUI_ESTRUTURA]->(e:EstruturaVia)"
+      ],
+      "where_clauses": [
+        "e.tracado_nome = $tracado"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "l.identificador"
+      ],
+      "params_used": [
+        "$tracado"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(l:Localizacao)-[:POSSUI_ESTRUTURA]->(e:EstruturaVia)"
+      ],
+      "where_clauses": [
+        "e.tipo = $tracado"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "l.identificador"
+      ],
+      "params_used": [
+        "$tracado"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_049",
+    "category": "WRONG_AGGREGATION_FUNCTION",
+    "question": "Qual a média de veículos por acidente?",
+    "error": "Tipo de agregação 'MEAN' não reconhecido.",
+    "invalid_plan": {
+      "goal": "AVERAGE",
+      "match_patterns": [
+        "(s:Sinistro)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "MEAN",
+      "return_values": [
+        "media_veiculos"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "AVERAGE",
+      "match_patterns": [
+        "(s:Sinistro)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "AVG",
+      "return_values": [
+        "media_veiculos"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_050",
+    "category": "PARAMETER_BINDING_COLLISION",
+    "question": "Buscar pessoas envolvidas em sinistros na BR-101.",
+    "error": "Plano não define valores de retorno ('return_values')",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:ENVOLVE]->(p:Pessoa)",
+        "(s)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia)"
+      ],
+      "where_clauses": [
+        "r.numero = 'BR-101'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:ENVOLVE]->(p:Pessoa)",
+        "(s)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia)"
+      ],
+      "where_clauses": [
+        "r.numero = 'BR-101'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "p.nome_envolvido"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_051",
+    "category": "HALLUCINATED_NODE_LABEL",
+    "question": "Quantos acidentes ocorreram na rodovia BR-116?",
+    "error": "Label 'RodoviaFederal' usado no pattern não existe no schema.",
+    "invalid_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:NA_RODOVIA]->(r:RodoviaFederal)"
+      ],
+      "where_clauses": [
+        "r.nome = 'BR-116'"
+      ],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)",
+        "(l)-[:NA_RODOVIA]->(r:Rodovia)"
+      ],
+      "where_clauses": [
+        "r.numero = 'BR-116'"
+      ],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_052",
+    "category": "BAD_RELATIONSHIP_TYPE",
+    "question": "Quais veículos possuem placa nacional?",
+    "error": "Relacionamento 'PLACA_TIPO' não existe no schema.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(v:Veiculo)-[:PLACA_TIPO]->(t:TipoPlaca)"
+      ],
+      "where_clauses": [
+        "t.tipo = 'nacional'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "v.placa"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(v:Veiculo)-[:TEM_PLACA]->(t:TipoPlaca)"
+      ],
+      "where_clauses": [
+        "t.tipo = 'nacional'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "v.placa"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_053",
+    "category": "INVALID_PROPERTY_NAME",
+    "question": "Buscar locais pelo km específico.",
+    "error": "Propriedade 'quilometro' não está definida para 'Localizacao'.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(l:Localizacao)"
+      ],
+      "where_clauses": [
+        "l.quilometro = $km"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "l.identificador"
+      ],
+      "params_used": [
+        "$km"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(l:Localizacao)"
+      ],
+      "where_clauses": [
+        "l.km = $km"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "l.identificador"
+      ],
+      "params_used": [
+        "$km"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_054",
+    "category": "WRONG_AGGREGATION_FUNCTION",
+    "question": "Qual a soma das pessoas envolvidas?",
+    "error": "Tipo de agregação 'TOTALIZAR' não reconhecido.",
+    "invalid_plan": {
+      "goal": "SUM",
+      "match_patterns": [
+        "(s:Sinistro)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "TOTALIZAR",
+      "return_values": [
+        "soma_pessoas"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "SUM",
+      "match_patterns": [
+        "(s:Sinistro)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "SUM",
+      "return_values": [
+        "soma_pessoas"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_055",
+    "category": "PARAMETER_BINDING_COLLISION",
+    "question": "Buscar sinistros com vítimas feridas.",
+    "error": "Plano não define valores de retorno ('return_values')",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)"
+      ],
+      "where_clauses": [
+        "s.classificacao_acidente = 'com vitimas feridas'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)"
+      ],
+      "where_clauses": [
+        "s.classificacao_acidente = 'com vitimas feridas'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_056",
+    "category": "HALLUCINATED_NODE_LABEL",
+    "question": "Quantos sinistros ocorreram em trechos de pista simples?",
+    "error": "Label 'PistaSimples' usado no pattern não existe no schema.",
+    "invalid_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_EM]->(p:PistaSimples)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)",
+        "(l)-[:TEM_TIPO_PISTA]->(tp:TipoPista)"
+      ],
+      "where_clauses": [
+        "tp.tipo = 'simples'"
+      ],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_057",
+    "category": "BAD_RELATIONSHIP_TYPE",
+    "question": "Quais modelos pertencem à fabricante Fiat?",
+    "error": "Relacionamento 'DO_FABRICANTE' não existe no schema.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(m:Modelo)-[:DO_FABRICANTE]->(f:Fabricante)"
+      ],
+      "where_clauses": [
+        "f.nome = 'fiat'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "m.nome"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(m:Modelo)-[:FABRICADO_POR]->(f:Fabricante)"
+      ],
+      "where_clauses": [
+        "f.nome = 'fiat'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "m.nome"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_058",
+    "category": "INVALID_PROPERTY_NAME",
+    "question": "Listar pessoas pelo estado físico registrado.",
+    "error": "Propriedade 'situacao_fisica' não está definida para 'Pessoa'.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(p:Pessoa)"
+      ],
+      "where_clauses": [
+        "p.situacao_fisica = $estado"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "p.nome_envolvido"
+      ],
+      "params_used": [
+        "$estado"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(p:Pessoa)"
+      ],
+      "where_clauses": [
+        "p.estado_fisico = $estado"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "p.nome_envolvido"
+      ],
+      "params_used": [
+        "$estado"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_059",
+    "category": "WRONG_AGGREGATION_FUNCTION",
+    "question": "Qual o menor ano registrado no sistema?",
+    "error": "Tipo de agregação 'PRIMEIRO_ANO' não reconhecido.",
+    "invalid_plan": {
+      "goal": "MIN",
+      "match_patterns": [
+        "(d:Dia)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "PRIMEIRO_ANO",
+      "return_values": [
+        "menor_ano"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "MIN",
+      "match_patterns": [
+        "(d:Dia)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "MIN",
+      "return_values": [
+        "menor_ano"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_060",
+    "category": "PARAMETER_BINDING_COLLISION",
+    "question": "Buscar manobras do tipo conversão.",
+    "error": "Plano não define valores de retorno ('return_values')",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(v:Veiculo)-[:REALIZAVA]->(m:Manobra)"
+      ],
+      "where_clauses": [
+        "m.tipo = 'conversao'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(v:Veiculo)-[:REALIZAVA]->(m:Manobra)"
+      ],
+      "where_clauses": [
+        "m.tipo = 'conversao'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "m.tipo"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_061",
+    "category": "HALLUCINATED_NODE_LABEL",
+    "question": "Quantas leituras foram feitas de automóveis de passeio?",
+    "error": "Label 'Passeio' usado no pattern não existe no schema.",
+    "invalid_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(l:LeituraVolumetria)-[:CONTOU_VEICULO]->(p:Passeio)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(l:LeituraVolumetria)-[:CONTOU_VEICULO]->(t:TipoVeiculoContado)"
+      ],
+      "where_clauses": [
+        "t.tipo = 'leve'"
+      ],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_062",
+    "category": "BAD_RELATIONSHIP_TYPE",
+    "question": "Quais os sinistros ocorridos em áreas de uso do solo rural?",
+    "error": "Relacionamento 'SOLO_TIPO' não existe no schema.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)",
+        "(l)-[:SOLO_TIPO]->(z:Zona)"
+      ],
+      "where_clauses": [
+        "z.tipo = 'Rural'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)",
+        "(l)-[:TIPO_DE_ZONA]->(z:Zona)"
+      ],
+      "where_clauses": [
+        "z.tipo = 'Rural'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_063",
+    "category": "INVALID_PROPERTY_NAME",
+    "question": "Buscar sinistros pelo ano numérico exato.",
+    "error": "Propriedade 'ano_exato' não está definida para 'Dia'.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia)"
+      ],
+      "where_clauses": [
+        "d.ano_exato = $ano"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": [
+        "$ano"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia)"
+      ],
+      "where_clauses": [
+        "d.data.year = $ano"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": [
+        "$ano"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_064",
+    "category": "WRONG_AGGREGATION_FUNCTION",
+    "question": "Qual o total absoluto de leituras volumétricas?",
+    "error": "Tipo de agregação 'SOMATORIO' não reconhecido.",
+    "invalid_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(l:LeituraVolumetria)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "SOMATORIO",
+      "return_values": [
+        "total_leituras"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(l:LeituraVolumetria)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total_leituras"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_065",
+    "category": "PARAMETER_BINDING_COLLISION",
+    "question": "Buscar veículos pelo fabricante específico.",
+    "error": "Plano não define valores de retorno ('return_values')",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(v:Veiculo)-[:É_UM]->(m:Modelo)",
+        "(m)-[:FABRICADO_POR]->(f:Fabricante)"
+      ],
+      "where_clauses": [
+        "f.nome = $fabricante"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [],
+      "params_used": [
+        "$fabricante"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(v:Veiculo)-[:É_UM]->(m:Modelo)",
+        "(m)-[:FABRICADO_POR]->(f:Fabricante)"
+      ],
+      "where_clauses": [
+        "f.nome = $fabricante"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "v.placa"
+      ],
+      "params_used": [
+        "$fabricante"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_066",
+    "category": "HALLUCINATED_NODE_LABEL",
+    "question": "Quantos acidentes envolveram o modelo Corolla?",
+    "error": "Label 'Corolla' usado no pattern não existe no schema.",
+    "invalid_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:ENVOLVE]->(c:Corolla)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:ENVOLVE]->(v:Veiculo)",
+        "(v)-[:É_UM]->(m:Modelo)"
+      ],
+      "where_clauses": [
+        "m.nome = 'corolla'"
+      ],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_067",
+    "category": "BAD_RELATIONSHIP_TYPE",
+    "question": "Quais locais pertencem à BR-101?",
+    "error": "Relacionamento 'LOCALIZADO_NA_BR' não existe no schema.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(l:Localizacao)-[:LOCALIZADO_NA_BR]->(r:Rodovia)"
+      ],
+      "where_clauses": [
+        "r.numero = 'BR-101'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "l.identificador"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia)"
+      ],
+      "where_clauses": [
+        "r.numero = 'BR-101'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "l.identificador"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_068",
+    "category": "INVALID_PROPERTY_NAME",
+    "question": "Buscar sinistros pela classificação textual.",
+    "error": "Propriedade 'tipo_classificacao' não está definida para 'Sinistro'.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)"
+      ],
+      "where_clauses": [
+        "s.tipo_classificacao = $classificacao"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": [
+        "$classificacao"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)"
+      ],
+      "where_clauses": [
+        "s.classificacao_acidente = $classificacao"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": [
+        "$classificacao"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_069",
+    "category": "WRONG_AGGREGATION_FUNCTION",
+    "question": "Qual a média de idade dos condutores?",
+    "error": "Tipo de agregação 'MEDIA_IDADE' não reconhecido.",
+    "invalid_plan": {
+      "goal": "AVERAGE",
+      "match_patterns": [
+        "(p:Pessoa)"
+      ],
+      "where_clauses": [
+        "p.tipo_envolvido = 'condutor'"
+      ],
+      "aggregation_type": "MEDIA_IDADE",
+      "return_values": [
+        "media_anos"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "AVERAGE",
+      "match_patterns": [
+        "(p:Pessoa)"
+      ],
+      "where_clauses": [
+        "p.tipo_envolvido = 'condutor'"
+      ],
+      "aggregation_type": "AVG",
+      "return_values": [
+        "media_anos"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_070",
+    "category": "PARAMETER_BINDING_COLLISION",
+    "question": "Buscar sinistros com fase do dia de pleno dia.",
+    "error": "Plano não define valores de retorno ('return_values')",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_NA_FASE]->(f:FaseDia)"
+      ],
+      "where_clauses": [
+        "f.fase = 'pleno dia'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_NA_FASE]->(f:FaseDia)"
+      ],
+      "where_clauses": [
+        "f.fase = 'pleno dia'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_071",
+    "category": "HALLUCINATED_NODE_LABEL",
+    "question": "Quantos acidentes ocorreram sob neblina densa?",
+    "error": "Label 'Neblina' usado no pattern não existe no schema.",
+    "invalid_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:TEVE_CONDICAO]->(n:Neblina)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:TEVE_CONDICAO]->(c:CondicaoClimatica)"
+      ],
+      "where_clauses": [
+        "c.tipo = 'nevoeiro/neblina'"
+      ],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_072",
+    "category": "BAD_RELATIONSHIP_TYPE",
+    "question": "Quais os veículos com placas registradas?",
+    "error": "Relacionamento 'VEICULO_PLACA' não existe no schema.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(v:Veiculo)-[:VEICULO_PLACA]->(t:TipoPlaca)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "v.placa"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(v:Veiculo)-[:TEM_PLACA]->(t:TipoPlaca)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "v.placa"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_073",
+    "category": "INVALID_PROPERTY_NAME",
+    "question": "Buscar pessoas pelo gênero informado.",
+    "error": "Propriedade 'sexo_biologico' não está definida para 'Pessoa'.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(p:Pessoa)"
+      ],
+      "where_clauses": [
+        "p.sexo_biologico = $genero"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "p.nome_envolvido"
+      ],
+      "params_used": [
+        "$genero"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(p:Pessoa)"
+      ],
+      "where_clauses": [
+        "p.sexo = $genero"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "p.nome_envolvido"
+      ],
+      "params_used": [
+        "$genero"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_074",
+    "category": "WRONG_AGGREGATION_FUNCTION",
+    "question": "Qual o somatório das contagens volumétricas?",
+    "error": "Tipo de agregação 'SOMATORIO_VEICULOS' não reconhecido.",
+    "invalid_plan": {
+      "goal": "SUM",
+      "match_patterns": [
+        "(l:LeituraVolumetria)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "SOMATORIO_VEICULOS",
+      "return_values": [
+        "soma_vol"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "SUM",
+      "match_patterns": [
+        "(l:LeituraVolumetria)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "SUM",
+      "return_values": [
+        "soma_vol"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_075",
+    "category": "PARAMETER_BINDING_COLLISION",
+    "question": "Buscar sinistros com pista escorregadia.",
+    "error": "Plano não define valores de retorno ('return_values')",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:TEVE_CONDICAO_PISTA]->(p:CondicaoPista)"
+      ],
+      "where_clauses": [
+        "p.tipo = 'escorregadia'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:TEVE_CONDICAO_PISTA]->(p:CondicaoPista)"
+      ],
+      "where_clauses": [
+        "p.tipo = 'escorregadia'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_076",
+    "category": "HALLUCINATED_NODE_LABEL",
+    "question": "Quantos acidentes ocorreram na rodovia BR-277?",
+    "error": "Label 'BrFederal' usado no pattern não existe no schema.",
+    "invalid_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:NA_RODOVIA]->(r:BrFederal)"
+      ],
+      "where_clauses": [
+        "r.nome = 'BR-277'"
+      ],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)",
+        "(l)-[:NA_RODOVIA]->(r:Rodovia)"
+      ],
+      "where_clauses": [
+        "r.numero = 'BR-277'"
+      ],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_077",
+    "category": "BAD_RELATIONSHIP_TYPE",
+    "question": "Quais modelos pertencem à fabricante Honda?",
+    "error": "Relacionamento 'DA_HONDA' não existe no schema.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(m:Modelo)-[:DA_HONDA]->(f:Fabricante)"
+      ],
+      "where_clauses": [
+        "f.nome = 'honda'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "m.nome"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(m:Modelo)-[:FABRICADO_POR]->(f:Fabricante)"
+      ],
+      "where_clauses": [
+        "f.nome = 'honda'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "m.nome"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_078",
+    "category": "INVALID_PROPERTY_NAME",
+    "question": "Listar municípios pelo estado correspondente.",
+    "error": "Propriedade 'sigla_estado' não está definida para 'Municipio'.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(m:Municipio)"
+      ],
+      "where_clauses": [
+        "m.sigla_estado = $uf"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "m.nome"
+      ],
+      "params_used": [
+        "$uf"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(m:Municipio)-[:PERTENCE_A]->(u:UF)"
+      ],
+      "where_clauses": [
+        "u.sigla = $uf"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "m.nome"
+      ],
+      "params_used": [
+        "$uf"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_079",
+    "category": "WRONG_AGGREGATION_FUNCTION",
+    "question": "Qual o menor volume diário computado?",
+    "error": "Tipo de agregação 'MENOR_VOLUME' não reconhecido.",
+    "invalid_plan": {
+      "goal": "MIN",
+      "match_patterns": [
+        "(v:LeituraVolumetria)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "MENOR_VOLUME",
+      "return_values": [
+        "menor_vol"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "MIN",
+      "match_patterns": [
+        "(v:LeituraVolumetria)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "MIN",
+      "return_values": [
+        "menor_vol"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_080",
+    "category": "PARAMETER_BINDING_COLLISION",
+    "question": "Buscar manobras do tipo conversão à esquerda.",
+    "error": "Plano não define valores de retorno ('return_values')",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(v:Veiculo)-[:REALIZAVA]->(m:Manobra)"
+      ],
+      "where_clauses": [
+        "m.tipo = 'conversao a esquerda'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(v:Veiculo)-[:REALIZAVA]->(m:Manobra)"
+      ],
+      "where_clauses": [
+        "m.tipo = 'conversao a esquerda'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "m.tipo"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_081",
+    "category": "HALLUCINATED_NODE_LABEL",
+    "question": "Quantos acidentes ocorreram no Km 100?",
+    "error": "Label 'Km100' usado no pattern não existe no schema.",
+    "invalid_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_EM]->(k:Km100)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)"
+      ],
+      "where_clauses": [
+        "l.km = '100'"
+      ],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_082",
+    "category": "BAD_RELATIONSHIP_TYPE",
+    "question": "Quais os sinistros ocorridos em Joinville?",
+    "error": "Relacionamento 'PERTENCE_MUNICIPIO' não existe no schema.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:PERTENCE_MUNICIPIO]->(m:Municipio)"
+      ],
+      "where_clauses": [
+        "m.nome = 'Joinville'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)",
+        "(l)-[:LOCALIZADA_EM]->(m:Municipio)"
+      ],
+      "where_clauses": [
+        "m.nome = 'Joinville'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_083",
+    "category": "INVALID_PROPERTY_NAME",
+    "question": "Buscar leituras volumétricas pelo tipo do veículo.",
+    "error": "Propriedade 'veiculo_tipo' não está definida para 'TipoVeiculoContado'.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(t:TipoVeiculoContado)"
+      ],
+      "where_clauses": [
+        "t.veiculo_tipo = $tipo"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "t.tipo"
+      ],
+      "params_used": [
+        "$tipo"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(t:TipoVeiculoContado)"
+      ],
+      "where_clauses": [
+        "t.tipo = $tipo"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "t.tipo"
+      ],
+      "params_used": [
+        "$tipo"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_084",
+    "category": "WRONG_AGGREGATION_FUNCTION",
+    "question": "Qual o total combinado de leituras volumétricas?",
+    "error": "Tipo de agregação 'SOMATORIO_VOLUME' não reconhecido.",
+    "invalid_plan": {
+      "goal": "SUM",
+      "match_patterns": [
+        "(l:LeituraVolumetria)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "SOMATORIO_VOLUME",
+      "return_values": [
+        "soma_total"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "SUM",
+      "match_patterns": [
+        "(l:LeituraVolumetria)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "SUM",
+      "return_values": [
+        "soma_total"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_085",
+    "category": "PARAMETER_BINDING_COLLISION",
+    "question": "Buscar sinistros ocorridos no ano de 2022.",
+    "error": "Plano não define valores de retorno ('return_values')",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia)"
+      ],
+      "where_clauses": [
+        "d.data.year = 2022"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia)"
+      ],
+      "where_clauses": [
+        "d.data.year = 2022"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_086",
+    "category": "HALLUCINATED_NODE_LABEL",
+    "question": "Quantos acidentes envolveram o modelo Gol?",
+    "error": "Label 'Gol' usado no pattern não existe no schema.",
+    "invalid_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:ENVOLVE]->(g:Gol)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:ENVOLVE]->(v:Veiculo)",
+        "(v)-[:É_UM]->(m:Modelo)"
+      ],
+      "where_clauses": [
+        "m.nome = 'gol'"
+      ],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_087",
+    "category": "BAD_RELATIONSHIP_TYPE",
+    "question": "Quais locais pertencem à BR-116?",
+    "error": "Relacionamento 'RODOVIA_LOCAL' não existe no schema.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(l:Localizacao)-[:RODOVIA_LOCAL]->(r:Rodovia)"
+      ],
+      "where_clauses": [
+        "r.numero = 'BR-116'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "l.identificador"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia)"
+      ],
+      "where_clauses": [
+        "r.numero = 'BR-116'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "l.identificador"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_088",
+    "category": "INVALID_PROPERTY_NAME",
+    "question": "Buscar sinistros pela narrativa da ocorrência.",
+    "error": "Propriedade 'descricao_narrativa' não está definida para 'Sinistro'.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)"
+      ],
+      "where_clauses": [
+        "s.descricao_narrativa CONTAINS $busca"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": [
+        "$busca"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)"
+      ],
+      "where_clauses": [
+        "s.narrativa CONTAINS $busca"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": [
+        "$busca"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_089",
+    "category": "WRONG_AGGREGATION_FUNCTION",
+    "question": "Qual a média de idade das pessoas envolvidas?",
+    "error": "Tipo de agregação 'MEAN_IDADE' não reconhecido.",
+    "invalid_plan": {
+      "goal": "AVERAGE",
+      "match_patterns": [
+        "(p:Pessoa)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "MEAN_IDADE",
+      "return_values": [
+        "media_anos"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "AVERAGE",
+      "match_patterns": [
+        "(p:Pessoa)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "AVG",
+      "return_values": [
+        "media_anos"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_090",
+    "category": "PARAMETER_BINDING_COLLISION",
+    "question": "Buscar sinistros com fase do dia de plena noite.",
+    "error": "Plano não define valores de retorno ('return_values')",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_NA_FASE]->(f:FaseDia)"
+      ],
+      "where_clauses": [
+        "f.fase = 'plena noite'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_NA_FASE]->(f:FaseDia)"
+      ],
+      "where_clauses": [
+        "f.fase = 'plena noite'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_091",
+    "category": "HALLUCINATED_NODE_LABEL",
+    "question": "Quantos acidentes ocorreram sob chuva fraca?",
+    "error": "Label 'Chuva' usado no pattern não existe no schema.",
+    "invalid_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:TEVE_CONDICAO]->(c:Chuva)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:TEVE_CONDICAO]->(cm:CondicaoClimatica)"
+      ],
+      "where_clauses": [
+        "cm.tipo = 'chuva'"
+      ],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_092",
+    "category": "BAD_RELATIONSHIP_TYPE",
+    "question": "Quais os veículos com placa aluguel?",
+    "error": "Relacionamento 'PLACA_DO_VEICULO' não existe no schema.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(v:Veiculo)-[:PLACA_DO_VEICULO]->(t:TipoPlaca)"
+      ],
+      "where_clauses": [
+        "t.tipo = 'aluguel'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "v.placa"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(v:Veiculo)-[:TEM_PLACA]->(t:TipoPlaca)"
+      ],
+      "where_clauses": [
+        "t.tipo = 'aluguel'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "v.placa"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_093",
+    "category": "INVALID_PROPERTY_NAME",
+    "question": "Buscar pessoas pelo gênero feminino.",
+    "error": "Propriedade 'sexo_p' não está definida para 'Pessoa'.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(p:Pessoa)"
+      ],
+      "where_clauses": [
+        "p.sexo_p = $genero"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "p.nome_envolvido"
+      ],
+      "params_used": [
+        "$genero"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(p:Pessoa)"
+      ],
+      "where_clauses": [
+        "p.sexo = $genero"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "p.nome_envolvido"
+      ],
+      "params_used": [
+        "$genero"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_094",
+    "category": "WRONG_AGGREGATION_FUNCTION",
+    "question": "Qual o somatório das contagens de tráfego?",
+    "error": "Tipo de agregação 'SOMATORIO_TRAFEGO' não reconhecido.",
+    "invalid_plan": {
+      "goal": "SUM",
+      "match_patterns": [
+        "(l:LeituraVolumetria)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "SOMATORIO_TRAFEGO",
+      "return_values": [
+        "soma_vol"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "SUM",
+      "match_patterns": [
+        "(l:LeituraVolumetria)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "SUM",
+      "return_values": [
+        "soma_vol"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_095",
+    "category": "PARAMETER_BINDING_COLLISION",
+    "question": "Buscar sinistros ocorridos no ano de 2023.",
+    "error": "Plano não define valores de retorno ('return_values')",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia)"
+      ],
+      "where_clauses": [
+        "d.data.year = 2023"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia)"
+      ],
+      "where_clauses": [
+        "d.data.year = 2023"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "s.numero_protocolo"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_096",
+    "category": "HALLUCINATED_NODE_LABEL",
+    "question": "Quantos acidentes envolveram a fabricante Toyota?",
+    "error": "Label 'Toyota' usado no pattern não existe no schema.",
+    "invalid_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:ENVOLVE]->(t:Toyota)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "COUNT",
+      "match_patterns": [
+        "(s:Sinistro)-[:ENVOLVE]->(v:Veiculo)",
+        "(v)-[:É_UM]->(m:Modelo)",
+        "(m)-[:FABRICADO_POR]->(f:Fabricante)"
+      ],
+      "where_clauses": [
+        "f.nome = 'toyota'"
+      ],
+      "aggregation_type": "COUNT",
+      "return_values": [
+        "total"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_097",
+    "category": "BAD_RELATIONSHIP_TYPE",
+    "question": "Quais modelos pertencem à fabricante Chevrolet?",
+    "error": "Relacionamento 'DA_CHEVROLET' não existe no schema.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(m:Modelo)-[:DA_CHEVROLET]->(f:Fabricante)"
+      ],
+      "where_clauses": [
+        "f.nome = 'chevrolet'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "m.nome"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(m:Modelo)-[:FABRICADO_POR]->(f:Fabricante)"
+      ],
+      "where_clauses": [
+        "f.nome = 'chevrolet'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "m.nome"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_098",
+    "category": "INVALID_PROPERTY_NAME",
+    "question": "Listar municípios pela sigla do estado.",
+    "error": "Propriedade 'uf_sigla' não está definida para 'Municipio'.",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(m:Municipio)"
+      ],
+      "where_clauses": [
+        "m.uf_sigla = $uf"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "m.nome"
+      ],
+      "params_used": [
+        "$uf"
+      ]
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(m:Municipio)-[:PERTENCE_A]->(u:UF)"
+      ],
+      "where_clauses": [
+        "u.sigla = $uf"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "m.nome"
+      ],
+      "params_used": [
+        "$uf"
+      ]
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_099",
+    "category": "WRONG_AGGREGATION_FUNCTION",
+    "question": "Qual a menor leitura volumétrica registrada?",
+    "error": "Tipo de agregação 'MENOR_LEITURA' não reconhecido.",
+    "invalid_plan": {
+      "goal": "MIN",
+      "match_patterns": [
+        "(l:LeituraVolumetria)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "MENOR_LEITURA",
+      "return_values": [
+        "menor_vol"
+      ],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "MIN",
+      "match_patterns": [
+        "(l:LeituraVolumetria)"
+      ],
+      "where_clauses": [],
+      "aggregation_type": "MIN",
+      "return_values": [
+        "menor_vol"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  },
+  {
+    "id": "GS_REF_100",
+    "category": "PARAMETER_BINDING_COLLISION",
+    "question": "Buscar manobras do tipo conversão à direita.",
+    "error": "Plano não define valores de retorno ('return_values')",
+    "invalid_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(v:Veiculo)-[:REALIZAVA]->(m:Manobra)"
+      ],
+      "where_clauses": [
+        "m.tipo = 'conversao a direita'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [],
+      "params_used": []
+    },
+    "gold_corrected_plan": {
+      "goal": "LIST",
+      "match_patterns": [
+        "(v:Veiculo)-[:REALIZAVA]->(m:Manobra)"
+      ],
+      "where_clauses": [
+        "m.tipo = 'conversao a direita'"
+      ],
+      "aggregation_type": "NONE",
+      "return_values": [
+        "m.tipo"
+      ],
+      "params_used": []
+    },
+    "revisao_2026_11_13": "alinhado ao esquema atual e ao validador com checagem de propriedades"
+  }
+]

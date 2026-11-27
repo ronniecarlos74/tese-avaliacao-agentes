@@ -1,0 +1,2 @@
+﻿id,question,Hit@1,Hit@5,MRR,NDCG@5,Context_Recall,Hallucinated,Hallucination_Detail,Ranks,Extra_Params,Terms,Expected_Filters,Plan_Filters,Params,Error
+28,Qual o volume total de veículos de passeio?,True,True,1.0,1.0,1.0,False,[],[1],[],"[""veículos de passeio""]","[{""label"": ""TipoVeiculoContado"", ""prop"": ""tipo"", ""val"": ""leve""}]","[{""target_entity"": ""TipoVeiculoContado"", ""target_property"": ""tipo"", ""detected_term"": ""leve""}]","{""tipoveiculocontado_tipo"": ""leve""}",

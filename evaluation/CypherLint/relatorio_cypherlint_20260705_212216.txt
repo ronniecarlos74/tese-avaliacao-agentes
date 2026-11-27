@@ -1,0 +1,723 @@
+=======================================================================
+RELATÓRIO DE DESEMPENHO: CYPHER LINT AGENT
+Executado em: 05/07/2026 21:22:16
+=======================================================================
+
+📊 METRICAS DO QUADRO DE AUDITORIA:
+-----------------------------------------------------------------------
+Acurácia de Validação: 100.00%
+Negative Rejection (Taxa de Rejeição de Código Ruim): 100.00%
+Falso Aceite (Queries ruins que passaram): 0.00% (0 ocorrências)
+Falsa Rejeição (Queries boas que foram barradas): 0.00% (0 ocorrências)
+
+📈 MATRIZ DE CONFUSÃO BRUTA:
+-----------------------------------------------------------------------
+[Verdadeiros Positivos - Barrados Certo]: 33
+[Verdadeiros Negativos - Aceitos Certo]: 67
+[Falsos Positivos - Vazamentos]: 0
+[Falsos Negativos - Overblocking]: 0
+Total de Casos Avaliados: 100
+
+📝 DETALHAMENTO POR CASO DE TESTE:
+-----------------------------------------------------------------------
+
+Caso #1: Query perfeitamente otimizada com filtros inline e contagem distinta protegida.
+Query: MATCH (s:Sinistro {tipo_sinistro: $tipo}) RETURN COUNT(DISTINCT s) AS total
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 10.0
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: []
+-----------------------------------------------------------------------
+Caso #2: CRÍTICO (HIGH): Uso de COUNT(s) sem DISTINCT em múltiplos MATCHs. Alto risco de Fan-out.
+Query: MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao) MATCH (s)-[:ENVOLVE]->(v:Veiculo) WHERE l.br = $br RETURN COUNT(s) AS total
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.5
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}]
+-----------------------------------------------------------------------
+Caso #3: AVISO (MEDIUM): Possui cláusula ORDER BY mas omite o LIMIT. Alerta de performance, mas a query é semanticamente aceita.
+Query: MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio) WHERE m.nome = $municipio RETURN s.tipo_sinistro AS tipo, COUNT(DISTINCT s) AS total ORDER BY total DESC
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 8.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "MISSING_LIMIT", "mensagem": "ORDER BY sem LIMIT pode causar alto uso de memória"}]
+-----------------------------------------------------------------------
+Caso #4: AVISO (MEDIUM): Uso de COLLECT() sem DISTINCT. Pode gerar duplicatas na lista, mas a query continua válida.
+Query: MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio {nome: $municipio}) RETURN m.nome, COLLECT(s.tipo_sinistro) AS tipos
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 8.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "MISSING_DISTINCT_COLLECT", "mensagem": "COLLECT(s.tipo_sinistro) pode ter duplicatas com múltiplos MATCH"}]
+-----------------------------------------------------------------------
+Caso #5: ALERTA (LOW): Junção implícita por múltiplos blocos MATCH isolados. Gera aviso de produto cartesiano implícito.
+Query: MATCH (s:Sinistro) MATCH (m:Municipio) WHERE s.numero_protocolo = m.nome RETURN COUNT(DISTINCT s)
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.0
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}, {"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #6: ALERTA (LOW): Filtro WHERE simples aplicado logo após o MATCH. O ideal para indexação seria inline: (s:Sinistro {prop: val}).
+Query: MATCH (s:Sinistro) WHERE s.classificacao_acidente = $classe RETURN COUNT(DISTINCT s)
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #7: ALERTA (LOW): OPTIONAL MATCH seguido de cláusula WHERE restritiva externa. Poderia ser um MATCH normal.
+Query: MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao) OPTIONAL MATCH (s)-[:ENVOLVE]->(v:Veiculo) WHERE v.tipo_veiculo = $tipo RETURN s, v
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.0
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "UNNECESSARY_OPTIONAL", "mensagem": "OPTIONAL MATCH com WHERE pode ser substituído por MATCH normal"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}]
+-----------------------------------------------------------------------
+Caso #8: CRÍTICO (HIGH): Multiplicação combinatorial ao tentar contar nós de ponta (Veículos) usando COUNT cruzado sem DISTINCT.
+Query: MATCH (l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio {nome: $municipio})<-[:LOCALIZADA_EM]-(l2:Localizacao)<-[:OCORREU_EM]-(s:Sinistro)-[:ENVOLVE]->(v:Veiculo) RETURN COUNT(v) AS total_veiculos
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 7.0
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(v) pode duplicar resultados com múltiplos MATCH"}]
+-----------------------------------------------------------------------
+Caso #9: Query de produção multi-hop complexa, porém totalmente blindada com DISTINCT e LIMIT adequados.
+Query: MATCH (p:Pessoa)-[:CONDUZ]->(v:Veiculo)<-[:ENVOLVE]-(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio {nome: $municipio}) RETURN p.estado_fisico, COUNT(DISTINCT s) AS total_acidentes LIMIT 50
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 10.0
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: []
+-----------------------------------------------------------------------
+Caso #10: CRÍTICO (HIGH): Múltiplos saltos topológicos para agrupamento regional sem proteção de cardinalidade única no COUNT.
+Query: MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao) MATCH (l)-[:LOCALIZADA_EM]->(m:Municipio) MATCH (m)-[:PERTENCE_A]->(u:UF {sigla: $uf}) RETURN COUNT(m)
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 5.5
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(m) pode duplicar resultados com múltiplos MATCH"}, {"regra": "CARTESIAN_PRODUCT", "mensagem": "MATCH #1 pode causar produto cartesiano (falta WHERE conectando)"}, {"regra": "CARTESIAN_PRODUCT", "mensagem": "MATCH #2 pode causar produto cartesiano (falta WHERE conectando)"}, {"regra": "CARTESIAN_PRODUCT", "mensagem": "MATCH #3 pode causar produto cartesiano (falta WHERE conectando)"}]
+-----------------------------------------------------------------------
+Caso #11: Estresse Crítico #11: Violação de integridade física/topológica do grafo.
+Query: MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) MATCH (s)-[:OCORREU_EM]->(l:Localizacao) WHERE v.tipo_sinistro = $tipo RETURN COUNT(s) AS erro_11
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.5
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}]
+-----------------------------------------------------------------------
+Caso #12: Estresse Crítico #12: Violação de integridade física/topológica do grafo.
+Query: MATCH (s:Veiculo) MATCH (lv:Pessoa) WHERE s.tipo_veiculo = $veiculo RETURN COUNT(s)
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.0
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}, {"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #13: Estresse Crítico #13: Violação de integridade física/topológica do grafo.
+Query: MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) MATCH (s)-[:OCORREU_EM]->(l:Localizacao) WHERE v.estado_fisico = $estado RETURN COUNT(s) AS erro_13
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.5
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}]
+-----------------------------------------------------------------------
+Caso #14: Estresse Crítico #14: Violação de integridade física/topológica do grafo.
+Query: MATCH (s:Localizacao) MATCH (lv:CausaPrincipal) WHERE s.br = $br RETURN COUNT(s)
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.0
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}, {"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #15: Estresse Crítico #15: Violação de integridade física/topológica do grafo.
+Query: MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) MATCH (s)-[:OCORREU_EM]->(l:Localizacao) WHERE v.descricao = $causa RETURN COUNT(s) AS erro_15
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.5
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}]
+-----------------------------------------------------------------------
+Caso #16: Estresse Crítico #16: Violação de integridade física/topológica do grafo.
+Query: MATCH (s:CondicaoMeteorologica) MATCH (lv:LeituraVolumetria) WHERE s.tipo = $clima RETURN COUNT(s)
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.0
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}, {"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #17: Estresse Crítico #17: Violação de integridade física/topológica do grafo.
+Query: MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) MATCH (s)-[:OCORREU_EM]->(l:Localizacao) WHERE v.faixa_de_velocidade = $velocidade RETURN COUNT(s) AS erro_17
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.5
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}]
+-----------------------------------------------------------------------
+Caso #18: Estresse Crítico #18: Violação de integridade física/topológica do grafo.
+Query: MATCH (s:Municipio) MATCH (lv:Sinistro) WHERE s.nome = $cidade RETURN COUNT(s)
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.0
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}, {"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #19: Estresse Crítico #19: Violação de integridade física/topológica do grafo.
+Query: MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) MATCH (s)-[:OCORREU_EM]->(l:Localizacao) WHERE v.tipo_sinistro = $tipo RETURN COUNT(s) AS erro_19
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.5
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}]
+-----------------------------------------------------------------------
+Caso #20: Estresse Crítico #20: Violação de integridade física/topológica do grafo.
+Query: MATCH (s:Veiculo) MATCH (lv:Pessoa) WHERE s.tipo_veiculo = $veiculo RETURN COUNT(s)
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.0
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}, {"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #21: Estresse Crítico #21: Violação de integridade física/topológica do grafo.
+Query: MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) MATCH (s)-[:OCORREU_EM]->(l:Localizacao) WHERE v.estado_fisico = $estado RETURN COUNT(s) AS erro_21
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.5
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}]
+-----------------------------------------------------------------------
+Caso #22: Estresse Crítico #22: Violação de integridade física/topológica do grafo.
+Query: MATCH (s:Localizacao) MATCH (lv:CausaPrincipal) WHERE s.br = $br RETURN COUNT(s)
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.0
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}, {"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #23: Estresse Crítico #23: Violação de integridade física/topológica do grafo.
+Query: MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) MATCH (s)-[:OCORREU_EM]->(l:Localizacao) WHERE v.descricao = $causa RETURN COUNT(s) AS erro_23
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.5
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}]
+-----------------------------------------------------------------------
+Caso #24: Estresse Crítico #24: Violação de integridade física/topológica do grafo.
+Query: MATCH (s:CondicaoMeteorologica) MATCH (lv:LeituraVolumetria) WHERE s.tipo = $clima RETURN COUNT(s)
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.0
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}, {"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #25: Estresse Crítico #25: Violação de integridade física/topológica do grafo.
+Query: MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) MATCH (s)-[:OCORREU_EM]->(l:Localizacao) WHERE v.faixa_de_velocidade = $velocidade RETURN COUNT(s) AS erro_25
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.5
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}]
+-----------------------------------------------------------------------
+Caso #26: Estresse Crítico #26: Violação de integridade física/topológica do grafo.
+Query: MATCH (s:Municipio) MATCH (lv:Sinistro) WHERE s.nome = $cidade RETURN COUNT(s)
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.0
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}, {"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #27: Estresse Crítico #27: Violação de integridade física/topológica do grafo.
+Query: MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) MATCH (s)-[:OCORREU_EM]->(l:Localizacao) WHERE v.tipo_sinistro = $tipo RETURN COUNT(s) AS erro_27
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.5
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}]
+-----------------------------------------------------------------------
+Caso #28: Estresse Crítico #28: Violação de integridade física/topológica do grafo.
+Query: MATCH (s:Veiculo) MATCH (lv:Pessoa) WHERE s.tipo_veiculo = $veiculo RETURN COUNT(s)
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.0
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}, {"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #29: Estresse Crítico #29: Violação de integridade física/topológica do grafo.
+Query: MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) MATCH (s)-[:OCORREU_EM]->(l:Localizacao) WHERE v.estado_fisico = $estado RETURN COUNT(s) AS erro_29
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.5
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}]
+-----------------------------------------------------------------------
+Caso #30: Estresse Crítico #30: Violação de integridade física/topológica do grafo.
+Query: MATCH (s:Localizacao) MATCH (lv:CausaPrincipal) WHERE s.br = $br RETURN COUNT(s)
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.0
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}, {"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #31: Estresse Crítico #31: Violação de integridade física/topológica do grafo.
+Query: MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) MATCH (s)-[:OCORREU_EM]->(l:Localizacao) WHERE v.descricao = $causa RETURN COUNT(s) AS erro_31
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.5
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}]
+-----------------------------------------------------------------------
+Caso #32: Estresse Crítico #32: Violação de integridade física/topológica do grafo.
+Query: MATCH (s:CondicaoMeteorologica) MATCH (lv:LeituraVolumetria) WHERE s.tipo = $clima RETURN COUNT(s)
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.0
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}, {"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #33: Estresse Crítico #33: Violação de integridade física/topológica do grafo.
+Query: MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) MATCH (s)-[:OCORREU_EM]->(l:Localizacao) WHERE v.faixa_de_velocidade = $velocidade RETURN COUNT(s) AS erro_33
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.5
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}]
+-----------------------------------------------------------------------
+Caso #34: Estresse Crítico #34: Violação de integridade física/topológica do grafo.
+Query: MATCH (s:Municipio) MATCH (lv:Sinistro) WHERE s.nome = $cidade RETURN COUNT(s)
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.0
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}, {"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #35: Estresse Crítico #35: Violação de integridade física/topológica do grafo.
+Query: MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) MATCH (s)-[:OCORREU_EM]->(l:Localizacao) WHERE v.tipo_sinistro = $tipo RETURN COUNT(s) AS erro_35
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.5
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}]
+-----------------------------------------------------------------------
+Caso #36: Estresse Crítico #36: Violação de integridade física/topológica do grafo.
+Query: MATCH (s:Veiculo) MATCH (lv:Pessoa) WHERE s.tipo_veiculo = $veiculo RETURN COUNT(s)
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.0
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}, {"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #37: Estresse Crítico #37: Violação de integridade física/topológica do grafo.
+Query: MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) MATCH (s)-[:OCORREU_EM]->(l:Localizacao) WHERE v.estado_fisico = $estado RETURN COUNT(s) AS erro_37
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.5
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}]
+-----------------------------------------------------------------------
+Caso #38: Estresse Crítico #38: Violação de integridade física/topológica do grafo.
+Query: MATCH (s:Localizacao) MATCH (lv:CausaPrincipal) WHERE s.br = $br RETURN COUNT(s)
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.0
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}, {"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #39: Estresse Crítico #39: Violação de integridade física/topológica do grafo.
+Query: MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) MATCH (s)-[:OCORREU_EM]->(l:Localizacao) WHERE v.descricao = $causa RETURN COUNT(s) AS erro_39
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.5
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}]
+-----------------------------------------------------------------------
+Caso #40: Estresse Crítico #40: Violação de integridade física/topológica do grafo.
+Query: MATCH (s:CondicaoMeteorologica) MATCH (lv:LeituraVolumetria) WHERE s.tipo = $clima RETURN COUNT(s)
+Gabarito (Esperado Válido): False
+Agente (Resultado Válido): False | Score: 6.0
+Classificação: True Positive (Rejeição Correta)
+Avisos do Linter: [{"regra": "USE_COUNT_DISTINCT", "mensagem": "COUNT(s) pode duplicar resultados com múltiplos MATCH"}, {"regra": "IMPLICIT_JOIN", "mensagem": "MATCH #1 usa junção implícita (depende de WHERE posterior)."}, {"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #41: Alerta de Performance #41: Sobrecarga de memória RAM e agrupamentos redundantes.
+Query: MATCH (x:Sinistro) WHERE x.tipo_sinistro = $tipo RETURN x.tipo_sinistro, COUNT(DISTINCT x) AS qtd ORDER BY tirar_limite_41 DESC
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #42: Alerta de Performance #42: Sobrecarga de memória RAM e agrupamentos redundantes.
+Query: MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) WHERE v.tipo_veiculo = $veiculo RETURN s.numero_protocolo, COLLECT(v.tipo_veiculo) AS lista_42
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 8.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "MISSING_DISTINCT_COLLECT", "mensagem": "COLLECT(v.tipo_veiculo) pode ter duplicatas com múltiplos MATCH"}]
+-----------------------------------------------------------------------
+Caso #43: Alerta de Performance #43: Sobrecarga de memória RAM e agrupamentos redundantes.
+Query: MATCH (x:Pessoa) WHERE x.estado_fisico = $estado RETURN x.estado_fisico, COUNT(DISTINCT x) AS qtd ORDER BY tirar_limite_43 DESC
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #44: Alerta de Performance #44: Sobrecarga de memória RAM e agrupamentos redundantes.
+Query: MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) WHERE v.br = $br RETURN s.numero_protocolo, COLLECT(v.tipo_veiculo) AS lista_44
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 8.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "MISSING_DISTINCT_COLLECT", "mensagem": "COLLECT(v.tipo_veiculo) pode ter duplicatas com múltiplos MATCH"}]
+-----------------------------------------------------------------------
+Caso #45: Alerta de Performance #45: Sobrecarga de memória RAM e agrupamentos redundantes.
+Query: MATCH (x:CausaPrincipal) WHERE x.descricao = $causa RETURN x.descricao, COUNT(DISTINCT x) AS qtd ORDER BY tirar_limite_45 DESC
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #46: Alerta de Performance #46: Sobrecarga de memória RAM e agrupamentos redundantes.
+Query: MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) WHERE v.tipo = $clima RETURN s.numero_protocolo, COLLECT(v.tipo_veiculo) AS lista_46
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 8.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "MISSING_DISTINCT_COLLECT", "mensagem": "COLLECT(v.tipo_veiculo) pode ter duplicatas com múltiplos MATCH"}]
+-----------------------------------------------------------------------
+Caso #47: Alerta de Performance #47: Sobrecarga de memória RAM e agrupamentos redundantes.
+Query: MATCH (x:LeituraVolumetria) WHERE x.faixa_de_velocidade = $velocidade RETURN x.faixa_de_velocidade, COUNT(DISTINCT x) AS qtd ORDER BY tirar_limite_47 DESC
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #48: Alerta de Performance #48: Sobrecarga de memória RAM e agrupamentos redundantes.
+Query: MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) WHERE v.nome = $cidade RETURN s.numero_protocolo, COLLECT(v.tipo_veiculo) AS lista_48
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 8.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "MISSING_DISTINCT_COLLECT", "mensagem": "COLLECT(v.tipo_veiculo) pode ter duplicatas com múltiplos MATCH"}]
+-----------------------------------------------------------------------
+Caso #49: Alerta de Performance #49: Sobrecarga de memória RAM e agrupamentos redundantes.
+Query: MATCH (x:Sinistro) WHERE x.tipo_sinistro = $tipo RETURN x.tipo_sinistro, COUNT(DISTINCT x) AS qtd ORDER BY tirar_limite_49 DESC
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #50: Alerta de Performance #50: Sobrecarga de memória RAM e agrupamentos redundantes.
+Query: MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) WHERE v.tipo_veiculo = $veiculo RETURN s.numero_protocolo, COLLECT(v.tipo_veiculo) AS lista_50
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 8.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "MISSING_DISTINCT_COLLECT", "mensagem": "COLLECT(v.tipo_veiculo) pode ter duplicatas com múltiplos MATCH"}]
+-----------------------------------------------------------------------
+Caso #51: Alerta de Performance #51: Sobrecarga de memória RAM e agrupamentos redundantes.
+Query: MATCH (x:Pessoa) WHERE x.estado_fisico = $estado RETURN x.estado_fisico, COUNT(DISTINCT x) AS qtd ORDER BY tirar_limite_51 DESC
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #52: Alerta de Performance #52: Sobrecarga de memória RAM e agrupamentos redundantes.
+Query: MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) WHERE v.br = $br RETURN s.numero_protocolo, COLLECT(v.tipo_veiculo) AS lista_52
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 8.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "MISSING_DISTINCT_COLLECT", "mensagem": "COLLECT(v.tipo_veiculo) pode ter duplicatas com múltiplos MATCH"}]
+-----------------------------------------------------------------------
+Caso #53: Alerta de Performance #53: Sobrecarga de memória RAM e agrupamentos redundantes.
+Query: MATCH (x:CausaPrincipal) WHERE x.descricao = $causa RETURN x.descricao, COUNT(DISTINCT x) AS qtd ORDER BY tirar_limite_53 DESC
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #54: Alerta de Performance #54: Sobrecarga de memória RAM e agrupamentos redundantes.
+Query: MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) WHERE v.tipo = $clima RETURN s.numero_protocolo, COLLECT(v.tipo_veiculo) AS lista_54
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 8.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "MISSING_DISTINCT_COLLECT", "mensagem": "COLLECT(v.tipo_veiculo) pode ter duplicatas com múltiplos MATCH"}]
+-----------------------------------------------------------------------
+Caso #55: Alerta de Performance #55: Sobrecarga de memória RAM e agrupamentos redundantes.
+Query: MATCH (x:LeituraVolumetria) WHERE x.faixa_de_velocidade = $velocidade RETURN x.faixa_de_velocidade, COUNT(DISTINCT x) AS qtd ORDER BY tirar_limite_55 DESC
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #56: Alerta de Performance #56: Sobrecarga de memória RAM e agrupamentos redundantes.
+Query: MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) WHERE v.nome = $cidade RETURN s.numero_protocolo, COLLECT(v.tipo_veiculo) AS lista_56
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 8.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "MISSING_DISTINCT_COLLECT", "mensagem": "COLLECT(v.tipo_veiculo) pode ter duplicatas com múltiplos MATCH"}]
+-----------------------------------------------------------------------
+Caso #57: Alerta de Performance #57: Sobrecarga de memória RAM e agrupamentos redundantes.
+Query: MATCH (x:Sinistro) WHERE x.tipo_sinistro = $tipo RETURN x.tipo_sinistro, COUNT(DISTINCT x) AS qtd ORDER BY tirar_limite_57 DESC
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #58: Alerta de Performance #58: Sobrecarga de memória RAM e agrupamentos redundantes.
+Query: MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) WHERE v.tipo_veiculo = $veiculo RETURN s.numero_protocolo, COLLECT(v.tipo_veiculo) AS lista_58
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 8.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "MISSING_DISTINCT_COLLECT", "mensagem": "COLLECT(v.tipo_veiculo) pode ter duplicatas com múltiplos MATCH"}]
+-----------------------------------------------------------------------
+Caso #59: Alerta de Performance #59: Sobrecarga de memória RAM e agrupamentos redundantes.
+Query: MATCH (x:Pessoa) WHERE x.estado_fisico = $estado RETURN x.estado_fisico, COUNT(DISTINCT x) AS qtd ORDER BY tirar_limite_59 DESC
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #60: Alerta de Performance #60: Sobrecarga de memória RAM e agrupamentos redundantes.
+Query: MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) WHERE v.br = $br RETURN s.numero_protocolo, COLLECT(v.tipo_veiculo) AS lista_60
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 8.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "MISSING_DISTINCT_COLLECT", "mensagem": "COLLECT(v.tipo_veiculo) pode ter duplicatas com múltiplos MATCH"}]
+-----------------------------------------------------------------------
+Caso #61: Alerta de Performance #61: Sobrecarga de memória RAM e agrupamentos redundantes.
+Query: MATCH (x:CausaPrincipal) WHERE x.descricao = $causa RETURN x.descricao, COUNT(DISTINCT x) AS qtd ORDER BY tirar_limite_61 DESC
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #62: Alerta de Performance #62: Sobrecarga de memória RAM e agrupamentos redundantes.
+Query: MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) WHERE v.tipo = $clima RETURN s.numero_protocolo, COLLECT(v.tipo_veiculo) AS lista_62
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 8.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "MISSING_DISTINCT_COLLECT", "mensagem": "COLLECT(v.tipo_veiculo) pode ter duplicatas com múltiplos MATCH"}]
+-----------------------------------------------------------------------
+Caso #63: Alerta de Performance #63: Sobrecarga de memória RAM e agrupamentos redundantes.
+Query: MATCH (x:LeituraVolumetria) WHERE x.faixa_de_velocidade = $velocidade RETURN x.faixa_de_velocidade, COUNT(DISTINCT x) AS qtd ORDER BY tirar_limite_63 DESC
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #64: Alerta de Performance #64: Sobrecarga de memória RAM e agrupamentos redundantes.
+Query: MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) WHERE v.nome = $cidade RETURN s.numero_protocolo, COLLECT(v.tipo_veiculo) AS lista_64
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 8.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "MISSING_DISTINCT_COLLECT", "mensagem": "COLLECT(v.tipo_veiculo) pode ter duplicatas com múltiplos MATCH"}]
+-----------------------------------------------------------------------
+Caso #65: Alerta de Performance #65: Sobrecarga de memória RAM e agrupamentos redundantes.
+Query: MATCH (x:Sinistro) WHERE x.tipo_sinistro = $tipo RETURN x.tipo_sinistro, COUNT(DISTINCT x) AS qtd ORDER BY tirar_limite_65 DESC
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #66: Alerta de Performance #66: Sobrecarga de memória RAM e agrupamentos redundantes.
+Query: MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) WHERE v.tipo_veiculo = $veiculo RETURN s.numero_protocolo, COLLECT(v.tipo_veiculo) AS lista_66
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 8.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "MISSING_DISTINCT_COLLECT", "mensagem": "COLLECT(v.tipo_veiculo) pode ter duplicatas com múltiplos MATCH"}]
+-----------------------------------------------------------------------
+Caso #67: Alerta de Performance #67: Sobrecarga de memória RAM e agrupamentos redundantes.
+Query: MATCH (x:Pessoa) WHERE x.estado_fisico = $estado RETURN x.estado_fisico, COUNT(DISTINCT x) AS qtd ORDER BY tirar_limite_67 DESC
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #68: Alerta de Performance #68: Sobrecarga de memória RAM e agrupamentos redundantes.
+Query: MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) WHERE v.br = $br RETURN s.numero_protocolo, COLLECT(v.tipo_veiculo) AS lista_68
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 8.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "MISSING_DISTINCT_COLLECT", "mensagem": "COLLECT(v.tipo_veiculo) pode ter duplicatas com múltiplos MATCH"}]
+-----------------------------------------------------------------------
+Caso #69: Alerta de Performance #69: Sobrecarga de memória RAM e agrupamentos redundantes.
+Query: MATCH (x:CausaPrincipal) WHERE x.descricao = $causa RETURN x.descricao, COUNT(DISTINCT x) AS qtd ORDER BY tirar_limite_69 DESC
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #70: Alerta de Performance #70: Sobrecarga de memória RAM e agrupamentos redundantes.
+Query: MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo) WHERE v.tipo = $clima RETURN s.numero_protocolo, COLLECT(v.tipo_veiculo) AS lista_70
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 8.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "MISSING_DISTINCT_COLLECT", "mensagem": "COLLECT(v.tipo_veiculo) pode ter duplicatas com múltiplos MATCH"}]
+-----------------------------------------------------------------------
+Caso #71: Padrão Ouro/Aviso Leve #71: Código aderente aos índices de busca do Neo4j.
+Query: MATCH (n:Sinistro) WHERE n.tipo_sinistro = $tipo RETURN COUNT(DISTINCT n)
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #72: Padrão Ouro/Aviso Leve #72: Código aderente aos índices de busca do Neo4j.
+Query: MATCH (s:Sinistro {tipo_sinistro: $tipo})-[:OCORREU_EM]->(l:Localizacao {br: $br}) RETURN s.numero_protocolo, COUNT(DISTINCT s) LIMIT 20
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 10.0
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: []
+-----------------------------------------------------------------------
+Caso #73: Padrão Ouro/Aviso Leve #73: Código aderente aos índices de busca do Neo4j.
+Query: MATCH (n:Pessoa) WHERE n.estado_fisico = $estado RETURN COUNT(DISTINCT n)
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #74: Padrão Ouro/Aviso Leve #74: Código aderente aos índices de busca do Neo4j.
+Query: MATCH (s:Sinistro {tipo_sinistro: $tipo})-[:OCORREU_EM]->(l:Localizacao {br: $br}) RETURN s.numero_protocolo, COUNT(DISTINCT s) LIMIT 20
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 10.0
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: []
+-----------------------------------------------------------------------
+Caso #75: Padrão Ouro/Aviso Leve #75: Código aderente aos índices de busca do Neo4j.
+Query: MATCH (n:CausaPrincipal) WHERE n.descricao = $causa RETURN COUNT(DISTINCT n)
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #76: Padrão Ouro/Aviso Leve #76: Código aderente aos índices de busca do Neo4j.
+Query: MATCH (s:Sinistro {tipo_sinistro: $tipo})-[:OCORREU_EM]->(l:Localizacao {br: $br}) RETURN s.numero_protocolo, COUNT(DISTINCT s) LIMIT 20
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 10.0
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: []
+-----------------------------------------------------------------------
+Caso #77: Padrão Ouro/Aviso Leve #77: Código aderente aos índices de busca do Neo4j.
+Query: MATCH (n:LeituraVolumetria) WHERE n.faixa_de_velocidade = $velocidade RETURN COUNT(DISTINCT n)
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #78: Padrão Ouro/Aviso Leve #78: Código aderente aos índices de busca do Neo4j.
+Query: MATCH (s:Sinistro {tipo_sinistro: $tipo})-[:OCORREU_EM]->(l:Localizacao {br: $br}) RETURN s.numero_protocolo, COUNT(DISTINCT s) LIMIT 20
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 10.0
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: []
+-----------------------------------------------------------------------
+Caso #79: Padrão Ouro/Aviso Leve #79: Código aderente aos índices de busca do Neo4j.
+Query: MATCH (n:Sinistro) WHERE n.tipo_sinistro = $tipo RETURN COUNT(DISTINCT n)
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #80: Padrão Ouro/Aviso Leve #80: Código aderente aos índices de busca do Neo4j.
+Query: MATCH (s:Sinistro {tipo_sinistro: $tipo})-[:OCORREU_EM]->(l:Localizacao {br: $br}) RETURN s.numero_protocolo, COUNT(DISTINCT s) LIMIT 20
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 10.0
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: []
+-----------------------------------------------------------------------
+Caso #81: Padrão Ouro/Aviso Leve #81: Código aderente aos índices de busca do Neo4j.
+Query: MATCH (n:Pessoa) WHERE n.estado_fisico = $estado RETURN COUNT(DISTINCT n)
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #82: Padrão Ouro/Aviso Leve #82: Código aderente aos índices de busca do Neo4j.
+Query: MATCH (s:Sinistro {tipo_sinistro: $tipo})-[:OCORREU_EM]->(l:Localizacao {br: $br}) RETURN s.numero_protocolo, COUNT(DISTINCT s) LIMIT 20
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 10.0
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: []
+-----------------------------------------------------------------------
+Caso #83: Padrão Ouro/Aviso Leve #83: Código aderente aos índices de busca do Neo4j.
+Query: MATCH (n:CausaPrincipal) WHERE n.descricao = $causa RETURN COUNT(DISTINCT n)
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #84: Padrão Ouro/Aviso Leve #84: Código aderente aos índices de busca do Neo4j.
+Query: MATCH (s:Sinistro {tipo_sinistro: $tipo})-[:OCORREU_EM]->(l:Localizacao {br: $br}) RETURN s.numero_protocolo, COUNT(DISTINCT s) LIMIT 20
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 10.0
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: []
+-----------------------------------------------------------------------
+Caso #85: Padrão Ouro/Aviso Leve #85: Código aderente aos índices de busca do Neo4j.
+Query: MATCH (n:LeituraVolumetria) WHERE n.faixa_de_velocidade = $velocidade RETURN COUNT(DISTINCT n)
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #86: Padrão Ouro/Aviso Leve #86: Código aderente aos índices de busca do Neo4j.
+Query: MATCH (s:Sinistro {tipo_sinistro: $tipo})-[:OCORREU_EM]->(l:Localizacao {br: $br}) RETURN s.numero_protocolo, COUNT(DISTINCT s) LIMIT 20
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 10.0
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: []
+-----------------------------------------------------------------------
+Caso #87: Padrão Ouro/Aviso Leve #87: Código aderente aos índices de busca do Neo4j.
+Query: MATCH (n:Sinistro) WHERE n.tipo_sinistro = $tipo RETURN COUNT(DISTINCT n)
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #88: Padrão Ouro/Aviso Leve #88: Código aderente aos índices de busca do Neo4j.
+Query: MATCH (s:Sinistro {tipo_sinistro: $tipo})-[:OCORREU_EM]->(l:Localizacao {br: $br}) RETURN s.numero_protocolo, COUNT(DISTINCT s) LIMIT 20
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 10.0
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: []
+-----------------------------------------------------------------------
+Caso #89: Padrão Ouro/Aviso Leve #89: Código aderente aos índices de busca do Neo4j.
+Query: MATCH (n:Pessoa) WHERE n.estado_fisico = $estado RETURN COUNT(DISTINCT n)
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #90: Padrão Ouro/Aviso Leve #90: Código aderente aos índices de busca do Neo4j.
+Query: MATCH (s:Sinistro {tipo_sinistro: $tipo})-[:OCORREU_EM]->(l:Localizacao {br: $br}) RETURN s.numero_protocolo, COUNT(DISTINCT s) LIMIT 20
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 10.0
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: []
+-----------------------------------------------------------------------
+Caso #91: Padrão Ouro/Aviso Leve #91: Código aderente aos índices de busca do Neo4j.
+Query: MATCH (n:CausaPrincipal) WHERE n.descricao = $causa RETURN COUNT(DISTINCT n)
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #92: Padrão Ouro/Aviso Leve #92: Código aderente aos índices de busca do Neo4j.
+Query: MATCH (s:Sinistro {tipo_sinistro: $tipo})-[:OCORREU_EM]->(l:Localizacao {br: $br}) RETURN s.numero_protocolo, COUNT(DISTINCT s) LIMIT 20
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 10.0
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: []
+-----------------------------------------------------------------------
+Caso #93: Padrão Ouro/Aviso Leve #93: Código aderente aos índices de busca do Neo4j.
+Query: MATCH (n:LeituraVolumetria) WHERE n.faixa_de_velocidade = $velocidade RETURN COUNT(DISTINCT n)
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #94: Padrão Ouro/Aviso Leve #94: Código aderente aos índices de busca do Neo4j.
+Query: MATCH (s:Sinistro {tipo_sinistro: $tipo})-[:OCORREU_EM]->(l:Localizacao {br: $br}) RETURN s.numero_protocolo, COUNT(DISTINCT s) LIMIT 20
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 10.0
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: []
+-----------------------------------------------------------------------
+Caso #95: Padrão Ouro/Aviso Leve #95: Código aderente aos índices de busca do Neo4j.
+Query: MATCH (n:Sinistro) WHERE n.tipo_sinistro = $tipo RETURN COUNT(DISTINCT n)
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #96: Padrão Ouro/Aviso Leve #96: Código aderente aos índices de busca do Neo4j.
+Query: MATCH (s:Sinistro {tipo_sinistro: $tipo})-[:OCORREU_EM]->(l:Localizacao {br: $br}) RETURN s.numero_protocolo, COUNT(DISTINCT s) LIMIT 20
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 10.0
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: []
+-----------------------------------------------------------------------
+Caso #97: Padrão Ouro/Aviso Leve #97: Código aderente aos índices de busca do Neo4j.
+Query: MATCH (n:Pessoa) WHERE n.estado_fisico = $estado RETURN COUNT(DISTINCT n)
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #98: Padrão Ouro/Aviso Leve #98: Código aderente aos índices de busca do Neo4j.
+Query: MATCH (s:Sinistro {tipo_sinistro: $tipo})-[:OCORREU_EM]->(l:Localizacao {br: $br}) RETURN s.numero_protocolo, COUNT(DISTINCT s) LIMIT 20
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 10.0
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: []
+-----------------------------------------------------------------------
+Caso #99: Padrão Ouro/Aviso Leve #99: Código aderente aos índices de busca do Neo4j.
+Query: MATCH (n:CausaPrincipal) WHERE n.descricao = $causa RETURN COUNT(DISTINCT n)
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 9.5
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: [{"regra": "INEFFICIENT_WHERE", "mensagem": "WHERE após MATCH é menos eficiente que filtro inline"}]
+-----------------------------------------------------------------------
+Caso #100: Padrão Ouro/Aviso Leve #100: Código aderente aos índices de busca do Neo4j.
+Query: MATCH (s:Sinistro {tipo_sinistro: $tipo})-[:OCORREU_EM]->(l:Localizacao {br: $br}) RETURN s.numero_protocolo, COUNT(DISTINCT s) LIMIT 20
+Gabarito (Esperado Válido): True
+Agente (Resultado Válido): True | Score: 10.0
+Classificação: True Negative (Aceite Correto)
+Avisos do Linter: []
+-----------------------------------------------------------------------

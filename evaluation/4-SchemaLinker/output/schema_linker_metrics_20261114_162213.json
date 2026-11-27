@@ -1,0 +1,101 @@
+{
+  "modelo": "gpt-5.4",
+  "total": 100,
+  "rotulos_no_esquema": 41,
+  "Agente": {
+    "Context_Recall": 97.97,
+    "Context_Relevance": 99.42,
+    "F1": 98.69,
+    "Recall_micro": 98.2,
+    "Relevance_micro": 98.7,
+    "Cobertura": "94/100",
+    "Exato": "91/100",
+    "Recall_triplas": 97.6,
+    "Rotulos_por_subesquema": 3.86,
+    "Rotulos_por_gabarito": 3.88
+  },
+  "No_workflow": {
+    "Context_Recall": 98.55,
+    "Context_Relevance": 97.23,
+    "F1": 97.89,
+    "Recall_micro": 98.71,
+    "Relevance_micro": 95.75,
+    "Cobertura": "96/100",
+    "Exato": "84/100",
+    "Recall_triplas": 98.29,
+    "Rotulos_por_subesquema": 4.0,
+    "Rotulos_por_gabarito": 3.88
+  },
+  "No_por_dificuldade": {
+    "Simples": {
+      "Context_Recall": 97.79,
+      "Context_Relevance": 98.53,
+      "F1": 98.16,
+      "Recall_micro": 97.3,
+      "Relevance_micro": 98.18,
+      "Cobertura": "32/34",
+      "Exato": "30/34",
+      "Recall_triplas": 96.1,
+      "Rotulos_por_subesquema": 3.24,
+      "Rotulos_por_gabarito": 3.26
+    },
+    "Moderada": {
+      "Context_Recall": 98.48,
+      "Context_Relevance": 98.03,
+      "F1": 98.26,
+      "Recall_micro": 99.07,
+      "Relevance_micro": 97.25,
+      "Cobertura": "32/33",
+      "Exato": "30/33",
+      "Recall_triplas": 98.65,
+      "Rotulos_por_subesquema": 3.3,
+      "Rotulos_por_gabarito": 3.24
+    },
+    "Complexa": {
+      "Context_Recall": 99.39,
+      "Context_Relevance": 95.1,
+      "F1": 97.2,
+      "Recall_micro": 99.41,
+      "Relevance_micro": 93.37,
+      "Cobertura": "32/33",
+      "Exato": "24/33",
+      "Recall_triplas": 99.29,
+      "Rotulos_por_subesquema": 5.48,
+      "Rotulos_por_gabarito": 5.15
+    }
+  },
+  "Esquema_completo_por_erro": 0,
+  "Latencia_media_ms": 2565.2,
+  "Latencia_p95_ms": 2933.9,
+  "Itens_sem_cobertura": [
+    {
+      "id": "Q03",
+      "faltam": [
+        "Dia"
+      ],
+      "pergunta": "Qual o VMD de motos no Morro do Boi?"
+    },
+    {
+      "id": "Q25",
+      "faltam": [
+        "Sinistro"
+      ],
+      "pergunta": "Liste a quantidade de vítimas com lesões graves agrupadas por sexo."
+    },
+    {
+      "id": "Q70",
+      "faltam": [
+        "Municipio",
+        "UF"
+      ],
+      "pergunta": "Quantos sensores de tráfego existem em SC?"
+    },
+    {
+      "id": "Q85",
+      "faltam": [
+        "Sinistro"
+      ],
+      "pergunta": "Quantos veículos do tipo utilitário ou caminhonete tiveram perda grande?"
+    }
+  ]
+}

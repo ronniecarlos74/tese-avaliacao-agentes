@@ -1,0 +1,1751 @@
+﻿id,esperado,tracos,sucesso,tentativas,tipo_ok,modificadores_ok,colunas_ausentes,latencia_s,erro,codigo
+TC_01,Gráfico de Barras (bar chart),bar,True,1,True,True,,2.12,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpxt2x49gs.csv')
+
+df_plot = df.groupby('municipio', as_index=False)['total_acidentes'].sum().sort_values('total_acidentes', ascending=False)
+
+fig = px.bar(
+    df_plot,
+    x='municipio',
+    y='total_acidentes',
+    title='Total de Acidentes por Município',
+    labels={'municipio': 'Município', 'total_acidentes': 'Total de Acidentes'}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_02,Gráfico de Pizza ou Rosca (pie chart),pie,True,1,True,True,,1.18,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpr31lt0gt.csv')
+
+fig = px.pie(
+    df,
+    names='fase',
+    values='quantidade',
+    title='Proporção de Acidentes por Fase do Dia'
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_03,Gráfico de Linhas (line chart),scatter,True,1,True,True,,1.73,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv(r'<HOME>\AppData\Local\Temp\tmphhlsxbwb.csv')
+
+ordem_meses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez']
+df['mes'] = pd.Categorical(df['mes'], categories=ordem_meses, ordered=True)
+df = df.sort_values('mes')
+
+fig = px.line(
+    df,
+    x='mes',
+    y='vitimas_graves',
+    markers=True,
+    title='Evolução mensal de vítimas graves em 2023',
+    labels={'mes': 'Mês', 'vitimas_graves': 'Vítimas graves'}
+)
+
+fig.write_html(r'<PROJETO>\data\evaluation\VisualizationAgent\output\tmp_plot.html')"
+TC_04,Gráfico de Barras Horizontais (horizontal bar chart),bar,True,1,True,True,,1.7,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpzh_vgvtl.csv')
+
+df_plot = df.sort_values('total', ascending=False).head(5)
+
+fig = px.bar(
+    df_plot,
+    x='total',
+    y='tipo_sinistro',
+    orientation='h',
+    title='5 tipos de sinistro mais frequentes',
+    labels={'total': 'Total', 'tipo_sinistro': 'Tipo de sinistro'}
+)
+
+fig.update_layout(yaxis={'categoryorder': 'total ascending'})
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_05,Gráfico de Barras Agrupadas (grouped bar chart),bar,True,1,True,True,,1.46,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv(r'<HOME>\AppData\Local\Temp\tmpf3gs6_pn.csv')
+
+fig = px.bar(
+    df,
+    x='tipo_veiculo',
+    y='quantidade',
+    color='tipo_monta',
+    barmode='group',
+    title='Comparativo dos tipos de monta por tipo de veículo',
+    labels={
+        'tipo_veiculo': 'Tipo de veículo',
+        'quantidade': 'Quantidade',
+        'tipo_monta': 'Tipo de monta'
+    }
+)
+
+fig.write_html(r'<PROJETO>\data\evaluation\VisualizationAgent\output\tmp_plot.html')"
+TC_06,Gráfico de Barras Empilhadas (stacked bar chart),bar,True,1,True,True,,1.38,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpfzgiujms.csv')
+
+fig = px.bar(
+    df,
+    x='condicao_meteorologica',
+    y='total',
+    color='classificacao_acidente',
+    barmode='stack',
+    title='Classificação do Acidente por Condição Meteorológica',
+    labels={
+        'condicao_meteorologica': 'Condição Meteorológica',
+        'total': 'Total',
+        'classificacao_acidente': 'Classificação do Acidente'
+    }
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_07,Gráfico de Rosca (donut pie chart),pie,True,1,True,True,,1.23,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv(r'<HOME>\AppData\Local\Temp\tmpqhd2ja0s.csv')
+
+fig = px.pie(
+    df,
+    names='uso_cinto',
+    values='condutores',
+    hole=0.4,
+    title='Proporção de uso de cinto de segurança pelos condutores'
+)
+
+fig.write_html(r'<PROJETO>\data\evaluation\VisualizationAgent\output\tmp_plot.html')"
+TC_08,Gráfico de Barras (bar chart),bar,True,1,True,True,,1.39,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp6xb55qy3.csv')
+
+fig = px.bar(
+    df.sort_values('acidentes', ascending=False),
+    x='fabricante_pneus',
+    y='acidentes',
+    title='Quantidade de acidentes por fabricante de pneus',
+    labels={'fabricante_pneus': 'Fabricante de pneus', 'acidentes': 'Quantidade de acidentes'}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_09,Gráfico de Barras (bar chart),bar,True,1,True,True,,1.48,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpco61z60s.csv')
+
+fig = px.bar(
+    df,
+    x='motorista_profissional',
+    y='total',
+    text='total',
+    title='Quantidade de motoristas profissionais vs não profissionais acidentados',
+    labels={
+        'motorista_profissional': 'Motorista profissional',
+        'total': 'Quantidade de acidentados'
+    }
+)
+
+fig.update_traces(textposition='outside')
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_10,Gráfico de Barras / Colunas (bar chart),bar,True,1,True,True,,1.63,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp2gwgdlg6.csv')
+
+df_plot = df.groupby('estado_fisico', as_index=False)['pessoas'].sum()
+fig = px.bar(
+    df_plot,
+    x='estado_fisico',
+    y='pessoas',
+    title='Contagem de pessoas envolvidas por estado físico',
+    labels={'estado_fisico': 'Estado físico', 'pessoas': 'Contagem de pessoas'}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_11,Treemap (px.treemap),treemap,True,1,True,True,,1.7,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmput8nb788.csv')
+
+df_agg = df.groupby(['uf', 'numero_rodovia'], as_index=False)['sinistros'].sum()
+
+fig = px.treemap(
+    df_agg,
+    path=['uf', 'numero_rodovia'],
+    values='sinistros',
+    color='sinistros',
+    color_continuous_scale='Blues',
+    title='Treemap de Sinistros por UF e Rodovia'
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_12,Sunburst (px.sunburst),sunburst,True,1,True,True,,1.39,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpaf8g8kih.csv')
+
+fig = px.sunburst(
+    df,
+    path=['tipo_veiculo', 'manobra_acidente'],
+    values='total',
+    title='Distribuição de Acidentes por Tipo de Veículo e Manobra do Acidente'
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_13,Treemap (px.treemap),treemap,True,1,True,True,,1.58,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpqr5puxng.csv')
+
+df_agg = df.groupby(['tipo_pavimento', 'condicao_pista'], as_index=False)['acidentes'].sum()
+
+fig = px.treemap(
+    df_agg,
+    path=['tipo_pavimento', 'condicao_pista'],
+    values='acidentes',
+    color='acidentes',
+    color_continuous_scale='Blues',
+    title='Treemap da proporção de acidentes por tipo de pavimento e condição da pista'
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_14,Parallel Categories (px.parallel_categories),parcats,True,1,True,True,,1.35,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp56m9agk6.csv')
+
+fig = px.parallel_categories(
+    df,
+    dimensions=['sexo', 'categoria_habilitacao', 'estado_fisico'],
+    color='count',
+    color_continuous_scale='Blues',
+    title='Categorias Paralelas: Sexo, Categoria de Habilitação e Estado Físico'
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_15,Sunburst (px.sunburst),sunburst,True,1,True,True,,1.28,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp9i4h66b0.csv')
+
+fig = px.sunburst(
+    df,
+    path=['descricao_causa', 'classificacao_acidente'],
+    values='qtd',
+    title='Sunburst hierárquico por descrição da causa principal e classificação do acidente'
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_16,Gráfico de Linhas Múltiplas (multi-line chart),scatter,True,1,True,True,,1.73,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmplz6zd7z8.csv')
+
+df = df.groupby(['horario', 'sentido'], as_index=False)['volume'].sum()
+df['horario_sort'] = pd.to_datetime(df['horario'], format='%H:%M', errors='coerce')
+df = df.sort_values('horario_sort')
+
+fig = px.line(
+    df,
+    x='horario',
+    y='volume',
+    color='sentido',
+    markers=True,
+    title='Volume de tráfego por horário agrupado por sentido da via',
+    labels={'horario': 'Horário', 'volume': 'Volume de tráfego', 'sentido': 'Sentido da via'}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_17,Gráfico de Área Empilhada (px.area),scatter,True,1,True,True,,2.02,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp9ahc__4n.csv')
+
+ordem_meses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez']
+df['mes'] = pd.Categorical(df['mes'], categories=ordem_meses, ordered=True)
+
+df_agg = df.groupby(['mes', 'tipo_veiculo_contado'], as_index=False)['volume'].sum()
+df_agg = df_agg.sort_values('mes')
+
+fig = px.area(
+    df_agg,
+    x='mes',
+    y='volume',
+    color='tipo_veiculo_contado',
+    title='Evolução mensal do volume por tipo de veículo contado',
+    labels={'mes': 'Mês', 'volume': 'Volume', 'tipo_veiculo_contado': 'Tipo de veículo contado'}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_18,Gráfico de Cascata (go.Waterfall),waterfall,True,1,True,True,,1.56,,"import pandas as pd
+import plotly.graph_objects as go
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp6_0tyrdg.csv')
+
+fig = go.Figure(go.Waterfall(
+    name=""Variação mensal líquida de acidentes"",
+    orientation=""v"",
+    x=df[""mes""],
+    y=df[""variacao""],
+    connector={""line"": {""color"": ""rgba(63, 63, 63, 0.6)""}},
+    measure=[""relative""] * len(df)
+))
+
+fig.update_layout(
+    title=""Variação Mensal Líquida de Acidentes"",
+    xaxis_title=""Mês"",
+    yaxis_title=""Variação"",
+    showlegend=False
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_19,Scatter Plot (px.scatter),scatter,True,1,True,True,,1.56,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp7c8m5a1i.csv')
+
+fig = px.scatter(
+    df,
+    x='ordem',
+    y='qtde_envolvidos',
+    title='Scatter Plot: Ordem do Evento vs Quantidade de Envolvidos',
+    labels={'ordem': 'Ordem do Evento', 'qtde_envolvidos': 'Quantidade de Envolvidos'}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_20,Gráfico de Bolhas (px.scatter com argumento 'size'),scatter,True,1,True,True,,1.61,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpyz2hsxaa.csv')
+
+fig = px.scatter(
+    df,
+    x='longitude',
+    y='latitude',
+    size='qtde_nao_identificados',
+    size_max=40,
+    title='Bubble Chart: Longitude, Latitude e Quantidade de Não Identificados',
+    labels={
+        'longitude': 'Longitude',
+        'latitude': 'Latitude',
+        'qtde_nao_identificados': 'Quantidade de Não Identificados'
+    }
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_21,Gráfico de Barras (bar chart),bar,True,1,True,True,,1.51,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp515u_8i3.csv')
+
+df = df.sort_values(by='total', ascending=False)
+
+fig = px.bar(
+    df,
+    x='tipo_tracao',
+    y='total',
+    title='Quantidade de veículos por tipo de tração',
+    labels={'tipo_tracao': 'Tipo de tração', 'total': 'Quantidade de veículos'},
+    text='total'
+)
+
+fig.update_traces(textposition='outside')
+fig.update_layout(xaxis_title='Tipo de tração', yaxis_title='Quantidade de veículos')
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_22,Gráfico de Pizza (pie chart),pie,True,1,True,True,,1.31,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpn1c0leb2.csv')
+
+fig = px.pie(
+    df,
+    names='produto_perigoso',
+    values='total',
+    title='Proporção de Veículos com Produto Perigoso Envolvidos em Acidentes'
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_23,Gráfico de Colunas (bar chart),bar,True,1,True,True,,1.39,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp4talkne1.csv')
+
+df_plot = df.groupby('pais_placa', as_index=False)['total'].sum().sort_values('total', ascending=False)
+
+fig = px.bar(
+    df_plot,
+    x='pais_placa',
+    y='total',
+    title='Total de veículos por país de origem da placa',
+    labels={'pais_placa': 'País de origem da placa', 'total': 'Total de veículos'}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_24,Gráfico de Barras (bar chart),bar,True,1,True,True,,1.46,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv(r'<HOME>\AppData\Local\Temp\tmp_yh5e9e1.csv')
+
+df_plot = df.groupby('motivo_encaminhamento', as_index=False)['veiculos'].sum()
+df_plot = df_plot.sort_values('veiculos', ascending=False)
+
+fig = px.bar(
+    df_plot,
+    x='motivo_encaminhamento',
+    y='veiculos',
+    title='Comparação dos motivos de encaminhamento de veículos envolvidos',
+    labels={'motivo_encaminhamento': 'Motivo de Encaminhamento', 'veiculos': 'Veículos'}
+)
+
+fig.write_html(r'<PROJETO>\data\evaluation\VisualizationAgent\output\tmp_plot.html')"
+TC_25,Gráfico de Pizza (pie chart),pie,True,1,True,True,,1.22,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp_zs92l0h.csv')
+
+fig = px.pie(
+    df,
+    names='conservacao_pneus',
+    values='veiculos',
+    title='Conservação dos Pneus dos Veículos Acidentados',
+    hole=0.4
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_26,Gráfico de Barras Empilhadas (stacked bar chart),bar,True,1,True,True,,1.57,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpbgkgac5i.csv')
+
+df_agg = df.groupby(['estado_civil', 'sexo'], as_index=False)['pessoas'].sum()
+
+fig = px.bar(
+    df_agg,
+    x='estado_civil',
+    y='pessoas',
+    color='sexo',
+    barmode='stack',
+    title='Estado civil das pessoas envolvidas por sexo',
+    labels={'estado_civil': 'Estado civil', 'pessoas': 'Quantidade de pessoas', 'sexo': 'Sexo'}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_27,Gráfico de Barras (bar chart),bar,True,1,True,True,,1.35,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpapmet8jn.csv')
+
+fig = px.bar(
+    df,
+    x='grau_instrucao',
+    y='total',
+    title='Distribuição das Pessoas Envolvidas por Grau de Instrução',
+    labels={'grau_instrucao': 'Grau de Instrução', 'total': 'Total'}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_28,Gráfico de Rosca (donut chart),pie,True,1,True,True,,1.37,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp40qv0bsa.csv')
+
+fig = px.pie(
+    df,
+    names='tipo_envolvido',
+    values='quantidade',
+    hole=0.4,
+    title='Tipo de Envolvido'
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_29,Gráfico de Barras Horizontais (horizontal bar chart),bar,True,1,True,True,,1.68,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp0f7k6p7k.csv')
+
+df = df.groupby('uf_habilitacao', as_index=False)['condutores'].sum()
+df = df.sort_values('condutores', ascending=True)
+
+fig = px.bar(
+    df,
+    x='condutores',
+    y='uf_habilitacao',
+    orientation='h',
+    title='Principais UFs de habilitação dos condutores',
+    labels={'uf_habilitacao': 'UF de habilitação', 'condutores': 'Condutores'}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_30,Gráfico de Pizza (pie chart),pie,True,1,True,True,,1.27,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv(r'<HOME>\AppData\Local\Temp\tmp3a7_65q9.csv')
+
+fig = px.pie(
+    df,
+    names='uso_capacete',
+    values='total',
+    title='Uso de capacete por pedestres/condutores'
+)
+
+fig.write_html(r'<PROJETO>\data\evaluation\VisualizationAgent\output\tmp_plot.html')"
+TC_31,Gráfico de Colunas / Barras (bar chart),bar,True,1,True,True,,1.35,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpshvell4i.csv')
+
+fig = px.bar(
+    df,
+    x='tem_canteiro_central',
+    y='acidentes',
+    title='Total de Acidentes em Vias com vs Sem Canteiro Central',
+    labels={
+        'tem_canteiro_central': 'Canteiro Central',
+        'acidentes': 'Total de Acidentes'
+    }
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_32,Gráfico de Barras (bar chart),bar,True,1,True,True,,1.24,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpwe0kf1y_.csv')
+
+fig = px.bar(
+    df,
+    x='urbanizacao',
+    y='acidentes',
+    title='Acidentes em trechos urbanizados vs não urbanizados',
+    labels={'urbanizacao': 'Urbanização', 'acidentes': 'Acidentes'}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_33,Gráfico de Colunas (bar chart),bar,True,1,True,True,,1.72,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp5xaqgv_4.csv')
+
+order = ['simples', 'dupla', 'multipla']
+df['tipo_pista'] = pd.Categorical(df['tipo_pista'], categories=order, ordered=True)
+df = df.sort_values('tipo_pista')
+
+fig = px.bar(
+    df,
+    x='tipo_pista',
+    y='total',
+    title='Distribuição de Acidentes por Tipo de Pista',
+    labels={'tipo_pista': 'Tipo de pista', 'total': 'Total de acidentes'},
+    text='total'
+)
+
+fig.update_traces(textposition='outside')
+fig.update_layout(
+    xaxis_title='Tipo de pista',
+    yaxis_title='Total de acidentes',
+    uniformtext_minsize=8,
+    uniformtext_mode='hide'
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_34,Gráfico de Barras (bar chart),bar,True,1,True,True,,1.56,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpimuwrq46.csv')
+
+fig = px.bar(
+    df,
+    x='sentido_via',
+    y='sinistros',
+    title='Número de sinistros por sentido da via',
+    labels={'sentido_via': 'Sentido da via', 'sinistros': 'Número de sinistros'}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_35,Gráfico de Pizza (pie chart),pie,True,1,True,True,,1.59,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpm37bqq8k.csv')
+fig = px.pie(
+    df,
+    names='iluminacao_artificial',
+    values='total',
+    title='Presença de Iluminação Artificial nos Locais de Acidente',
+    hole=0.4
+)
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_36,Box Plot (px.box),box,True,1,True,True,,1.68,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp1bkbp14e.csv')
+
+fig = px.box(
+    df,
+    x='faixa_de_velocidade',
+    y='volume',
+    title='Boxplot da Distribuição do Volume de Veículos por Faixa de Velocidade',
+    labels={
+        'faixa_de_velocidade': 'Faixa de Velocidade',
+        'volume': 'Volume de Veículos'
+    }
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_37,Histograma (px.histogram),histogram,True,1,True,True,,1.47,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp5078anti.csv')
+
+fig = px.histogram(
+    df,
+    x='hora_int',
+    nbins=24,
+    title='Distribuição de Acidentes pelas Horas do Dia',
+    labels={'hora_int': 'Hora do dia', 'count': 'Quantidade de acidentes'}
+)
+
+fig.update_xaxes(dtick=1)
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_38,Violin Plot (px.violin),violin,True,1,True,True,,1.51,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp5wj5kmz8.csv')
+
+fig = px.violin(
+    df,
+    x='tipo_pista',
+    y='qtde_envolvidos_nao_identificados',
+    box=True,
+    points='all',
+    color='tipo_pista',
+    title='Quantidade de Envolvidos Não Identificados por Tipo de Pista'
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_39,Box Plot (px.box),box,True,1,True,True,,1.47,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpikyzgdin.csv')
+
+fig = px.box(
+    df,
+    x='fabricante',
+    y='feridos',
+    points='all',
+    title='Boxplot da Quantidade de Feridos por Tipo de Montadora'
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_40,Histograma (px.histogram),histogram,True,1,True,True,,1.43,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpoeume_ru.csv')
+
+fig = px.histogram(
+    df,
+    x='km_num',
+    nbins=30,
+    histnorm='density',
+    title='Histograma de densidade dos quilômetros (km) das ocorrências',
+    labels={'km_num': 'Quilômetros (km)', 'count': 'Densidade'}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_41,Gráfico de Barras ou Linhas,scatter,True,1,True,True,,1.38,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp37ez0p8e.csv')
+df = df.sort_values(by='faixa')
+
+fig = px.line(
+    df,
+    x='faixa',
+    y='volume',
+    markers=True,
+    title='Variação volumétrica por faixa de leitura no sensor',
+    labels={'faixa': 'Faixa de leitura', 'volume': 'Volume'}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_42,Gráfico de Barras (bar chart),bar,True,1,True,True,,1.48,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpc21n6buq.csv')
+
+df_plot = df.groupby('operadoraInicial', as_index=False)['volume_total'].sum()
+df_plot = df_plot.sort_values('volume_total', ascending=False)
+
+fig = px.bar(
+    df_plot,
+    x='operadoraInicial',
+    y='volume_total',
+    title='Volume de leitura por operadora inicial de sensor',
+    labels={'operadoraInicial': 'Operadora inicial', 'volume_total': 'Volume de leitura'}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_43,Gráfico de Pizza (pie chart),pie,True,1,True,True,,1.3,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp_ehazazd.csv')
+
+fig = px.pie(
+    df,
+    names='tipo_orgao',
+    values='atendimentos',
+    title='Distribuição de Apoios Prestados por Outros Órgãos',
+    hole=0.4
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_44,Gráfico de Barras Agrupadas (grouped bar chart),bar,True,1,True,True,,1.53,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpomsyxyt7.csv')
+
+fig = px.bar(
+    df,
+    x='periodo',
+    y='total',
+    color='tipo_sinistro',
+    barmode='group',
+    title='Tipo de acidente por período do dia',
+    labels={'periodo': 'Período do dia', 'total': 'Total', 'tipo_sinistro': 'Tipo de acidente'}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_45,Gráfico de Colunas / Barras,bar,True,1,True,True,,1.36,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp8kaf12sp.csv')
+
+fig = px.bar(
+    df,
+    x='statusProcessamento',
+    y='total',
+    title='Comparação do Status do Processamento das Narrativas dos Sinistros',
+    labels={'statusProcessamento': 'Status do Processamento', 'total': 'Total'}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_46,Gráfico de Pizza (pie chart),pie,True,1,True,True,,1.23,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv(r'<HOME>\AppData\Local\Temp\tmp47zwgrqd.csv')
+
+fig = px.pie(
+    df,
+    names='cluster_semantico',
+    values='sinistros',
+    title='Distribuição dos acidentes por cluster semântico da narrativa'
+)
+
+fig.write_html(r'<PROJETO>\data\evaluation\VisualizationAgent\output\tmp_plot.html')"
+TC_47,Gráfico de Barras (bar chart),bar,True,1,True,True,,1.64,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpu4rccgvd.csv')
+
+fig = px.bar(
+    df,
+    x='cronotacografo_obrigatorio',
+    y='veiculos',
+    title='Acidentes agrupados pela presença de cronotacógrafo obrigatório',
+    labels={
+        'cronotacografo_obrigatorio': 'Cronotacógrafo obrigatório',
+        'veiculos': 'Acidentes'
+    }
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_48,Gráfico de Barras (bar chart),bar,True,1,True,True,,1.43,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp1ehhvcoy.csv')
+
+fig = px.bar(
+    df,
+    x='superdimensionado',
+    y='total',
+    text='total',
+    title='Comparação de veículos com e sem placa superdimensionada',
+    labels={'superdimensionado': 'Placa superdimensionada', 'total': 'Total'}
+)
+
+fig.update_traces(textposition='auto')
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_49,Gráfico de Pizza (pie chart),pie,True,1,True,True,,1.15,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp8je1crn8.csv')
+fig = px.pie(
+    df,
+    names='estrutura_veiculo',
+    values='veiculos',
+    title='Proporção de Veículos por Tipo de Estrutura'
+)
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_50,Gráfico de Barras Horizontais (horizontal bar chart),bar,True,1,True,True,,1.35,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpmsni7flm.csv')
+
+df = df.sort_values('total', ascending=True)
+
+fig = px.bar(
+    df,
+    x='total',
+    y='receptor_veiculo',
+    orientation='h',
+    title='Principais receptores de veículos recolhidos',
+    labels={'total': 'Total', 'receptor_veiculo': 'Receptor de veículo'}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_51,Mapa de Dispersão (px.scatter_mapbox ou px.scatter_geo),scattermapbox,True,1,True,True,,1.54,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpgjv5u9y0.csv')
+
+fig = px.scatter_mapbox(
+    df,
+    lat='latitude',
+    lon='longitude',
+    color='classificacao_acidente',
+    zoom=8,
+    mapbox_style='open-street-map',
+    title='Ocorrências de Sinistros por Localização e Classificação de Acidente',
+    hover_data={'latitude': True, 'longitude': True, 'classificacao_acidente': True}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_52,Mapa de Densidade (px.density_mapbox),densitymapbox,True,1,True,True,,1.48,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpbcg2tsci.csv')
+
+fig = px.density_mapbox(
+    df,
+    lat='latitude',
+    lon='longitude',
+    z='intensidade',
+    radius=20,
+    center=dict(lat=df['latitude'].mean(), lon=df['longitude'].mean()),
+    zoom=10,
+    mapbox_style='open-street-map',
+    title='Mapa de Densidade de Calor dos Acidentes'
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_53,Mapa de Dispersão (px.scatter_mapbox),scattermapbox,True,1,True,True,,1.68,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpmuy6m_3o.csv')
+
+fig = px.scatter_mapbox(
+    df,
+    lat='latitude',
+    lon='longitude',
+    hover_name='identificador',
+    text='identificador',
+    zoom=7,
+    center={""lat"": df['latitude'].mean(), ""lon"": df['longitude'].mean()},
+    mapbox_style='open-street-map',
+    title='Posições dos Sensores de Volumetria no Mapa'
+)
+
+fig.update_traces(marker=dict(size=12, color='red'), textposition='top center')
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_54,Mapa de Dispersão (px.scatter_mapbox ou px.scatter_geo),scattergeo,True,1,True,True,,1.78,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp0qyg6jni.csv')
+
+df_plot = df.groupby(['municipio', 'latitude', 'longitude'], as_index=False).size()
+
+fig = px.scatter_geo(
+    df_plot,
+    lat='latitude',
+    lon='longitude',
+    color='municipio',
+    hover_name='municipio',
+    size='size',
+    title='Locais de acidente agrupados por município',
+    projection='natural earth'
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_55,Mapa de Bolhas (px.scatter_mapbox com argumento 'size'),scattergeo,True,1,True,True,,1.88,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpqg8_6he_.csv')
+
+fig = px.scatter_geo(
+    df,
+    lat='latitude',
+    lon='longitude',
+    size='mortos',
+    size_max=30,
+    projection='natural earth',
+    title='Localização geográfica das ocorrências gravíssimas com tamanho ajustado pela quantidade de mortos'
+)
+
+fig.update_traces(marker=dict(opacity=0.75, line=dict(width=0.5, color='DarkSlateGrey')))
+fig.update_layout(geo=dict(showland=True, landcolor='rgb(243, 243, 243)'))
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_56,Gráfico de Colunas (bar chart),bar,True,1,True,True,,1.64,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpw5ng5bm3.csv')
+
+df_plot = df.sort_values('total', ascending=False)
+
+fig = px.bar(
+    df_plot,
+    x='acio_equip_prerrogativa',
+    y='total',
+    title='Número de acidentes por acionamento de equipamentos de prerrogativa',
+    labels={
+        'acio_equip_prerrogativa': 'Acionamento de equipamentos de prerrogativa',
+        'total': 'Número de acidentes'
+    }
+)
+
+fig.update_layout(
+    xaxis_title='Acionamento de equipamentos de prerrogativa',
+    yaxis_title='Número de acidentes',
+    xaxis_tickangle=-45
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_57,Gráfico de Pizza (pie chart),pie,True,1,True,True,,1.37,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmplwm3s_a1.csv')
+
+fig = px.pie(
+    df,
+    names='recusou_teste_alcoolemia',
+    values='total',
+    title='Proporção de condutores que recusaram o teste de alcoolemia'
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_58,Gráfico de Barras (bar chart),bar,True,1,True,True,,1.65,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv(r'<HOME>\AppData\Local\Temp\tmp6xx2_4xx.csv')
+
+df_plot = (
+    df.groupby('receptor_envolvido', as_index=False)['pessoas']
+    .sum()
+    .sort_values('pessoas', ascending=False)
+)
+
+fig = px.bar(
+    df_plot,
+    x='receptor_envolvido',
+    y='pessoas',
+    title='Quantitativo de pessoas por receptor do envolvido',
+    labels={'receptor_envolvido': 'Receptor do envolvido', 'pessoas': 'Quantidade de pessoas'}
+)
+
+fig.update_layout(xaxis_title='Receptor do envolvido', yaxis_title='Quantidade de pessoas')
+fig.write_html(r'<PROJETO>\data\evaluation\VisualizationAgent\output\tmp_plot.html')"
+TC_59,Gráfico de Colunas (bar chart),bar,True,1,True,True,,1.5,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp5j3oij6j.csv')
+
+df = df.sort_values('total', ascending=False)
+
+fig = px.bar(
+    df,
+    x='causa_concorrente',
+    y='total',
+    title='Principais causas concorrentes identificadas nos acidentes',
+    labels={'causa_concorrente': 'Causa concorrente', 'total': 'Total'},
+    text='total'
+)
+
+fig.update_layout(
+    xaxis_title='Causa concorrente',
+    yaxis_title='Total',
+    xaxis_tickangle=-45
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_60,Gráfico de Pizza (pie chart),pie,True,1,True,True,,1.3,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpb1370daf.csv')
+
+fig = px.pie(
+    df,
+    names='canteiro_central',
+    values='total',
+    title='Acidentes por presença de canteiro central',
+    hole=0.4
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_61,Gráfico de Linhas (line chart),scatter,True,1,True,True,,1.71,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv(r'<HOME>\AppData\Local\Temp\tmp6hziku76.csv')
+
+ordem_dias = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom']
+df['dia_semana'] = pd.Categorical(df['dia_semana'], categories=ordem_dias, ordered=True)
+df = df.sort_values('dia_semana')
+
+fig = px.line(
+    df,
+    x='dia_semana',
+    y='volume',
+    markers=True,
+    title='Variação Diária de Leitura Volumétrica Durante uma Semana',
+    labels={'dia_semana': 'Dia da Semana', 'volume': 'Volume'}
+)
+
+fig.write_html(r'<PROJETO>\data\evaluation\VisualizationAgent\output\tmp_plot.html')"
+TC_62,Gráfico de Área (px.area),scatter,True,1,True,True,,1.55,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpizp7kiar.csv')
+
+ordem_meses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez']
+df['mes'] = pd.Categorical(df['mes'], categories=ordem_meses, ordered=True)
+df = df.sort_values('mes')
+
+fig = px.area(df, x='mes', y='sinistros', title='Evolução Temporal de Autuações/Sinistros por Mês')
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_63,Gráfico de Colunas Agrupadas (grouped bar chart),bar,True,1,True,True,,1.51,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv(r'<HOME>\AppData\Local\Temp\tmprgq6xybk.csv')
+
+fig = px.bar(
+    df,
+    x='ano',
+    y='total',
+    color='tipo_pista',
+    barmode='group',
+    title='Tipo de pista pelo número de acidentes ao longo dos anos',
+    labels={'ano': 'Ano', 'total': 'Número de Acidentes', 'tipo_pista': 'Tipo de Pista'}
+)
+
+fig.write_html(r'<PROJETO>\data\evaluation\VisualizationAgent\output\tmp_plot.html')"
+TC_64,Scatter Plot (px.scatter),scatter,True,1,True,True,,2.05,,"import pandas as pd
+import numpy as np
+import plotly.graph_objects as go
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmplhmp3du7.csv')
+
+x = df['hora_num']
+y = df['feridos']
+
+coef = np.polyfit(x, y, 1)
+trend_x = np.array([x.min(), x.max()])
+trend_y = coef[0] * trend_x + coef[1]
+
+fig = go.Figure()
+
+fig.add_trace(go.Scatter(
+    x=x,
+    y=y,
+    mode='markers',
+    name='Acidentes',
+    marker=dict(size=8)
+))
+
+fig.add_trace(go.Scatter(
+    x=trend_x,
+    y=trend_y,
+    mode='lines',
+    name='Linha de tendência',
+    line=dict(color='red', width=2)
+))
+
+fig.update_layout(
+    title='Relação entre horário do acidente e quantidade de feridos',
+    xaxis_title='Horário do acidente (hora)',
+    yaxis_title='Quantidade de feridos'
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_65,Gráfico de Colunas (bar chart),bar,True,1,True,True,,1.74,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpe7enw_0k.csv')
+
+ordem_trimestres = ['1º Trimestre', '2º Trimestre', '3º Trimestre', '4º Trimestre']
+df['trimestre'] = pd.Categorical(df['trimestre'], categories=ordem_trimestres, ordered=True)
+df = df.sort_values('trimestre')
+
+fig = px.bar(
+    df,
+    x='trimestre',
+    y='acidentes',
+    title='Total de Acidentes por Trimestre',
+    labels={'trimestre': 'Trimestre', 'acidentes': 'Total de Acidentes'}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_66,Heatmap (px.density_heatmap ou go.Heatmap),heatmap,True,2,True,True,,4.4,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv(r'<HOME>\AppData\Local\Temp\tmpzs1o0zt_.csv')
+
+ordem_dias = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo']
+ordem_periodos = ['madrugada', 'manha', 'tarde', 'noite']
+
+df['dia_semana'] = pd.Categorical(df['dia_semana'], categories=ordem_dias, ordered=True)
+df['periodo'] = pd.Categorical(df['periodo'], categories=ordem_periodos, ordered=True)
+
+tabela = df.pivot_table(index='dia_semana', columns='periodo', values='total', aggfunc='sum', fill_value=0)
+tabela = tabela.reindex(index=ordem_dias, columns=ordem_periodos).fillna(0)
+
+fig = px.imshow(
+    tabela,
+    text_auto=True,
+    aspect='auto',
+    color_continuous_scale='YlOrRd',
+    labels=dict(x='Período do Dia', y='Dia da Semana', color='Total de Acidentes'),
+    title='Heatmap de Acidentes por Dia da Semana e Período do Dia'
+)
+
+fig.write_html(r'<PROJETO>\data\evaluation\VisualizationAgent\output\tmp_plot.html')"
+TC_67,Heatmap de Correlação (px.imshow),heatmap,True,1,True,True,,1.63,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpj5iaodjy.csv')
+
+corr = df[['volume_veiculos', 'total_acidentes', 'feridos']].corr()
+
+fig = px.imshow(
+    corr,
+    text_auto=True,
+    aspect=""auto"",
+    color_continuous_scale=""RdBu"",
+    zmin=-1,
+    zmax=1,
+    title=""Matriz de Correlação entre Variáveis Numéricas de Volumetria e Acidentes""
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_68,Heatmap (px.density_heatmap),heatmap,True,1,True,True,,1.72,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpe_2vtzmu.csv')
+
+heatmap_df = df.pivot_table(
+    index='tipo_veiculo',
+    columns='classificacao_acidente',
+    values='qtd',
+    aggfunc='sum',
+    fill_value=0
+)
+
+fig = px.imshow(
+    heatmap_df,
+    text_auto=True,
+    color_continuous_scale='YlOrRd',
+    aspect='auto',
+    title='Heatmap de densidade: Tipo de veículo x Classificação do acidente'
+)
+
+fig.update_layout(
+    xaxis_title='Classificação do acidente',
+    yaxis_title='Tipo de veículo'
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_69,Heatmap (px.density_heatmap),histogram2d,True,2,True,True,,3.56,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv(r'<HOME>\AppData\Local\Temp\tmp7a7_9ed6.csv')
+
+mes_ordem = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez']
+df['mes'] = pd.Categorical(df['mes'], categories=mes_ordem, ordered=True)
+
+df_agg = df.groupby(['rodovia', 'mes'], as_index=False)['acidentes'].sum()
+
+fig = px.density_heatmap(
+    df_agg,
+    x='mes',
+    y='rodovia',
+    z='acidentes',
+    color_continuous_scale='YlOrRd',
+    title='Heatmap da Quantidade de Acidentes por Rodovia e Mês do Ano',
+    labels={'mes': 'Mês', 'rodovia': 'Rodovia', 'acidentes': 'Acidentes'}
+)
+
+fig.write_html(r'<PROJETO>\data\evaluation\VisualizationAgent\output\tmp_plot.html')"
+TC_70,Heatmap (px.density_heatmap),heatmap,True,1,True,True,,1.57,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpzqee5sn1.csv')
+
+heatmap_df = df.pivot_table(
+    index='condicao_meteorologica',
+    columns='condicao_pista',
+    values='total',
+    aggfunc='sum',
+    fill_value=0
+)
+
+fig = px.imshow(
+    heatmap_df,
+    text_auto=True,
+    aspect='auto',
+    color_continuous_scale='YlOrRd',
+    title='Heatmap: Condição Meteorológica x Condição da Pista'
+)
+
+fig.update_layout(
+    xaxis_title='Condição da Pista',
+    yaxis_title='Condição Meteorológica'
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_71,Gráfico de Barras (bar chart),bar,True,1,True,True,,1.98,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp_l9nrh34.csv')
+
+df_plot = df.sort_values(by='ocorrencias', ascending=False)
+
+fig = px.bar(
+    df_plot,
+    x='descricao_dano_ambiental',
+    y='ocorrencias',
+    title='Maiores danos ambientais relatados nos sinistros',
+    labels={
+        'descricao_dano_ambiental': 'Dano ambiental',
+        'ocorrencias': 'Ocorrências'
+    }
+)
+
+fig.update_layout(
+    xaxis_title='Dano ambiental',
+    yaxis_title='Ocorrências',
+    xaxis_tickangle=-45
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_72,Gráfico de Pizza (pie chart),pie,True,1,True,True,,1.33,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp03zlocb8.csv')
+
+fig = px.pie(
+    df,
+    names='tem_dano_patrimonial',
+    values='total',
+    title='Distribuição de Acidentes com Danos Patrimoniais Relatados'
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_73,Gráfico de Barras (bar chart),bar,True,2,True,True,,2.74,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv(r'<HOME>\AppData\Local\Temp\tmphs7obn41.csv')
+
+df_plot = df.groupby('origem', as_index=False)['eventos'].sum()
+
+fig = px.bar(
+    df_plot,
+    x='origem',
+    y='eventos',
+    title='Contagem de Eventos na Narrativa pela Origem da Ação',
+    labels={'origem': 'Origem da Ação', 'eventos': 'Contagem de Eventos'}
+)
+
+fig.write_html(r'<PROJETO>\data\evaluation\VisualizationAgent\output\tmp_plot.html')"
+TC_74,Gráfico de Barras Agrupadas (grouped bar chart),bar,True,1,True,True,,1.69,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp8_yaq2g1.csv')
+
+fig = px.bar(
+    df,
+    x='tipo_sinistro',
+    y='total',
+    color='fator',
+    barmode='group',
+    title='Fator determinante por tipo de sinistro',
+    labels={
+        'tipo_sinistro': 'Tipo de sinistro',
+        'total': 'Total',
+        'fator': 'Fator determinante'
+    }
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_75,Gráfico de Pizza (pie chart),pie,True,1,True,True,,1.2,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpby4lewcl.csv')
+
+fig = px.pie(
+    df,
+    names='tipo_via',
+    values='acidentes',
+    title='Proporção de acidentes por tipo de via'
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_76,Gráfico de Barras (bar chart),bar,True,1,True,True,,1.61,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp6sc8xet7.csv')
+
+fig = px.bar(
+    df,
+    x='zona',
+    y='total',
+    title='Comparação de Acidentes nas Zonas Rural e Urbana',
+    labels={'zona': 'Zona', 'total': 'Total de Acidentes'},
+    text='total'
+)
+
+fig.update_traces(textposition='outside')
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_77,Gráfico de Colunas (bar chart),bar,True,1,True,True,,1.95,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpolss2ijz.csv')
+
+order = ['curva', 'aclive', 'declive']
+df['estrutura_via'] = pd.Categorical(df['estrutura_via'], categories=order, ordered=True)
+df = df.sort_values('estrutura_via')
+
+fig = px.bar(
+    df,
+    x='estrutura_via',
+    y='total',
+    title='Acidentes por Estrutura da Via',
+    labels={'estrutura_via': 'Estrutura da via', 'total': 'Total de acidentes'},
+    text='total'
+)
+
+fig.update_traces(textposition='outside')
+fig.update_layout(xaxis_title='Estrutura da via', yaxis_title='Total de acidentes')
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_78,Gráfico de Rosca (donut chart),pie,True,1,True,True,,1.36,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv(r'<HOME>\AppData\Local\Temp\tmpu9lcp1wr.csv')
+
+fig = px.pie(
+    df,
+    names='categoria_veiculo',
+    values='veiculos',
+    hole=0.4,
+    title='Quantidade de veículos por categoria'
+)
+
+fig.write_html(r'<PROJETO>\data\evaluation\VisualizationAgent\output\tmp_plot.html')"
+TC_79,Gráfico de Barras (bar chart),bar,True,1,True,True,,1.56,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp2hdd6nyo.csv')
+
+fig = px.bar(
+    df,
+    x='especie_veiculo',
+    y='total',
+    title='Espécies de veículos envolvidas em acidentes',
+    labels={'especie_veiculo': 'Espécie do veículo', 'total': 'Total'}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_80,Gráfico de Pizza (pie chart),pie,True,1,True,True,,1.27,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpmha7uphr.csv')
+
+fig = px.pie(
+    df,
+    names='tipo_placa',
+    values='veiculos',
+    title='Percentual de veículos emplacados por tipo de placa',
+    hole=0.4
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_81,Gráfico de Barras com Escala Logarítmica,bar,True,1,True,True,,1.67,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmprm_7z1p3.csv')
+
+df_plot = df.groupby('tipo_veiculo', as_index=False)['quantidade'].sum().sort_values('quantidade', ascending=False)
+
+fig = px.bar(
+    df_plot,
+    x='tipo_veiculo',
+    y='quantidade',
+    title='Contagem de Acidentes por Tipo de Veículo',
+    labels={'tipo_veiculo': 'Tipo de Veículo', 'quantidade': 'Contagem de Acidentes'},
+)
+
+fig.update_layout(yaxis_type='log')
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_82,Gráfico de Colunas / Barras com Color Scale,bar,True,1,True,True,,2.21,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpd5zud6uz.csv')
+
+df_plot = df.groupby('sensor_id', as_index=False)['velocidade_media'].mean().sort_values('velocidade_media', ascending=False)
+
+fig = px.bar(
+    df_plot,
+    x='sensor_id',
+    y='velocidade_media',
+    color='velocidade_media',
+    color_continuous_scale='Viridis',
+    title='Velocidade Média Capturada por Sensor',
+    labels={'sensor_id': 'Sensor', 'velocidade_media': 'Velocidade Média'}
+)
+
+fig.update_traces(
+    marker_line_color='rgba(0,0,0,0.35)',
+    marker_line_width=1.2
+)
+
+fig.update_layout(
+    template='plotly_white',
+    title_x=0.5,
+    xaxis_tickangle=-45,
+    coloraxis_colorbar_title='Velocidade Média'
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_83,Gráfico Radar / Polar (px.line_polar ou go.Scatterpolar),scatterpolar,True,1,True,True,,2.09,,"import pandas as pd
+import plotly.graph_objects as go
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp1al7288x.csv')
+
+ordem_dias = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom']
+df['dia_semana'] = pd.Categorical(df['dia_semana'], categories=ordem_dias, ordered=True)
+
+df_agg = df.groupby('dia_semana', as_index=False)['acidentes'].sum().sort_values('dia_semana')
+
+fig = go.Figure()
+
+fig.add_trace(go.Scatterpolar(
+    r=df_agg['acidentes'],
+    theta=df_agg['dia_semana'],
+    fill='toself',
+    name='Acidentes'
+))
+
+fig.update_layout(
+    title='Número de Acidentes por Dia da Semana',
+    polar=dict(
+        radialaxis=dict(
+            visible=True,
+            title='Acidentes'
+        )
+    ),
+    showlegend=True
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_84,Indicador / Gauge (go.Indicator),indicator,True,1,True,True,metrica,2.47,,"import pandas as pd
+import plotly.graph_objects as go
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpxxcw2gl8.csv')
+
+valor = float(df['percentual'].iloc[0]) if not df.empty else 0
+
+fig = go.Figure(go.Indicator(
+    mode=""gauge+number"",
+    value=valor,
+    number={'suffix': '%'},
+    title={'text': 'Percentual de Acidentes Processados com Sucesso'},
+    gauge={
+        'axis': {'range': [0, 100]},
+        'bar': {'color': ""#2ca02c""},
+        'steps': [
+            {'range': [0, 50], 'color': ""#ffcccc""},
+            {'range': [50, 80], 'color': ""#ffe6b3""},
+            {'range': [80, 100], 'color': ""#d9f2d9""}
+        ],
+        'threshold': {
+            'line': {'color': ""red"", 'width': 4},
+            'thickness': 0.75,
+            'value': valor
+        }
+    }
+))
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_85,Gráfico de Barras com Eixo Invertido,bar,True,1,True,True,,1.58,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpogv0rpc8.csv')
+df_agg = df.groupby('ano', as_index=False)['vitimas'].sum().sort_values('ano', ascending=False)
+
+fig = px.bar(
+    df_agg,
+    x='ano',
+    y='vitimas',
+    title='Total de vítimas por ano'
+)
+
+fig.update_layout(
+    xaxis_title='Ano',
+    yaxis_title='Total de vítimas',
+    xaxis={'autorange': 'reversed'}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_86,Gráfico de Colunas / Barras,bar,True,1,True,True,,1.48,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpq618uwbn.csv')
+
+fig = px.bar(
+    df,
+    x='habilitacao_internacional',
+    y='condutores',
+    title='Total de Condutores com e sem Habilitação Internacional',
+    labels={
+        'habilitacao_internacional': 'Habilitação Internacional',
+        'condutores': 'Total de Condutores'
+    }
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_87,Gráfico de Pizza (pie chart),pie,True,1,True,True,,1.4,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmptdnna1mb.csv')
+
+fig = px.pie(
+    df,
+    names='carta_verde',
+    values='total',
+    title='Proporção de Veículos Recolhidos por Ausência de Carta Verde'
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_88,Gráfico de Barras Horizontais (horizontal bar chart),bar,True,1,True,True,,1.55,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpjlws2q7e.csv')
+
+fig = px.bar(
+    df,
+    x='veiculos',
+    y='articulacoes',
+    orientation='h',
+    title='Quantitativo de Veículos Articulados vs Biarticulados',
+    labels={'veiculos': 'Quantidade de Veículos', 'articulacoes': 'Tipo de Articulação'}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_89,Gráfico de Colunas (bar chart),bar,True,2,True,True,,2.96,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv(r'<HOME>\AppData\Local\Temp\tmp33i7kss2.csv')
+
+fig = px.bar(
+    df,
+    x='atende_legislacao_tempo_parada',
+    y='total',
+    title='Veículos que atendem à legislação de tempo de parada',
+    labels={
+        'atende_legislacao_tempo_parada': 'Atende à legislação de tempo de parada',
+        'total': 'Total'
+    }
+)
+
+fig.write_html(r'<PROJETO>\data\evaluation\VisualizationAgent\output\tmp_plot.html')"
+TC_90,Gráfico de Pizza (pie chart),pie,True,1,True,True,,1.18,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpmcce99d5.csv')
+
+fig = px.pie(
+    df,
+    names='disco_recolhido',
+    values='total',
+    title='Percentual de discos de cronotacógrafo recolhidos'
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_91,Gráfico de Barras Tratando Nulos,bar,True,1,True,True,,1.5,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpghixdyw7.csv')
+
+df_plot = df.groupby('municipio', as_index=False)['acidentes'].sum(min_count=1)
+df_plot['acidentes'] = df_plot['acidentes'].fillna(0)
+
+fig = px.bar(
+    df_plot,
+    x='municipio',
+    y='acidentes',
+    title='Acidentes por município',
+    labels={'municipio': 'Município', 'acidentes': 'Acidentes'}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_92,Gráfico de Pizza (pie chart),pie,True,1,True,True,,1.37,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp_hnrgwu4.csv')
+
+df_plot = df[df['sexo'].str.lower() != 'ignorado'].copy()
+
+fig = px.pie(
+    df_plot,
+    names='sexo',
+    values='quantidade',
+    title='Distribuição do sexo das vítimas',
+    hole=0.4
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_93,Gráfico de Linhas,scatter,True,1,True,True,,1.21,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpu73zhrnc.csv')
+
+fig = px.line(
+    df,
+    x='horario',
+    y='volume',
+    markers=True,
+    title='Fluxo de Tráfego ao Longo do Tempo'
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_94,Gráfico de Barras com Dado Único,bar,True,1,True,True,,1.24,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv(r'<HOME>\AppData\Local\Temp\tmpgg52znwg.csv')
+
+fig = px.bar(
+    df,
+    x='municipio',
+    y='total',
+    title='Amostra Singular',
+    text='total'
+)
+
+fig.write_html(r'<PROJETO>\data\evaluation\VisualizationAgent\output\tmp_plot.html')"
+TC_95,Gráfico de Colunas Tratando Zeros,bar,True,1,True,True,,1.37,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpref7o_wx.csv')
+fig = px.bar(df, x='tipo_sinistro', y='fatais', title='Gráfico de Colunas com Todos os Valores Numéricos Zerados')
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_96,Gráfico de Barras Horizontais com Rótulos Longos,bar,True,2,True,True,,3.4,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv(r'<HOME>\AppData\Local\Temp\tmpqcw1mhff.csv')
+
+df = df.sort_values('total', ascending=True)
+
+fig = px.bar(
+    df,
+    x='total',
+    y='descricao_causa',
+    orientation='h',
+    text='total',
+    title='Total por Descrição da Causa'
+)
+
+fig.update_traces(textposition='outside', cliponaxis=False)
+fig.update_layout(
+    yaxis_title='Descrição da Causa',
+    xaxis_title='Total',
+    margin=dict(l=300, r=50, t=80, b=50),
+    height=max(400, 30 * len(df) + 150),
+)
+
+fig.write_html(r'<PROJETO>\data\evaluation\VisualizationAgent\output\tmp_plot.html')"
+TC_97,Scatter Plot Convertendo Tipos (px.scatter),scatter,True,1,True,True,,1.51,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp6d_asmnh.csv')
+
+df['km_str'] = pd.to_numeric(df['km_str'], errors='coerce')
+df['volume_str'] = pd.to_numeric(df['volume_str'], errors='coerce')
+
+fig = px.scatter(
+    df,
+    x='km_str',
+    y='volume_str',
+    title='Gráfico de Dispersão: km_str vs volume_str',
+    labels={'km_str': 'km_str', 'volume_str': 'volume_str'}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_98,Gráfico de Colunas (bar chart),bar,True,1,True,True,,1.45,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpckq26o__.csv')
+
+fig = px.bar(
+    df,
+    x='morte_pos_remocao',
+    y='obitos',
+    title='Comparativo do Quantitativo de Mortes Após a Remoção Hospitalar',
+    labels={'morte_pos_remocao': 'Morte após a remoção hospitalar', 'obitos': 'Óbitos'},
+    text='obitos'
+)
+
+fig.update_traces(textposition='outside')
+fig.update_layout(
+    xaxis_title='Morte após a remoção hospitalar',
+    yaxis_title='Quantidade de óbitos',
+    template='plotly_white'
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_99,Gráfico de Pizza (pie chart),pie,True,1,True,True,,1.3,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmps_sx_qga.csv')
+
+fig = px.pie(
+    df,
+    names='atv_desenvolvida',
+    values='veiculos',
+    title='Distribuição das manobras operacionais desenvolvidas pelos veículos'
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_100,Gráfico de Barras Empilhadas (stacked bar chart),bar,True,1,True,True,,1.61,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpl7msfqa2.csv')
+
+fig = px.bar(
+    df,
+    x='tipo_monta',
+    y='total',
+    color='conservacao_pneus',
+    barmode='stack',
+    title='Conservação dos Pneus por Tipo de Monta do Veículo',
+    labels={
+        'tipo_monta': 'Tipo de Monta',
+        'total': 'Total',
+        'conservacao_pneus': 'Conservação dos Pneus'
+    }
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"

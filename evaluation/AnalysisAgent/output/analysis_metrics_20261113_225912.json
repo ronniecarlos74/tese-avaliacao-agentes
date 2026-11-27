@@ -1,0 +1,47 @@
+{
+  "Geral": {
+    "n": 105,
+    "Faithfulness": 100.0,
+    "Relevance": 96.86,
+    "Respostas_com_numero_sem_origem": 0,
+    "Latencia_media_ms": 1207.9,
+    "Latencia_p95_ms": 1667.2,
+    "Julgamentos_falhos": 0
+  },
+  "lista curta": {
+    "n": 17,
+    "Faithfulness": 100.0,
+    "Relevance": 100.0,
+    "Respostas_com_numero_sem_origem": 0,
+    "Latencia_media_ms": 1147.1,
+    "Latencia_p95_ms": 1437.9,
+    "Julgamentos_falhos": 0
+  },
+  "tabela": {
+    "n": 41,
+    "Faithfulness": 100.0,
+    "Relevance": 93.9,
+    "Respostas_com_numero_sem_origem": 0,
+    "Latencia_media_ms": 1417.1,
+    "Latencia_p95_ms": 2216.7,
+    "Julgamentos_falhos": 0
+  },
+  "valor único": {
+    "n": 42,
+    "Faithfulness": 100.0,
+    "Relevance": 98.1,
+    "Respostas_com_numero_sem_origem": 0,
+    "Latencia_media_ms": 1048.4,
+    "Latencia_p95_ms": 1243.1,
+    "Julgamentos_falhos": 0
+  },
+  "vazio ou zero": {
+    "n": 5,
+    "Faithfulness": 100.0,
+    "Relevance": 100.0,
+    "Respostas_com_numero_sem_origem": 0,
+    "Latencia_media_ms": 1039.5,
+    "Latencia_p95_ms": 1110.0,
+    "Julgamentos_falhos": 0
+  }
+}

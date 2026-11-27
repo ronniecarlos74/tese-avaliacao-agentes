@@ -1,0 +1,14 @@
+{
+  "Geral": {
+    "n": 5,
+    "Task_Completion": 100.0,
+    "Tipo_correto": 100.0,
+    "Tipo_e_modificadores": 100.0,
+    "Colunas_completas": 100.0,
+    "Passos_medios": 1.0,
+    "Na_primeira_tentativa": 5,
+    "Latencia_media_s": 1.92,
+    "Latencia_p95_s": 1.95
+  },
+  "Falhas": []
+}

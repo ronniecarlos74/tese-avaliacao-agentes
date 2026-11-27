@@ -1,0 +1,9 @@
+{
+    "Total_Queries": 100,
+    "Hit@1": 0.4,
+    "Hit@5": 0.45,
+    "MRR": 0.21237499999999992,
+    "NDCG@5": 0.21696451483181256,
+    "Context_Recall": 0.18266666666666664,
+    "Schema_Hallucination_Rate": 0.15
+}

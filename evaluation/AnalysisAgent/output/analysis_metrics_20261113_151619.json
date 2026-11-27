@@ -1,0 +1,29 @@
+{
+  "Geral": {
+    "n": 2,
+    "Faithfulness": 100.0,
+    "Relevance": 85.0,
+    "Respostas_com_numero_sem_origem": 0,
+    "Latencia_media_ms": 1926.2,
+    "Latencia_p95_ms": 1833.0,
+    "Julgamentos_falhos": 0
+  },
+  "tabela": {
+    "n": 1,
+    "Faithfulness": 100.0,
+    "Relevance": 100.0,
+    "Respostas_com_numero_sem_origem": 0,
+    "Latencia_media_ms": 1833.0,
+    "Latencia_p95_ms": 1833.0,
+    "Julgamentos_falhos": 0
+  },
+  "valor único": {
+    "n": 1,
+    "Faithfulness": 100.0,
+    "Relevance": 70.0,
+    "Respostas_com_numero_sem_origem": 0,
+    "Latencia_media_ms": 2019.5,
+    "Latencia_p95_ms": 2019.5,
+    "Julgamentos_falhos": 0
+  }
+}

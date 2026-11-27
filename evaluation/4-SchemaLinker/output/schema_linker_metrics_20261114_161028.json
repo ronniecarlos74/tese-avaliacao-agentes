@@ -1,0 +1,59 @@
+{
+  "modelo": "gpt-5.4",
+  "total": 2,
+  "rotulos_no_esquema": 41,
+  "Agente": {
+    "Context_Recall": 100.0,
+    "Context_Relevance": 100.0,
+    "F1": 100.0,
+    "Recall_micro": 100.0,
+    "Relevance_micro": 100.0,
+    "Cobertura": "2/2",
+    "Exato": "2/2",
+    "Recall_triplas": 100.0,
+    "Rotulos_por_subesquema": 7.0,
+    "Rotulos_por_gabarito": 7.0
+  },
+  "No_workflow": {
+    "Context_Recall": 100.0,
+    "Context_Relevance": 100.0,
+    "F1": 100.0,
+    "Recall_micro": 100.0,
+    "Relevance_micro": 100.0,
+    "Cobertura": "2/2",
+    "Exato": "2/2",
+    "Recall_triplas": 100.0,
+    "Rotulos_por_subesquema": 7.0,
+    "Rotulos_por_gabarito": 7.0
+  },
+  "No_por_dificuldade": {
+    "Simples": {
+      "Context_Recall": 100.0,
+      "Context_Relevance": 100.0,
+      "F1": 100.0,
+      "Recall_micro": 100.0,
+      "Relevance_micro": 100.0,
+      "Cobertura": "1/1",
+      "Exato": "1/1",
+      "Recall_triplas": 100.0,
+      "Rotulos_por_subesquema": 4.0,
+      "Rotulos_por_gabarito": 4.0
+    },
+    "Complexa": {
+      "Context_Recall": 100.0,
+      "Context_Relevance": 100.0,
+      "F1": 100.0,
+      "Recall_micro": 100.0,
+      "Relevance_micro": 100.0,
+      "Cobertura": "1/1",
+      "Exato": "1/1",
+      "Recall_triplas": 100.0,
+      "Rotulos_por_subesquema": 10.0,
+      "Rotulos_por_gabarito": 10.0
+    }
+  },
+  "Esquema_completo_por_erro": 0,
+  "Latencia_media_ms": 3092.6,
+  "Latencia_p95_ms": 3067.1,
+  "Itens_sem_cobertura": []
+}

@@ -1,0 +1,108 @@
+{
+  "metadata": {
+    "agent": "FactCheckerAgent",
+    "metrics": {
+      "Accuracy": 0,
+      "NegativeRejection": 0,
+      "Sensitivity": 0
+    },
+    "confusion_matrix": {
+      "TP": 0,
+      "TN": 0,
+      "FP": 0,
+      "FN": 0
+    }
+  },
+  "logs": [
+    {
+      "id": "GS_FC_001",
+      "expected": "sucesso",
+      "agent_verdict": "erro",
+      "raw_verdict": "erro",
+      "confusion_matrix": "ERROR",
+      "reasoning": "FactCheckerAgent.execute_task() missing 2 required positional arguments: 'results' and 'analysis'",
+      "latency_ms": 0.24
+    },
+    {
+      "id": "GS_FC_002",
+      "expected": "falha",
+      "agent_verdict": "erro",
+      "raw_verdict": "erro",
+      "confusion_matrix": "ERROR",
+      "reasoning": "FactCheckerAgent.execute_task() missing 2 required positional arguments: 'results' and 'analysis'",
+      "latency_ms": 0.23
+    },
+    {
+      "id": "GS_FC_003",
+      "expected": "sucesso",
+      "agent_verdict": "erro",
+      "raw_verdict": "erro",
+      "confusion_matrix": "ERROR",
+      "reasoning": "FactCheckerAgent.execute_task() missing 2 required positional arguments: 'results' and 'analysis'",
+      "latency_ms": 0.17
+    },
+    {
+      "id": "GS_FC_004",
+      "expected": "falha",
+      "agent_verdict": "erro",
+      "raw_verdict": "erro",
+      "confusion_matrix": "ERROR",
+      "reasoning": "FactCheckerAgent.execute_task() missing 2 required positional arguments: 'results' and 'analysis'",
+      "latency_ms": 0.62
+    },
+    {
+      "id": "GS_FC_005",
+      "expected": "falha",
+      "agent_verdict": "erro",
+      "raw_verdict": "erro",
+      "confusion_matrix": "ERROR",
+      "reasoning": "FactCheckerAgent.execute_task() missing 2 required positional arguments: 'results' and 'analysis'",
+      "latency_ms": 0.32
+    },
+    {
+      "id": "GS_FC_006",
+      "expected": "sucesso",
+      "agent_verdict": "erro",
+      "raw_verdict": "erro",
+      "confusion_matrix": "ERROR",
+      "reasoning": "FactCheckerAgent.execute_task() missing 2 required positional arguments: 'results' and 'analysis'",
+      "latency_ms": 0.21
+    },
+    {
+      "id": "GS_FC_007",
+      "expected": "falha",
+      "agent_verdict": "erro",
+      "raw_verdict": "erro",
+      "confusion_matrix": "ERROR",
+      "reasoning": "FactCheckerAgent.execute_task() missing 2 required positional arguments: 'results' and 'analysis'",
+      "latency_ms": 0.8
+    },
+    {
+      "id": "GS_FC_008",
+      "expected": "sucesso",
+      "agent_verdict": "erro",
+      "raw_verdict": "erro",
+      "confusion_matrix": "ERROR",
+      "reasoning": "FactCheckerAgent.execute_task() missing 2 required positional arguments: 'results' and 'analysis'",
+      "latency_ms": 0.29
+    },
+    {
+      "id": "GS_FC_009",
+      "expected": "falha",
+      "agent_verdict": "erro",
+      "raw_verdict": "erro",
+      "confusion_matrix": "ERROR",
+      "reasoning": "FactCheckerAgent.execute_task() missing 2 required positional arguments: 'results' and 'analysis'",
+      "latency_ms": 0.2
+    },
+    {
+      "id": "GS_FC_010",
+      "expected": "falha",
+      "agent_verdict": "erro",
+      "raw_verdict": "erro",
+      "confusion_matrix": "ERROR",
+      "reasoning": "FactCheckerAgent.execute_task() missing 2 required positional arguments: 'results' and 'analysis'",
+      "latency_ms": 0.71
+    }
+  ]
+}

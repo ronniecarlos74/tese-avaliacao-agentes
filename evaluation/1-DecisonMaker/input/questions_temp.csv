@@ -1,0 +1,8 @@
+qid,question,gold_answer_source,gold_database,session_id
+Q001,"Quantos sinistros há na base de dados?",db,neo4j,HIS01
+Q002,"Explique como você chegou ao total de sinistros informado na resposta anterior.",history,none,HIS01
+Q003,"Quantos sinistros ocorreram por ano?",db,neo4j,HIS02
+Q004,"Reescreva o resultado anterior em bullets com um item por ano.",history,none,HIS02
+Q005,"Quantos sinistros com classificacao_acidente Fatal existem na base?",db,neo4j,HIS03
+Q006,"O que é um sinistro de trânsito e por que a PRF analisa isso?",general,none,
+Q007,"asdfghjkl",none,none,

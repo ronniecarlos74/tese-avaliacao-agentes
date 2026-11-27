@@ -1,0 +1,1297 @@
+{
+  "metadata": {
+    "agent": "TemporalConstraintExtractor",
+    "metrics": {
+      "ExactMatch": 92.0,
+      "SlotAccuracy": 96.17834394904459
+    }
+  },
+  "logs": [
+    {
+      "id": "GS_TEM_001",
+      "query": "Quantos sinistros com vítimas fatais ocorreram na BR-101 em 2023?",
+      "expected": {
+        "ano": 2023
+      },
+      "extracted": {
+        "ano": 2023
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 8.73
+    },
+    {
+      "id": "GS_TEM_002",
+      "query": "Houve atropelamentos de pedestres em Joinville no mês de julho de 2022?",
+      "expected": {
+        "ano": 2022,
+        "mes": 7
+      },
+      "extracted": {
+        "ano": 2022,
+        "mes": 7
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.23
+    },
+    {
+      "id": "GS_TEM_003",
+      "query": "Compare a severidade dos acidentes registrados entre 01/01/2023 e 31/01/2023.",
+      "expected": {
+        "data_inicio": "2023-01-01",
+        "data_fim": "2023-01-31"
+      },
+      "extracted": {
+        "data_inicio": "2023-01-01",
+        "data_fim": "2023-01-31"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.33
+    },
+    {
+      "id": "GS_TEM_004",
+      "query": "Quais são as rodovias federais mais perigosas de Santa Catarina?",
+      "expected": {},
+      "extracted": {},
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.15
+    },
+    {
+      "id": "GS_TEM_005",
+      "query": "Qual é o balanço geral de acidentes com caminhões no primeiro semestre de 2023?",
+      "expected": {
+        "ano": 2023,
+        "semestre": 1
+      },
+      "extracted": {
+        "ano": 2023,
+        "semestre": 1
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.24
+    },
+    {
+      "id": "GS_TEM_006",
+      "query": "Análise de sinistros envolvendo motocicletas durante o outono de 2022 na BR-280.",
+      "expected": {
+        "ano": 2022,
+        "estacao": "outono"
+      },
+      "extracted": {
+        "ano": 2022,
+        "estacao": "outono"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.23
+    },
+    {
+      "id": "GS_TEM_007",
+      "query": "Liste os acidentes com derramamento de carga perigosa no último trimestre de 2023.",
+      "expected": {
+        "ano": 2023,
+        "trimestre": 4
+      },
+      "extracted": {
+        "ano": 2023,
+        "trimestre": 4
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.21
+    },
+    {
+      "id": "GS_TEM_008",
+      "query": "Quais ocorrências foram atendidas pela PRF no dia 25 de dezembro de 2023?",
+      "expected": {
+        "ano": 2023,
+        "mes": 12,
+        "dia": 25,
+        "data_exacta": "2023-12-25"
+      },
+      "extracted": {
+        "ano": 2023,
+        "mes": 12,
+        "dia": 25,
+        "data_exacta": "2023-12-25"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.25
+    },
+    {
+      "id": "GS_TEM_009",
+      "query": "Como se distribui a acidentalidade nos fins de semana de janeiro de 2023 na BR-470?",
+      "expected": {
+        "ano": 2023,
+        "mes": 1,
+        "periodo_especial": "fim_de_semana"
+      },
+      "extracted": {
+        "ano": 2023,
+        "mes": 1,
+        "periodo_especial": "fim_de_semana"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.64
+    },
+    {
+      "id": "GS_TEM_010",
+      "query": "Ocorreram colisões frontais no trecho de Indaial entre 15 de maio e 20 de junho de 2022?",
+      "expected": {
+        "data_inicio": "2022-05-15",
+        "data_fim": "2022-06-20"
+      },
+      "extracted": {
+        "data_inicio": "2022-05-15",
+        "data_fim": "2022-06-20"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 2.15
+    },
+    {
+      "id": "GS_TEM_011",
+      "query": "Qual o total de sinistros em 2021?",
+      "expected": {
+        "ano": 2021
+      },
+      "extracted": {
+        "ano": 2021
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.21
+    },
+    {
+      "id": "GS_TEM_012",
+      "query": "Houve acidentes no dia 15/08/2022 na BR-101?",
+      "expected": {
+        "data_inicio": "2022-08-15",
+        "data_fim": "2022-08-15"
+      },
+      "extracted": {
+        "data_inicio": "2022-08-15",
+        "data_fim": "2022-08-15"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.2
+    },
+    {
+      "id": "GS_TEM_013",
+      "query": "Verifique os registros de 10 de maio de 2021.",
+      "expected": {
+        "ano": 2021,
+        "mes": 5,
+        "dia": 10,
+        "data_exacta": "2021-05-10"
+      },
+      "extracted": {
+        "ano": 2021,
+        "mes": 5,
+        "dia": 10,
+        "data_exacta": "2021-05-10"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.15
+    },
+    {
+      "id": "GS_TEM_014",
+      "query": "Traga as ocorrências entre 01/02/2023 e 28/02/2023.",
+      "expected": {
+        "data_inicio": "2023-02-01",
+        "data_fim": "2023-02-28"
+      },
+      "extracted": {
+        "data_inicio": "2023-02-01",
+        "data_fim": "2023-02-28"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.21
+    },
+    {
+      "id": "GS_TEM_015",
+      "query": "Considere o período de 10 de março a 20 de abril de 2022.",
+      "expected": {
+        "data_inicio": "2022-03-10",
+        "data_fim": "2022-04-20"
+      },
+      "extracted": {
+        "data_inicio": "2022-03-10",
+        "data_fim": "2022-04-20"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.19
+    },
+    {
+      "id": "GS_TEM_016",
+      "query": "Quantas colisões ocorreram no verão de 2022?",
+      "expected": {
+        "ano": 2022,
+        "estacao": "verao"
+      },
+      "extracted": {
+        "ano": 2022,
+        "estacao": "verao"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.18
+    },
+    {
+      "id": "GS_TEM_017",
+      "query": "Acidentes de moto no inverno na Serra.",
+      "expected": {
+        "estacao": "inverno"
+      },
+      "extracted": {
+        "estacao": "inverno"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.14
+    },
+    {
+      "id": "GS_TEM_018",
+      "query": "Foco na primavera de 2020.",
+      "expected": {
+        "ano": 2020,
+        "estacao": "primavera"
+      },
+      "extracted": {
+        "ano": 2020,
+        "estacao": "primavera"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.18
+    },
+    {
+      "id": "GS_TEM_019",
+      "query": "Quais são os índices do outono?",
+      "expected": {
+        "estacao": "outono"
+      },
+      "extracted": {
+        "estacao": "outono"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.12
+    },
+    {
+      "id": "GS_TEM_020",
+      "query": "Liste as fatalidades do Q1 de 2023.",
+      "expected": {
+        "ano": 2023,
+        "trimestre": 1
+      },
+      "extracted": {
+        "ano": 2023,
+        "trimestre": 1
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.13
+    },
+    {
+      "id": "GS_TEM_021",
+      "query": "Compare com o 3º trimestre de 2022.",
+      "expected": {
+        "ano": 2022,
+        "trimestre": 3
+      },
+      "extracted": {
+        "ano": 2022,
+        "trimestre": 3
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.13
+    },
+    {
+      "id": "GS_TEM_022",
+      "query": "Houve queda no último trimestre de 2021?",
+      "expected": {
+        "ano": 2021,
+        "trimestre": 4
+      },
+      "extracted": {
+        "ano": 2021,
+        "trimestre": 4
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.14
+    },
+    {
+      "id": "GS_TEM_023",
+      "query": "Balanço do segundo semestre de 2022.",
+      "expected": {
+        "ano": 2022,
+        "semestre": 2
+      },
+      "extracted": {
+        "ano": 2022,
+        "semestre": 2
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.19
+    },
+    {
+      "id": "GS_TEM_024",
+      "query": "Acidentes no S1 de 2020.",
+      "expected": {
+        "ano": 2020,
+        "semestre": 1
+      },
+      "extracted": {
+        "ano": 2020,
+        "semestre": 1
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.14
+    },
+    {
+      "id": "GS_TEM_025",
+      "query": "Mortes registradas no carnaval de 2023.",
+      "expected": {
+        "ano": 2023,
+        "periodo_especial": "carnaval"
+      },
+      "extracted": {
+        "ano": 2023,
+        "periodo_especial": "carnaval"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.13
+    },
+    {
+      "id": "GS_TEM_026",
+      "query": "Como foi a operação no natal de 2022?",
+      "expected": {
+        "ano": 2022,
+        "periodo_especial": "natal"
+      },
+      "extracted": {
+        "ano": 2022,
+        "periodo_especial": "natal"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.15
+    },
+    {
+      "id": "GS_TEM_027",
+      "query": "Acidentes no ano novo.",
+      "expected": {
+        "periodo_especial": "ano_novo"
+      },
+      "extracted": {
+        "periodo_especial": "ano_novo"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.23
+    },
+    {
+      "id": "GS_TEM_028",
+      "query": "Ocorrências na páscoa de 2021.",
+      "expected": {
+        "ano": 2021,
+        "periodo_especial": "pascoa"
+      },
+      "extracted": {
+        "ano": 2021,
+        "periodo_especial": "pascoa"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.22
+    },
+    {
+      "id": "GS_TEM_029",
+      "query": "Qual a rodovia mais letal do ano passado?",
+      "expected": {
+        "ano": 2022
+      },
+      "extracted": {
+        "ano": 2022
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.31
+    },
+    {
+      "id": "GS_TEM_030",
+      "query": "Mostre os atropelamentos do último ano.",
+      "expected": {
+        "ano": 2022
+      },
+      "extracted": {
+        "ano": 2022
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.13
+    },
+    {
+      "id": "GS_TEM_031",
+      "query": "O que tivemos neste ano até agora?",
+      "expected": {
+        "ano": 2023
+      },
+      "extracted": {},
+      "status": "MISMATCH",
+      "latency_ms": 0.11
+    },
+    {
+      "id": "GS_TEM_032",
+      "query": "Estatísticas do mês passado.",
+      "expected": {
+        "ano": 2023,
+        "mes": 7
+      },
+      "extracted": {
+        "mes": 7,
+        "ano": 2023
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.12
+    },
+    {
+      "id": "GS_TEM_033",
+      "query": "Houve queda no último mês?",
+      "expected": {
+        "ano": 2023,
+        "mes": 7
+      },
+      "extracted": {
+        "mes": 7,
+        "ano": 2023
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.11
+    },
+    {
+      "id": "GS_TEM_034",
+      "query": "Quais as rodovias bloqueadas neste mês?",
+      "expected": {
+        "ano": 2023,
+        "mes": 8
+      },
+      "extracted": {},
+      "status": "MISMATCH",
+      "latency_ms": 0.07
+    },
+    {
+      "id": "GS_TEM_035",
+      "query": "Acidentes com vítimas ilesas nos fins de semana de 2022.",
+      "expected": {
+        "ano": 2022,
+        "periodo_especial": "fim_de_semana"
+      },
+      "extracted": {
+        "ano": 2022,
+        "periodo_especial": "fim_de_semana"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.14
+    },
+    {
+      "id": "GS_TEM_036",
+      "query": "Comparativo aos finais de semana.",
+      "expected": {
+        "periodo_especial": "fim_de_semana"
+      },
+      "extracted": {
+        "periodo_especial": "fim_de_semana"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.1
+    },
+    {
+      "id": "GS_TEM_037",
+      "query": "Tráfego intenso na sexta-feira.",
+      "expected": {},
+      "extracted": {
+        "dia_semana": "sexta"
+      },
+      "status": "MISMATCH",
+      "latency_ms": 0.16
+    },
+    {
+      "id": "GS_TEM_038",
+      "query": "Acidentes durante a noite em 2021.",
+      "expected": {
+        "ano": 2021
+      },
+      "extracted": {
+        "ano": 2021,
+        "fase_dia": "noite"
+      },
+      "status": "MISMATCH",
+      "latency_ms": 0.22
+    },
+    {
+      "id": "GS_TEM_039",
+      "query": "Atropelamentos na madrugada.",
+      "expected": {},
+      "extracted": {
+        "fase_dia": "madrugada"
+      },
+      "status": "MISMATCH",
+      "latency_ms": 0.18
+    },
+    {
+      "id": "GS_TEM_040",
+      "query": "Quantos caminhões se acidentaram em março de 2022?",
+      "expected": {
+        "ano": 2022,
+        "mes": 3
+      },
+      "extracted": {
+        "ano": 2022,
+        "mes": 3
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.22
+    },
+    {
+      "id": "GS_TEM_041",
+      "query": "Me dê os dados de jan de 2023.",
+      "expected": {
+        "ano": 2023,
+        "mes": 1
+      },
+      "extracted": {
+        "ano": 2023,
+        "mes": 1
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.13
+    },
+    {
+      "id": "GS_TEM_042",
+      "query": "Houve tombamentos em fev de 2021?",
+      "expected": {
+        "ano": 2021,
+        "mes": 2
+      },
+      "extracted": {
+        "ano": 2021,
+        "mes": 2
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.12
+    },
+    {
+      "id": "GS_TEM_043",
+      "query": "Ocorreram mortes em dez de 2020?",
+      "expected": {
+        "ano": 2020,
+        "mes": 12
+      },
+      "extracted": {
+        "ano": 2020,
+        "mes": 12
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.17
+    },
+    {
+      "id": "GS_TEM_044",
+      "query": "Compare janeiro e fevereiro.",
+      "expected": {
+        "mes": 1
+      },
+      "extracted": {
+        "mes": 1
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.18
+    },
+    {
+      "id": "GS_TEM_045",
+      "query": "Em 2019 houve mais mortes que em 2020?",
+      "expected": {
+        "ano": 2019
+      },
+      "extracted": {
+        "ano": 2019
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.39
+    },
+    {
+      "id": "GS_TEM_046",
+      "query": "Feriado de réveillon de 2022 teve acidentes graves?",
+      "expected": {
+        "ano": 2022,
+        "periodo_especial": "ano_novo"
+      },
+      "extracted": {
+        "ano": 2022,
+        "periodo_especial": "ano_novo"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.2
+    },
+    {
+      "id": "GS_TEM_047",
+      "query": "Qual a gravidade nas férias de julho de 2021?",
+      "expected": {
+        "ano": 2021,
+        "mes": 7,
+        "periodo_especial": "ferias_escolares_verao"
+      },
+      "extracted": {
+        "ano": 2021,
+        "mes": 7,
+        "periodo_especial": "ferias_escolares_verao"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.23
+    },
+    {
+      "id": "GS_TEM_048",
+      "query": "Acidentes com ônibus.",
+      "expected": {},
+      "extracted": {},
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.08
+    },
+    {
+      "id": "GS_TEM_049",
+      "query": "Qual o perfil de vítimas fatais masculinas?",
+      "expected": {},
+      "extracted": {},
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.12
+    },
+    {
+      "id": "GS_TEM_050",
+      "query": "Resumo geral da base de dados.",
+      "expected": {},
+      "extracted": {},
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.09
+    },
+    {
+      "id": "GS_TEM_051",
+      "query": "Quais os números do 1º semestre de 2023?",
+      "expected": {
+        "ano": 2023,
+        "semestre": 1
+      },
+      "extracted": {
+        "ano": 2023,
+        "semestre": 1
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.2
+    },
+    {
+      "id": "GS_TEM_052",
+      "query": "Resultados do 2º semestre de 2021.",
+      "expected": {
+        "ano": 2021,
+        "semestre": 2
+      },
+      "extracted": {
+        "ano": 2021,
+        "semestre": 2
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.17
+    },
+    {
+      "id": "GS_TEM_053",
+      "query": "Acidentes no Q2 de 2022.",
+      "expected": {
+        "ano": 2022,
+        "trimestre": 2
+      },
+      "extracted": {
+        "ano": 2022,
+        "trimestre": 2
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.14
+    },
+    {
+      "id": "GS_TEM_054",
+      "query": "Evolução do Q4 de 2020.",
+      "expected": {
+        "ano": 2020,
+        "trimestre": 4
+      },
+      "extracted": {
+        "ano": 2020,
+        "trimestre": 4
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.15
+    },
+    {
+      "id": "GS_TEM_055",
+      "query": "Qual a situação em 25/12/2021?",
+      "expected": {
+        "data_inicio": "2021-12-25",
+        "data_fim": "2021-12-25"
+      },
+      "extracted": {
+        "data_inicio": "2021-12-25",
+        "data_fim": "2021-12-25"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.17
+    },
+    {
+      "id": "GS_TEM_056",
+      "query": "Ocorreram engavetamentos em 01-01-2023?",
+      "expected": {
+        "data_inicio": "2023-01-01",
+        "data_fim": "2023-01-01"
+      },
+      "extracted": {
+        "data_inicio": "2023-01-01",
+        "data_fim": "2023-01-01"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.14
+    },
+    {
+      "id": "GS_TEM_057",
+      "query": "Filtre entre 01-03-2022 e 15-03-2022.",
+      "expected": {
+        "data_inicio": "2022-03-01",
+        "data_fim": "2022-03-15"
+      },
+      "extracted": {
+        "data_inicio": "2022-03-01",
+        "data_fim": "2022-03-15"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.17
+    },
+    {
+      "id": "GS_TEM_058",
+      "query": "De 10 de janeiro a 20 de janeiro de 2023.",
+      "expected": {
+        "data_inicio": "2023-01-10",
+        "data_fim": "2023-01-20"
+      },
+      "extracted": {
+        "data_inicio": "2023-01-10",
+        "data_fim": "2023-01-20"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.23
+    },
+    {
+      "id": "GS_TEM_059",
+      "query": "Como choveu no mês de setembro de 2021?",
+      "expected": {
+        "ano": 2021,
+        "mes": 9
+      },
+      "extracted": {
+        "ano": 2021,
+        "mes": 9
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.26
+    },
+    {
+      "id": "GS_TEM_060",
+      "query": "Eventos de pista escorregadia em novembro de 2022.",
+      "expected": {
+        "ano": 2022,
+        "mes": 11
+      },
+      "extracted": {
+        "ano": 2022,
+        "mes": 11
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.38
+    },
+    {
+      "id": "GS_TEM_061",
+      "query": "Quais os piores trechos no inverno do ano passado?",
+      "expected": {
+        "ano": 2022,
+        "estacao": "inverno"
+      },
+      "extracted": {
+        "ano": 2022,
+        "estacao": "inverno"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.26
+    },
+    {
+      "id": "GS_TEM_062",
+      "query": "Houve morte no carnaval deste ano?",
+      "expected": {
+        "ano": 2023,
+        "periodo_especial": "carnaval"
+      },
+      "extracted": {
+        "periodo_especial": "carnaval"
+      },
+      "status": "MISMATCH",
+      "latency_ms": 0.14
+    },
+    {
+      "id": "GS_TEM_063",
+      "query": "Distribuição de colisões no natal do último ano.",
+      "expected": {
+        "ano": 2022,
+        "periodo_especial": "natal"
+      },
+      "extracted": {
+        "ano": 2022,
+        "periodo_especial": "natal"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.17
+    },
+    {
+      "id": "GS_TEM_064",
+      "query": "Me dê a série histórica completa.",
+      "expected": {},
+      "extracted": {},
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.12
+    },
+    {
+      "id": "GS_TEM_065",
+      "query": "Apresente o dashboard geral.",
+      "expected": {},
+      "extracted": {},
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.08
+    },
+    {
+      "id": "GS_TEM_066",
+      "query": "O anoitecer é mais perigoso?",
+      "expected": {},
+      "extracted": {},
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.11
+    },
+    {
+      "id": "GS_TEM_067",
+      "query": "Quantidade de multas em 2018.",
+      "expected": {
+        "ano": 2018
+      },
+      "extracted": {
+        "ano": 2018
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.13
+    },
+    {
+      "id": "GS_TEM_068",
+      "query": "Sinistros em 1999.",
+      "expected": {
+        "ano": 1999
+      },
+      "extracted": {
+        "ano": 1999
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.16
+    },
+    {
+      "id": "GS_TEM_069",
+      "query": "Resumo entre 01/01/2021 e 31/12/2021.",
+      "expected": {
+        "data_inicio": "2021-01-01",
+        "data_fim": "2021-12-31"
+      },
+      "extracted": {
+        "data_inicio": "2021-01-01",
+        "data_fim": "2021-12-31"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.16
+    },
+    {
+      "id": "GS_TEM_070",
+      "query": "De 15 de novembro a 30 de novembro de 2022.",
+      "expected": {
+        "data_inicio": "2022-11-15",
+        "data_fim": "2022-11-30"
+      },
+      "extracted": {
+        "data_inicio": "2022-11-15",
+        "data_fim": "2022-11-30"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.41
+    },
+    {
+      "id": "GS_TEM_071",
+      "query": "Acidentes com bicicletas em outubro.",
+      "expected": {
+        "mes": 10
+      },
+      "extracted": {
+        "mes": 10
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.19
+    },
+    {
+      "id": "GS_TEM_072",
+      "query": "Estatísticas de maio.",
+      "expected": {
+        "mes": 5
+      },
+      "extracted": {
+        "mes": 5
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.15
+    },
+    {
+      "id": "GS_TEM_073",
+      "query": "Acidentes no Q3.",
+      "expected": {
+        "trimestre": 3
+      },
+      "extracted": {
+        "trimestre": 3
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.12
+    },
+    {
+      "id": "GS_TEM_074",
+      "query": "O 2º semestre é sempre o pior?",
+      "expected": {
+        "semestre": 2
+      },
+      "extracted": {
+        "semestre": 2
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.14
+    },
+    {
+      "id": "GS_TEM_075",
+      "query": "Qual a rodovia mais mortífera no verão?",
+      "expected": {
+        "estacao": "verao"
+      },
+      "extracted": {
+        "estacao": "verao"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.13
+    },
+    {
+      "id": "GS_TEM_076",
+      "query": "A chuva afeta mais na primavera?",
+      "expected": {
+        "estacao": "primavera"
+      },
+      "extracted": {
+        "estacao": "primavera"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.13
+    },
+    {
+      "id": "GS_TEM_077",
+      "query": "Ocorreram mais acidentes no carnaval?",
+      "expected": {
+        "periodo_especial": "carnaval"
+      },
+      "extracted": {
+        "periodo_especial": "carnaval"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.36
+    },
+    {
+      "id": "GS_TEM_078",
+      "query": "Quem viaja mais no réveillon?",
+      "expected": {
+        "periodo_especial": "ano_novo"
+      },
+      "extracted": {
+        "periodo_especial": "ano_novo"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.21
+    },
+    {
+      "id": "GS_TEM_079",
+      "query": "O número de caminhões no ano 2023.",
+      "expected": {
+        "ano": 2023
+      },
+      "extracted": {
+        "ano": 2023
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 1.54
+    },
+    {
+      "id": "GS_TEM_080",
+      "query": "Ocorreram 5 mortes em janeiro de 2022.",
+      "expected": {
+        "ano": 2022,
+        "mes": 1
+      },
+      "extracted": {
+        "ano": 2022,
+        "mes": 1
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.26
+    },
+    {
+      "id": "GS_TEM_081",
+      "query": "Compare o Q1 de 2021 com o Q2.",
+      "expected": {
+        "ano": 2021,
+        "trimestre": 1
+      },
+      "extracted": {
+        "ano": 2021,
+        "trimestre": 1
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.36
+    },
+    {
+      "id": "GS_TEM_082",
+      "query": "Dados dos fins de semana de agosto de 2023.",
+      "expected": {
+        "ano": 2023,
+        "mes": 8,
+        "periodo_especial": "fim_de_semana"
+      },
+      "extracted": {
+        "ano": 2023,
+        "mes": 8,
+        "periodo_especial": "fim_de_semana"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.26
+    },
+    {
+      "id": "GS_TEM_083",
+      "query": "Acidentes em fds no inverno de 2022.",
+      "expected": {
+        "ano": 2022,
+        "estacao": "inverno",
+        "periodo_especial": "fim_de_semana"
+      },
+      "extracted": {
+        "ano": 2022,
+        "estacao": "inverno",
+        "periodo_especial": "fim_de_semana"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.24
+    },
+    {
+      "id": "GS_TEM_084",
+      "query": "A BR-101 no 1º semestre de 2022.",
+      "expected": {
+        "ano": 2022,
+        "semestre": 1
+      },
+      "extracted": {
+        "ano": 2022,
+        "semestre": 1
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.21
+    },
+    {
+      "id": "GS_TEM_085",
+      "query": "Qual a situação das rodovias em 28/02/2021?",
+      "expected": {
+        "data_inicio": "2021-02-28",
+        "data_fim": "2021-02-28"
+      },
+      "extracted": {
+        "data_inicio": "2021-02-28",
+        "data_fim": "2021-02-28"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.17
+    },
+    {
+      "id": "GS_TEM_086",
+      "query": "Eventos de 31 de dezembro de 2020.",
+      "expected": {
+        "ano": 2020,
+        "mes": 12,
+        "dia": 31,
+        "data_exacta": "2020-12-31"
+      },
+      "extracted": {
+        "ano": 2020,
+        "mes": 12,
+        "dia": 31,
+        "data_exacta": "2020-12-31"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.15
+    },
+    {
+      "id": "GS_TEM_087",
+      "query": "Filtrar de 01/10/2023 a 31/10/2023.",
+      "expected": {
+        "data_inicio": "2023-10-01",
+        "data_fim": "2023-10-31"
+      },
+      "extracted": {
+        "data_inicio": "2023-10-01",
+        "data_fim": "2023-10-31"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.15
+    },
+    {
+      "id": "GS_TEM_088",
+      "query": "Onde há mais chuva?",
+      "expected": {},
+      "extracted": {},
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.08
+    },
+    {
+      "id": "GS_TEM_089",
+      "query": "Quais os motivos mais banais?",
+      "expected": {},
+      "extracted": {},
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.08
+    },
+    {
+      "id": "GS_TEM_090",
+      "query": "Me dê a média de acidentes na terça-feira.",
+      "expected": {},
+      "extracted": {
+        "dia_semana": "terca"
+      },
+      "status": "MISMATCH",
+      "latency_ms": 0.18
+    },
+    {
+      "id": "GS_TEM_091",
+      "query": "Sinistros com animais no primeiro semestre de 2020.",
+      "expected": {
+        "ano": 2020,
+        "semestre": 1
+      },
+      "extracted": {
+        "ano": 2020,
+        "semestre": 1
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.16
+    },
+    {
+      "id": "GS_TEM_092",
+      "query": "Volume de carros no Q1 de 2019.",
+      "expected": {
+        "ano": 2019,
+        "trimestre": 1
+      },
+      "extracted": {
+        "ano": 2019,
+        "trimestre": 1
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.17
+    },
+    {
+      "id": "GS_TEM_093",
+      "query": "No verão costuma chover?",
+      "expected": {
+        "estacao": "verao"
+      },
+      "extracted": {
+        "estacao": "verao"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.26
+    },
+    {
+      "id": "GS_TEM_094",
+      "query": "A páscoa teve mortes?",
+      "expected": {
+        "periodo_especial": "pascoa"
+      },
+      "extracted": {
+        "periodo_especial": "pascoa"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.27
+    },
+    {
+      "id": "GS_TEM_095",
+      "query": "No último mês, quais foram os acidentes mais graves?",
+      "expected": {
+        "ano": 2023,
+        "mes": 7
+      },
+      "extracted": {
+        "mes": 7,
+        "ano": 2023
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.2
+    },
+    {
+      "id": "GS_TEM_096",
+      "query": "Neste mês, quantas colisões frontais?",
+      "expected": {
+        "ano": 2023,
+        "mes": 8
+      },
+      "extracted": {},
+      "status": "MISMATCH",
+      "latency_ms": 0.1
+    },
+    {
+      "id": "GS_TEM_097",
+      "query": "Quantas rodovias tiveram obras no ano passado?",
+      "expected": {
+        "ano": 2022
+      },
+      "extracted": {
+        "ano": 2022
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.16
+    },
+    {
+      "id": "GS_TEM_098",
+      "query": "Qual é a cidade com mais acidentes no estado?",
+      "expected": {},
+      "extracted": {},
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.11
+    },
+    {
+      "id": "GS_TEM_099",
+      "query": "Traga as colisões de 05/01/2021 a 15/01/2021.",
+      "expected": {
+        "data_inicio": "2021-01-05",
+        "data_fim": "2021-01-15"
+      },
+      "extracted": {
+        "data_inicio": "2021-01-05",
+        "data_fim": "2021-01-15"
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.19
+    },
+    {
+      "id": "GS_TEM_100",
+      "query": "Fechamento total dos dados de 2023.",
+      "expected": {
+        "ano": 2023
+      },
+      "extracted": {
+        "ano": 2023
+      },
+      "status": "EXACT_MATCH",
+      "latency_ms": 0.15
+    }
+  ]
+}

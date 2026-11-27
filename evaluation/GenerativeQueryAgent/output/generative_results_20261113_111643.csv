@@ -1,0 +1,583 @@
+﻿id,pergunta,objetivo,CVR,SAR,DA,PSJS,linhas_geradas,linhas_gabarito,fora_do_esquema,consulta,erro
+1,Quantos sinistros ocorreram em sao jose no ano de 2023?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE toLower(toString(m.nome)) = toLower(toString($municipio))
+  AND d.data.year = toInteger($ano)
+RETURN count(DISTINCT s) AS total_sinistros",
+2,Quais as causas principais de sinistros registrados na rodovia 101?,LIST,True,True,False,0.0032,26556,85,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (s)-[:TEM_CAUSA_PRINCIPAL]->(cp:CausaPrincipal)
+WHERE toLower(toString(r.numero)) = toLower(toString($rodovia))
+  AND cp.descricao IS NOT NULL
+RETURN cp.descricao AS causa_principal
+ORDER BY causa_principal",
+3,Qual a especie de veiculo mais comum envolvida em acidentes em palhoca?,RANKING,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:ENVOLVE]->(v:Veiculo)-[:TEM_ESPECIE]->(ev:EspecieVeiculo)
+WHERE toLower(toString(m.nome)) = toLower(toString($municipio))
+WITH ev.tipo AS especie, count(DISTINCT v) AS total
+ORDER BY total DESC
+LIMIT 1
+RETURN especie, total",
+4,Qual a distribuicao dos sinistros por tipo de acidente em sc?,DISTRIBUTION,True,True,False,0.9524,20,21,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio)-[:PERTENCE_A]->(uf:UF)
+WHERE toLower(toString(uf.sigla)) = toLower(toString($uf))
+  AND toString(s.tipo_sinistro) IS NOT NULL
+RETURN s.tipo_sinistro AS tipo_sinistro, count(DISTINCT s) AS quantidade_sinistros
+ORDER BY quantidade_sinistros DESC",
+5,Quantos sinistros ocorreram com chuva no periodo da plena noite?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:TEVE_CONDICAO]->(cm:CondicaoMeteorologica), (s)-[:OCORREU_NA_FASE]->(fd:FaseDia)
+WHERE toLower(toString(cm.tipo)) = toLower(toString($clima))
+  AND toLower(toString(fd.fase)) = toLower(toString($fase))
+RETURN count(DISTINCT s) AS total_sinistros",
+6,Quantos acidentes ocorreram mes a mes no ano de 2024?,TREND,True,True,True,1.0,11,11,[],"MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE d.data.year = toInteger($ano)
+RETURN d.data.month AS mes, count(DISTINCT s) AS quantidade_acidentes
+ORDER BY mes ASC",
+7,Quantas pessoas diferentes estiveram envolvidas em acidentes com caminhoes?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:ENVOLVE]->(p:Pessoa), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo)
+WHERE toLower(toString(tv.tipo)) = toLower(toString($tipo_veiculo))
+RETURN count(DISTINCT p) AS total_pessoas",
+8,Qual a volumetria media registrada no mes 12 na rodovia br-101?,AVERAGE,True,True,True,1.0,1,1,[],"MATCH (lv:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia), (lv)-[:REGISTRADA_POR]->(s:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)
+WHERE d.data.month = toInteger($mes)
+  AND toLower(toString(ls.rodovia)) = toLower(toString($rodovia))
+WITH d, sum(lv.volume) AS volume_dia
+RETURN avg(volume_dia) AS volumetria_media",
+9,Compare o numero de sinistros entre joinville e itajai.,COMPARE,True,True,True,1.0,2,2,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio)
+WHERE toLower(toString(m.nome)) IN [x IN $cidades_lista | toLower(toString(x))]
+RETURN m.nome AS municipio, count(DISTINCT s) AS numero_sinistros
+ORDER BY numero_sinistros DESC",
+10,Quantas pessoas do sexo masculino conduziam automoveis em acidentes na rodovia 101?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:ENVOLVE]->(p:Pessoa)-[:CONDUZ]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo), (s)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia)
+WHERE toLower(toString(p.sexo)) = toLower(toString($sexo))
+  AND toLower(toString(tv.tipo)) = toLower(toString($tipo_veiculo))
+  AND toLower(toString(r.numero)) = toLower(toString($rodovia))
+RETURN count(DISTINCT p) AS quantidade",
+11,Quantos sinistros ocorreram sob chuva com a pista escorregadia?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:TEVE_CONDICAO]->(cm:CondicaoMeteorologica), (s)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista)
+WHERE toLower(toString(cm.tipo)) = toLower(toString($clima))
+  AND toLower(toString(cp.tipo)) = toLower(toString($pista))
+RETURN count(DISTINCT s) AS total_sinistros",
+12,Qual a marca de veiculo que mais se envolveu em sinistros?,RANKING,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(mo:Modelo)-[:FABRICADO_POR]->(f:Fabricante)
+WITH f.nome AS fabricante, count(DISTINCT v) AS total
+ORDER BY total DESC
+LIMIT 1
+RETURN fabricante, total",
+13,Qual o volume total de veiculos registrado pelo sensor sat 02 no ano de 2024?,SUM,True,True,True,1.0,1,1,[],"MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(s:Sensor), (lv)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE toLower(toString(s.identificador)) = toLower(toString($sensor))
+  AND d.data.year = toInteger($ano)
+RETURN sum(lv.volume) AS volume_total",
+14,Quantos sinistros na rodovia 101 receberam apoio do samu?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (s)-[:RECEBEU_APOIO]->(a:ApoioOutrosOrgaos)
+WHERE toLower(toString(r.numero)) = toLower(toString($rodovia))
+  AND toLower(toString(a.tipo_orgao)) = toLower(toString($orgao))
+RETURN count(DISTINCT s) AS total_sinistros",
+15,Quais sinistros causaram dano ambiental com derramamento de diesel?,LIST,True,True,False,0.0,15,15,[],"MATCH (s:Sinistro)-[:CAUSOU_DANO]->(da:DanoAmbiental)
+WHERE toLower(toString(da.descricao)) CONTAINS toLower(toString($termo))
+RETURN s.numero_protocolo AS numero_protocolo",
+16,Quantas pessoas morreram em acidentes conduzindo motocicletas?,COUNT,True,True,True,1.0,1,1,[],"MATCH (p:Pessoa)-[:CONDUZ]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo), (p)-[:ENVOLVIDA_EM]->(s:Sinistro)
+WHERE toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+  AND toLower(toString(tv.tipo)) = toLower(toString($tipo_veiculo))
+RETURN count(DISTINCT p) AS quantidade_pessoas",
+17,Qual a distribuicao dos acidentes por periodo do dia?,DISTRIBUTION,True,True,True,1.0,4,4,[],"MATCH (s:Sinistro)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia)
+WHERE pd.periodo IS NOT NULL
+RETURN pd.periodo AS periodo, count(DISTINCT s) AS quantidade_sinistros
+ORDER BY quantidade_sinistros DESC",
+18,Quantos sinistros ocorreram em trechos com curva na rodovia 101?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (l)-[:POSSUI_ESTRUTURA]->(e:EstruturaVia)
+WHERE toLower(toString(r.numero)) = toLower(toString($rodovia))
+  AND toLower(toString(e.tipo)) = toLower(toString($estrutura))
+RETURN count(DISTINCT s) AS total_sinistros",
+19,Qual a cor de veiculo mais frequente em acidentes em biguacu?,RANKING,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:ENVOLVE]->(v:Veiculo)
+WHERE toLower(toString(m.nome)) = toLower(toString($municipio))
+  AND v.cor IS NOT NULL
+WITH v.cor AS cor, count(DISTINCT v) AS total
+ORDER BY total DESC
+LIMIT 1
+RETURN cor, total",
+20,Quantos sinistros registraram alguma causa concorrente alem da principal?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:TEM_CAUSA_CONCORRENTE]->(cc:CausaConcorrente)
+RETURN count(DISTINCT s) AS total_sinistros",
+21,Quantos acidentes ocorreram mes a mes envolvendo condutores do sexo feminino no ano de 2024?,TREND,True,True,False,0.375,11,11,[],"MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:ENVOLVE]->(p:Pessoa)-[:CONDUZ]->(v:Veiculo)
+WHERE toLower(toString(p.sexo)) = toLower(toString($sexo))
+  AND d.data.year = toInteger($ano)
+WITH d.data.month AS mes, count(DISTINCT s) AS quantidade_acidentes
+RETURN mes, quantidade_acidentes
+ORDER BY mes ASC",
+22,Quais os 5 municipios com maior numero de sinistros sob condicao de chuva?,RANKING,True,True,True,1.0,5,5,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio),
+      (s)-[:TEVE_CONDICAO]->(cm:CondicaoMeteorologica)
+WHERE toLower(toString(cm.tipo)) = toLower(toString($clima))
+RETURN m.nome AS municipio, count(DISTINCT s) AS total_real
+ORDER BY total_real DESC
+LIMIT 5",
+23,Compare o volume total de trafego registrado nos sensores entre os meses 1 e 2 no ano de 2024.,COMPARE,True,True,True,1.0,2,2,[],"MATCH (lv:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE d.data.year = toInteger($ano)
+  AND d.data.month IN $meses_lista
+WITH d.data.month AS mes, sum(lv.volume) AS volume_total
+RETURN mes, volume_total
+ORDER BY mes ASC",
+24,Qual foi a evolucao mensal do numero de acidentes com vitimas mortas ao longo do ano de 2024?,TREND,True,True,True,1.0,11,11,[],"MATCH (s:Sinistro)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:ENVOLVE]->(p:Pessoa)
+WHERE toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+  AND d.data.year = toInteger($ano)
+WITH d.data.month AS mes, count(DISTINCT s) AS numero_acidentes
+RETURN mes, numero_acidentes
+ORDER BY mes ASC",
+25,Quantos automoveis de cor preta se envolveram em sinistros na rodovia 101?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo)
+WHERE toLower(toString(tv.tipo)) = toLower(toString($tipo_veiculo))
+  AND toLower(toString(v.cor)) = toLower(toString($cor))
+  AND toLower(toString(r.numero)) = toLower(toString($rodovia))
+RETURN count(DISTINCT v) AS quantidade_veiculos",
+26,Liste os fabricantes de veiculos que registraram sinistros no municipio de balneario camboriu.,LIST,True,True,False,0.0096,5299,51,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio),
+      (s)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(mo:Modelo)-[:FABRICADO_POR]->(f:Fabricante)
+WHERE toLower(toString(m.nome)) = toLower(toString($municipio))
+RETURN f.nome",
+27,Qual a media de volume por leitura registrada pelos sensores localizados no municipio de palhoca?,AVERAGE,True,True,True,1.0,1,1,[],"MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(s:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)-[:PERTENCE_A]->(m:Municipio)
+WHERE toLower(toString(m.nome)) = toLower(toString($municipio))
+RETURN avg(lv.volume) AS media_volume_por_leitura",
+28,Quantos sinistros ocorreram no periodo da noite na rodovia 101 sob pista escorregadia?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (s)-[:OCORREU_NO_PERIODO]->(p:PeriodoDia), (s)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista)
+WHERE toLower(toString(p.periodo)) = toLower(toString($periodo))
+  AND toLower(toString(cp.tipo)) = toLower(toString($pista))
+  AND toLower(toString(r.numero)) = toLower(toString($rodovia))
+RETURN count(DISTINCT s) AS total_sinistros",
+29,Qual o periodo do dia com o maior numero de condutores feridos em acidentes?,RANKING,True,True,False,0.0,1,1,[],"MATCH (s:Sinistro)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia), (s)-[:ENVOLVE]->(p:Pessoa)-[:CONDUZ]->(v:Veiculo)
+WHERE toLower(toString(p.estado_fisico)) IN [x IN $status_feridos | toLower(toString(x))]
+WITH pd.periodo AS periodo, count(DISTINCT p) AS total
+ORDER BY total DESC
+LIMIT 1
+RETURN periodo, total",
+30,Quantos sinistros na rodovia 101 envolveram caminhão e causaram danos ambientais?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo)
+WHERE toLower(toString(r.numero)) = toLower(toString($rodovia))
+  AND toLower(toString(tv.tipo)) = toLower(toString($tipo_veiculo))
+  AND EXISTS { (s)-[:CAUSOU_DANO]->(:DanoAmbiental) }
+RETURN count(DISTINCT s) AS total_sinistros",
+31,Qual o fabricante de veículos com o maior número de sinistros registrados na rodovia 101?,RANKING,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(mo:Modelo)-[:FABRICADO_POR]->(f:Fabricante)
+WHERE toLower(toString(r.numero)) = toLower(toString($rodovia))
+WITH f.nome AS fabricante, count(DISTINCT s) AS total
+ORDER BY total DESC
+LIMIT 1
+RETURN fabricante, total",
+32,Quantos sinistros ocorreram em janeiro de 2024 sob a condição de pista molhada?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao), (s)-[:OCORREU_NO_DIA]->(d:Dia), (s)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista)
+WHERE d.data.year = toInteger($ano)
+  AND d.data.month = toInteger($mes)
+  AND toLower(toString(cp.tipo)) = toLower(toString($condicao))
+RETURN count(DISTINCT s) AS total_sinistros",
+33,Qual a soma total de volume de tráfego agrupada por sensor no município de palhoca?,SUM_GROUP_BY,True,True,True,1.0,1,1,[],"MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(s:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)-[:PERTENCE_A]->(m:Municipio)
+WHERE toLower(toString(m.nome)) = toLower(toString($municipio))
+RETURN s.identificador AS identificador, sum(lv.volume) AS volume_total
+ORDER BY identificador",
+34,Quantos sinistros em biguacu envolveram caminhão ou ônibus?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio),
+      (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo)
+WHERE toLower(toString(m.nome)) = toLower(toString($municipio))
+  AND toLower(toString(tv.tipo)) IN [x IN $tipos_veiculo | toLower(toString(x))]
+RETURN count(DISTINCT s) AS total_sinistros",
+35,Quantas pessoas saíram ilesas em sinistros envolvendo motocicleta?,COUNT,True,True,False,0.0,1,1,[],"MATCH (p:Pessoa)-[:CONDUZ]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo), (p)-[:ENVOLVIDA_EM]->(s:Sinistro)
+WHERE toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+  AND toLower(toString(tv.tipo)) = toLower(toString($tipo_veiculo))
+RETURN count(DISTINCT p) AS total_pessoas",
+36,Quais fabricantes possuem veículos associados a sinistros que causaram danos ambientais?,LIST_DISTINCT,True,True,True,1.0,14,14,[],"MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(mo:Modelo)-[:FABRICADO_POR]->(f:Fabricante)
+WHERE EXISTS { (s)-[:CAUSOU_DANO]->(:DanoAmbiental) }
+RETURN DISTINCT f.nome AS fabricante",
+37,Quais os 3 municípios com o maior número de sinistros com vítimas mortas?,TOP_N,True,True,True,1.0,3,3,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:ENVOLVE]->(p:Pessoa)
+WHERE toLower(toString(p.estado_fisico)) = toLower(toString($estado_vitima))
+RETURN m.nome AS municipio, count(DISTINCT s) AS total_sinistros
+ORDER BY total_sinistros DESC
+LIMIT 3",
+38,Quantos veículos de marcas que contêm o termo 'volks' se envolveram em acidentes?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(mo:Modelo)-[:FABRICADO_POR]->(f:Fabricante)
+WHERE toLower(toString(f.nome)) CONTAINS toLower(toString($termo_fabricante))
+RETURN count(DISTINCT v) AS quantidade_veiculos",
+39,Qual foi o volume máximo registrado em uma única leitura de volumetria em são josé?,MAX,True,True,True,1.0,1,1,[],"MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(s:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)-[:PERTENCE_A]->(m:Municipio)
+WHERE toLower(toString(m.nome)) = toLower(toString($municipio))
+RETURN lv.volume AS volume_maximo
+ORDER BY volume_maximo DESC
+LIMIT 1",
+40,Quantos sinistros no período da manhã envolveram veículos da marca fiat na rodovia 101?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (s)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(:Modelo)-[:FABRICADO_POR]->(f:Fabricante)
+WHERE toLower(toString(pd.periodo)) = toLower(toString($periodo))
+  AND toLower(toString(f.nome)) = toLower(toString($fabricante))
+  AND toLower(toString(r.numero)) = toLower(toString($rodovia))
+RETURN count(DISTINCT s) AS total_sinistros",
+41,"Quantos sinistros ocorreram na rodovia 101, no período da noite, envolvendo caminhonete?",COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (s)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo)
+WHERE toLower(toString(r.numero)) = toLower(toString($rodovia))
+  AND toLower(toString(pd.periodo)) = toLower(toString($periodo))
+  AND toLower(toString(tv.tipo)) = toLower(toString($tipo_veiculo))
+RETURN count(DISTINCT s) AS total_sinistros",
+42,Qual o total de pessoas mortas em sinistros envolvendo o tipo de veículo automóvel?,COUNT,True,True,True,1.0,1,1,[],"MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo)
+WHERE toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+  AND toLower(toString(tv.tipo)) = toLower(toString($tipo_veiculo))
+RETURN count(DISTINCT p) AS total_pessoas",
+43,Qual o volume mínimo registrado em uma única leitura de volumetria em palhoca?,MIN,True,True,True,1.0,1,1,[],"MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(s:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)-[:PERTENCE_A]->(m:Municipio)
+WHERE toLower(toString(m.nome)) = toLower(toString($municipio))
+RETURN min(lv.volume) AS volume_minimo",
+44,Quais modelos da marca fiat se envolveram em sinistros sob condição de pista escorregadia?,LIST_DISTINCT,True,True,True,1.0,232,232,[],"MATCH (s:Sinistro)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(mo:Modelo)-[:FABRICADO_POR]->(f:Fabricante)
+WHERE toLower(toString(f.nome)) = toLower(toString($fabricante))
+  AND toLower(toString(cp.tipo)) = toLower(toString($condicao))
+RETURN DISTINCT mo.nome AS modelo",
+45,Quantas pessoas no total foram envolvidas em sinistros no município de biguacu?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:ENVOLVE]->(p:Pessoa)
+WHERE toLower(toString(m.nome)) = toLower(toString($municipio))
+RETURN count(DISTINCT p) AS total_pessoas",
+46,Qual o tipo de veículo com o maior número de pessoas com lesões graves?,RANKING,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:ENVOLVE]->(p:Pessoa), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo)
+WHERE toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+WITH tv.tipo AS tipo_veiculo, count(DISTINCT p) AS total
+RETURN tipo_veiculo, total
+ORDER BY total DESC
+LIMIT 1",
+47,Quantos sinistros envolveram bicicletas sob a condição de pista seca?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo)
+WHERE toLower(toString(cp.tipo)) = toLower(toString($condicao))
+  AND toLower(toString(tv.tipo)) = toLower(toString($tipo_veiculo))
+RETURN count(DISTINCT s) AS total_sinistros",
+48,Qual a média de volume registrada especificamente pelo sensor SAT 07?,AVERAGE,True,True,True,1.0,1,1,[],"MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(s:Sensor)
+WHERE toLower(toString(s.identificador)) = toLower(toString($sensor_id))
+RETURN avg(lv.volume) AS media_volume",
+49,Quantos sinistros em palhoca envolveram veículos do tipo utilitário?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo)
+WHERE toLower(toString(m.nome)) = toLower(toString($municipio))
+  AND toLower(toString(tv.tipo)) = toLower(toString($tipo_veiculo))
+RETURN count(DISTINCT s) AS quantidade_sinistros",
+50,Quais os 3 fabricantes com maior número de veículos envolvidos em acidentes com pista molhada?,TOP_N,True,True,True,1.0,3,3,[],"MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(mo:Modelo)-[:FABRICADO_POR]->(f:Fabricante),
+      (s)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista)
+WHERE toLower(toString(cp.tipo)) = toLower(toString($condicao))
+RETURN f.nome AS fabricante, count(DISTINCT v) AS total_veiculos
+ORDER BY total_veiculos DESC
+LIMIT 3",
+51,Quantos sinistros em biguacu ocorreram sob a condição de pista molhada?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista)
+WHERE toLower(toString(m.nome)) = toLower(toString($municipio))
+  AND toLower(toString(cp.tipo)) = toLower(toString($condicao))
+RETURN count(DISTINCT s) AS total_sinistros",
+52,Quais modelos da marca scania se envolveram em sinistros que causaram danos ambientais?,LIST_DISTINCT,True,True,True,1.0,7,7,[],"MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(mo:Modelo)-[:FABRICADO_POR]->(f:Fabricante), (s)-[:CAUSOU_DANO]->(:DanoAmbiental)
+WHERE toLower(toString(f.nome)) = toLower(toString($fabricante))
+RETURN DISTINCT mo.nome AS modelo",
+53,Quantas pessoas com lesões graves se envolveram em sinistros na rodovia 101 no período da noite?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (s)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia), (p:Pessoa)-[:ENVOLVIDA_EM]->(s)
+WHERE toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+  AND toLower(toString(r.numero)) = toLower(toString($rodovia))
+  AND toLower(toString(pd.periodo)) = toLower(toString($periodo))
+RETURN count(DISTINCT p) AS quantidade_pessoas",
+54,Quantos veículos de fabricantes que contêm 'volvo' no nome se envolveram em sinistros?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(mo:Modelo)-[:FABRICADO_POR]->(f:Fabricante)
+WHERE toLower(toString(f.nome)) CONTAINS toLower(toString($termo))
+RETURN count(DISTINCT v) AS quantidade_veiculos",
+55,Qual o total de sinistros no período da tarde envolvendo motocicletas?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo)
+WHERE toLower(toString(pd.periodo)) = toLower(toString($periodo))
+  AND toLower(toString(tv.tipo)) = toLower(toString($tipo_veiculo))
+RETURN count(DISTINCT s) AS total_sinistros",
+56,Quais os 3 modelos de veículos mais envolvidos em sinistros em palhoca?,TOP_N,True,True,True,1.0,3,3,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(mo:Modelo)
+WHERE toLower(toString(m.nome)) = toLower(toString($municipio))
+WITH mo.nome AS nome_modelo, count(DISTINCT v) AS total_veiculos
+ORDER BY total_veiculos DESC
+LIMIT 3
+RETURN nome_modelo, total_veiculos",
+57,Quantas pessoas ilesas se envolveram em sinistros com caminhão em palhoca?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:ENVOLVE]->(p:Pessoa), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo)
+WHERE toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+  AND toLower(toString(tv.tipo)) = toLower(toString($tipo_veiculo))
+  AND toLower(toString(m.nome)) = toLower(toString($municipio))
+RETURN count(DISTINCT p) AS quantidade_pessoas",
+58,Quantos sinistros envolveram automóveis nos municípios de biguacu ou palhoca?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo)
+WHERE toLower(toString(m.nome)) IN [x IN $municipios | toLower(toString(x))]
+  AND toLower(toString(tv.tipo)) = toLower(toString($tipo_veiculo))
+RETURN count(DISTINCT s) AS quantidade_sinistros",
+59,Quais as condições de pista registradas em sinistros envolvendo o tipo de veículo bicicleta?,LIST_DISTINCT,True,True,True,1.0,5,5,[],"MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo), (s)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista)
+WHERE toLower(toString(tv.tipo)) = toLower(toString($tipo_veiculo))
+WITH DISTINCT cp.tipo AS condicao_pista
+WHERE condicao_pista IS NOT NULL
+RETURN condicao_pista
+ORDER BY condicao_pista",
+60,Qual o maior volume registrado em uma única leitura de volumetria pelo sensor SAT 07?,MAX,True,True,True,1.0,1,1,[],"MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(s:Sensor)
+WHERE toLower(toString(s.identificador)) = toLower(toString($sensor_id))
+RETURN lv.volume AS maior_volume
+ORDER BY maior_volume DESC
+LIMIT 1",
+61,Quantas leituras de volumetria do sensor SAT 07 registraram um volume maior que 20000 veículos?,COUNT,True,True,True,1.0,1,1,[],"MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(s:Sensor)
+WHERE toLower(toString(s.identificador)) = toLower(toString($sensor_id))
+  AND lv.volume > toInteger($limite)
+RETURN count(DISTINCT lv) AS total_leituras",
+62,Quantos sinistros com motocicletas ocorreram em municípios que não sejam palhoca?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo)
+WHERE toLower(toString(tv.tipo)) = toLower(toString($tipo_veiculo))
+  AND toLower(toString(m.nome)) <> toLower(toString($municipio_excluido))
+RETURN count(DISTINCT s) AS total_sinistros",
+63,Qual o total de sinistros na rodovia 101 que ocorreram no período da noite ou da madrugada?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (s)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia)
+WHERE toLower(toString(r.numero)) = toLower(toString($rodovia))
+  AND toLower(toString(pd.periodo)) IN [x IN [$cond1, $cond2] | toLower(toString(x))]
+RETURN count(DISTINCT s) AS total_sinistros",
+64,Quantos veículos são de fabricantes cujo nome começa com 'ford'?,COUNT,True,True,True,1.0,1,1,[],"MATCH (v:Veiculo)-[:É_UM]->(mo:Modelo)-[:FABRICADO_POR]->(f:Fabricante)
+WHERE toLower(toString(f.nome)) STARTS WITH toLower(toString($termo))
+RETURN count(DISTINCT v) AS quantidade_veiculos",
+65,Quantas leituras de volumetria em Palhoça registraram um volume menor ou igual a 5 veículos?,COUNT,True,True,True,1.0,1,1,[],"MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(s:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)-[:PERTENCE_A]->(m:Municipio)
+WHERE toLower(toString(m.nome)) = toLower(toString($municipio))
+  AND lv.volume <= toInteger($limite)
+RETURN count(DISTINCT lv) AS quantidade_leituras",
+66,Quais os 3 municípios com maior número de pessoas mortas em sinistros envolvendo motocicletas?,TOP_N,True,True,True,1.0,3,3,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:ENVOLVE]->(p:Pessoa), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo)
+WHERE toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+  AND toLower(toString(tv.tipo)) = toLower(toString($tipo_veiculo))
+WITH m.nome AS municipio, count(DISTINCT p) AS total_obitos
+ORDER BY total_obitos DESC
+LIMIT 3
+RETURN municipio, total_obitos",
+67,Qual o total de sinistros fatais na rodovia 101 durante o período da madrugada?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (s)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia), (s)-[:ENVOLVE]->(p:Pessoa)
+WHERE toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+  AND toLower(toString(r.numero)) = toLower(toString($rodovia))
+  AND toLower(toString(pd.periodo)) = toLower(toString($periodo))
+RETURN count(DISTINCT s) AS total_sinistros",
+68,Quais as condições de pista predominantes nos sinistros com vítimas mortas?,RANKING,True,True,True,1.0,7,7,[],"MATCH (s:Sinistro)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista), (s)-[:ENVOLVE]->(p:Pessoa)
+WHERE toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+WITH cp.tipo AS condicao_pista, count(DISTINCT s) AS total_sinistros
+RETURN condicao_pista, total_sinistros
+ORDER BY total_sinistros DESC",
+69,Quantas pessoas morreram em sinistros envolvendo caminhões no município de Palhoça?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:ENVOLVE]->(p:Pessoa), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo)
+WHERE toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+  AND toLower(toString(tv.tipo)) = toLower(toString($tipo_veiculo))
+  AND toLower(toString(m.nome)) = toLower(toString($municipio))
+RETURN count(DISTINCT p) AS quantidade_pessoas_mortas",
+70,Qual o período do dia que registra o maior número de mortes em sinistros de trânsito na BR-101?,TOP_N,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia),
+      (s)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia),
+      (s)-[:ENVOLVE]->(p:Pessoa)
+WHERE toLower(toString(r.numero)) = toLower(toString($rodovia))
+  AND toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+WITH pd.periodo AS periodo, count(DISTINCT p) AS total_mortes
+ORDER BY total_mortes DESC
+LIMIT 1
+RETURN periodo, total_mortes",
+71,Quantos sinistros com lesões graves ou mortes envolveram motociclistas na pista molhada?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:ENVOLVE]->(p:Pessoa), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo), (s)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista)
+WHERE toLower(toString(p.estado_fisico)) IN [x IN $estados | toLower(toString(x))]
+  AND toLower(toString(tv.tipo)) = toLower(toString($tipo_veiculo))
+  AND toLower(toString(cp.tipo)) = toLower(toString($condicao))
+RETURN count(DISTINCT s) AS total_sinistros",
+72,Quais os 3 fabricantes de caminhões mais envolvidos em sinistros com vítimas mortas?,TOP_N,True,True,True,1.0,3,3,[],"MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo),
+      (s)-[:ENVOLVE]->(p:Pessoa),
+      (v)-[:É_UM]->(mo:Modelo)-[:FABRICADO_POR]->(f:Fabricante)
+WHERE toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+  AND toLower(toString(tv.tipo)) = toLower(toString($tipo_veiculo))
+WITH f.nome AS fabricante, count(DISTINCT s) AS sinistros_fatais
+ORDER BY sinistros_fatais DESC
+LIMIT 3
+RETURN fabricante, sinistros_fatais",
+73,Quantos sinistros graves ou fatais envolveram ônibus no período da noite?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:ENVOLVE]->(p:Pessoa), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo), (s)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia)
+WHERE toLower(toString(p.estado_fisico)) IN [x IN $estados | toLower(toString(x))]
+  AND toLower(toString(tv.tipo)) = toLower(toString($tipo_veiculo))
+  AND toLower(toString(pd.periodo)) = toLower(toString($periodo))
+RETURN count(DISTINCT s) AS total_sinistros",
+74,Quais as condições de pista em Palhoça onde ocorreram sinistros com mortes?,RANKING,True,True,True,1.0,7,7,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:ENVOLVE]->(p:Pessoa), (s)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista)
+WHERE toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+  AND toLower(toString(m.nome)) = toLower(toString($municipio))
+WITH cp.tipo AS condicao_pista, count(DISTINCT s) AS total_sinistros
+RETURN condicao_pista, total_sinistros
+ORDER BY total_sinistros DESC",
+75,Qual o total de pessoas mortas em sinistros na rodovia 101 sob a condição de pista escorregadia?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia), (s)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista), (s)-[:ENVOLVE]->(p:Pessoa)
+WHERE toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+  AND toLower(toString(cp.tipo)) = toLower(toString($condicao))
+  AND toLower(toString(r.numero)) = toLower(toString($rodovia))
+RETURN count(DISTINCT p) AS total_pessoas_mortas",
+76,Quantos sinistros com lesões graves ou mortes envolveram simultaneamente um caminhão e uma motocicleta?,COUNT,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:ENVOLVE]->(v1:Veiculo)-[:É_DO_TIPO]->(tv1:TipoVeiculo),
+      (s)-[:ENVOLVE]->(v2:Veiculo)-[:É_DO_TIPO]->(tv2:TipoVeiculo),
+      (s)-[:ENVOLVE]->(p:Pessoa)
+WHERE toLower(toString(tv1.tipo)) = 'caminhao'
+  AND toLower(toString(tv2.tipo)) = 'motocicleta'
+  AND toLower(toString(p.estado_fisico)) IN [x IN $estados | toLower(toString(x))]
+RETURN count(DISTINCT s) AS total_sinistros",
+77,Quais municípios registram sinistros fatais envolvendo automóveis em pista com buraco?,RANKING,True,True,True,1.0,25,25,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:ENVOLVE]->(p:Pessoa), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo), (s)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista)
+WHERE toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+  AND toLower(toString(tv.tipo)) = toLower(toString('automovel'))
+  AND toLower(toString(cp.tipo)) = toLower(toString($condicao))
+WITH m.nome AS municipio, count(DISTINCT s) AS total_sinistros
+ORDER BY total_sinistros DESC
+RETURN municipio, total_sinistros",
+78,Qual o caminho mais curto (Shortest Path) na rede que conecta o fabricante de caminhões 'm.benz' ao período da 'madrugada' passando obrigatoriamente por um sinistro fatal?,SHORTEST_PATH,True,True,False,0.0,19,1,[],"MATCH (f:Fabricante)
+WHERE toLower(toString(f.nome)) = toLower(toString($fabricante))
+MATCH (p:PeriodoDia)
+WHERE toLower(toString(p.periodo)) = toLower(toString($periodo))
+MATCH (s:Sinistro)-[:OCORREU_NO_PERIODO]->(p),
+      (s)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(:Modelo)-[:FABRICADO_POR]->(f),
+      (s)-[:ENVOLVE]->(:Pessoa {estado_fisico: $estado})
+MATCH path = shortestPath((f)-[*..10]-(p))
+WHERE s IN nodes(path)
+RETURN path",
+79,Quais sensores de volumetria estão estruturalmente conectados a locais de sinistros fatais de motocicletas por caminhos de até 4 saltos topológicos no mesmo município?,VARIABLE_LENGTH_PATH,True,True,True,1.0,5,5,[],"MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo), (s)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (sen:Sensor)-[:ESTA_LOCALIZADO_EM]->(:LocalSensor)-[:PERTENCE_A]->(m)
+WHERE toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+  AND toLower(toString(tv.tipo)) = toLower(toString($tipo_veiculo))
+WITH sen, s
+WITH sen, count(DISTINCT s) AS forca_conexao
+RETURN sen.identificador AS identificador, forca_conexao
+ORDER BY forca_conexao DESC",
+80,"Existem 'Diamantes de Risco' (subgrafos cíclicos) onde dois sinistros fatais diferentes compartilham simultaneamente o mesmo município, o mesmo período do dia e a mesma condição de pista?",ISOMORPHIC_PATTERN,True,True,False,0.0,345,345,[],"MATCH (p:Pessoa)-[:ENVOLVIDA_EM]->(s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia), (s)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista)
+WHERE toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+WITH m.nome AS municipio, pd.periodo AS periodo, cp.tipo AS condicao_pista, collect(DISTINCT s.numero_protocolo) AS sinistros
+WHERE size(sinistros) > 1
+RETURN municipio, periodo, condicao_pista, sinistros, size(sinistros) AS quantidade_sinistros
+ORDER BY quantidade_sinistros DESC, municipio, periodo, condicao_pista",
+81,Quais modelos de veículos compartilham exatamente a mesma vizinhança de contexto (mesmo Município e mesmo Período do Dia) em sinistros com vítimas graves?,NEIGHBORHOOD_SIMILARITY,True,True,False,0.0,1164,10,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(mo:Modelo), (s)-[:ENVOLVE]->(p:Pessoa)
+WHERE toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+WITH DISTINCT mo, m.nome AS municipio, pd.periodo AS periodo
+WHERE municipio IS NOT NULL AND periodo IS NOT NULL
+WITH mo, collect(DISTINCT municipio + '|' + periodo) AS vizinhanca
+WITH vizinhanca, collect(DISTINCT mo.nome) AS modelos
+WHERE size(modelos) > 1
+UNWIND modelos AS modelo
+RETURN modelo, vizinhanca
+ORDER BY modelo",
+82,"Quais tipos de veículos funcionam como 'Pontes Estruturais' de risco, conectando o maior número de municípios diferentes ao longo da BR-101 sob a condição de pista escorregadia?",BRIDGE_DETECTION,True,True,False,0.0,1,17,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio),
+      (s)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista),
+      (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo),
+      (l)-[:NA_RODOVIA]->(r:Rodovia)
+WHERE toLower(toString(cp.tipo)) = toLower(toString($condicao))
+  AND toLower(toString(r.numero)) = toLower(toString('101'))
+WITH tv.tipo AS tipo_veiculo, count(DISTINCT m.nome) AS municipios_conectados
+ORDER BY municipios_conectados DESC
+LIMIT 1
+RETURN tipo_veiculo, municipios_conectados",
+83,"Quais sensores de tráfego registram anomalias de fluxo (volume <= 2) em municípios onde ocorreram sinistros fatais, por período do dia?",BIPARTITE_CROSSING,True,True,True,1.0,18,18,[],"MATCH (lv:LeituraVolumetria)-[:REGISTRADA_POR]->(sensor:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)-[:PERTENCE_A]->(m:Municipio)
+MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m),
+      (s)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia),
+      (p:Pessoa)-[:ENVOLVIDA_EM]->(s)
+WHERE toFloat(lv.volume) <= toFloat($volume_limite)
+  AND toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+WITH sensor, pd, count(DISTINCT s) AS sinistros_no_local
+RETURN sensor.identificador AS identificador_sensor,
+       pd.periodo AS periodo,
+       sinistros_no_local
+ORDER BY sinistros_no_local DESC",
+84,Determine o grau de centralidade de adjacência heterogênea dos Fabricantes: quais marcas expandem caminhos para o maior número de combinações de condições de pista e períodos do dia diferentes em acidentes com óbitos?,DEGREE_CENTRALITY,True,True,False,0.0,35,35,[],"MATCH (s:Sinistro)-[:ENVOLVE]->(p:Pessoa),
+      (s)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(mo:Modelo)-[:FABRICADO_POR]->(f:Fabricante),
+      (s)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista),
+      (s)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia)
+WHERE toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+WITH f.nome AS fabricante,
+     count(DISTINCT toString(cp.tipo) + '|' + toString(pd.periodo)) AS grau_centralidade
+RETURN fabricante, grau_centralidade
+ORDER BY grau_centralidade DESC",
+85,"Identifique subgrafos isolados de 'Assinatura de Acidente': quais rodovias possuem caminhos densos unindo simultaneamente caminhões, pista molhada e o período da noite?",SUBGRAPH_DENSITY,True,True,True,1.0,1,1,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia),
+      (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo),
+      (s)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista),
+      (s)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia)
+WHERE toLower(toString(tv.tipo)) = toLower(toString($tipo_veiculo))
+  AND toLower(toString(cp.tipo)) = toLower(toString($condicao))
+  AND toLower(toString(pd.periodo)) = toLower(toString($periodo))
+RETURN r.numero AS rodovia, count(DISTINCT s) AS densidade_subgrafo
+ORDER BY densidade_subgrafo DESC",
+86,Quais municípios apresentam maior volume de caminhos estruturais conectando veículos que realizavam manobra de mudança de faixa a sinistros com lesões graves?,HOPS_TRAVERSAL,True,True,False,0.931,28,28,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:ENVOLVE]->(v:Veiculo)-[:REALIZAVA]->(man:Manobra), (s)-[:ENVOLVE]->(p:Pessoa)
+WHERE toLower(toString(man.tipo)) = toLower(toString($manobra))
+  AND toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+WITH m.nome AS municipio, count(DISTINCT v.placa + '|' + s.numero_protocolo + '|' + p.nome_envolvido) AS volume_caminhos
+ORDER BY volume_caminhos DESC
+RETURN municipio, volume_caminhos",
+87,Quais pares de fabricantes de motocicletas possuem forte co-ocorrência em subgrafos de colisões múltiplas no mesmo trecho rodoviário?,CO_OCCURRENCE_NETWORK,True,True,False,0.0,83,31,[],"MATCH (s:Sinistro)-[:ENVOLVE]->(v1:Veiculo)-[:É_UM]->(mo1:Modelo)-[:FABRICADO_POR]->(f1:Fabricante),
+      (s)-[:ENVOLVE]->(v2:Veiculo)-[:É_UM]->(mo2:Modelo)-[:FABRICADO_POR]->(f2:Fabricante),
+      (v1)-[:É_DO_TIPO]->(tv1:TipoVeiculo),
+      (v2)-[:É_DO_TIPO]->(tv2:TipoVeiculo),
+      (s)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia)
+WHERE toLower(toString(tv1.tipo)) = toLower(toString($tipo_veiculo))
+  AND toLower(toString(tv2.tipo)) = toLower(toString($tipo_veiculo))
+  AND elementId(v1) < elementId(v2)
+  AND toLower(toString(f1.nome)) < toLower(toString(f2.nome))
+WITH DISTINCT s, l, r, f1, f2
+WITH l.km AS trecho_rodoviario,
+     f1.nome + '|' + f2.nome AS par_fabricantes,
+     count(DISTINCT s) AS colisoes_mutuas_compartilhadas
+RETURN par_fabricantes, colisoes_mutuas_compartilhadas
+ORDER BY colisoes_mutuas_compartilhadas DESC",
+88,"Encontre caminhos cíclicos onde um sinistro fatal de motociclista compartilha o mesmo município e o mesmo período de dia que um sinistro de caminhão, fechando conexões estruturais de risco.",CYCLIC_RISK_MAP,True,True,False,0.0,69,70,[],"MATCH (sMoto:Sinistro)-[:OCORREU_EM]->(lMoto:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio),
+      (sMoto)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia),
+      (sMoto)-[:ENVOLVE]->(vMoto:Veiculo)-[:É_DO_TIPO]->(tvMoto:TipoVeiculo),
+      (sMoto)-[:ENVOLVE]->(p:Pessoa),
+      (sCam:Sinistro)-[:OCORREU_EM]->(:Localizacao)-[:LOCALIZADA_EM]->(m),
+      (sCam)-[:OCORREU_NO_PERIODO]->(pd),
+      (sCam)-[:ENVOLVE]->(vCam:Veiculo)-[:É_DO_TIPO]->(tvCam:TipoVeiculo)
+WHERE toLower(toString(tvMoto.tipo)) = toLower(toString($tipo_a))
+  AND toLower(toString(tvCam.tipo)) = toLower(toString($tipo_b))
+  AND toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+WITH m.nome AS municipio, pd.periodo AS periodo, collect(DISTINCT sMoto.numero_protocolo) AS sinistros_motociclista_fatal, collect(DISTINCT sCam.numero_protocolo) AS sinistros_caminhao
+WHERE size(sinistros_motociclista_fatal) > 0 AND size(sinistros_caminhao) > 0
+RETURN municipio, periodo, sinistros_motociclista_fatal, size(sinistros_motociclista_fatal) AS qtd_sinistros_motociclista_fatal, sinistros_caminhao, size(sinistros_caminhao) AS qtd_sinistros_caminhao
+ORDER BY qtd_sinistros_motociclista_fatal DESC, qtd_sinistros_caminhao DESC, municipio, periodo",
+89,"Quais municípios funcionam como sumidouros topológicos de risco (sinks), agregando caminhos de sinistros severos de três tipos de veículos totalmente distintos?",TOPOLOGICAL_SINK,True,True,False,0.0,1,32,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio),
+      (s)-[:ENVOLVE]->(v:Veiculo)<-[:CONDUZ]-(p:Pessoa),
+      (v)-[:É_DO_TIPO]->(tv:TipoVeiculo)
+WHERE toLower(toString(p.estado_fisico)) IN [x IN $estados | toLower(toString(x))]
+WITH m.nome AS municipio, collect(DISTINCT toLower(toString(tv.tipo))) AS tipos_veiculos
+WHERE size(tipos_veiculos) >= 3
+RETURN municipio, tipos_veiculos, size(tipos_veiculos) AS diversidade_veiculos
+ORDER BY diversidade_veiculos DESC
+LIMIT 1",
+90,Quais sensores de tráfego estão a uma distância máxima de 2 saltos relacionais de subgrafos que contêm sinistros em pista molhada e vítimas fatais?,NEIGHBORHOOD_DENSITY,True,True,False,0.0,756,5,[],"MATCH (s:Sinistro)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista), (s)-[:ENVOLVE]->(p:Pessoa), (s)-[:OCORREU_EM]->(l:Localizacao)
+WHERE toLower(toString(cp.tipo)) = toLower(toString($condicao))
+  AND toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+MATCH (sen:Sensor)-[:ESTA_LOCALIZADO_EM]->(:LocalSensor)-[:PERTENCE_A]->(:Municipio)<-[:LOCALIZADA_EM]-(l)
+RETURN sen.identificador",
+91,Mapeie os triângulos de redundância estrutural onde um mesmo Fabricante e um mesmo Município se conectam via múltiplos caminhos de modelos diferentes em sinistros noturnos.,REDUNDANCY_TRIANGLES,True,True,False,0.0,513,513,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio), (s)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia), (s)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(mo:Modelo)-[:FABRICADO_POR]->(f:Fabricante)
+WHERE toLower(toString(pd.periodo)) = toLower(toString($periodo))
+WITH f.nome AS fabricante, m.nome AS municipio, collect(DISTINCT mo.nome) AS modelos
+WHERE size(modelos) > 1
+RETURN fabricante, municipio, modelos, size(modelos) AS quantidade_modelos
+ORDER BY quantidade_modelos DESC, fabricante, municipio",
+92,Quais caminhos topológicos conectam sinistros de ônibus a sinistros de bicicletas através da mesma condição de pista escorregadia na rodovia 101?,PATH_CROSS_LINKING,True,True,False,0.0,1,5,[],"MATCH (cp:CondicaoPista)
+WHERE toLower(toString(cp.tipo)) = 'escorregadia'
+MATCH (s_onibus:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia),
+      (s_onibus)-[:TEVE_CONDICAO_PISTA]->(cp),
+      (s_onibus)-[:ENVOLVE]->(v_onibus:Veiculo)-[:É_DO_TIPO]->(tv_onibus:TipoVeiculo)
+WHERE toLower(toString(r.numero)) = toLower(toString($rodovia))
+  AND toLower(toString(tv_onibus.tipo)) = toLower(toString($tipo_a))
+MATCH (s_bicicleta:Sinistro)-[:OCORREU_EM]->(l2:Localizacao)-[:NA_RODOVIA]->(r),
+      (s_bicicleta)-[:TEVE_CONDICAO_PISTA]->(cp),
+      (s_bicicleta)-[:ENVOLVE]->(v_bicicleta:Veiculo)-[:É_DO_TIPO]->(tv_bicicleta:TipoVeiculo)
+WHERE toLower(toString(tv_bicicleta.tipo)) = toLower(toString($tipo_b))
+WITH cp.tipo AS condicao_pista,
+     count(DISTINCT s_onibus) AS sinistros_onibus,
+     count(DISTINCT s_bicicleta) AS sinistros_bicicleta
+RETURN condicao_pista, sinistros_onibus, sinistros_bicicleta",
+93,Qual a assinatura estrutural de densidade periférica do grafo: quais Condições de Pista estão conectadas a sinistros fatais mas nunca se conectam a sensores de volumetria ativa?,PERIPHERAL_SIGNATURE,True,True,False,0.0,0,7,[],"MATCH (s:Sinistro)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista), (s)-[:ENVOLVE]->(p:Pessoa)
+WHERE toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+WITH DISTINCT cp, s
+WHERE NOT EXISTS {
+  MATCH (:LeituraVolumetria)-[:REGISTRADA_POR]->(:Sensor)
+}
+RETURN cp.tipo AS condicao_pista, count(DISTINCT s) AS quantidade_sinistros
+ORDER BY quantidade_sinistros DESC",
+94,Encontre subgrafos de homofilia estrutural: quais modelos de motocicletas da marca 'honda' possuem topologia de acidentes idêntica sob pista com material granulado?,STRUCTURAL_HOMOPHILY,True,True,False,0.0,3517,103,[],"MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo),
+      (s)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista),
+      (v)-[:É_UM]->(mo:Modelo)-[:FABRICADO_POR]->(fa:Fabricante)
+WHERE toLower(toString(fa.nome)) = toLower(toString($fabricante))
+  AND toLower(toString(cp.tipo)) = toLower(toString($condicao))
+  AND toLower(toString(tv.tipo)) = toLower(toString($tipo_veiculo))
+RETURN mo.nome AS nome_modelo",
+95,Mapeie o fluxo de conectividade estendida (4 saltos) conectando leituras de volumetria alteradas de madrugada a sinistros fatais na rodovia 101 através da malha municipal.,EXTENDED_FLOW_TRAVERSAL,True,True,False,0.0,4,5,[],"MATCH (lv:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia),
+      (lv)-[:REGISTRADA_POR]->(sensor:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)-[:PERTENCE_A]->(m:Municipio),
+      (s:Sinistro)-[:OCORREU_NO_DIA]->(d),
+      (s)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m),
+      (s)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia),
+      (l)-[:NA_RODOVIA]->(r:Rodovia),
+      (p:Pessoa)-[:ENVOLVIDA_EM]->(s)
+WHERE toLower(toString(pd.periodo)) = toLower(toString($periodo))
+  AND toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+  AND toLower(toString(r.numero)) = toLower(toString($rodovia))
+WITH m, count(DISTINCT lv) AS leituras_volumetria, count(DISTINCT s) AS sinistros_fatais
+RETURN m.nome AS nome, leituras_volumetria, sinistros_fatais",
+96,Quais caminhos curtos conectam diretamente duas marcas rivais de caminhões ('m.benz' e 'vw') a um mesmo subgrafo de engavetamento fatal?,RIVAL_CROSS_DETECTION,True,True,False,0.0,0,3,[],"MATCH (s:Sinistro)-[:ENVOLVE]->(v1:Veiculo)-[:É_UM]->(:Modelo)-[:FABRICADO_POR]->(f1:Fabricante), (s)-[:ENVOLVE]->(v2:Veiculo)-[:É_UM]->(:Modelo)-[:FABRICADO_POR]->(f2:Fabricante), (s)-[:ENVOLVE]->(p:Pessoa)
+WHERE toLower(toString(f1.nome)) = toLower(toString($marca_a))
+  AND toLower(toString(f2.nome)) = toLower(toString($marca_b))
+  AND toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+  AND toLower(toString(s.tipo_sinistro)) = toLower(toString('engavetamento'))
+WITH s
+RETURN s.title AS `Sinistro.title`",
+97,Quais são os 3 municípios da rodovia 101 sem sensores volumétricos que apresentam a maior concentração de vítimas fatais em sinistros com ônibus?,UNMONITORED_HOTSPOTS,True,True,False,0.0,0,3,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio),
+      (s)-[:ENVOLVE]->(v:Veiculo)-[:É_DO_TIPO]->(tv:TipoVeiculo),
+      (s)-[:ENVOLVE]->(p:Pessoa),
+      (s)-[:OCORREU_EM]->(l)-[:NA_RODOVIA]->(r:Rodovia)
+WHERE toLower(toString(tv.tipo)) = toLower(toString($tipo_veiculo))
+  AND toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+  AND toLower(toString(r.numero)) = toLower(toString($rodovia))
+  AND NOT EXISTS {
+    MATCH (sen:Sensor)-[:ESTA_LOCALIZADO_EM]->(:LocalSensor)-[:PERTENCE_A]->(m)
+  }
+WITH m.nome AS municipio, count(DISTINCT p) AS vitimas_fatais
+ORDER BY vitimas_fatais DESC
+LIMIT 3
+RETURN municipio, vitimas_fatais",
+98,Identifique a força de acoplamento topológico (Jaccard estrutural aproximado): quais Condições de Pista possuem o maior compartilhamento de caminhos ramificados com sinistros do período da 'madrugada'?,TOPOLOGICAL_COUPLING,True,True,False,0.0,1,7,[],"MATCH (s:Sinistro)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia),
+      (s)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista)
+WHERE toLower(toString(pd.periodo)) = toLower(toString($periodo))
+WITH count(DISTINCT s) AS total_sinistros_periodo
+MATCH (s:Sinistro)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia),
+      (s)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista)
+WHERE toLower(toString(pd.periodo)) = toLower(toString($periodo))
+WITH cp.tipo AS condicao_pista, total_sinistros_periodo, count(DISTINCT s) AS sinistros_compartilhados
+RETURN condicao_pista, toFloat(sinistros_compartilhados) / toFloat(total_sinistros_periodo) AS forca_acoplamento
+ORDER BY forca_acoplamento DESC
+LIMIT 1",
+99,Quais modelos de automóveis conectam-se indiretamente a sinistros em pista com buraco através de caminhos de co-ocorrência no município de São José?,INDIRECT_SUBGRAPH_LINK,True,True,False,0.0,53437,485,[],"MATCH (s:Sinistro)-[:OCORREU_EM]->(l:Localizacao)-[:LOCALIZADA_EM]->(m:Municipio),
+      (s)-[:TEVE_CONDICAO_PISTA]->(cp:CondicaoPista),
+      (s)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(mo:Modelo),
+      (v)-[:É_DO_TIPO]->(tv:TipoVeiculo)
+WHERE toLower(toString(cp.tipo)) = toLower(toString($condicao))
+  AND toLower(toString(m.nome)) = toLower(toString($municipio))
+  AND toLower(toString(tv.tipo)) = toLower(toString($tipo_veiculo))
+RETURN mo.nome AS nome",
+100,"Mapeie o subgrafo completo de vizinhança de 3º nível que conecta a marca de motocicletas 'yamaha' a rodovias e períodos, isolando o peso estrutural dessa marca na letalidade da rede.",3RD_LEVEL_NEIGHBORHOOD,True,True,True,1.0,4,4,[],"MATCH (s:Sinistro)-[:ENVOLVE]->(v:Veiculo)-[:É_UM]->(:Modelo)-[:FABRICADO_POR]->(f:Fabricante),
+      (s)-[:ENVOLVE]->(p:Pessoa),
+      (s)-[:OCORREU_EM]->(l:Localizacao)-[:NA_RODOVIA]->(r:Rodovia),
+      (s)-[:OCORREU_NO_PERIODO]->(pd:PeriodoDia)
+WHERE toLower(toString(f.nome)) = toLower(toString($fabricante))
+  AND toLower(toString(p.estado_fisico)) = toLower(toString($estado))
+WITH r.numero AS rodovia_numero, pd.periodo AS periodo, count(DISTINCT s) AS sinistros_letais
+RETURN rodovia_numero, periodo, sinistros_letais
+ORDER BY sinistros_letais DESC",

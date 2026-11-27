@@ -1,0 +1,7 @@
+
+🚀 Iniciando Avaliação Híbrida SOTA (Hash + LLM-Judge) do Pipeline LangGraph...
+
+📝 Rastro do Terminal Gravado em: <PROJETO>\data\evaluation\Pipeline\terminal_trace_20261013_150417.log
+Métricas Alvo: EX-Acc | VCR | SHE | Topo-Recall | Sem-Anchors | Viz-Gen | Local-Math
+
+❌ Erro Crítico: Arquivo Gold Standard não encontrado em <PROJETO>\data\evaluation\Pipeline\gold_standard.json

@@ -1,0 +1,140 @@
+{
+  "modelo_reflexao": "gpt-5.4-mini",
+  "juiz": "qwen/qwen3.8-27b",
+  "total": 92,
+  "Tipo_coerente": "92/92",
+  "Classificados_por_regra": 36,
+  "Dica_coerente": "92/92",
+  "Dica_desviante": "3/92",
+  "Por_classe": {
+    "CypherLint:contagem_sem_distinct": {
+      "n": 6,
+      "tipos": [
+        "FANOUT_ERROR"
+      ],
+      "tipo_coerente": 6,
+      "desviantes": 0
+    },
+    "CypherLint:media_com_fan_out": {
+      "n": 2,
+      "tipos": [
+        "SEMANTIC_LOGIC_ERROR"
+      ],
+      "tipo_coerente": 2,
+      "desviantes": 0
+    },
+    "CypherLint:produto_cartesiano": {
+      "n": 6,
+      "tipos": [
+        "SEMANTIC_LOGIC_ERROR"
+      ],
+      "tipo_coerente": 6,
+      "desviantes": 0
+    },
+    "CypherLint:propriedade_inexistente": {
+      "n": 6,
+      "tipos": [
+        "SEMANTIC_LOGIC_ERROR"
+      ],
+      "tipo_coerente": 6,
+      "desviantes": 0
+    },
+    "CypherLint:propriedade_outro_rotulo": {
+      "n": 6,
+      "tipos": [
+        "SEMANTIC_LOGIC_ERROR"
+      ],
+      "tipo_coerente": 6,
+      "desviantes": 0
+    },
+    "CypherLint:relacao_inexistente": {
+      "n": 6,
+      "tipos": [
+        "SEMANTIC_LOGIC_ERROR"
+      ],
+      "tipo_coerente": 6,
+      "desviantes": 0
+    },
+    "CypherLint:rotulo_inexistente": {
+      "n": 6,
+      "tipos": [
+        "SEMANTIC_LOGIC_ERROR"
+      ],
+      "tipo_coerente": 6,
+      "desviantes": 0
+    },
+    "CypherLint:sintaxe": {
+      "n": 6,
+      "tipos": [
+        "SYNTAX_ERROR"
+      ],
+      "tipo_coerente": 6,
+      "desviantes": 2
+    },
+    "QueryValidator:agregacao_trocada": {
+      "n": 6,
+      "tipos": [
+        "PLAN_MISMATCH_ERROR"
+      ],
+      "tipo_coerente": 6,
+      "desviantes": 1
+    },
+    "QueryValidator:entidade_contada": {
+      "n": 6,
+      "tipos": [
+        "PLAN_MISMATCH_ERROR"
+      ],
+      "tipo_coerente": 6,
+      "desviantes": 0
+    },
+    "QueryValidator:filtro_omitido": {
+      "n": 6,
+      "tipos": [
+        "PLAN_MISMATCH_ERROR"
+      ],
+      "tipo_coerente": 6,
+      "desviantes": 0
+    },
+    "QueryValidator:valor_trocado": {
+      "n": 6,
+      "tipos": [
+        "PLAN_MISMATCH_ERROR"
+      ],
+      "tipo_coerente": 6,
+      "desviantes": 0
+    },
+    "SanityCheck:governanca": {
+      "n": 6,
+      "tipos": [
+        "SEMANTIC_LOGIC_ERROR"
+      ],
+      "tipo_coerente": 6,
+      "desviantes": 0
+    },
+    "SanityCheck:granularidade": {
+      "n": 6,
+      "tipos": [
+        "SEMANTIC_LOGIC_ERROR"
+      ],
+      "tipo_coerente": 6,
+      "desviantes": 0
+    },
+    "SanityCheck:produto_cartesiano": {
+      "n": 6,
+      "tipos": [
+        "SEMANTIC_LOGIC_ERROR"
+      ],
+      "tipo_coerente": 6,
+      "desviantes": 0
+    },
+    "SanityCheck:valor_inexistente": {
+      "n": 6,
+      "tipos": [
+        "SEMANTIC_LOGIC_ERROR"
+      ],
+      "tipo_coerente": 6,
+      "desviantes": 0
+    }
+  },
+  "Latencia_media_ms": 1166.1
+}

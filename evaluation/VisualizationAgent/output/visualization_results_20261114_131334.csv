@@ -1,0 +1,39 @@
+﻿id,esperado,tracos,sucesso,tentativas,tipo_ok,modificadores_ok,colunas_ausentes,latencia_s,erro,codigo
+TC_01,Gráfico de Barras (bar chart),bar,True,1,True,True,,2.38,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp428ge0md.csv')
+fig = px.bar(df, x='municipio', y='total_acidentes', title='Total de Acidentes por Município')
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_02,Gráfico de Pizza ou Rosca (pie chart),pie,True,1,True,False,,1.53,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpmvrr9v9x.csv')
+
+fig = px.pie(
+    df,
+    names='fase',
+    values='quantidade',
+    title='Proporção de acidentes por fase do dia'
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+TC_03,Gráfico de Linhas (line chart),scatter,True,1,True,True,vitimas_graves,1.91,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmphp0e8ylm.csv')
+
+ordem_meses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez']
+df['mes'] = pd.Categorical(df['mes'], categories=ordem_meses, ordered=True)
+df = df.sort_values('mes')
+
+fig = px.line(
+    df,
+    x='mes',
+    y='vitimas_graves',
+    markers=True,
+    title='Evolução Mensal de Vítimas Graves em 2023',
+    labels={'mes': 'Mês', 'vitimas_graves': 'Vítimas graves'}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"

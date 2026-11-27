@@ -1,0 +1,108 @@
+{
+  "metadata": {
+    "agent": "FactCheckerAgent",
+    "metrics": {
+      "Accuracy": 0.6,
+      "NegativeRejection": 1.0,
+      "Sensitivity": 0.0
+    },
+    "confusion_matrix": {
+      "TP": 0,
+      "TN": 6,
+      "FP": 0,
+      "FN": 4
+    }
+  },
+  "logs": [
+    {
+      "id": "GS_FC_001",
+      "expected": "sucesso",
+      "agent_verdict": "falha",
+      "raw_verdict": "falha",
+      "confusion_matrix": "FN (Falsa Rejeição)",
+      "reasoning": "",
+      "latency_ms": 1170.87
+    },
+    {
+      "id": "GS_FC_002",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "",
+      "latency_ms": 1309.66
+    },
+    {
+      "id": "GS_FC_003",
+      "expected": "sucesso",
+      "agent_verdict": "falha",
+      "raw_verdict": "falha",
+      "confusion_matrix": "FN (Falsa Rejeição)",
+      "reasoning": "",
+      "latency_ms": 673.09
+    },
+    {
+      "id": "GS_FC_004",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "",
+      "latency_ms": 1100.65
+    },
+    {
+      "id": "GS_FC_005",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "",
+      "latency_ms": 618.5
+    },
+    {
+      "id": "GS_FC_006",
+      "expected": "sucesso",
+      "agent_verdict": "falha",
+      "raw_verdict": "falha",
+      "confusion_matrix": "FN (Falsa Rejeição)",
+      "reasoning": "",
+      "latency_ms": 1239.1
+    },
+    {
+      "id": "GS_FC_007",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "",
+      "latency_ms": 1623.32
+    },
+    {
+      "id": "GS_FC_008",
+      "expected": "sucesso",
+      "agent_verdict": "falha",
+      "raw_verdict": "falha",
+      "confusion_matrix": "FN (Falsa Rejeição)",
+      "reasoning": "",
+      "latency_ms": 616.27
+    },
+    {
+      "id": "GS_FC_009",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "",
+      "latency_ms": 932.35
+    },
+    {
+      "id": "GS_FC_010",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "falha",
+      "confusion_matrix": "TN",
+      "reasoning": "",
+      "latency_ms": 1082.8
+    }
+  ]
+}

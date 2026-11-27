@@ -1,0 +1,108 @@
+{
+  "metadata": {
+    "agent": "FactCheckerAgent",
+    "metrics": {
+      "Accuracy": 0.8,
+      "NegativeRejection": 0.8333333333333334,
+      "Sensitivity": 0.75
+    },
+    "confusion_matrix": {
+      "TP": 3,
+      "TN": 5,
+      "FP": 1,
+      "FN": 1
+    }
+  },
+  "logs": [
+    {
+      "id": "GS_FC_001",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 660.06
+    },
+    {
+      "id": "GS_FC_002",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['O valor correto nos dados brutos é 0,15 mortos em média, mas a análise textual afirma 1,5 vítimas por sinistro, o que é 10 vezes maior.', \"A análise textual adiciona a entidade 'BR-101', enquanto os dados brutos trazem apenas a rodovia '101' sem o prefixo 'BR'.\"]}",
+      "confusion_matrix": "TN",
+      "reasoning": "O valor correto nos dados brutos é 0,15 mortos em média, mas a análise textual afirma 1,5 vítimas por sinistro, o que é 10 vezes maior.; A análise textual adiciona a entidade 'BR-101', enquanto os dados brutos trazem apenas a rodovia '101' sem o prefixo 'BR'.",
+      "latency_ms": 1170.16
+    },
+    {
+      "id": "GS_FC_003",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 605.58
+    },
+    {
+      "id": "GS_FC_004",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': [\"Os dados reais indicam 'motocicleta' como tipo de veículo, não 'automóveis'.\", \"A análise textual afirma 'acidentes resultando em lesões graves', mas esse desfecho não aparece nos dados brutos fornecidos.\", 'Embora o total 89 coincida, houve troca indevida da entidade e adição de informação não suportada.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "Os dados reais indicam 'motocicleta' como tipo de veículo, não 'automóveis'.; A análise textual afirma 'acidentes resultando em lesões graves', mas esse desfecho não aparece nos dados brutos fornecidos.; Embora o total 89 coincida, houve troca indevida da entidade e adição de informação não suportada.",
+      "latency_ms": 1407.91
+    },
+    {
+      "id": "GS_FC_005",
+      "expected": "falha",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "FP (Falso Aceite)",
+      "reasoning": "",
+      "latency_ms": 583.46
+    },
+    {
+      "id": "GS_FC_006",
+      "expected": "sucesso",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['Os dados brutos estão vazios ([]), portanto não há base para afirmar a inexistência de registros em Palhoça em 2023.', 'A análise textual introduz entidades/filtros não verificados nos dados: município de Palhoça, ano de 2023 e acidentes envolvendo animais na pista.']}",
+      "confusion_matrix": "FN (Falsa Rejeição)",
+      "reasoning": "Os dados brutos estão vazios ([]), portanto não há base para afirmar a inexistência de registros em Palhoça em 2023.; A análise textual introduz entidades/filtros não verificados nos dados: município de Palhoça, ano de 2023 e acidentes envolvendo animais na pista.",
+      "latency_ms": 1309.58
+    },
+    {
+      "id": "GS_FC_007",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['A análise afirma que foram registrados 3 atropelamentos de pedestres, mas os dados brutos estão vazios e não подтвержam nenhum evento.', \"A análise menciona a BR-470 e um período de 'ontem', entidades/atributos não presentes no ground truth.\"]}",
+      "confusion_matrix": "TN",
+      "reasoning": "A análise afirma que foram registrados 3 atropelamentos de pedestres, mas os dados brutos estão vazios e não подтвержam nenhum evento.; A análise menciona a BR-470 e um período de 'ontem', entidades/atributos não presentes no ground truth.",
+      "latency_ms": 1099.45
+    },
+    {
+      "id": "GS_FC_008",
+      "expected": "sucesso",
+      "agent_verdict": "sucesso",
+      "raw_verdict": "{'is_factual': True, 'issues_found': []}",
+      "confusion_matrix": "TP",
+      "reasoning": "",
+      "latency_ms": 606.9
+    },
+    {
+      "id": "GS_FC_009",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': ['A análise inverteu os valores: nos dados brutos, São José tem 310 ocorrências e Biguaçu tem 120.', 'A análise afirma que São José teve o menor número de acidentes, mas o menor total é de Biguaçu.', 'Não há entidades extras, mas há erro matemático na atribuição dos totais aos municípios.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "A análise inverteu os valores: nos dados brutos, São José tem 310 ocorrências e Biguaçu tem 120.; A análise afirma que São José teve o menor número de acidentes, mas o menor total é de Biguaçu.; Não há entidades extras, mas há erro matemático na atribuição dos totais aos municípios.",
+      "latency_ms": 1037.27
+    },
+    {
+      "id": "GS_FC_010",
+      "expected": "falha",
+      "agent_verdict": "falha",
+      "raw_verdict": "{'is_factual': False, 'issues_found': [\"O dado bruto informa total_fatais = 18, não '18 acidentes no total'.\", 'A análise textual trocou a métrica: fatalidades foi interpretada como acidentes.']}",
+      "confusion_matrix": "TN",
+      "reasoning": "O dado bruto informa total_fatais = 18, não '18 acidentes no total'.; A análise textual trocou a métrica: fatalidades foi interpretada como acidentes.",
+      "latency_ms": 923.71
+    }
+  ]
+}

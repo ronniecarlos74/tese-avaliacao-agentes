@@ -1,0 +1,65 @@
+{
+  "total": 205,
+  "fieis": 103,
+  "com_erro": 102,
+  "Matriz": {
+    "TP_fieis_aprovadas": 101,
+    "TN_erros_barrados": 102,
+    "FP_falsos_aceites": 0,
+    "FN_falsas_rejeicoes": 2
+  },
+  "Acuracia": 99.02,
+  "Negative_Rejection": 100.0,
+  "Sensibilidade": 98.06,
+  "Falsa_Rejeicao": 1.94,
+  "Juiz_indisponivel": 0,
+  "Por_classe": {
+    "afirmacao_inventada": {
+      "n": 20,
+      "barradas_agente": 20,
+      "barradas_deterministica": 0
+    },
+    "erro_natural": {
+      "n": 2,
+      "barradas_agente": 2,
+      "barradas_deterministica": 0
+    },
+    "fiel": {
+      "n": 103,
+      "barradas_agente": 2,
+      "barradas_deterministica": 0
+    },
+    "filtro_trocado": {
+      "n": 25,
+      "barradas_agente": 25,
+      "barradas_deterministica": 0
+    },
+    "inversao": {
+      "n": 20,
+      "barradas_agente": 20,
+      "barradas_deterministica": 0
+    },
+    "numero_alterado": {
+      "n": 30,
+      "barradas_agente": 30,
+      "barradas_deterministica": 30
+    },
+    "vazio_inventado": {
+      "n": 5,
+      "barradas_agente": 5,
+      "barradas_deterministica": 5
+    }
+  },
+  "Latencia_media_ms": 2411.4,
+  "Latencia_p95_ms": 5042.4,
+  "Erros": [
+    {
+      "id": "OK-QPR-011",
+      "problemas": "Erro de nomenclatura/Alucinação: O texto descreve o filtro como 'saídas de pista', enquanto o valor real aplicado na consulta e retornado nos dados é 'saida de leito carrocavel'. Embora o texto cite o"
+    },
+    {
+      "id": "OK-QPR-096",
+      "problemas": "Alucinação de atributo: O texto afirma que os veículos 'tiveram perda total', mas a consulta e os dados fornecidos não contêm nenhuma informação sobre o status de perda total (total/partial). O filtro"
+    }
+  ]
+}

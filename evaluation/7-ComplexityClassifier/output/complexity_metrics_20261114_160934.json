@@ -1,0 +1,96 @@
+{
+  "modelo": "qwen/qwen3.8-27b",
+  "Fallbacks": 0,
+  "desenvolvimento": {
+    "total": 3,
+    "suporte": {
+      "SIMPLE": 3,
+      "MODERATE": 0,
+      "COMPLEX": 0
+    },
+    "Acuracia": 100.0,
+    "Macro_F1": 1.0,
+    "Matriz": {
+      "SIMPLE": {
+        "SIMPLE": 3,
+        "MODERATE": 0,
+        "COMPLEX": 0
+      },
+      "MODERATE": {
+        "SIMPLE": 0,
+        "MODERATE": 0,
+        "COMPLEX": 0
+      },
+      "COMPLEX": {
+        "SIMPLE": 0,
+        "MODERATE": 0,
+        "COMPLEX": 0
+      }
+    },
+    "Caminho_rapido_regex": {
+      "n": 3,
+      "media_ms": 1.2,
+      "max_ms": 3.7,
+      "acuracia": 100.0
+    },
+    "Caminho_LLM": {
+      "n": 0,
+      "media_ms": null,
+      "max_ms": null,
+      "acuracia": null
+    },
+    "Latencia_media_ms": 1.2,
+    "Tempo_total_s": 0.0,
+    "Erros": []
+  },
+  "separado": {
+    "total": 3,
+    "suporte": {
+      "SIMPLE": 2,
+      "MODERATE": 0,
+      "COMPLEX": 1
+    },
+    "Acuracia": 66.67,
+    "Macro_F1": 0.4,
+    "Matriz": {
+      "SIMPLE": {
+        "SIMPLE": 2,
+        "MODERATE": 0,
+        "COMPLEX": 0
+      },
+      "MODERATE": {
+        "SIMPLE": 0,
+        "MODERATE": 0,
+        "COMPLEX": 0
+      },
+      "COMPLEX": {
+        "SIMPLE": 1,
+        "MODERATE": 0,
+        "COMPLEX": 0
+      }
+    },
+    "Caminho_rapido_regex": {
+      "n": 0,
+      "media_ms": null,
+      "max_ms": null,
+      "acuracia": null
+    },
+    "Caminho_LLM": {
+      "n": 3,
+      "media_ms": 3673.8,
+      "max_ms": 4626.2,
+      "acuracia": 66.67
+    },
+    "Latencia_media_ms": 3673.8,
+    "Tempo_total_s": 11.02,
+    "Erros": [
+      {
+        "qid": "Q03",
+        "gold": "COMPLEX",
+        "pred": "SIMPLE",
+        "rota": "llm",
+        "pergunta": "Qual o VMD de motos no Morro do Boi?"
+      }
+    ]
+  }
+}

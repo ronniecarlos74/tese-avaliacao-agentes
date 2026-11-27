@@ -1,0 +1,3413 @@
+[
+  {
+    "id": "GS_001",
+    "categoria": "ATOMIC_GEO_TIME",
+    "question": "Quantos sinistros com vítimas fatais ocorreram em Palhoça no ano de 2023?",
+    "params": {
+      "nome_municipio": "palhoca",
+      "ano": 2023,
+      "classificacao_acidente": "com vitimas fatais"
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "NONE",
+    "gold_topology": []
+  },
+  {
+    "id": "GS_002",
+    "categoria": "ATOMIC_PERSON_VEHICLE",
+    "question": "Liste os homens acima de 60 anos que saíram ilesos em acidentes com caminhões trator.",
+    "params": {
+      "genero_pessoa": "masculino",
+      "idade_min": 60,
+      "estado_fisico": "ileso",
+      "tipo_veiculo": "caminhao trator"
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "NONE",
+    "gold_topology": []
+  },
+  {
+    "id": "GS_003",
+    "categoria": "COMPARE_UF_LETHALITY",
+    "question": "Compare o número de óbitos entre Palhoça e São José em 2022.",
+    "params": {
+      "nome_municipio_list": [
+        "palhoca",
+        "sao jose"
+      ],
+      "estado_fisico": "obito",
+      "ano": 2022
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "COMPARE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "nome_municipio_list": [
+            "palhoca"
+          ],
+          "estado_fisico": "obito",
+          "ano": 2022
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "nome_municipio_list": [
+            "sao jose"
+          ],
+          "estado_fisico": "obito",
+          "ano": 2022
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ],
+    "revisao_2026_11_13": "lugares trocados para SC; antes: Compare o número de óbitos entre Santa Catarina e Paraná em 2022."
+  },
+  {
+    "id": "GS_004",
+    "categoria": "COMPARE_WEATHER",
+    "question": "Houve mais saídas de leito carroçável com chuva ou com neblina?",
+    "params": {
+      "tipo_condicao_meteorologica_list": [
+        "chuva",
+        "neblina"
+      ],
+      "tipo_acidente": "saida de leito carrocavel"
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "COMPARE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "tipo_condicao_meteorologica_list": [
+            "chuva"
+          ],
+          "tipo_acidente": "saida de leito carrocavel"
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "tipo_condicao_meteorologica_list": [
+            "neblina"
+          ],
+          "tipo_acidente": "saida de leito carrocavel"
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_005",
+    "categoria": "SEQUENCE_MONTHS",
+    "question": "Qual foi a evolução do número de atropelamentos de pedestres de janeiro para fevereiro na BR-101?",
+    "params": {
+      "tipo_acidente": "atropelamento de pedestre",
+      "rodovia": "BR-101",
+      "mes_list": [
+        1,
+        2
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "SEQUENCE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "tipo_acidente": "atropelamento de pedestre",
+          "rodovia": "BR-101",
+          "mes_list": [
+            1
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "tipo_acidente": "atropelamento de pedestre",
+          "rodovia": "BR-101",
+          "mes_list": [
+            2
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_006",
+    "categoria": "RATIO_CAUSE",
+    "question": "Do total de acidentes noturnos (plena noite), qual a proporção causada por ingestão de álcool?",
+    "params": {
+      "fase_dia": "plena noite",
+      "descricao_causa": "ingestão de álcool"
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "RATIO",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "fase_dia": "plena noite",
+          "descricao_causa": "ingestão de álcool"
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "fase_dia": "plena noite"
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_007",
+    "categoria": "UNION_VEHICLE_TYPE",
+    "question": "Totalize as vítimas com lesões graves envolvendo bicicletas e motocicletas no estado de SC.",
+    "params": {
+      "estado_fisico": "lesoes graves",
+      "tipo_veiculo_list": [
+        "bicicleta",
+        "motocicleta"
+      ],
+      "sigla_uf": "sc"
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "UNION",
+    "gold_topology": [],
+    "revisao_2026_11_13": "lugares trocados para SC; antes: Totalize as vítimas com lesões graves envolvendo bicicletas e motocicletas no estado de SP.",
+    "revisao_2026_11_13_uniao": "antes: decomposta em 3 sub-consultas. Soma sobre uma lista de valores, sem operador de comparação, é uma consulta única com IN (regra do QueryComplexityClassifierAgent e do roteador, anterior à avaliação); count(DISTINCT) evita a dupla contagem da soma de ramos."
+  },
+  {
+    "id": "GS_008",
+    "categoria": "COMPARE_ROAD_CONDITION",
+    "question": "A pista escorregadia causou mais acidentes do que a pista com buracos?",
+    "params": {
+      "tipo_condicao_pista_list": [
+        "escorregadia",
+        "com buracos"
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "COMPARE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "tipo_condicao_pista_list": [
+            "escorregadia"
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "tipo_condicao_pista_list": [
+            "com buracos"
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_009",
+    "categoria": "ATOMIC_HIGHWAY_DIRECTION",
+    "question": "Quantos acidentes ocorreram no sentido decrescente da BR-101 durante o ano de 2021?",
+    "params": {
+      "rodovia": "BR-101",
+      "sentido_via": "decrescente",
+      "ano": 2021
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "NONE",
+    "gold_topology": [],
+    "revisao_2026_11_13": "lugares trocados para SC; antes: Quantos acidentes ocorreram no sentido decrescente da BR-116 durante o ano de 2021?"
+  },
+  {
+    "id": "GS_010",
+    "categoria": "SEQUENCE_YEARS_CAUSE",
+    "question": "Qual a tendência de acidentes causados por falha mecânica entre 2020 e 2023?",
+    "params": {
+      "descricao_causa": "falha mecânica no veículo",
+      "ano_list": [
+        2020,
+        2023
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "SEQUENCE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "descricao_causa": "falha mecânica no veículo",
+          "ano_list": [
+            2020
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "descricao_causa": "falha mecânica no veículo",
+          "ano_list": [
+            2023
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_011",
+    "categoria": "COMPARE_ROAD_TYPES",
+    "question": "Houve mais colisões traseiras em pista dupla ou pista simples?",
+    "params": {
+      "tipo_acidente": "colisao traseira",
+      "tipo_pista_list": [
+        "dupla",
+        "simples"
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "COMPARE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "tipo_acidente": "colisao traseira",
+          "tipo_pista_list": [
+            "dupla"
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "tipo_acidente": "colisao traseira",
+          "tipo_pista_list": [
+            "simples"
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_012",
+    "categoria": "RATIO_GENDER",
+    "question": "Qual a proporção de mulheres com lesões leves em relação ao total de vítimas com lesões leves?",
+    "params": {
+      "genero_pessoa": "feminino",
+      "estado_fisico": "lesoes leves"
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "RATIO",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "genero_pessoa": "feminino",
+          "estado_fisico": "lesoes leves"
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "estado_fisico": "lesoes leves"
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_013",
+    "categoria": "COMPARE_TIME_PHASE",
+    "question": "Compare o número de acidentes na BR-101 durante o pleno dia e o amanhecer.",
+    "params": {
+      "rodovia": "BR-101",
+      "fase_dia_list": [
+        "pleno dia",
+        "amanhecer"
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "COMPARE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "rodovia": "BR-101",
+          "fase_dia_list": [
+            "pleno dia"
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "rodovia": "BR-101",
+          "fase_dia_list": [
+            "amanhecer"
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_014",
+    "categoria": "ATOMIC_TRUCK_NIGHT",
+    "question": "Mostre os acidentes com caminhões durante a plena noite causados por animais na pista.",
+    "params": {
+      "tipo_veiculo": "caminhao",
+      "fase_dia": "plena noite",
+      "descricao_causa": "animais na pista"
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "NONE",
+    "gold_topology": []
+  },
+  {
+    "id": "GS_015",
+    "categoria": "RATIO_WEATHER",
+    "question": "Do total de acidentes em Joinville, qual a porcentagem que ocorreu com chuva?",
+    "params": {
+      "nome_municipio": "joinville",
+      "tipo_condicao_meteorologica": "chuva"
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "RATIO",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "nome_municipio": "joinville",
+          "tipo_condicao_meteorologica": "chuva"
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "nome_municipio": "joinville"
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ],
+    "revisao_2026_11_13": "lugares trocados para SC; antes: Do total de acidentes em Curitiba, qual a porcentagem que ocorreu com chuva?"
+  },
+  {
+    "id": "GS_016",
+    "categoria": "UNION_CAUSES",
+    "question": "Some os acidentes causados por dormir ao volante e desobediência às normas de trânsito em 2023.",
+    "params": {
+      "descricao_causa_list": [
+        "dormir ao volante",
+        "desobediência às normas de trânsito pelo condutor"
+      ],
+      "ano": 2023
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "UNION",
+    "gold_topology": [],
+    "revisao_2026_11_13_uniao": "antes: decomposta em 3 sub-consultas. Soma sobre uma lista de valores, sem operador de comparação, é uma consulta única com IN (regra do QueryComplexityClassifierAgent e do roteador, anterior à avaliação); count(DISTINCT) evita a dupla contagem da soma de ramos."
+  },
+  {
+    "id": "GS_017",
+    "categoria": "COMPARE_MANEUVER",
+    "question": "Houve mais colisões causadas por conversão à esquerda ou conversão à direita?",
+    "params": {
+      "tipo_manobra_list": [
+        "conversao a esquerda",
+        "conversao a direita"
+      ],
+      "tipo_acidente": "colisao transversal"
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "COMPARE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "tipo_manobra_list": [
+            "conversao a esquerda"
+          ],
+          "tipo_acidente": "colisao transversal"
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "tipo_manobra_list": [
+            "conversao a direita"
+          ],
+          "tipo_acidente": "colisao transversal"
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_018",
+    "categoria": "ATOMIC_MODEL_BRAND",
+    "question": "Quantos acidentes envolveram veículos da marca Toyota do modelo Corolla em SC?",
+    "params": {
+      "nome_fabricante": "toyota",
+      "nome_modelo": "corolla",
+      "sigla_uf": "sc"
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "NONE",
+    "gold_topology": []
+  },
+  {
+    "id": "GS_019",
+    "categoria": "RATIO_FATAL_VEHICLE",
+    "question": "Qual a proporção de óbitos em acidentes de motocicleta comparado ao total de acidentes de motocicleta?",
+    "params": {
+      "estado_fisico": "obito",
+      "tipo_veiculo": "motocicleta"
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "RATIO",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "estado_fisico": "obito",
+          "tipo_veiculo": "motocicleta"
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "tipo_veiculo": "motocicleta"
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_020",
+    "categoria": "COMPARE_YEARS_BR",
+    "question": "Compare o número de acidentes graves na BR-101 entre os anos de 2021 e 2022.",
+    "params": {
+      "rodovia": "BR-101",
+      "classificacao_acidente": "com vitimas feridas graves",
+      "ano_list": [
+        2021,
+        2022
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "COMPARE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "rodovia": "BR-101",
+          "classificacao_acidente": "com vitimas feridas graves",
+          "ano_list": [
+            2021
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "rodovia": "BR-101",
+          "classificacao_acidente": "com vitimas feridas graves",
+          "ano_list": [
+            2022
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ],
+    "revisao_2026_11_13": "lugares trocados para SC; antes: Compare o número de acidentes graves na BR-381 entre os anos de 2021 e 2022."
+  },
+  {
+    "id": "GS_021",
+    "categoria": "COMPARE_ROAD_LAYOUT",
+    "question": "Ocorreram mais saídas de leito carroçável em reta ou em curva?",
+    "params": {
+      "tipo_acidente": "saida de leito carrocavel",
+      "descricao_tracado_list": [
+        "reta",
+        "curva"
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "COMPARE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "tipo_acidente": "saida de leito carrocavel",
+          "descricao_tracado_list": [
+            "reta"
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "tipo_acidente": "saida de leito carrocavel",
+          "descricao_tracado_list": [
+            "curva"
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_022",
+    "categoria": "RATIO_LAND_USE",
+    "question": "Qual a porcentagem de atropelamentos de animais em perímetro urbano em relação ao total de atropelamentos de animais?",
+    "params": {
+      "tipo_acidente": "atropelamento de animal",
+      "descricao_uso_solo": "urbano"
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "RATIO",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "tipo_acidente": "atropelamento de animal",
+          "descricao_uso_solo": "urbano"
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "tipo_acidente": "atropelamento de animal"
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_023",
+    "categoria": "ATOMIC_LICENSE_PLATE",
+    "question": "Mostre os acidentes com caminhões de placa comercial em SC em 2023.",
+    "params": {
+      "tipo_veiculo": "caminhao",
+      "descricao_tipo_placa": "comercial",
+      "sigla_uf": "sc",
+      "ano": 2023
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "NONE",
+    "gold_topology": [],
+    "revisao_2026_11_13": "lugares trocados para SC; antes: Mostre os acidentes com caminhões de placa comercial no Paraná em 2023."
+  },
+  {
+    "id": "GS_024",
+    "categoria": "COMPARE_VOLUMETRY",
+    "question": "Compare o volume registrado de veículos de passeio com o volume de veículos comerciais na BR-101.",
+    "params": {
+      "tipo_veiculo_contado_list": [
+        "passeio",
+        "comercial"
+      ],
+      "rodovia": "BR-101"
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "COMPARE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "tipo_veiculo_contado_list": [
+            "passeio"
+          ],
+          "rodovia": "BR-101"
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "tipo_veiculo_contado_list": [
+            "comercial"
+          ],
+          "rodovia": "BR-101"
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_025",
+    "categoria": "SEQUENCE_VOLUMETRY_MONTHS",
+    "question": "O volume de tráfego de caminhões no Km 200 aumentou de novembro para dezembro?",
+    "params": {
+      "tipo_veiculo_contado": "caminhao",
+      "km": "200",
+      "mes_list": [
+        11,
+        12
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "SEQUENCE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "tipo_veiculo_contado": "caminhao",
+          "km": "200",
+          "mes_list": [
+            11
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "tipo_veiculo_contado": "caminhao",
+          "km": "200",
+          "mes_list": [
+            12
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_026",
+    "categoria": "UNION_BRANDS",
+    "question": "Qual o total de vítimas envolvendo veículos da marca Honda e Chevrolet?",
+    "params": {
+      "nome_fabricante_list": [
+        "honda",
+        "chevrolet"
+      ]
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "UNION",
+    "gold_topology": [],
+    "revisao_2026_11_13_uniao": "antes: decomposta em 3 sub-consultas. Soma sobre uma lista de valores, sem operador de comparação, é uma consulta única com IN (regra do QueryComplexityClassifierAgent e do roteador, anterior à avaliação); count(DISTINCT) evita a dupla contagem da soma de ramos."
+  },
+  {
+    "id": "GS_027",
+    "categoria": "RATIO_DIRECTION",
+    "question": "Da totalidade de acidentes na BR-101 em SC, qual percentual ocorreu no sentido crescente?",
+    "params": {
+      "rodovia": "BR-101",
+      "sigla_uf": "sc",
+      "sentido_via": "crescente"
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "RATIO",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "rodovia": "BR-101",
+          "sigla_uf": "sc",
+          "sentido_via": "crescente"
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "rodovia": "BR-101",
+          "sigla_uf": "sc"
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ],
+    "revisao_2026_11_13": "lugares trocados para SC; antes: Da totalidade de acidentes na BR-116 em SP, qual percentual ocorreu no sentido crescente?"
+  },
+  {
+    "id": "GS_028",
+    "categoria": "COMPARE_3_STATES",
+    "question": "Compare os acidentes com chuva forte entre Palhoça, São José e Biguaçu.",
+    "params": {
+      "tipo_condicao_meteorologica": "chuva forte",
+      "nome_municipio_list": [
+        "palhoca",
+        "sao jose",
+        "biguacu"
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "COMPARE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "tipo_condicao_meteorologica": "chuva forte",
+          "nome_municipio_list": [
+            "palhoca"
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "tipo_condicao_meteorologica": "chuva forte",
+          "nome_municipio_list": [
+            "sao jose"
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [],
+        "filters": {
+          "tipo_condicao_meteorologica": "chuva forte",
+          "nome_municipio_list": [
+            "biguacu"
+          ]
+        }
+      },
+      {
+        "id": 4,
+        "depends_on": [
+          1,
+          2,
+          3
+        ],
+        "filters": {}
+      }
+    ],
+    "revisao_2026_11_13": "lugares trocados para SC; antes: Compare os acidentes com chuva forte entre RS, SC e PR."
+  },
+  {
+    "id": "GS_029",
+    "categoria": "ATOMIC_5_FILTERS",
+    "question": "Liste acidentes com chuva, à noite, em pista simples, na BR-101, estado de SC.",
+    "params": {
+      "tipo_condicao_meteorologica": "chuva",
+      "fase_dia": "plena noite",
+      "tipo_pista": "simples",
+      "rodovia": "BR-101",
+      "sigla_uf": "sc"
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "NONE",
+    "gold_topology": []
+  },
+  {
+    "id": "GS_030",
+    "categoria": "COMPARE_WEATHER_AND_TIME",
+    "question": "Houve mais óbitos com neblina ao amanhecer ou com chuva à noite?",
+    "params": {
+      "estado_fisico": "obito",
+      "tipo_condicao_meteorologica_list": [
+        "neblina",
+        "chuva"
+      ],
+      "fase_dia_list": [
+        "amanhecer",
+        "plena noite"
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "COMPARE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "estado_fisico": "obito",
+          "tipo_condicao_meteorologica_list": [
+            "neblina"
+          ],
+          "fase_dia_list": [
+            "amanhecer"
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "estado_fisico": "obito",
+          "tipo_condicao_meteorologica_list": [
+            "chuva"
+          ],
+          "fase_dia_list": [
+            "plena noite"
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_031",
+    "categoria": "RATIO_MOTORCYCLE",
+    "question": "Qual a proporção de motocicletas envolvidas em acidentes com lesões graves em relação ao total de veículos com lesões graves?",
+    "params": {
+      "tipo_veiculo": "motocicleta",
+      "estado_fisico": "lesoes graves"
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "RATIO",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "tipo_veiculo": "motocicleta",
+          "estado_fisico": "lesoes graves"
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "estado_fisico": "lesoes graves"
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_032",
+    "categoria": "SEQUENCE_3_YEARS",
+    "question": "Qual a evolução de colisões frontais fatais de 2021 a 2023?",
+    "params": {
+      "tipo_acidente": "colisao frontal",
+      "classificacao_acidente": "com vitimas fatais",
+      "ano_list": [
+        2021,
+        2022,
+        2023
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "SEQUENCE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "tipo_acidente": "colisao frontal",
+          "classificacao_acidente": "com vitimas fatais",
+          "ano_list": [
+            2021
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "tipo_acidente": "colisao frontal",
+          "classificacao_acidente": "com vitimas fatais",
+          "ano_list": [
+            2022
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [],
+        "filters": {
+          "tipo_acidente": "colisao frontal",
+          "classificacao_acidente": "com vitimas fatais",
+          "ano_list": [
+            2023
+          ]
+        }
+      },
+      {
+        "id": 4,
+        "depends_on": [
+          1,
+          2,
+          3
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_033",
+    "categoria": "COMPARE_ROAD_TYPES_TRUCKS",
+    "question": "Compare acidentes com caminhões em pista dupla e pista múltipla.",
+    "params": {
+      "tipo_veiculo": "caminhao",
+      "tipo_pista_list": [
+        "dupla",
+        "multipla"
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "COMPARE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "tipo_veiculo": "caminhao",
+          "tipo_pista_list": [
+            "dupla"
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "tipo_veiculo": "caminhao",
+          "tipo_pista_list": [
+            "multipla"
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_034",
+    "categoria": "UNION_MULTIPLE_CAUSES",
+    "question": "Some os acidentes causados por pneu furado, defeito mecânico e defeito na via.",
+    "params": {
+      "descricao_causa_list": [
+        "pneu furado",
+        "defeito mecanico no veiculo",
+        "defeito na via"
+      ]
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "UNION",
+    "gold_topology": [],
+    "revisao_2026_11_13_uniao": "antes: decomposta em 4 sub-consultas. Soma sobre uma lista de valores, sem operador de comparação, é uma consulta única com IN (regra do QueryComplexityClassifierAgent e do roteador, anterior à avaliação); count(DISTINCT) evita a dupla contagem da soma de ramos."
+  },
+  {
+    "id": "GS_035",
+    "categoria": "ATOMIC_WOMEN_DRIVER",
+    "question": "Quantas mulheres condutoras sofreram lesões graves em 2022?",
+    "params": {
+      "genero_pessoa": "feminino",
+      "tipo_envolvido": "condutor",
+      "estado_fisico": "lesoes graves",
+      "ano": 2022
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "NONE",
+    "gold_topology": []
+  },
+  {
+    "id": "GS_036",
+    "categoria": "RATIO_URBAN_PEDESTRIAN",
+    "question": "Qual a porcentagem de atropelamentos de pedestre que ocorreram em perímetro urbano?",
+    "params": {
+      "tipo_acidente": "atropelamento de pedestre",
+      "descricao_uso_solo": "urbano"
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "RATIO",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "tipo_acidente": "atropelamento de pedestre",
+          "descricao_uso_solo": "urbano"
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "tipo_acidente": "atropelamento de pedestre"
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_037",
+    "categoria": "COMPARE_MODELS",
+    "question": "Houve mais óbitos envolvendo o modelo Gol ou o modelo Palio?",
+    "params": {
+      "estado_fisico": "obito",
+      "nome_modelo_list": [
+        "gol",
+        "palio"
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "COMPARE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "estado_fisico": "obito",
+          "nome_modelo_list": [
+            "gol"
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "estado_fisico": "obito",
+          "nome_modelo_list": [
+            "palio"
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_038",
+    "categoria": "SEQUENCE_VOLUMETRY_YEARS",
+    "question": "A volumetria de ônibus na rodovia BR-101 aumentou de 2021 para 2022?",
+    "params": {
+      "tipo_veiculo_contado": "onibus",
+      "rodovia": "BR-101",
+      "ano_list": [
+        2021,
+        2022
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "SEQUENCE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "tipo_veiculo_contado": "onibus",
+          "rodovia": "BR-101",
+          "ano_list": [
+            2021
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "tipo_veiculo_contado": "onibus",
+          "rodovia": "BR-101",
+          "ano_list": [
+            2022
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ],
+    "revisao_2026_11_13": "lugares trocados para SC; antes: A volumetria de ônibus na rodovia BR-116 aumentou de 2021 para 2022?"
+  },
+  {
+    "id": "GS_039",
+    "categoria": "RATIO_OFF_TRACK",
+    "question": "Do total de saídas de pista, qual proporção ocorreu em curvas?",
+    "params": {
+      "tipo_acidente": "saida de pista",
+      "descricao_tracado": "curva"
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "RATIO",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "tipo_acidente": "saida de pista",
+          "descricao_tracado": "curva"
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "tipo_acidente": "saida de pista"
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_040",
+    "categoria": "ATOMIC_DAY_PHASE",
+    "question": "Quantos tombamentos ocorreram ao amanhecer na BR-101?",
+    "params": {
+      "tipo_acidente": "tombamento",
+      "fase_dia": "amanhecer",
+      "rodovia": "BR-101"
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "NONE",
+    "gold_topology": [],
+    "revisao_2026_11_13": "lugares trocados para SC; antes: Quantos tombamentos ocorreram ao amanhecer na BR-381?"
+  },
+  {
+    "id": "GS_041",
+    "categoria": "COMPARE_LICENSE_PLATES",
+    "question": "Veículos de placa aluguel se envolveram em mais sinistros graves que os de placa oficial?",
+    "params": {
+      "classificacao_acidente": "com vitimas feridas graves",
+      "descricao_tipo_placa_list": [
+        "aluguel",
+        "oficial"
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "COMPARE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "classificacao_acidente": "com vitimas feridas graves",
+          "descricao_tipo_placa_list": [
+            "aluguel"
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "classificacao_acidente": "com vitimas feridas graves",
+          "descricao_tipo_placa_list": [
+            "oficial"
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_042",
+    "categoria": "RATIO_BRAND",
+    "question": "Qual o percentual de veículos da Volkswagen envolvidos em capotamentos?",
+    "params": {
+      "nome_fabricante": "volkswagen",
+      "tipo_acidente": "capotamento"
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "RATIO",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "nome_fabricante": "volkswagen",
+          "tipo_acidente": "capotamento"
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "tipo_acidente": "capotamento"
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_043",
+    "categoria": "UNION_CITIES",
+    "question": "Some os acidentes de 2022 que ocorreram em Joinville e Itajaí.",
+    "params": {
+      "ano": 2022,
+      "nome_municipio_list": [
+        "joinville",
+        "itajai"
+      ]
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "UNION",
+    "gold_topology": [],
+    "revisao_2026_11_13": "lugares trocados para SC; antes: Some os acidentes de 2022 que ocorreram em Joinville e Blumenau.",
+    "revisao_2026_11_13_uniao": "antes: decomposta em 3 sub-consultas. Soma sobre uma lista de valores, sem operador de comparação, é uma consulta única com IN (regra do QueryComplexityClassifierAgent e do roteador, anterior à avaliação); count(DISTINCT) evita a dupla contagem da soma de ramos."
+  },
+  {
+    "id": "GS_044",
+    "categoria": "SEQUENCE_MONTHS_UF",
+    "question": "Em SC, os acidentes com chuva aumentaram de outubro para novembro?",
+    "params": {
+      "sigla_uf": "sc",
+      "tipo_condicao_meteorologica": "chuva",
+      "mes_list": [
+        10,
+        11
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "SEQUENCE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "sigla_uf": "sc",
+          "tipo_condicao_meteorologica": "chuva",
+          "mes_list": [
+            10
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "sigla_uf": "sc",
+          "tipo_condicao_meteorologica": "chuva",
+          "mes_list": [
+            11
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ],
+    "revisao_2026_11_13": "lugares trocados para SC; antes: No Paraná, os acidentes com chuva aumentaram de outubro para novembro?"
+  },
+  {
+    "id": "GS_045",
+    "categoria": "ATOMIC_NIGHT_RAIN",
+    "question": "Liste todas as colisões frontais à noite com chuva na BR-101.",
+    "params": {
+      "tipo_acidente": "colisao frontal",
+      "fase_dia": "plena noite",
+      "tipo_condicao_meteorologica": "chuva",
+      "rodovia": "BR-101"
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "NONE",
+    "gold_topology": []
+  },
+  {
+    "id": "GS_046",
+    "categoria": "RATIO_NIGHT_FATAL",
+    "question": "Dos acidentes com óbito, que porcentagem ocorreu na plena noite?",
+    "params": {
+      "estado_fisico": "obito",
+      "fase_dia": "plena noite"
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "RATIO",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "estado_fisico": "obito",
+          "fase_dia": "plena noite"
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "estado_fisico": "obito"
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_047",
+    "categoria": "COMPARE_MEN_WOMEN_FATAL",
+    "question": "Compare o número de vítimas fatais do sexo masculino e feminino.",
+    "params": {
+      "estado_fisico": "obito",
+      "genero_pessoa_list": [
+        "masculino",
+        "feminino"
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "COMPARE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "estado_fisico": "obito",
+          "genero_pessoa_list": [
+            "masculino"
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "estado_fisico": "obito",
+          "genero_pessoa_list": [
+            "feminino"
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_048",
+    "categoria": "SEQUENCE_QUARTERS",
+    "question": "Os acidentes por defeito na via aumentaram do Q1 para o Q2 de 2022?",
+    "params": {
+      "descricao_causa": "defeito na via",
+      "ano": 2022,
+      "_temporal_months_list": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ]
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "SEQUENCE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "descricao_causa": "defeito na via",
+          "ano": 2022,
+          "_temporal_months_list": [
+            [
+              1,
+              2,
+              3
+            ]
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "descricao_causa": "defeito na via",
+          "ano": 2022,
+          "_temporal_months_list": [
+            [
+              4,
+              5,
+              6
+            ]
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_049",
+    "categoria": "UNION_RURAL_URBAN",
+    "question": "Qual o total de sinistros em áreas rurais e perímetros urbanos?",
+    "params": {
+      "descricao_uso_solo_list": [
+        "rural",
+        "urbano"
+      ]
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "UNION",
+    "gold_topology": [],
+    "revisao_2026_11_13_uniao": "antes: decomposta em 3 sub-consultas. Soma sobre uma lista de valores, sem operador de comparação, é uma consulta única com IN (regra do QueryComplexityClassifierAgent e do roteador, anterior à avaliação); count(DISTINCT) evita a dupla contagem da soma de ramos."
+  },
+  {
+    "id": "GS_050",
+    "categoria": "ATOMIC_HIGHWAY_KM",
+    "question": "Houve registros de engavetamentos no Km 50 da BR-101?",
+    "params": {
+      "tipo_acidente": "engavetamento",
+      "rodovia": "BR-101",
+      "km": "50"
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "NONE",
+    "gold_topology": []
+  },
+  {
+    "id": "GS_051",
+    "categoria": "COMPARE_CARS_TRUCKS",
+    "question": "Houve mais colisões traseiras com automóveis ou caminhões em SC?",
+    "params": {
+      "tipo_acidente": "colisao traseira",
+      "sigla_uf": "sc",
+      "tipo_veiculo_list": [
+        "automovel",
+        "caminhao"
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "COMPARE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "tipo_acidente": "colisao traseira",
+          "sigla_uf": "sc",
+          "tipo_veiculo_list": [
+            "automovel"
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "tipo_acidente": "colisao traseira",
+          "sigla_uf": "sc",
+          "tipo_veiculo_list": [
+            "caminhao"
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ],
+    "revisao_2026_11_13": "lugares trocados para SC; antes: Houve mais colisões traseiras com automóveis ou caminhões no RS?"
+  },
+  {
+    "id": "GS_052",
+    "categoria": "RATIO_RAIN_NIGHT",
+    "question": "Do total de acidentes com chuva, qual proporção ocorreu de noite?",
+    "params": {
+      "tipo_condicao_meteorologica": "chuva",
+      "fase_dia": "plena noite"
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "RATIO",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "tipo_condicao_meteorologica": "chuva",
+          "fase_dia": "plena noite"
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "tipo_condicao_meteorologica": "chuva"
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_053",
+    "categoria": "UNION_ROAD_DIRECTIONS",
+    "question": "Qual o somatório de acidentes nos sentidos decrescente e crescente na BR-101?",
+    "params": {
+      "rodovia": "BR-101",
+      "sentido_via_list": [
+        "decrescente",
+        "crescente"
+      ]
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "UNION",
+    "gold_topology": [],
+    "revisao_2026_11_13": "lugares trocados para SC; antes: Qual o somatório de acidentes nos sentidos decrescente e crescente na BR-381?",
+    "revisao_2026_11_13_uniao": "antes: decomposta em 3 sub-consultas. Soma sobre uma lista de valores, sem operador de comparação, é uma consulta única com IN (regra do QueryComplexityClassifierAgent e do roteador, anterior à avaliação); count(DISTINCT) evita a dupla contagem da soma de ramos."
+  },
+  {
+    "id": "GS_054",
+    "categoria": "SEQUENCE_3_MONTHS",
+    "question": "Observe a evolução de acidentes com vítimas fatais entre janeiro, fevereiro e março.",
+    "params": {
+      "classificacao_acidente": "com vitimas fatais",
+      "mes_list": [
+        1,
+        2,
+        3
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "SEQUENCE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "classificacao_acidente": "com vitimas fatais",
+          "mes_list": [
+            1
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "classificacao_acidente": "com vitimas fatais",
+          "mes_list": [
+            2
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [],
+        "filters": {
+          "classificacao_acidente": "com vitimas fatais",
+          "mes_list": [
+            3
+          ]
+        }
+      },
+      {
+        "id": 4,
+        "depends_on": [
+          1,
+          2,
+          3
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_055",
+    "categoria": "ATOMIC_FOG_MULTIPLE",
+    "question": "Liste acidentes com neblina, em pista dupla, no sentido crescente de Joinville.",
+    "params": {
+      "tipo_condicao_meteorologica": "neblina",
+      "tipo_pista": "dupla",
+      "sentido_via": "crescente",
+      "nome_municipio": "joinville"
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "NONE",
+    "gold_topology": [],
+    "revisao_2026_11_13": "lugares trocados para SC; antes: Liste acidentes com neblina, em pista dupla, no sentido crescente de Curitiba."
+  },
+  {
+    "id": "GS_056",
+    "categoria": "COMPARE_FATIGUE_SPEED",
+    "question": "Aconteceram mais acidentes por excesso de velocidade ou por dormir ao volante?",
+    "params": {
+      "descricao_causa_list": [
+        "excesso de velocidade",
+        "dormir ao volante"
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "COMPARE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "descricao_causa_list": [
+            "excesso de velocidade"
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "descricao_causa_list": [
+            "dormir ao volante"
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_057",
+    "categoria": "RATIO_TRACTOR_TRUCK",
+    "question": "Da totalidade de acidentes com caminhões, qual o percentual envolvendo caminhão-trator?",
+    "params": {
+      "tipo_veiculo_base": "caminhao",
+      "tipo_veiculo_especifico": "caminhao trator"
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "RATIO",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "tipo_veiculo_especifico": "caminhao trator"
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "tipo_veiculo_base": "caminhao"
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_058",
+    "categoria": "UNION_MULTIPLE_STATES",
+    "question": "Qual o somatório de acidentes fatais em Itajaí, Navegantes e Balneário Camboriú em 2021?",
+    "params": {
+      "classificacao_acidente": "com vitimas fatais",
+      "ano": 2021,
+      "nome_municipio_list": [
+        "itajai",
+        "navegantes",
+        "balneario camboriu"
+      ]
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "UNION",
+    "gold_topology": [],
+    "revisao_2026_11_13": "lugares trocados para SC; antes: Qual o somatório de acidentes fatais em SP, MG e RJ em 2021?",
+    "revisao_2026_11_13_uniao": "antes: decomposta em 4 sub-consultas. Soma sobre uma lista de valores, sem operador de comparação, é uma consulta única com IN (regra do QueryComplexityClassifierAgent e do roteador, anterior à avaliação); count(DISTINCT) evita a dupla contagem da soma de ramos."
+  },
+  {
+    "id": "GS_059",
+    "categoria": "SEQUENCE_VOLUMETRY_CAR",
+    "question": "O registro volumétrico de automóveis na BR-101 reduziu de outubro para novembro?",
+    "params": {
+      "tipo_veiculo_contado": "automovel",
+      "rodovia": "BR-101",
+      "mes_list": [
+        10,
+        11
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "SEQUENCE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "tipo_veiculo_contado": "automovel",
+          "rodovia": "BR-101",
+          "mes_list": [
+            10
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "tipo_veiculo_contado": "automovel",
+          "rodovia": "BR-101",
+          "mes_list": [
+            11
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ],
+    "revisao_2026_11_13": "lugares trocados para SC; antes: O registro volumétrico de automóveis na BR-277 reduziu de outubro para novembro?"
+  },
+  {
+    "id": "GS_060",
+    "categoria": "ATOMIC_PEDESTRIAN_CITY",
+    "question": "Quantos atropelamentos de pedestres ocorreram em São José durante a madrugada?",
+    "params": {
+      "tipo_acidente": "atropelamento de pedestre",
+      "nome_municipio": "sao jose",
+      "fase_dia": "madrugada"
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "NONE",
+    "gold_topology": [],
+    "revisao_2026_11_13": "lugares trocados para SC; antes: Quantos atropelamentos de pedestres ocorreram no Rio de Janeiro durante a madrugada?"
+  },
+  {
+    "id": "GS_061",
+    "categoria": "COMPARE_ROAD_HOLES",
+    "question": "A via com buracos gera mais capotamentos do que a via com restrição de visibilidade?",
+    "params": {
+      "tipo_acidente": "capotamento",
+      "tipo_condicao_pista_list": [
+        "com buracos",
+        "restricao de visibilidade"
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "COMPARE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "tipo_acidente": "capotamento",
+          "tipo_condicao_pista_list": [
+            "com buracos"
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "tipo_acidente": "capotamento",
+          "tipo_condicao_pista_list": [
+            "restricao de visibilidade"
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_062",
+    "categoria": "RATIO_URBAN_NIGHT",
+    "question": "Qual o percentual de acidentes em áreas urbanas que ocorrem durante a madrugada?",
+    "params": {
+      "descricao_uso_solo": "urbano",
+      "fase_dia": "madrugada"
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "RATIO",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "descricao_uso_solo": "urbano",
+          "fase_dia": "madrugada"
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "descricao_uso_solo": "urbano"
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_063",
+    "categoria": "UNION_BRANDS_MODELS",
+    "question": "Total de acidentes envolvendo Fiat Uno e Volkswagen Gol.",
+    "params": {
+      "marca_modelo_combos": [
+        {
+          "marca": "fiat",
+          "modelo": "uno"
+        },
+        {
+          "marca": "volkswagen",
+          "modelo": "gol"
+        }
+      ]
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "UNION",
+    "gold_topology": [],
+    "revisao_2026_11_13_uniao": "antes: decomposta em 3 sub-consultas. Soma sobre uma lista de valores, sem operador de comparação, é uma consulta única com IN (regra do QueryComplexityClassifierAgent e do roteador, anterior à avaliação); count(DISTINCT) evita a dupla contagem da soma de ramos."
+  },
+  {
+    "id": "GS_064",
+    "categoria": "SEQUENCE_YEARS_MOTO",
+    "question": "A incidência de lesões graves com motociclistas diminuiu de 2021 para 2022?",
+    "params": {
+      "estado_fisico": "lesoes graves",
+      "tipo_veiculo": "motocicleta",
+      "ano_list": [
+        2021,
+        2022
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "SEQUENCE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "estado_fisico": "lesoes graves",
+          "tipo_veiculo": "motocicleta",
+          "ano_list": [
+            2021
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "estado_fisico": "lesoes graves",
+          "tipo_veiculo": "motocicleta",
+          "ano_list": [
+            2022
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_065",
+    "categoria": "ATOMIC_FOREIGN_VEHICLES",
+    "question": "Acidentes com veículos de placa estrangeira no estado de SC com chuva.",
+    "params": {
+      "descricao_tipo_placa": "estrangeira",
+      "sigla_uf": "sc",
+      "tipo_condicao_meteorologica": "chuva"
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "NONE",
+    "gold_topology": [],
+    "revisao_2026_11_13": "lugares trocados para SC; antes: Acidentes com veículos de placa estrangeira no estado do RS com chuva."
+  },
+  {
+    "id": "GS_066",
+    "categoria": "COMPARE_GENDER_ALCOHOL",
+    "question": "Houve mais ocorrências causadas por ingestão de álcool com motoristas do sexo masculino ou feminino?",
+    "params": {
+      "descricao_causa": "ingestão de álcool",
+      "tipo_envolvido": "condutor",
+      "genero_pessoa_list": [
+        "masculino",
+        "feminino"
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "COMPARE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "descricao_causa": "ingestão de álcool",
+          "tipo_envolvido": "condutor",
+          "genero_pessoa_list": [
+            "masculino"
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "descricao_causa": "ingestão de álcool",
+          "tipo_envolvido": "condutor",
+          "genero_pessoa_list": [
+            "feminino"
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_067",
+    "categoria": "RATIO_WEATHER_FATAL",
+    "question": "Qual a proporção de mortes em acidentes sob neblina em relação a todas as mortes?",
+    "params": {
+      "estado_fisico": "obito",
+      "tipo_condicao_meteorologica": "neblina"
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "RATIO",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "estado_fisico": "obito",
+          "tipo_condicao_meteorologica": "neblina"
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "estado_fisico": "obito"
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_068",
+    "categoria": "UNION_TRUCK_TYPES",
+    "question": "Total de colisões traseiras unindo caminhão-trator e caminhão-tanque.",
+    "params": {
+      "tipo_acidente": "colisao traseira",
+      "tipo_veiculo_list": [
+        "caminhao trator",
+        "caminhao tanque"
+      ]
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "UNION",
+    "gold_topology": [],
+    "revisao_2026_11_13_uniao": "antes: decomposta em 3 sub-consultas. Soma sobre uma lista de valores, sem operador de comparação, é uma consulta única com IN (regra do QueryComplexityClassifierAgent e do roteador, anterior à avaliação); count(DISTINCT) evita a dupla contagem da soma de ramos."
+  },
+  {
+    "id": "GS_069",
+    "categoria": "SEQUENCE_MONTHS_UF_CAUSE",
+    "question": "A desatenção ao volante em SC aumentou entre março e abril?",
+    "params": {
+      "descricao_causa": "falta de atencao",
+      "sigla_uf": "sc",
+      "mes_list": [
+        3,
+        4
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "SEQUENCE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "descricao_causa": "falta de atencao",
+          "sigla_uf": "sc",
+          "mes_list": [
+            3
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "descricao_causa": "falta de atencao",
+          "sigla_uf": "sc",
+          "mes_list": [
+            4
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ],
+    "revisao_2026_11_13": "lugares trocados para SC; antes: A desatenção ao volante em SP aumentou entre março e abril?"
+  },
+  {
+    "id": "GS_070",
+    "categoria": "ATOMIC_CURVE_RAIN_NIGHT",
+    "question": "Acidentes em curva, com chuva e durante a noite na BR-101.",
+    "params": {
+      "descricao_tracado": "curva",
+      "tipo_condicao_meteorologica": "chuva",
+      "fase_dia": "plena noite",
+      "rodovia": "BR-101"
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "NONE",
+    "gold_topology": [],
+    "revisao_2026_11_13": "lugares trocados para SC; antes: Acidentes em curva, com chuva e durante a noite na BR-116."
+  },
+  {
+    "id": "GS_071",
+    "categoria": "COMPARE_SPEED_ANIMAL",
+    "question": "Na BR-101, o excesso de velocidade causou mais mortes que os animais na pista?",
+    "params": {
+      "rodovia": "BR-101",
+      "estado_fisico": "obito",
+      "descricao_causa_list": [
+        "excesso de velocidade",
+        "animais na pista"
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "COMPARE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "rodovia": "BR-101",
+          "estado_fisico": "obito",
+          "descricao_causa_list": [
+            "excesso de velocidade"
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "rodovia": "BR-101",
+          "estado_fisico": "obito",
+          "descricao_causa_list": [
+            "animais na pista"
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_072",
+    "categoria": "RATIO_RURAL_FATAL",
+    "question": "Do total de sinistros fatais, qual proporção ocorre no meio rural?",
+    "params": {
+      "classificacao_acidente": "com vitimas fatais",
+      "descricao_uso_solo": "rural"
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "RATIO",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "classificacao_acidente": "com vitimas fatais",
+          "descricao_uso_solo": "rural"
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "classificacao_acidente": "com vitimas fatais"
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_073",
+    "categoria": "UNION_CITIES_ALCOHOL",
+    "question": "Soma de ocorrências por álcool em Florianópolis e São José.",
+    "params": {
+      "descricao_causa": "ingestão de álcool",
+      "nome_municipio_list": [
+        "florianopolis",
+        "sao jose"
+      ]
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "UNION",
+    "gold_topology": [],
+    "revisao_2026_11_13_uniao": "antes: decomposta em 3 sub-consultas. Soma sobre uma lista de valores, sem operador de comparação, é uma consulta única com IN (regra do QueryComplexityClassifierAgent e do roteador, anterior à avaliação); count(DISTINCT) evita a dupla contagem da soma de ramos."
+  },
+  {
+    "id": "GS_074",
+    "categoria": "SEQUENCE_QUARTERS_FATAL",
+    "question": "Evolução trimestral das mortes no trânsito em SC no ano de 2022 (Q3 para Q4).",
+    "params": {
+      "estado_fisico": "obito",
+      "sigla_uf": "sc",
+      "ano": 2022,
+      "_temporal_months_list": [
+        [
+          7,
+          8,
+          9
+        ],
+        [
+          10,
+          11,
+          12
+        ]
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "SEQUENCE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "estado_fisico": "obito",
+          "sigla_uf": "sc",
+          "ano": 2022,
+          "_temporal_months_list": [
+            [
+              7,
+              8,
+              9
+            ]
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "estado_fisico": "obito",
+          "sigla_uf": "sc",
+          "ano": 2022,
+          "_temporal_months_list": [
+            [
+              10,
+              11,
+              12
+            ]
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_075",
+    "categoria": "ATOMIC_5_FILTERS",
+    "question": "Tombamentos de caminhões, com óleo na pista, à tarde, em SC, ano de 2022.",
+    "params": {
+      "tipo_acidente": "tombamento",
+      "tipo_veiculo": "caminhao",
+      "tipo_condicao_pista": "oleo",
+      "fase_dia": "plena tarde",
+      "sigla_uf": "sc",
+      "ano": 2022
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "NONE",
+    "gold_topology": [],
+    "revisao_2026_11_13": "lugares trocados para SC; antes: Tombamentos de caminhões, com óleo na pista, à tarde, no PR, ano de 2022."
+  },
+  {
+    "id": "GS_076",
+    "categoria": "COMPARE_ROAD_DIRECTION_TRUCKS",
+    "question": "Existem mais saídas de pista de caminhões no sentido crescente ou decrescente da BR-101?",
+    "params": {
+      "tipo_acidente": "saida de pista",
+      "tipo_veiculo": "caminhao",
+      "rodovia": "BR-101",
+      "sentido_via_list": [
+        "crescente",
+        "decrescente"
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "COMPARE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "tipo_acidente": "saida de pista",
+          "tipo_veiculo": "caminhao",
+          "rodovia": "BR-101",
+          "sentido_via_list": [
+            "crescente"
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "tipo_acidente": "saida de pista",
+          "tipo_veiculo": "caminhao",
+          "rodovia": "BR-101",
+          "sentido_via_list": [
+            "decrescente"
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_077",
+    "categoria": "RATIO_WEATHER_COLLISION",
+    "question": "Qual a proporção de colisões frontais que aconteceram debaixo de chuva intensa?",
+    "params": {
+      "tipo_acidente": "colisao frontal",
+      "tipo_condicao_meteorologica": "chuva intensa"
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "RATIO",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "tipo_acidente": "colisao frontal",
+          "tipo_condicao_meteorologica": "chuva intensa"
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "tipo_acidente": "colisao frontal"
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_078",
+    "categoria": "UNION_VEHICLE_CATEGORIES",
+    "question": "Acidentes com automóvel, caminhonete e utilitário no ano passado.",
+    "params": {
+      "tipo_veiculo_list": [
+        "automovel",
+        "caminhonete",
+        "utilitario"
+      ],
+      "ano": 2022
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "UNION",
+    "gold_topology": [],
+    "revisao_2026_11_13_uniao": "antes: decomposta em 4 sub-consultas. Soma sobre uma lista de valores, sem operador de comparação, é uma consulta única com IN (regra do QueryComplexityClassifierAgent e do roteador, anterior à avaliação); count(DISTINCT) evita a dupla contagem da soma de ramos."
+  },
+  {
+    "id": "GS_079",
+    "categoria": "SEQUENCE_YEARS_MUNICIPALITY",
+    "question": "O volume de sinistros em Joinville aumentou de 2021 para 2023?",
+    "params": {
+      "nome_municipio": "joinville",
+      "ano_list": [
+        2021,
+        2023
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "SEQUENCE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "nome_municipio": "joinville",
+          "ano_list": [
+            2021
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "nome_municipio": "joinville",
+          "ano_list": [
+            2023
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ],
+    "revisao_2026_11_13": "lugares trocados para SC; antes: O volume de sinistros em Curitiba aumentou de 2021 para 2023?"
+  },
+  {
+    "id": "GS_080",
+    "categoria": "ATOMIC_SPEED_RAIN_CAR",
+    "question": "Quantos automóveis se envolveram em acidentes por velocidade sob chuva em 2023?",
+    "params": {
+      "tipo_veiculo": "automovel",
+      "descricao_causa": "excesso de velocidade",
+      "tipo_condicao_meteorologica": "chuva",
+      "ano": 2023
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "NONE",
+    "gold_topology": []
+  },
+  {
+    "id": "GS_081",
+    "categoria": "COMPARE_VEHICLES_SPEED",
+    "question": "A velocidade incompatível causou mais acidentes com motocicletas ou automóveis?",
+    "params": {
+      "descricao_causa": "excesso de velocidade",
+      "tipo_veiculo_list": [
+        "motocicleta",
+        "automovel"
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "COMPARE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "descricao_causa": "excesso de velocidade",
+          "tipo_veiculo_list": [
+            "motocicleta"
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "descricao_causa": "excesso de velocidade",
+          "tipo_veiculo_list": [
+            "automovel"
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_082",
+    "categoria": "RATIO_CITIES_UF",
+    "question": "Da totalidade de mortes em SC, qual a porcentagem proveniente de Florianópolis?",
+    "params": {
+      "estado_fisico": "obito",
+      "sigla_uf": "sc",
+      "nome_municipio": "florianopolis"
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "RATIO",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "estado_fisico": "obito",
+          "sigla_uf": "sc",
+          "nome_municipio": "florianopolis"
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "estado_fisico": "obito",
+          "sigla_uf": "sc"
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_083",
+    "categoria": "UNION_LANE_TYPES",
+    "question": "Acidentes nas faixas duplas e múltiplas da BR-101.",
+    "params": {
+      "rodovia": "BR-101",
+      "tipo_pista_list": [
+        "dupla",
+        "multipla"
+      ]
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "UNION",
+    "gold_topology": [],
+    "revisao_2026_11_13_uniao": "antes: decomposta em 3 sub-consultas. Soma sobre uma lista de valores, sem operador de comparação, é uma consulta única com IN (regra do QueryComplexityClassifierAgent e do roteador, anterior à avaliação); count(DISTINCT) evita a dupla contagem da soma de ramos."
+  },
+  {
+    "id": "GS_084",
+    "categoria": "SEQUENCE_MONTHS_WEATHER",
+    "question": "Ocorreram mais saídas de pista com chuva em novembro que em dezembro de 2022?",
+    "params": {
+      "tipo_acidente": "saida de pista",
+      "tipo_condicao_meteorologica": "chuva",
+      "ano": 2022,
+      "mes_list": [
+        11,
+        12
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "SEQUENCE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "tipo_acidente": "saida de pista",
+          "tipo_condicao_meteorologica": "chuva",
+          "ano": 2022,
+          "mes_list": [
+            11
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "tipo_acidente": "saida de pista",
+          "tipo_condicao_meteorologica": "chuva",
+          "ano": 2022,
+          "mes_list": [
+            12
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_085",
+    "categoria": "ATOMIC_MALE_DRIVER",
+    "question": "Quantos condutores masculinos sofreram acidentes com buraco na via?",
+    "params": {
+      "genero_pessoa": "masculino",
+      "tipo_envolvido": "condutor",
+      "tipo_condicao_pista": "com buracos"
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "NONE",
+    "gold_topology": []
+  },
+  {
+    "id": "GS_086",
+    "categoria": "COMPARE_URBAN_RURAL_FATAL",
+    "question": "Acontecem mais óbitos no uso do solo rural ou urbano?",
+    "params": {
+      "estado_fisico": "obito",
+      "descricao_uso_solo_list": [
+        "rural",
+        "urbano"
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "COMPARE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "estado_fisico": "obito",
+          "descricao_uso_solo_list": [
+            "rural"
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "estado_fisico": "obito",
+          "descricao_uso_solo_list": [
+            "urbano"
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_087",
+    "categoria": "RATIO_MALE_FATAL",
+    "question": "Da totalidade de mortes, qual a proporção de homens?",
+    "params": {
+      "estado_fisico": "obito",
+      "genero_pessoa": "masculino"
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "RATIO",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "estado_fisico": "obito",
+          "genero_pessoa": "masculino"
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "estado_fisico": "obito"
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_088",
+    "categoria": "UNION_BR",
+    "question": "Soma de colisões frontais em Itajaí e Navegantes.",
+    "params": {
+      "tipo_acidente": "colisao frontal",
+      "sigla_uf": "sc",
+      "nome_municipio_list": [
+        "itajai",
+        "navegantes"
+      ]
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "UNION",
+    "gold_topology": [],
+    "revisao_2026_11_13": "lugares trocados para SC; antes: Soma de colisões frontais na BR-101 e BR-116 em SC.",
+    "revisao_2026_11_13_uniao": "antes: decomposta em 3 sub-consultas. Soma sobre uma lista de valores, sem operador de comparação, é uma consulta única com IN (regra do QueryComplexityClassifierAgent e do roteador, anterior à avaliação); count(DISTINCT) evita a dupla contagem da soma de ramos."
+  },
+  {
+    "id": "GS_089",
+    "categoria": "SEQUENCE_YEARS_BR",
+    "question": "Acidentes com vítimas ilesas na BR-101 de 2021 a 2023.",
+    "params": {
+      "estado_fisico": "ileso",
+      "rodovia": "BR-101",
+      "ano_list": [
+        2021,
+        2022,
+        2023
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "SEQUENCE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "estado_fisico": "ileso",
+          "rodovia": "BR-101",
+          "ano_list": [
+            2021
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "estado_fisico": "ileso",
+          "rodovia": "BR-101",
+          "ano_list": [
+            2022
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [],
+        "filters": {
+          "estado_fisico": "ileso",
+          "rodovia": "BR-101",
+          "ano_list": [
+            2023
+          ]
+        }
+      },
+      {
+        "id": 4,
+        "depends_on": [
+          1,
+          2,
+          3
+        ],
+        "filters": {}
+      }
+    ],
+    "revisao_2026_11_13": "lugares trocados para SC; antes: Acidentes com vítimas ilesas na BR-381 de 2021 a 2023."
+  },
+  {
+    "id": "GS_090",
+    "categoria": "ATOMIC_SPEED_NIGHT_URBAN",
+    "question": "Total de acidentes em área urbana por velocidade à noite.",
+    "params": {
+      "descricao_uso_solo": "urbano",
+      "descricao_causa": "excesso de velocidade",
+      "fase_dia": "plena noite"
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "NONE",
+    "gold_topology": []
+  },
+  {
+    "id": "GS_091",
+    "categoria": "COMPARE_MODELS_FATAL",
+    "question": "Ocorreram mais mortes com o modelo Palio ou Gol em SC?",
+    "params": {
+      "estado_fisico": "obito",
+      "sigla_uf": "sc",
+      "nome_modelo_list": [
+        "palio",
+        "gol"
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "COMPARE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "estado_fisico": "obito",
+          "sigla_uf": "sc",
+          "nome_modelo_list": [
+            "palio"
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "estado_fisico": "obito",
+          "sigla_uf": "sc",
+          "nome_modelo_list": [
+            "gol"
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ],
+    "revisao_2026_11_13": "lugares trocados para SC; antes: Ocorreram mais mortes com o modelo Palio ou Gol no Paraná?"
+  },
+  {
+    "id": "GS_092",
+    "categoria": "RATIO_NIGHT_ALCOHOL",
+    "question": "Do total de condutores alcoolizados, quantos acidentaram à noite?",
+    "params": {
+      "descricao_causa": "ingestão de álcool",
+      "fase_dia": "plena noite"
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "RATIO",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "descricao_causa": "ingestão de álcool",
+          "fase_dia": "plena noite"
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "descricao_causa": "ingestão de álcool"
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_093",
+    "categoria": "UNION_CITIES_FATAL",
+    "question": "Mortos em Tubarão, Laguna e Imbituba.",
+    "params": {
+      "estado_fisico": "obito",
+      "nome_municipio_list": [
+        "tubarao",
+        "laguna",
+        "imbituba"
+      ]
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "UNION",
+    "gold_topology": [],
+    "revisao_2026_11_13": "lugares trocados para SC; antes: Mortos em Cascavel, Maringá e Londrina.",
+    "revisao_2026_11_13_uniao": "antes: decomposta em 4 sub-consultas. Soma sobre uma lista de valores, sem operador de comparação, é uma consulta única com IN (regra do QueryComplexityClassifierAgent e do roteador, anterior à avaliação); count(DISTINCT) evita a dupla contagem da soma de ramos."
+  },
+  {
+    "id": "GS_094",
+    "categoria": "SEQUENCE_MONTHS_ALCOHOL",
+    "question": "O número de acidentes com motorista embriagado reduziu de dezembro para janeiro?",
+    "params": {
+      "descricao_causa": "ingestão de álcool",
+      "mes_list": [
+        12,
+        1
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "SEQUENCE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "descricao_causa": "ingestão de álcool",
+          "mes_list": [
+            12
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "descricao_causa": "ingestão de álcool",
+          "mes_list": [
+            1
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_095",
+    "categoria": "ATOMIC_RAIN_FOG_SP",
+    "question": "Acidentes com vítimas fatais, à noite, sob neblina, em SC.",
+    "params": {
+      "classificacao_acidente": "com vitimas fatais",
+      "fase_dia": "plena noite",
+      "tipo_condicao_meteorologica": "neblina",
+      "sigla_uf": "sc"
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "NONE",
+    "gold_topology": [],
+    "revisao_2026_11_13": "lugares trocados para SC; antes: Acidentes com vítimas fatais, à noite, sob neblina, em SP."
+  },
+  {
+    "id": "GS_096",
+    "categoria": "COMPARE_ROAD_TYPES_FATAL",
+    "question": "As mortes em pista simples superaram as de pista dupla em 2022?",
+    "params": {
+      "estado_fisico": "obito",
+      "ano": 2022,
+      "tipo_pista_list": [
+        "simples",
+        "dupla"
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "COMPARE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "estado_fisico": "obito",
+          "ano": 2022,
+          "tipo_pista_list": [
+            "simples"
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "estado_fisico": "obito",
+          "ano": 2022,
+          "tipo_pista_list": [
+            "dupla"
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_097",
+    "categoria": "RATIO_FOREIGN_PLATES",
+    "question": "Das colisões traseiras em SC, que proporção envolvia veículos de placa estrangeira?",
+    "params": {
+      "tipo_acidente": "colisao traseira",
+      "sigla_uf": "sc",
+      "descricao_tipo_placa": "estrangeira"
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "RATIO",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "tipo_acidente": "colisao traseira",
+          "sigla_uf": "sc",
+          "descricao_tipo_placa": "estrangeira"
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "tipo_acidente": "colisao traseira",
+          "sigla_uf": "sc"
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ],
+    "revisao_2026_11_13": "lugares trocados para SC; antes: Das colisões traseiras no RS, que proporção envolvia veículos de placa estrangeira?"
+  },
+  {
+    "id": "GS_098",
+    "categoria": "UNION_BR_116_101_FATAL",
+    "question": "Acidentes com lesão grave em Laguna e Tubarão.",
+    "params": {
+      "estado_fisico": "lesoes graves",
+      "nome_municipio_list": [
+        "laguna",
+        "tubarao"
+      ]
+    },
+    "gold_is_decomposed": false,
+    "gold_aggregation_type": "UNION",
+    "gold_topology": [],
+    "revisao_2026_11_13": "lugares trocados para SC; antes: Acidentes com lesão grave na BR-101 e BR-116.",
+    "revisao_2026_11_13_uniao": "antes: decomposta em 3 sub-consultas. Soma sobre uma lista de valores, sem operador de comparação, é uma consulta única com IN (regra do QueryComplexityClassifierAgent e do roteador, anterior à avaliação); count(DISTINCT) evita a dupla contagem da soma de ramos."
+  },
+  {
+    "id": "GS_099",
+    "categoria": "SEQUENCE_QUARTERS_ALCOHOL",
+    "question": "Quantidade de multas por embriaguez evoluindo de Q1 para Q2 de 2023.",
+    "params": {
+      "descricao_causa": "ingestão de álcool",
+      "ano": 2023,
+      "_temporal_months_list": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ]
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "SEQUENCE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "descricao_causa": "ingestão de álcool",
+          "ano": 2023,
+          "_temporal_months_list": [
+            [
+              1,
+              2,
+              3
+            ]
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "descricao_causa": "ingestão de álcool",
+          "ano": 2023,
+          "_temporal_months_list": [
+            [
+              4,
+              5,
+              6
+            ]
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ]
+  },
+  {
+    "id": "GS_100",
+    "categoria": "COMPARE_COMPLEX_EDGE_CASE",
+    "question": "Compare o número de motocicletas que colidiram frontalmente na chuva em Palhoça, com ônibus que tombaram na neblina em Tubarão.",
+    "params": {
+      "tipo_veiculo": [
+        "motocicleta",
+        "onibus"
+      ],
+      "tipo_acidente": [
+        "colisao frontal",
+        "tombamento"
+      ],
+      "tipo_condicao_meteorologica": [
+        "chuva",
+        "neblina"
+      ],
+      "nome_municipio": [
+        "palhoca",
+        "tubarao"
+      ]
+    },
+    "gold_is_decomposed": true,
+    "gold_aggregation_type": "COMPARE",
+    "gold_topology": [
+      {
+        "id": 1,
+        "depends_on": [],
+        "filters": {
+          "tipo_veiculo": "motocicleta",
+          "tipo_acidente": "colisao frontal",
+          "tipo_condicao_meteorologica": "chuva",
+          "nome_municipio": "palhoca"
+        }
+      },
+      {
+        "id": 2,
+        "depends_on": [],
+        "filters": {
+          "tipo_veiculo": "onibus",
+          "tipo_acidente": "tombamento",
+          "tipo_condicao_meteorologica": "neblina",
+          "nome_municipio": "tubarao"
+        }
+      },
+      {
+        "id": 3,
+        "depends_on": [
+          1,
+          2
+        ],
+        "filters": {}
+      }
+    ],
+    "revisao_2026_11_12": "params achatados: a chave multi_entity_combo fazia o _validate_plan descartar todos os filtros do plano",
+    "revisao_2026_11_13": "lugares trocados para SC; antes: Compare o número de motocicletas que colidiram frontalmente na chuva em SC, com ônibus que tombaram na neblina no RS."
+  }
+]

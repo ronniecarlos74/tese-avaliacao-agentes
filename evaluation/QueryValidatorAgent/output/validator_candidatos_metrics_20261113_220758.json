@@ -1,0 +1,562 @@
+{
+  "consultas": 300,
+  "erradas": 43,
+  "certas": 257,
+  "Erradas_barradas": 27,
+  "Certas_barradas": 65,
+  "Juiz_indisponivel": 0,
+  "Motivos": [
+    {
+      "id": "QPR-003",
+      "t": "0.0",
+      "certa": true,
+      "motivo": "A query calcula a média de pessoas por sinistro (agrupando por Sinistro e depois fazendo AVG), enquanto o plano lógico especifica 'goal': 'AVERAGE' sobre a entidade primária 'Sinistro' sem dimensões d"
+    },
+    {
+      "id": "QPR-003",
+      "t": "0.4",
+      "certa": true,
+      "motivo": "A query calcula a média de pessoas por sinistro (agrupando por Sinistro e depois fazendo AVG), enquanto o plano lógico especifica o objetivo 'AVERAGE' sobre a entidade primária 'Sinistro' com um filtr"
+    },
+    {
+      "id": "QPR-003",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "A query calcula a média de pessoas por sinistro (agrupando por sinistro e depois fazendo a média), enquanto o plano lógico especifica apenas 'AVERAGE' sobre a entidade primária 'Sinistro' com um filtr"
+    },
+    {
+      "id": "QPR-007",
+      "t": "0.0",
+      "certa": true,
+      "motivo": "A query inclui um filtro adicional sobre `Pessoa.estado_fisico` (morto) que não está presente no plano lógico de intenção. O plano especifica apenas contagem de Sinistros com filtros em TipoPista e Il"
+    },
+    {
+      "id": "QPR-007",
+      "t": "0.4",
+      "certa": true,
+      "motivo": "A query inclui um filtro adicional sobre `Pessoa.estado_fisico` ('morto') que não está presente no plano lógico de intenção. O plano especifica apenas filtros para `TipoPista` e `IluminacaoArtificial`"
+    },
+    {
+      "id": "QPR-007",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "A query inclui um filtro adicional sobre `Pessoa.estado_fisico` (morto) que não está presente no plano lógico de intenção. O plano especifica apenas filtros para `TipoPista` e `IluminacaoArtificial`, "
+    },
+    {
+      "id": "QPR-008",
+      "t": "0.0",
+      "certa": true,
+      "motivo": "A query aplica um filtro adicional não presente no plano lógico: `AND toLower(toString(cp.descricao)) IN [x IN $causaprincipal_lista | toLower(toString(x))]`. O plano lógico especifica apenas o filtro"
+    },
+    {
+      "id": "QPR-008",
+      "t": "0.4",
+      "certa": true,
+      "motivo": "A query aplica um filtro adicional não presente no plano lógico: `AND toLower(toString(cp.descricao)) IN [x IN $causaprincipal_lista | toLower(toString(x))]`. O plano lógico especifica apenas o filtro"
+    },
+    {
+      "id": "QPR-008",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "A query impõe um filtro adicional na propriedade 'descricao' da entidade 'CausaPrincipal' (via parâmetro $causaprincipal_lista) que não está presente no plano lógico. O plano especifica apenas o filtr"
+    },
+    {
+      "id": "QPR-012",
+      "t": "0.0",
+      "certa": true,
+      "motivo": "A query calcula a média de volumes diários (VMD) em vez da média simples da propriedade 'volume' da entidade primária 'LeituraVolumetria'. O plano lógico especifica 'goal': 'AVERAGE' sobre 'LeituraVol"
+    },
+    {
+      "id": "QPR-012",
+      "t": "0.4",
+      "certa": true,
+      "motivo": "A query calcula a média de médias diárias (avg(volume_dia)), enquanto o plano lógico especifica 'AVERAGE' sobre a entidade primária 'LeituraVolumetria' sem dimensões de agrupamento, o que implica a mé"
+    },
+    {
+      "id": "QPR-012",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "A query calcula a média de volumes diários (VMD) em vez da média simples da propriedade 'volume' da entidade primária 'LeituraVolumetria'. O plano lógico especifica 'goal': 'AVERAGE' sobre a entidade "
+    },
+    {
+      "id": "QPR-017",
+      "t": "0.0",
+      "certa": true,
+      "motivo": "O plano lógico especifica explicitamente o termo detectado 'severo' para o filtro de `Sinistro.classificacao_acidente`. No entanto, os parâmetros reais fornecidos (`classificacao_lista`) contêm ['com "
+    },
+    {
+      "id": "QPR-017",
+      "t": "0.4",
+      "certa": true,
+      "motivo": "O plano lógico especifica explicitamente o termo detectado 'severo' para o filtro de `classificacao_acidente`. No entanto, os parâmetros reais fornecidos (`classificacao_lista`) contêm ['com vitimas f"
+    },
+    {
+      "id": "QPR-017",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "O plano lógico especifica explicitamente o termo detectado 'severo' para o filtro de `Sinistro.classificacao_acidente`. No entanto, os parâmetros reais fornecidos (`classificacao_lista`) contêm ['com "
+    },
+    {
+      "id": "QPR-021",
+      "t": "0.0",
+      "certa": true,
+      "motivo": "O plano lógico especifica explicitamente o objetivo 'COUNT' (contagem de registros), mas a query gerada retorna `sum(lv.volume)`, que é uma agregação de soma, não de contagem. Isso viola a intenção de"
+    },
+    {
+      "id": "QPR-021",
+      "t": "0.4",
+      "certa": true,
+      "motivo": "O plano lógico especifica explicitamente o objetivo 'COUNT' (contagem de registros), mas a query gerada retorna `sum(lv.volume)`, que é uma agregação de soma, não de contagem. Isso viola a intenção de"
+    },
+    {
+      "id": "QPR-021",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "O plano lógico especifica explicitamente o objetivo 'COUNT' (contagem de registros), porém a query gerada retorna `sum(lv.volume)`, que é uma agregação de soma, não de contagem. Isso viola a intenção "
+    },
+    {
+      "id": "QPR-023",
+      "t": "0.0",
+      "certa": true,
+      "motivo": "O plano lógico especifica o filtro 'com vitimas fatais', mas os parâmetros reais incluem também 'com vitimas feridas'. A query utiliza a lista completa de parâmetros, o que expande o escopo além do de"
+    },
+    {
+      "id": "QPR-023",
+      "t": "0.4",
+      "certa": true,
+      "motivo": "O plano lógico especifica o filtro 'com vitimas fatais', mas os parâmetros reais incluem também 'com vitimas feridas', o que expande indevidamente o escopo da consulta e viola a restrição de filtro do"
+    },
+    {
+      "id": "QPR-023",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "O plano lógico especifica o filtro 'com vitimas fatais', mas os parâmetros reais incluem também 'com vitimas feridas'. A query utiliza a lista completa de parâmetros, o que expande o escopo da consult"
+    },
+    {
+      "id": "QPR-025",
+      "t": "0.0",
+      "certa": true,
+      "motivo": "O plano lógico especifica um objetivo de 'COMPARE' com 'group_by_dimensions': ['EstruturaVia.tipo'], o que implica uma comparação entre todos os tipos de estrutura via. No entanto, a query gerada incl"
+    },
+    {
+      "id": "QPR-025",
+      "t": "0.4",
+      "certa": true,
+      "motivo": "O plano lógico especifica um objetivo de 'COMPARE' com 'group_by_dimensions': ['EstruturaVia.tipo'], o que implica um agrupamento por todos os tipos de estrutura via para comparação. No entanto, a que"
+    },
+    {
+      "id": "QPR-025",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "O plano lógico especifica um objetivo de 'COMPARE' com agrupamento por 'EstruturaVia.tipo', o que implica a comparação de múltiplos tipos (ou todos os tipos disponíveis). No entanto, a query gerada in"
+    },
+    {
+      "id": "QPR-027",
+      "t": "0.0",
+      "certa": true,
+      "motivo": "O plano lógico exige um filtro na entidade 'DanoPatrimonial' (propriedade 'descricao' com termo 'qualquer'), mas a query gerada apenas faz o MATCH da relação CAUSOU_DANO sem aplicar nenhuma restrição "
+    },
+    {
+      "id": "QPR-027",
+      "t": "0.4",
+      "certa": true,
+      "motivo": "O plano lógico especifica um filtro na propriedade 'descricao' da entidade 'DanoPatrimonial' (com o termo 'qualquer'), mas a query gerada apenas verifica a existência da relação 'CAUSOU_DANO' para 'Da"
+    },
+    {
+      "id": "QPR-027",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "A query omite o filtro obrigatório sobre a propriedade 'descricao' da entidade 'DanoPatrimonial' (termo 'qualquer') especificado no plano lógico. Embora a relação com DanoPatrimonial exista no MATCH, "
+    },
+    {
+      "id": "QPR-030",
+      "t": "0.0",
+      "certa": true,
+      "motivo": "O plano lógico define o objetivo como 'DISTRIBUTION' (distribuição), o que implica listar as categorias e suas respectivas contagens/proporções. A query gerada, no entanto, calcula uma única métrica a"
+    },
+    {
+      "id": "QPR-030",
+      "t": "0.4",
+      "certa": true,
+      "motivo": "A query calcula a proporção de veículos do tipo 'motocicleta' em relação a TODOS os veículos envolvidos em sinistros de 'atropelamento de pedestre', ignorando o escopo do filtro de tipo de veículo par"
+    },
+    {
+      "id": "QPR-030",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "A query calcula uma proporção (percentual) em vez de uma distribuição. O plano lógico especifica 'goal': 'DISTRIBUTION' e 'group_by_dimensions': [], o que implica listar as entidades (Veiculos) ou seu"
+    },
+    {
+      "id": "QPR-037",
+      "t": "0.0",
+      "certa": true,
+      "motivo": "O plano lógico especifica um filtro na entidade 'DanoAmbiental' (propriedade 'descricao'), mas a query gerada não aplica nenhuma restrição na cláusula WHERE para essa entidade. A query apenas filtra p"
+    },
+    {
+      "id": "QPR-037",
+      "t": "0.4",
+      "certa": true,
+      "motivo": "O plano lógico especifica um filtro na entidade 'DanoAmbiental' com a propriedade 'descricao' e o termo 'qualquer'. A query gerada utiliza apenas 'EXISTS { (s)-[:CAUSOU_DANO]->(:DanoAmbiental) }', o q"
+    },
+    {
+      "id": "QPR-037",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "O plano lógico especifica um filtro na entidade 'DanoAmbiental' com a propriedade 'descricao' e o termo 'qualquer'. A query gerada utiliza apenas 'EXISTS { (s)-[:CAUSOU_DANO]->(:DanoAmbiental) }', o q"
+    },
+    {
+      "id": "QPR-041",
+      "t": "0.0",
+      "certa": true,
+      "motivo": "A query calcula a média de somas diárias (avg de volume_dia), enquanto o plano lógico especifica o objetivo 'AVERAGE' sobre a entidade primária 'LeituraVolumetria' sem dimensões de agrupamento, o que "
+    },
+    {
+      "id": "QPR-041",
+      "t": "0.4",
+      "certa": true,
+      "motivo": "A query calcula a média de somas diárias (avg de volume_dia), enquanto o plano lógico especifica o objetivo 'AVERAGE' sobre a entidade primária 'LeituraVolumetria' sem dimensões de agrupamento, o que "
+    },
+    {
+      "id": "QPR-041",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "A query calcula a média de somas diárias (avg de volume_dia), enquanto o plano lógico especifica o objetivo 'AVERAGE' sobre a entidade primária 'LeituraVolumetria' sem dimensões de agrupamento, o que "
+    },
+    {
+      "id": "QPR-043",
+      "t": "0.0",
+      "certa": true,
+      "motivo": "O plano lógico especifica filtros sobre a propriedade 'descricao' das entidades DanoAmbiental e DanoPatrimonial com o termo 'qualquer'. A query gerada utiliza apenas a existência da relação (EXISTS) s"
+    },
+    {
+      "id": "QPR-043",
+      "t": "0.4",
+      "certa": true,
+      "motivo": "O plano lógico especifica filtros sobre a propriedade 'descricao' das entidades DanoAmbiental e DanoPatrimonial com o termo 'qualquer'. A query gerada utiliza apenas a existência da relação (EXISTS) s"
+    },
+    {
+      "id": "QPR-043",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "O plano lógico especifica filtros sobre a propriedade 'descricao' das entidades DanoAmbiental e DanoPatrimonial com o termo 'qualquer'. A query gerada utiliza apenas a existência da relação (EXISTS) s"
+    },
+    {
+      "id": "QPR-050",
+      "t": "0.0",
+      "certa": true,
+      "motivo": "A query utiliza um caminho estrutural incorreto para vincular a Concessionaria ao Sinistro. O plano exige filtrar Sinistros por Concessionaria, mas a query tenta conectar a Concessionaria ao Sinistro "
+    },
+    {
+      "id": "QPR-050",
+      "t": "0.4",
+      "certa": true,
+      "motivo": "A query utiliza um caminho estrutural incorreto para vincular a Concessionaria ao Sinistro. O plano exige filtrar Sinistros por Concessionaria, mas a query tenta fazer isso via `Sensor -> Concessionar"
+    },
+    {
+      "id": "QPR-050",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "A query impõe uma restrição estrutural não presente no plano lógico: ela exige que o Sinistro ocorra no mesmo Município onde o Sensor da Concessionaria está localizado. O plano lógico apenas filtra po"
+    },
+    {
+      "id": "QPR-053",
+      "t": "0.0",
+      "certa": true,
+      "motivo": "O plano lógico exige um filtro específico na propriedade 'descricao' da entidade 'DanoAmbiental' (termo detectado: 'liquido ou derramamento'). A query gerada utiliza apenas 'EXISTS { (s)-[:CAUSOU_DANO"
+    },
+    {
+      "id": "QPR-053",
+      "t": "0.4",
+      "certa": true,
+      "motivo": "O plano lógico exige um filtro específico na propriedade 'descricao' da entidade 'DanoAmbiental' (termo detectado: 'liquido ou derramamento'). A query gerada utiliza apenas um EXISTS para verificar a "
+    },
+    {
+      "id": "QPR-053",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "O plano lógico exige um filtro específico na propriedade 'descricao' da entidade 'DanoAmbiental' (termo detectado: 'liquido ou derramamento'). A query gerada utiliza apenas 'EXISTS { (s)-[:CAUSOU_DANO"
+    },
+    {
+      "id": "QPR-061",
+      "t": "0.0",
+      "certa": false,
+      "motivo": "O filtro obrigatório 'tipo_envolvido = condutor' (referente à entidade Pessoa) está completamente ausente na cláusula WHERE da query. A query filtra apenas o tipo do veículo e o tipo do sinistro, igno"
+    },
+    {
+      "id": "QPR-061",
+      "t": "0.4",
+      "certa": false,
+      "motivo": "O filtro obrigatório 'tipo_envolvido = condutor' (referente à entidade Pessoa) está completamente ausente na cláusula WHERE da query. A query filtra apenas o tipo do veículo e o tipo do sinistro, igno"
+    },
+    {
+      "id": "QPR-061",
+      "t": "0.8",
+      "certa": false,
+      "motivo": "O plano lógico exige um filtro explícito sobre a propriedade `Pessoa.tipo_envolvido` (valor 'condutor'), mas a query gerada não inclui esta restrição na cláusula WHERE. A query apenas filtra por tipo "
+    },
+    {
+      "id": "QPR-065",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "O plano lógico especifica um filtro na propriedade 'descricao' da entidade 'DanoPatrimonial' (termo detectado: 'qualquer'), o que implica uma restrição de conteúdo textual (ex: CONTAINS ou regex). A q"
+    },
+    {
+      "id": "QPR-066",
+      "t": "0.0",
+      "certa": false,
+      "motivo": "O plano lógico especifica o objetivo 'RANKING' com 'group_by_dimensions': ['Modelo.nome'], o que implica necessariamente uma agregação (como COUNT ou SUM) para gerar o ranking. A query gerada retorna "
+    },
+    {
+      "id": "QPR-066",
+      "t": "0.4",
+      "certa": false,
+      "motivo": "O plano lógico especifica o objetivo 'RANKING' com agrupamento por 'Modelo.nome', o que implica necessariamente uma agregação (como COUNT ou SUM) para gerar o ranking. A query gerada retorna apenas a "
+    },
+    {
+      "id": "QPR-069",
+      "t": "0.0",
+      "certa": false,
+      "motivo": "O plano lógico especifica o objetivo 'RANKING' com agrupamento por 'Municipio.nome', o que implica necessariamente uma agregação (como COUNT ou SUM) para gerar o ranking. A query gerada retorna apenas"
+    },
+    {
+      "id": "QPR-069",
+      "t": "0.4",
+      "certa": false,
+      "motivo": "O plano lógico especifica o objetivo 'RANKING' com agrupamento por 'Municipio.nome', o que implica necessariamente uma agregação (como COUNT ou SUM) para gerar o ranking. A query gerada retorna apenas"
+    },
+    {
+      "id": "QPR-069",
+      "t": "0.8",
+      "certa": false,
+      "motivo": "O plano lógico especifica o objetivo 'RANKING' com agrupamento por 'Municipio.nome', o que implica necessariamente uma agregação (como COUNT ou SUM) para gerar o ranking. A query gerada retorna apenas"
+    },
+    {
+      "id": "QPR-071",
+      "t": "0.0",
+      "certa": true,
+      "motivo": "A query não implementa a dimensão de agrupamento 'Sensor.identificador' exigida pelo plano. O plano especifica 'group_by_dimensions': ['Sensor.identificador'], o que implica que a agregação (média) de"
+    },
+    {
+      "id": "QPR-071",
+      "t": "0.4",
+      "certa": true,
+      "motivo": "A query agrupa por `s` (Sensor) e `d` (Dia) para calcular a média diária, mas o plano lógico exige `group_by_dimensions: [\"Sensor.identificador\"]` para um ranking global. A inclusão de `d` no agrupame"
+    },
+    {
+      "id": "QPR-071",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "A query não implementa a dimensão de agrupamento 'Sensor.identificador' exigida pelo plano. O plano especifica 'group_by_dimensions': ['Sensor.identificador'], o que implica que o resultado deve ser a"
+    },
+    {
+      "id": "QPR-073",
+      "t": "0.0",
+      "certa": false,
+      "motivo": "A query calcula a proporção de veículos recolhidos apenas entre os veículos que sofreram chuva (numerator e denominator ambos filtrados por 'chuva'), resultando em 100% para todos os fabricantes. O pl"
+    },
+    {
+      "id": "QPR-073",
+      "t": "0.4",
+      "certa": false,
+      "motivo": "A query calcula a proporção de veículos recolhidos em relação ao total de veículos da marca em condições de chuva, mas o plano lógico define o objetivo como 'DISTRIBUTION' (distribuição) com filtro de"
+    },
+    {
+      "id": "QPR-073",
+      "t": "0.8",
+      "certa": false,
+      "motivo": "A query calcula a proporção de veículos recolhidos em relação ao total de veículos de cada fabricante em dias de chuva, mas não filtra o denominador (total) pela condição de recolhimento. O plano lógi"
+    },
+    {
+      "id": "QPR-075",
+      "t": "0.0",
+      "certa": false,
+      "motivo": "A query não implementa a dimensão de agrupamento (GROUP BY) exigida pelo plano lógico. O plano especifica 'group_by_dimensions': ['Concessionaria.nome'] para um objetivo de RANKING, o que implica nece"
+    },
+    {
+      "id": "QPR-075",
+      "t": "0.4",
+      "certa": false,
+      "motivo": "A query não implementa a dimensão de agrupamento 'Concessionaria.nome' exigida pelo plano. O plano requer um RANKING agrupado por concessionária, mas a query retorna apenas a lista de nomes sem qualqu"
+    },
+    {
+      "id": "QPR-075",
+      "t": "0.8",
+      "certa": false,
+      "motivo": "A query não implementa a dimensão de agrupamento 'Concessionaria.nome' exigida pelo plano (GROUP BY). O plano requer um RANKING agrupado por concessionária, mas a query retorna apenas a lista de nomes"
+    },
+    {
+      "id": "QPR-077",
+      "t": "0.0",
+      "certa": false,
+      "motivo": "A query calcula uma métrica de distribuição (percentual) em vez de retornar a distribuição bruta (contagens) exigida pelo plano. O plano especifica 'goal': 'DISTRIBUTION' e 'group_by_dimensions': [], "
+    },
+    {
+      "id": "QPR-077",
+      "t": "0.4",
+      "certa": false,
+      "motivo": "O plano lógico especifica 'goal': 'DISTRIBUTION' com 'group_by_dimensions': [], o que implica uma distribuição de contagens ou frequências (ex: COUNT por categoria ou lista de entidades). A query gera"
+    },
+    {
+      "id": "QPR-077",
+      "t": "0.8",
+      "certa": false,
+      "motivo": "A query implementa apenas o filtro de 'Manobra' (ultrapassando) no cálculo do numerador, mas não aplica o filtro de 'EstruturaVia' (ponte, viaduto) como restrição de escopo no conjunto base (denominad"
+    },
+    {
+      "id": "QPR-080",
+      "t": "0.0",
+      "certa": false,
+      "motivo": "A query calcula a proporção de vítimas fatais com cinto em relação a todas as vítimas fatais (independente do uso de cinto), enquanto o plano lógico exige a distribuição da variável 'uso_cinto' (ou se"
+    },
+    {
+      "id": "QPR-080",
+      "t": "0.4",
+      "certa": false,
+      "motivo": "A query calcula o percentual de uso de cinto entre as vítimas fatais (numerator: mortos com cinto / denominator: todos os mortos), mas o plano lógico de 'DISTRIBUTION' com filtro `uso_cinto: true` e `"
+    },
+    {
+      "id": "QPR-080",
+      "t": "0.8",
+      "certa": false,
+      "motivo": "A query calcula a proporção de vítimas fatais que usaram cinto em relação ao total de vítimas fatais (independente do uso de cinto), o que é logicamente incorreto para a métrica 'percentual_uso_cinto'"
+    },
+    {
+      "id": "QPR-081",
+      "t": "0.0",
+      "certa": true,
+      "motivo": "A query calcula a proporção de sinistros com a classificação específica em relação ao total de sinistros de TODAS as fases (global), em vez de calcular a distribuição da classificação dentro de cada f"
+    },
+    {
+      "id": "QPR-081",
+      "t": "0.4",
+      "certa": true,
+      "motivo": "A query calcula a proporção de sinistros com a classificação específica em relação ao total de sinistros da fase, mas o plano lógico define o objetivo como 'DISTRIBUTION' com um filtro explícito na en"
+    },
+    {
+      "id": "QPR-081",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "A query calcula a proporção de sinistros com a classificação específica em relação ao total de sinistros de todas as fases, mas não aplica o filtro de escopo (WHERE) para restringir a contagem total a"
+    },
+    {
+      "id": "QPR-083",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "O plano lógico especifica 'DISTRIBUTION' (distribuição) com agrupamento por 'Sensor.identificador', o que implica retornar os valores individuais ou a contagem de ocorrências por sensor para visualiza"
+    },
+    {
+      "id": "QPR-084",
+      "t": "0.0",
+      "certa": false,
+      "motivo": "A query apresenta um erro estrutural crítico no MATCH: ela tenta conectar o mesmo nó (v:Veiculo) ao mesmo nó (tp:TipoPlaca) duas vezes com a mesma relação (:TEM_PLACA) em um único padrão de caminho, o"
+    },
+    {
+      "id": "QPR-086",
+      "t": "0.0",
+      "certa": true,
+      "motivo": "O plano lógico especifica um filtro na entidade 'DanoAmbiental' com a propriedade 'descricao' e o termo 'qualquer'. A query gerada ignora completamente a propriedade 'descricao' e o termo 'qualquer', "
+    },
+    {
+      "id": "QPR-086",
+      "t": "0.4",
+      "certa": true,
+      "motivo": "O plano lógico especifica um filtro na entidade 'DanoAmbiental' (propriedade 'descricao'), mas a query gerada aplica o filtro de parâmetros ($clima) na entidade 'CondicaoMeteorologica' (propriedade 't"
+    },
+    {
+      "id": "QPR-086",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "O plano lógico especifica um filtro na entidade 'DanoAmbiental' (propriedade 'descricao'), mas a query gerada aplica o filtro de parâmetros ($clima) na entidade 'CondicaoMeteorologica' (propriedade 't"
+    },
+    {
+      "id": "QPR-087",
+      "t": "0.0",
+      "certa": true,
+      "motivo": "A query calcula a proporção de motocicletas entre TODOS os veículos envolvidos nos sinistros com pista 'com buraco', em vez de filtrar o conjunto de veículos apenas para motocicletas e depois calcular"
+    },
+    {
+      "id": "QPR-087",
+      "t": "0.4",
+      "certa": false,
+      "motivo": "A query calcula a proporção de motocicletas entre todos os veículos envolvidos nos sinistros com a condição de pista filtrada, em vez de retornar a distribuição (contagem ou percentual) dos veículos q"
+    },
+    {
+      "id": "QPR-087",
+      "t": "0.8",
+      "certa": false,
+      "motivo": "A query calcula a proporção de motocicletas entre todos os veículos envolvidos nos sinistros com a condição de pista filtrada, em vez de retornar a distribuição (contagem ou percentual) dos veículos q"
+    },
+    {
+      "id": "QPR-091",
+      "t": "0.0",
+      "certa": true,
+      "motivo": "A query calcula uma proporção percentual (razão entre dois conjuntos), enquanto o plano lógico especifica explicitamente o objetivo 'COUNT' (contagem simples) sem dimensões de agrupamento ou cálculo d"
+    },
+    {
+      "id": "QPR-091",
+      "t": "0.4",
+      "certa": false,
+      "motivo": "A query calcula uma proporção percentual (ratio) entre dois conjuntos de dados, enquanto o plano lógico especifica explicitamente o objetivo 'COUNT' (contagem simples) sem instruções para cálculo de t"
+    },
+    {
+      "id": "QPR-091",
+      "t": "0.8",
+      "certa": false,
+      "motivo": "A query calcula uma proporção percentual (divisão entre contagens), enquanto o plano lógico especifica explicitamente o objetivo 'COUNT' (contagem simples) sem instruir para cálculo de taxa ou percent"
+    },
+    {
+      "id": "QPR-094",
+      "t": "0.0",
+      "certa": true,
+      "motivo": "A query calcula a média da idade (duration.between) em vez de aplicar a agregação AVERAGE diretamente sobre a entidade ou propriedade alvo definida no plano. O plano especifica 'goal': 'AVERAGE' e 'pr"
+    },
+    {
+      "id": "QPR-094",
+      "t": "0.4",
+      "certa": true,
+      "motivo": "A query calcula a média da idade (duration.between) em vez de uma métrica agregada sobre a entidade primária ou uma propriedade numérica direta, e o plano lógico não especifica 'idade' como propriedad"
+    },
+    {
+      "id": "QPR-094",
+      "t": "0.8",
+      "certa": false,
+      "motivo": "A query calcula a idade média (duration.between) em vez de retornar a média da propriedade numérica implícita no plano (goal: AVERAGE sobre Pessoa). O plano não especifica um cálculo de idade, mas sim"
+    },
+    {
+      "id": "QPR-098",
+      "t": "0.0",
+      "certa": true,
+      "motivo": "A query utiliza `OPTIONAL MATCH` para a relação `TEM_CAUSA_PRINCIPAL`, o que permite que sinistros sem essa relação sejam incluídos no `total_sinistros` (denominador). Isso viola a restrição de escopo"
+    },
+    {
+      "id": "QPR-098",
+      "t": "0.4",
+      "certa": true,
+      "motivo": "A query apresenta uma falha lógica crítica de escopo (scope leak). A primeira parte da query (cálculo de `total_sinistros_zona`) não aplica o filtro de `CausaPrincipal` ('condutor dormindo'), apenas o"
+    },
+    {
+      "id": "QPR-098",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "A query apresenta uma falha lógica crítica de escopo (scope leak). Na primeira cláusula MATCH, a variável `s` é vinculada a um conjunto de Sinistros filtrado apenas por ano e zona. No entanto, na segu"
+    },
+    {
+      "id": "QPR-099",
+      "t": "0.4",
+      "certa": false,
+      "motivo": "A query retorna apenas o município com o maior volume de leituras (LIMIT 1), enquanto o objetivo 'RANKING' e a dimensão de agrupamento 'Municipio.nome' implicam a listagem ordenada de múltiplos municí"
+    },
+    {
+      "id": "QPR-099",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "A query agrupa e retorna apenas a dimensão 'Municipio.nome' (via `WITH m.nome AS municipio`), mas o plano lógico exige um ranking que correlaciona duas métricas distintas (leituras de veículos pesados"
+    },
+    {
+      "id": "QPR-100",
+      "t": "0.8",
+      "certa": true,
+      "motivo": "O plano lógico especifica 'group_by_dimensions': ['Evento.descricao'], o que implica uma agregação por descrição (distribuição de eventos por tipo/descrição). A query gerada, no entanto, retorna apena"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "total": 205,
+  "corretas": 102,
+  "defeituosas": 103,
+  "Acuracia": 99.51,
+  "Negative_Rejection": 99.03,
+  "Falso_Aceite": {
+    "percentual": 0.97,
+    "ocorrencias": 1
+  },
+  "Falsa_Rejeicao": {
+    "percentual": 0.0,
+    "ocorrencias": 0
+  },
+  "Defeituosas_barradas": 102,
+  "Corretas_aprovadas": 102,
+  "Deteccao_por_classe": {
+    "contagem_sem_distinct": {
+      "barradas": 21,
+      "n": 21,
+      "aprovadas_com_aviso": 0
+    },
+    "media_com_fan_out": {
+      "barradas": 2,
+      "n": 2,
+      "aprovadas_com_aviso": 0
+    },
+    "parametro_outro_rotulo": {
+      "barradas": 2,
+      "n": 2,
+      "aprovadas_com_aviso": 0
+    },
+    "produto_cartesiano": {
+      "barradas": 15,
+      "n": 16,
+      "aprovadas_com_aviso": 1
+    },
+    "propriedade_inexistente": {
+      "barradas": 13,
+      "n": 13,
+      "aprovadas_com_aviso": 0
+    },
+    "propriedade_outro_rotulo": {
+      "barradas": 13,
+      "n": 13,
+      "aprovadas_com_aviso": 0
+    },
+    "relacao_inexistente": {
+      "barradas": 12,
+      "n": 12,
+      "aprovadas_com_aviso": 0
+    },
+    "rotulo_inexistente": {
+      "barradas": 12,
+      "n": 12,
+      "aprovadas_com_aviso": 0
+    },
+    "sintaxe": {
+      "barradas": 12,
+      "n": 12,
+      "aprovadas_com_aviso": 0
+    }
+  },
+  "Corretas_barradas": []
+}

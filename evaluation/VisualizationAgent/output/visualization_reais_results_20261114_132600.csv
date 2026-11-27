@@ -1,0 +1,157 @@
+﻿id,esperado,tracos,sucesso,tentativas,tipo_ok,modificadores_ok,colunas_ausentes,latencia_s,erro,codigo
+QPR-051,TREND,scatter,True,1,True,True,,2.92,,"import pandas as pd
+import numpy as np
+import plotly.graph_objects as go
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmple18j5d4.csv')
+
+df = df.sort_values('mes').copy()
+meses_pt = {
+    1: 'Jan', 2: 'Fev', 3: 'Mar', 4: 'Abr', 5: 'Mai', 6: 'Jun',
+    7: 'Jul', 8: 'Ago', 9: 'Set', 10: 'Out', 11: 'Nov', 12: 'Dez'
+}
+df['mes_nome'] = df['mes'].map(meses_pt)
+
+x = df['mes'].to_numpy()
+y = df['total_acidentes'].to_numpy()
+
+coef = np.polyfit(x, y, 1)
+y_trend = np.polyval(coef, x)
+
+fig = go.Figure()
+fig.add_trace(go.Scatter(
+    x=df['mes_nome'],
+    y=df['total_acidentes'],
+    mode='lines+markers',
+    name='Acidentes'
+))
+fig.add_trace(go.Scatter(
+    x=df['mes_nome'],
+    y=y_trend,
+    mode='lines',
+    name='Tendência linear',
+    line=dict(dash='dash')
+))
+
+fig.update_layout(
+    title='Tendência mensal de acidentes em 2022 envolvendo motonetas',
+    xaxis_title='Mês',
+    yaxis_title='Total de acidentes',
+    template='plotly_white'
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+QPR-076,TREND,"bar, scatter",True,2,True,True,,4.85,,"import pandas as pd
+import plotly.express as px
+import plotly.graph_objects as go
+import numpy as np
+
+df = pd.read_csv(r'<HOME>\AppData\Local\Temp\tmp9noob06z.csv')
+
+meses_pt = {
+    1: 'Janeiro', 2: 'Fevereiro', 3: 'Março', 4: 'Abril',
+    5: 'Maio', 6: 'Junho', 7: 'Julho', 8: 'Agosto',
+    9: 'Setembro', 10: 'Outubro', 11: 'Novembro', 12: 'Dezembro'
+}
+
+df = df.sort_values('mes').copy()
+df['mes_nome'] = df['mes'].map(meses_pt).fillna(df['mes'].astype(str))
+
+fig = px.bar(
+    df,
+    x='mes_nome',
+    y='acidentes_viaturas',
+    title='Quantidade de sinistros mensais envolvendo veículos oficiais da PRF',
+    labels={'mes_nome': 'Mês', 'acidentes_viaturas': 'Quantidade de sinistros'}
+)
+
+x = df['mes'].to_numpy()
+y = df['acidentes_viaturas'].to_numpy()
+
+if len(df) >= 2:
+    coef = np.polyfit(x, y, 1)
+    y_trend = np.polyval(coef, x)
+    fig.add_trace(
+        go.Scatter(
+            x=df['mes_nome'],
+            y=y_trend,
+            mode='lines',
+            name='Tendência linear',
+            line=dict(color='red', dash='dash')
+        )
+    )
+
+fig.write_html(r'<PROJETO>\data\evaluation\VisualizationAgent\output\tmp_plot.html')"
+QPR-085,TREND,scatter,True,1,True,True,,1.65,,"import pandas as pd
+import numpy as np
+import plotly.graph_objects as go
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmp1gdfmf_c.csv')
+
+df = df.sort_values('mes')
+
+x = df['mes']
+y = df['acidentes']
+
+coef = np.polyfit(x, y, 1)
+trend_y = np.poly1d(coef)(x)
+
+fig = go.Figure()
+
+fig.add_trace(go.Scatter(
+    x=x,
+    y=y,
+    mode='lines+markers',
+    name='Sinistros',
+    line=dict(width=3)
+))
+
+fig.add_trace(go.Scatter(
+    x=x,
+    y=trend_y,
+    mode='lines',
+    name='Tendência linear',
+    line=dict(width=2, dash='dash')
+))
+
+fig.update_layout(
+    title='Curva de sinistros nos meses 10, 11 e 12',
+    xaxis_title='Mês',
+    yaxis_title='Quantidade de ocorrências',
+    template='plotly_white'
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+QPR-092,DISTRIBUTION,bar,True,1,True,True,,1.72,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpofd3u066.csv')
+
+fig = px.bar(
+    df,
+    x='estado_civil',
+    y='acidentes',
+    title='Volume de acidentes na BR-101 por estado civil das vítimas feridas gravemente',
+    labels={'estado_civil': 'Estado civil', 'acidentes': 'Volume de acidentes'}
+)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"
+QPR-100,DISTRIBUTION,bar,True,1,True,True,,1.67,,"import pandas as pd
+import plotly.express as px
+
+df = pd.read_csv('<HOME>\\AppData\\Local\\Temp\\tmpmux04l_s.csv')
+
+df_plot = df.groupby('descricao_evento', as_index=False)['total_ocorrencias'].sum()
+df_plot = df_plot.sort_values('total_ocorrencias', ascending=False)
+
+fig = px.bar(
+    df_plot,
+    x='descricao_evento',
+    y='total_ocorrencias',
+    title='Total de eventos descritos nos acidentes',
+    labels={'descricao_evento': 'Descrição do evento', 'total_ocorrencias': 'Total de ocorrências'}
+)
+
+fig.update_layout(xaxis_tickangle=-45)
+
+fig.write_html('<PROJETO>\\data\\evaluation\\VisualizationAgent\\output\\tmp_plot.html')"

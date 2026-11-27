@@ -1,0 +1,37 @@
+﻿id,tipo,subpergunta,conexo,plano_valido,lint_ok,tentativas,volume_ok,volumes_gabarito,volumes_gerados,padroes,consulta,ultima_reprovacao,latencia_s
+Q92.1,regressao,"Qual é o volume total de veículos por dia em Palhoça durante janeiro de 2023, somando as leituras de volumetria do mês e mantendo o recorte geográfico de Palhoça?",True,True,True,1,True,29,29,"[""(lv:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia)"", ""(lv)-[:REGISTRADA_POR]->(s:Sensor)"", ""(s)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)"", ""(ls)-[:PERTENCE_A]->(m:Municipio)""]","MATCH (lv:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia), (lv)-[:REGISTRADA_POR]->(s:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)-[:PERTENCE_A]->(m:Municipio)
+WHERE toLower(toString(m.nome)) = toLower(toString($municipio_nome))
+  AND d.data.year = toInteger($ano)
+  AND d.data.month = toInteger($mes)
+RETURN d.data AS data, sum(lv.volume) AS volume_total
+ORDER BY data",,11.7
+Q95.1,regressao,"Em 2023, mês a mês, qual foi o volume total de veículos no intervalo entre os km 200,00 e 240,00 da BR-101?",True,True,True,1,True,12,36,"[""(lv:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia), (lv)-[:REGISTRADA_POR]->(s:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)""]","MATCH (lv:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia), (lv)-[:REGISTRADA_POR]->(s:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)
+WHERE d.data.year = toInteger($ano)
+  AND toLower(toString(ls.rodovia)) = toLower(toString('br-' + $rodovia_numero))
+  AND ls.km >= toFloat($localsensor_km)
+  AND ls.km <= 240.0
+RETURN d.data.year AS ano, d.data.month AS mes, sum(lv.volume) AS volume_total
+ORDER BY ano, mes",,11.1
+Q97.1,regressao,"Em 2023, qual é o tráfego total acima de 120 km/h, considerando apenas as faixas de velocidade '121-140', '141-160' e '160', por município?",True,True,True,1,True,6,6,"[""(lv:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia), (lv)-[:REGISTRADA_POR]->(s:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)-[:PERTENCE_A]->(m:Municipio)""]","MATCH (lv:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia), (lv)-[:REGISTRADA_POR]->(s:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)-[:PERTENCE_A]->(m:Municipio)
+WHERE toLower(toString(lv.faixa_de_velocidade)) IN [x IN $leituravolumetria_faixa_de_velocidade | toLower(toString(x))]
+  AND d.data.year = toInteger($ano)
+WITH m.nome AS nome_municipio, sum(lv.volume) AS total
+RETURN nome_municipio, total",,13.2
+Q91.1,controle,"Qual é o volume diário de veículos pesados em 2023, somando as leituras volumétricas por dia, mantendo o filtro global de tipo de veículo = pesado e ano = 2023?",True,True,True,1,True,363,363,"[""(lv:LeituraVolumetria)-[:CONTOU_VEICULO]->(tv:TipoVeiculoContado)"", ""(lv:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia)""]","MATCH (lv:LeituraVolumetria)-[:CONTOU_VEICULO]->(tv:TipoVeiculoContado), (lv)-[:OCORREU_NO_DIA]->(d:Dia)
+WHERE toLower(toString(tv.tipo)) = toLower(toString($tipoveiculocontado_tipo))
+  AND d.data.year = toInteger($ano)
+RETURN d.data AS data, sum(lv.volume) AS volume_diario
+ORDER BY data",,9.9
+Q94.1,controle,"Em 2023, qual é o volume de tráfego de motos agrupado por mês?",True,True,True,1,True,12,24,"[""(lv:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia)"", ""(lv)-[:CONTOU_VEICULO]->(tvc:TipoVeiculoContado)""]","MATCH (lv:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia), (lv)-[:CONTOU_VEICULO]->(tvc:TipoVeiculoContado)
+WHERE d.data.year = toInteger($ano)
+  AND toLower(toString(tvc.tipo)) = toLower(toString($tipoveiculocontado_tipo))
+RETURN d.data.month AS mes, sum(lv.volume) AS volume_trafego
+ORDER BY mes",,10.2
+Q99.1,controle,"Em 2023, mês a mês, qual foi o volume total de veículos pesados registrado nos sensores localizados na pista principal?",True,True,True,1,True,12,36,"[""(lv:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia), (lv)-[:CONTOU_VEICULO]->(tvc:TipoVeiculoContado), (lv)-[:REGISTRADA_POR]->(s:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)""]","MATCH (lv:LeituraVolumetria)-[:OCORREU_NO_DIA]->(d:Dia), (lv)-[:CONTOU_VEICULO]->(tvc:TipoVeiculoContado), (lv)-[:REGISTRADA_POR]->(s:Sensor)-[:ESTA_LOCALIZADO_EM]->(ls:LocalSensor)
+WHERE d.data.year = toInteger($ano)
+  AND toLower(toString(tvc.tipo)) = toLower(toString($tipoveiculocontado_tipo))
+  AND toLower(toString(ls.tipo_de_pista)) = toLower(toString($localsensor_tipo_de_pista))
+RETURN d.data.year AS ano,
+       d.data.month AS mes,
+       sum(lv.volume) AS volume_total
+ORDER BY ano, mes",,10.6

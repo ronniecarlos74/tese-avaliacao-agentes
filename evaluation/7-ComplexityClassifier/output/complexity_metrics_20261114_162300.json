@@ -1,0 +1,111 @@
+{
+  "modelo": "qwen/qwen3.8-27b",
+  "Fallbacks": 0,
+  "desenvolvimento": {
+    "total": 100,
+    "suporte": {
+      "SIMPLE": 35,
+      "MODERATE": 35,
+      "COMPLEX": 30
+    },
+    "Acuracia": 98.0,
+    "Macro_F1": 0.9803,
+    "Matriz": {
+      "SIMPLE": {
+        "SIMPLE": 34,
+        "MODERATE": 1,
+        "COMPLEX": 0
+      },
+      "MODERATE": {
+        "SIMPLE": 0,
+        "MODERATE": 35,
+        "COMPLEX": 0
+      },
+      "COMPLEX": {
+        "SIMPLE": 0,
+        "MODERATE": 1,
+        "COMPLEX": 29
+      }
+    },
+    "Caminho_rapido_regex": {
+      "n": 54,
+      "media_ms": 0.4,
+      "max_ms": 15.9,
+      "acuracia": 100.0
+    },
+    "Caminho_LLM": {
+      "n": 46,
+      "media_ms": 3746.0,
+      "max_ms": 7236.9,
+      "acuracia": 95.65
+    },
+    "Latencia_media_ms": 1723.4,
+    "Tempo_total_s": 172.34,
+    "Erros": [
+      {
+        "qid": "Q8",
+        "gold": "SIMPLE",
+        "pred": "MODERATE",
+        "rota": "llm",
+        "pergunta": "Qual a média de velocidade dos veículos em acidentes graves?"
+      },
+      {
+        "qid": "Q81",
+        "gold": "COMPLEX",
+        "pred": "MODERATE",
+        "rota": "llm",
+        "pergunta": "Qual o perfil mais provável de acidente durante o feriado de ano novo?"
+      }
+    ]
+  },
+  "separado": {
+    "total": 100,
+    "suporte": {
+      "SIMPLE": 35,
+      "MODERATE": 25,
+      "COMPLEX": 40
+    },
+    "Acuracia": 99.0,
+    "Macro_F1": 0.9911,
+    "Matriz": {
+      "SIMPLE": {
+        "SIMPLE": 35,
+        "MODERATE": 0,
+        "COMPLEX": 0
+      },
+      "MODERATE": {
+        "SIMPLE": 0,
+        "MODERATE": 25,
+        "COMPLEX": 0
+      },
+      "COMPLEX": {
+        "SIMPLE": 1,
+        "MODERATE": 0,
+        "COMPLEX": 39
+      }
+    },
+    "Caminho_rapido_regex": {
+      "n": 55,
+      "media_ms": 0.4,
+      "max_ms": 9.9,
+      "acuracia": 100.0
+    },
+    "Caminho_LLM": {
+      "n": 45,
+      "media_ms": 3126.3,
+      "max_ms": 4609.4,
+      "acuracia": 97.78
+    },
+    "Latencia_media_ms": 1407.0,
+    "Tempo_total_s": 140.7,
+    "Erros": [
+      {
+        "qid": "Q03",
+        "gold": "COMPLEX",
+        "pred": "SIMPLE",
+        "rota": "llm",
+        "pergunta": "Qual o VMD de motos no Morro do Boi?"
+      }
+    ]
+  }
+}

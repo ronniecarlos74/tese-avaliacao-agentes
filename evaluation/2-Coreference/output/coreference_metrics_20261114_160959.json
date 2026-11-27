@@ -1,0 +1,23 @@
+{
+  "modelo_agente": "gpt-5.4-mini",
+  "juiz": "qwen/qwen3.8-27b",
+  "total": 3,
+  "dependentes": 2,
+  "independentes": 1,
+  "Acuracia_roteamento": 100.0,
+  "Macro_F1_roteamento": 1.0,
+  "Matriz": {
+    "IND->IND": 1,
+    "IND->DEP": 0,
+    "DEP->IND": 0,
+    "DEP->DEP": 2
+  },
+  "Cobertura_media": 100.0,
+  "Reescritas_perfeitas": "2/2",
+  "Reescritas_com_invencao": 0,
+  "Reescritas_com_termo_proibido": 0,
+  "Dependentes_entregues_sem_reescrita": 0,
+  "Latencia_media_ms": 1403.6,
+  "Erros_roteamento": [],
+  "Reescritas_imperfeitas": []
+}

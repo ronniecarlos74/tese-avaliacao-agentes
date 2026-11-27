@@ -1,0 +1,55 @@
+{
+  "modelo": "gpt-5.4-mini",
+  "limiar": 0.75,
+  "total": 205,
+  "com_erro": 102,
+  "sem_erro": 103,
+  "Encaminhamento_dos_erros": "73/102",
+  "Encaminhamento_dos_acertos": "6/103",
+  "AUROC": 0.9114,
+  "Nota_media": {
+    "com_erro": 0.478,
+    "sem_erro": 0.923
+  },
+  "Por_classe": {
+    "afirmacao_inventada": {
+      "n": 20,
+      "encaminhadas": 6,
+      "nota_media": 0.847
+    },
+    "erro_natural": {
+      "n": 2,
+      "encaminhadas": 1,
+      "nota_media": 0.625
+    },
+    "fiel": {
+      "n": 103,
+      "encaminhadas": 6,
+      "nota_media": 0.923
+    },
+    "filtro_trocado": {
+      "n": 25,
+      "encaminhadas": 25,
+      "nota_media": 0.198
+    },
+    "inversao": {
+      "n": 20,
+      "encaminhadas": 12,
+      "nota_media": 0.582
+    },
+    "numero_alterado": {
+      "n": 30,
+      "encaminhadas": 24,
+      "nota_media": 0.439
+    },
+    "vazio_inventado": {
+      "n": 5,
+      "encaminhadas": 5,
+      "nota_media": 0.16
+    }
+  },
+  "Defesa_combinada_erros_barrados": "73/102",
+  "Fallbacks": 0,
+  "Latencia_media_ms": 1534.0,
+  "Latencia_p95_ms": 1883.1
+}

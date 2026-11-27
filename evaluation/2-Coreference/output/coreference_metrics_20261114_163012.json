@@ -1,0 +1,247 @@
+{
+  "modelo_agente": "gpt-5.4-mini",
+  "juiz": "qwen/qwen3.8-27b",
+  "total": 118,
+  "dependentes": 79,
+  "independentes": 39,
+  "Acuracia_roteamento": 88.98,
+  "Macro_F1_roteamento": 0.8817,
+  "Matriz": {
+    "IND->IND": 37,
+    "IND->DEP": 2,
+    "DEP->IND": 11,
+    "DEP->DEP": 68
+  },
+  "Cobertura_media": 93.36,
+  "Reescritas_perfeitas": "61/79",
+  "Reescritas_com_invencao": 0,
+  "Reescritas_com_termo_proibido": 0,
+  "Dependentes_entregues_sem_reescrita": 16,
+  "Latencia_media_ms": 1586.5,
+  "Erros_roteamento": [
+    {
+      "id": "3",
+      "esperado_dependente": true,
+      "pergunta": "O fluxo de veículos de passeio aumentou em relação à operação do ano anterior?",
+      "nota": ""
+    },
+    {
+      "id": "17",
+      "esperado_dependente": false,
+      "pergunta": "Qual foi a média de feridos graves por evento durante a Oktoberfest?",
+      "nota": "pergunta autônoma (era DEPENDENTE)"
+    },
+    {
+      "id": "18",
+      "esperado_dependente": true,
+      "pergunta": "Faça uma quebra mensal comparando o total de acidentes com o volume de tráfego pedagiado.",
+      "nota": ""
+    },
+    {
+      "id": "36",
+      "esperado_dependente": true,
+      "pergunta": "Gere um relatório executivo cruzando os hotspots de acidentes com o mapa de fluxo de veículos pesado.",
+      "nota": ""
+    },
+    {
+      "id": "51",
+      "esperado_dependente": true,
+      "pergunta": "Houve queda na taxa de acidentalidade no trecho antigo de São José após o aumento do fluxo por lá?",
+      "nota": ""
+    },
+    {
+      "id": "55",
+      "esperado_dependente": true,
+      "pergunta": "Mostre-me os dados de óbitos apenas na Grande Florianópolis para focarmos nossa operação.",
+      "nota": ""
+    },
+    {
+      "id": "63",
+      "esperado_dependente": true,
+      "pergunta": "Qual o impacto percentual do tráfego turístico argentino no total de acidentes no verão?",
+      "nota": ""
+    },
+    {
+      "id": "66",
+      "esperado_dependente": true,
+      "pergunta": "Houve acréscimo de acidentes graves em relação ao mesmo feriado de 2021, ponderado pelo fluxo pedagiado?",
+      "nota": ""
+    },
+    {
+      "id": "78",
+      "esperado_dependente": true,
+      "pergunta": "Mostre a proporção volumétrica de ocorrências envolvendo motocicletas contra carros de passeio na alta temporada.",
+      "nota": ""
+    },
+    {
+      "id": "84",
+      "esperado_dependente": true,
+      "pergunta": "Tivemos anomalias no fluxo de pesados ou nos sinistros durante o pico da enchente de outubro?",
+      "nota": ""
+    },
+    {
+      "id": "95",
+      "esperado_dependente": true,
+      "pergunta": "Crie um ranking por quilômetro ponderando pelo fluxo veicular para priorizarmos fiscalização em pistas simples.",
+      "nota": ""
+    },
+    {
+      "id": "98",
+      "esperado_dependente": true,
+      "pergunta": "Qual o tempo médio de retenção do fluxo veicular após colisões traseiras no eixo industrial?",
+      "nota": ""
+    },
+    {
+      "id": "107",
+      "esperado_dependente": false,
+      "pergunta": "Qual o total de sinistros registrados na base de dados?",
+      "nota": "autônoma com histórico"
+    }
+  ],
+  "Reescritas_imperfeitas": [
+    {
+      "id": "18",
+      "pergunta": "Faça uma quebra mensal comparando o total de acidentes com o volume de tráfego pedagiado.",
+      "entregue": "Faça uma quebra mensal comparando o total de acidentes com o volume de tráfego pedagiado.",
+      "ausentes": "Paulo Lopes; 2022",
+      "inventou": false,
+      "proibidos_presentes": ""
+    },
+    {
+      "id": "36",
+      "pergunta": "Gere um relatório executivo cruzando os hotspots de acidentes com o mapa de fluxo de veículos pesado.",
+      "entregue": "Gere um relatório executivo cruzando os hotspots de acidentes com o mapa de fluxo de veículos pesado.",
+      "ausentes": "Araranguá",
+      "inventou": false,
+      "proibidos_presentes": ""
+    },
+    {
+      "id": "37",
+      "pergunta": "Nessa janela horária, qual a proporção de envolvimento de caminhões?",
+      "entregue": "Nessa janela horária, qual a proporção de envolvimento de caminhões?",
+      "ausentes": "madrugada",
+      "inventou": false,
+      "proibidos_presentes": ""
+    },
+    {
+      "id": "39",
+      "pergunta": "Isso é agravado significativamente quando a condição do pavimento é molhada na região de Sombrio?",
+      "entregue": "Isso é agravado significativamente quando a condição do pavimento é molhada na região de Sombrio?",
+      "ausentes": "saída de pista; curva",
+      "inventou": false,
+      "proibidos_presentes": ""
+    },
+    {
+      "id": "49",
+      "pergunta": "Nestas condições, a maioria dos veículos envolvidos no engavetamento era pesado?",
+      "entregue": "Nestas condições, a maioria dos veículos envolvidos no engavetamento era de veículo pesado?",
+      "ausentes": "neblina; Laguna",
+      "inventou": false,
+      "proibidos_presentes": ""
+    },
+    {
+      "id": "51",
+      "pergunta": "Houve queda na taxa de acidentalidade no trecho antigo de São José após o aumento do fluxo por lá?",
+      "entregue": "Houve queda na taxa de acidentalidade no trecho antigo de São José após o aumento do fluxo por lá?",
+      "ausentes": "Contorno Viário",
+      "inventou": false,
+      "proibidos_presentes": ""
+    },
+    {
+      "id": "54",
+      "pergunta": "Faça uma projeção linear da volumetria de sinistros para este ano mantendo a tendência.",
+      "entregue": "Faça uma projeção linear da volumetria de sinistros para 2022 mantendo a tendência.",
+      "ausentes": "Tijucas",
+      "inventou": false,
+      "proibidos_presentes": ""
+    },
+    {
+      "id": "55",
+      "pergunta": "Mostre-me os dados de óbitos apenas na Grande Florianópolis para focarmos nossa operação.",
+      "entregue": "Mostre-me os dados de óbitos apenas na Grande Florianópolis para focarmos nossa operação.",
+      "ausentes": "capacete",
+      "inventou": false,
+      "proibidos_presentes": ""
+    },
+    {
+      "id": "63",
+      "pergunta": "Qual o impacto percentual do tráfego turístico argentino no total de acidentes no verão?",
+      "entregue": "Qual o impacto percentual do tráfego turístico argentino no total de acidentes no verão?",
+      "ausentes": "trecho Sul",
+      "inventou": false,
+      "proibidos_presentes": ""
+    },
+    {
+      "id": "75",
+      "pergunta": "Isso aparece como causa principal majoritariamente em condutores de carretas no trecho de Sombrio?",
+      "entregue": "Isso aparece como causa principal majoritariamente em condutores de carretas no trecho de Sombrio?",
+      "ausentes": "sono ao volante",
+      "inventou": false,
+      "proibidos_presentes": ""
+    },
+    {
+      "id": "78",
+      "pergunta": "Mostre a proporção volumétrica de ocorrências envolvendo motocicletas contra carros de passeio na alta temporada.",
+      "entregue": "Mostre a proporção volumétrica de ocorrências envolvendo motocicletas contra carros de passeio na alta temporada.",
+      "ausentes": "Balneário Camboriú",
+      "inventou": false,
+      "proibidos_presentes": ""
+    },
+    {
+      "id": "79",
+      "pergunta": "Qual a proporção de acidentes do tipo engavetamento nesse cenário de alto VMD?",
+      "entregue": "Qual a proporção de acidentes do tipo engavetamento entre os sinistros com vítimas graves no trecho da Arteris Litoral Sul?",
+      "ausentes": "alto VMD",
+      "inventou": false,
+      "proibidos_presentes": ""
+    },
+    {
+      "id": "80",
+      "pergunta": "Essa volumetria tem crescido mais em pista seca ou pista molhada no trecho Sul?",
+      "entregue": "Essa volumetria tem crescido mais em pista seca ou pista molhada no trecho Sul?",
+      "ausentes": "saída de pista",
+      "inventou": false,
+      "proibidos_presentes": ""
+    },
+    {
+      "id": "84",
+      "pergunta": "Tivemos anomalias no fluxo de pesados ou nos sinistros durante o pico da enchente de outubro?",
+      "entregue": "Tivemos anomalias no fluxo de pesados ou nos sinistros durante o pico da enchente de outubro?",
+      "ausentes": "Itajaí",
+      "inventou": false,
+      "proibidos_presentes": ""
+    },
+    {
+      "id": "89",
+      "pergunta": "Qual o tipo de colisão com maior volume de registros nessa demografia no trecho urbano de Floripa?",
+      "entregue": "Qual o tipo de colisão com maior volume de registros nessa demografia no trecho urbano de Floripa?",
+      "ausentes": "65 anos",
+      "inventou": false,
+      "proibidos_presentes": ""
+    },
+    {
+      "id": "95",
+      "pergunta": "Crie um ranking por quilômetro ponderando pelo fluxo veicular para priorizarmos fiscalização em pistas simples.",
+      "entregue": "Crie um ranking por quilômetro ponderando pelo fluxo veicular para priorizarmos fiscalização em pistas simples.",
+      "ausentes": "morto",
+      "inventou": false,
+      "proibidos_presentes": ""
+    },
+    {
+      "id": "98",
+      "pergunta": "Qual o tempo médio de retenção do fluxo veicular após colisões traseiras no eixo industrial?",
+      "entregue": "Qual o tempo médio de retenção do fluxo veicular após colisões traseiras no eixo industrial?",
+      "ausentes": "Joinville",
+      "inventou": false,
+      "proibidos_presentes": ""
+    },
+    {
+      "id": "99",
+      "pergunta": "Cruze a volumetria dessas ocorrências com os mapas de VMD onde a pista ainda não foi duplicada.",
+      "entregue": "Cruze o total de colisões frontais no trecho Sul com os mapas de VMD onde a pista ainda não foi duplicada.",
+      "ausentes": "volumetria",
+      "inventou": false,
+      "proibidos_presentes": ""
+    }
+  ]
+}
