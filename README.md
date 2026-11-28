@@ -37,6 +37,8 @@ A pasta `scripts/` reúne os scripts de avaliação dos agentes das seções 8.1
 
 Exemplo, Seção 8.2: o gabarito de 118 perguntas está em `2-Coreference/input/coreference_gold_standard.csv` (separador `;`). São 79 perguntas dependentes do histórico e 39 independentes. Cada linha traz o resumo do turno anterior, os parâmetros acumulados, a pergunta, o rótulo esperado e os termos esperados e proibidos na reescrita. A rodada final está em `2-Coreference/output/coreference_metrics_20261114_172833.json` e `coreference_results_20261114_172833.csv`.
 
+Exceção, Seção 8.15: o conjunto de 105 cenários do AnalysisAgent não fica na pasta dele. O script `AnalysisAgent/eval_analysis_agent.py` junta as 100 perguntas de `QueryPlanRanker/gold_standard_query_ranker.json` e as cinco consultas com resposta zero da lista `LEGIT_ZERO` de `SanityCheck/build_gold_sanity.py`; o arquivo `AnalysisAgent/gold_standard_antigo_jul2026.json` é da avaliação de julho de 2026, com resultados simulados, e não é o usado na tese.
+
 ## O que foi retirado ou alterado em relação ao repositório de trabalho
 
 - **Código dos agentes e prompts:** ficam no repositório privado do artefato. Os scripts de avaliação importam módulos de `src/`, que não está aqui. Por isso, servem para documentar o método, mas não rodam isoladamente.
